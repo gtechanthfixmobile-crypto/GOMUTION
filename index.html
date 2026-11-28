@@ -4,79 +4,44 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="UzNTMQta3PAeV2L-dZrBz4-cL1YJtvW6VFN64GGxvvY" />
-  <meta name="description" content="Global student and inventor build stream for sharing project ideas, prototypes, schematics, videos, and engineering notes on GOMUTION." />
+  <meta name="description" content="GOMUTION — Invention showcase, build stream, team lounge, and GoMotion AI." />
   <link rel="canonical" href="https://gomution.pages.dev/" />
 
-  <!-- Favicon & App Icons -->
   <link rel="icon" type="image/jpeg" href="/IMG-20261127-WA0007.jpg" />
   <link rel="shortcut icon" type="image/jpeg" href="/IMG-20261127-WA0007.jpg" />
   <link rel="apple-touch-icon" href="/IMG-20261127-WA0007.jpg" />
 
-  <!-- Open Graph Metadata -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="GOMUTION" />
-  <meta property="og:title" content="GOMUTION — Global Student &amp; Inventor Build Stream" />
-  <meta property="og:description" content="Global student and inventor build stream for sharing project ideas, prototypes, schematics, videos, and engineering notes." />
+  <meta property="og:title" content="GOMUTION — Invention &amp; Build Platform" />
+  <meta property="og:description" content="Showcase inventions, share multi-format builds, collaborate in the Lounge, and use GoMotion AI." />
   <meta property="og:url" content="https://gomution.pages.dev/" />
   <meta property="og:image" content="https://gomution.pages.dev/IMG-20261127-WA0007.jpg" />
 
-  <!-- Schema.org JSON-LD Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://gomution.pages.dev/#organization",
-        "name": "GOMUTION",
-        "url": "https://gomution.pages.dev/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://gomution.pages.dev/IMG-20261127-WA0007.jpg"
-        },
-        "description": "Global student and inventor build stream for sharing project ideas, videos, builds, and technical notes."
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://gomution.pages.dev/#website",
-        "url": "https://gomution.pages.dev/",
-        "name": "GOMUTION",
-        "description": "Global Student & Inventor Build Stream",
-        "publisher": {
-          "@id": "https://gomution.pages.dev/#organization"
-        },
-        "inLanguage": "en"
-      }
-    ]
-  }
-  </script>
-
-  <title>GOMUTION — Global Student &amp; Inventor Build Stream</title>
+  <title>GOMUTION — Invention &amp; Build Platform</title>
   <style>
     :root {
-      --bg-0: #050811;
-      --bg-1: #0b1120;
-      --bg-2: #111a2e;
-      --bg-3: #182540;
-      --surface: rgba(13, 20, 36, 0.92);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-glow: rgba(56, 189, 248, 0.48);
-      --text: #f8fafc;
-      --text-soft: #cbd5e1;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --ok: #10b981;
-      --warn: #f59e0b;
-      --err: #ef4444;
-      --err-bg: rgba(127, 29, 29, 0.45);
-      --err-border: rgba(248, 113, 113, 0.65);
-      --bubble-me: #0c4a6e;
-      --bubble-other: #152036;
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --radius-sm: 11px;
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      --bg-base: #070c16;
+      --bg-elevated: #0e1626;
+      --bg-card: #131e33;
+      --bg-input: #0a111e;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(45, 212, 191, 0.35);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #8b9bb4;
+      --brand: #14b8a6;
+      --brand-bright: #2dd4bf;
+      --brand-indigo: #6366f1;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --msg-mine: #113a47;
+      --msg-peer: #18253d;
+      --radius-xl: 20px;
+      --radius-lg: 15px;
+      --radius-md: 11px;
+      --shadow-soft: 0 12px 32px rgba(2, 6, 23, 0.45);
     }
 
     * {
@@ -86,447 +51,323 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(ellipse at 15% 0%, rgba(56, 189, 248, 0.16), transparent 45%),
-        radial-gradient(ellipse at 85% 0%, rgba(129, 140, 248, 0.15), transparent 45%),
-        var(--bg-0);
-      color: var(--text);
+        radial-gradient(circle at 15% 0%, rgba(20, 184, 166, 0.12), transparent 42%),
+        radial-gradient(circle at 85% 5%, rgba(99, 102, 241, 0.11), transparent 42%),
+        var(--bg-base);
+      color: var(--text-primary);
       min-height: 100vh;
       line-height: 1.55;
-      padding-bottom: 56px;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Sticky Top Navigation */
-    .topbar {
+    /* Minimal Clean Header */
+    .header {
       position: sticky;
       top: 0;
-      z-index: 60;
-      background: rgba(5, 8, 17, 0.88);
-      backdrop-filter: blur(16px);
+      z-index: 50;
+      background: rgba(7, 12, 22, 0.9);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
     }
 
-    .topbar-inner {
-      max-width: 1180px;
+    .header-inner {
+      max-width: 1060px;
       margin: 0 auto;
+      padding: 12px 20px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       cursor: pointer;
     }
 
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #040914;
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--brand-bright), var(--brand-indigo));
+      color: #041016;
       font-weight: 900;
-      font-size: 1.2rem;
+      font-size: 1.05rem;
       display: grid;
       place-items: center;
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
     }
 
-    .brand-title h1 {
-      font-size: 1.32rem;
-      letter-spacing: 0.08em;
-      font-weight: 900;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.1;
+    .brand-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
     }
 
-    .brand-title span {
-      display: block;
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    .nav-pills {
+    .header-actions {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      background: var(--bg-1);
-      padding: 4px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-    }
-
-    .nav-btn {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.16s ease, color 0.16s ease;
-    }
-
-    .nav-btn:hover {
-      color: var(--text);
-    }
-
-    .nav-btn.active {
-      background: var(--bg-3);
-      color: var(--accent);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-    }
-
-    .status-cluster {
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
+    .step-bar {
+      display: flex;
+      flex-wrap: wrap;
       gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: var(--bg-2);
-      color: var(--muted);
+      margin-bottom: 18px;
+      padding: 6px;
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
     }
 
-    .pill.live {
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.45);
-      background: rgba(16, 185, 129, 0.12);
+    .step-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .pill.warn {
-      color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.45);
-      background: rgba(245, 158, 11, 0.12);
+    .step-btn.active {
+      background: var(--bg-card);
+      color: var(--brand-bright);
     }
 
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
+    /* Stage */
+    .main-wrap {
+      flex: 1;
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 36px;
     }
 
-    .dot.pulse {
-      animation: pulse 1.8s infinite ease-in-out;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.82); }
-    }
-
-    /* Full-Page Stage Container */
-    .stage {
-      max-width: 1180px;
-      margin: 22px auto 0;
-      padding: 0 18px;
-    }
-
-    .page-view {
+    .alert-box {
       display: none;
-      animation: fadeSlide 0.22s ease;
+      margin-bottom: 16px;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+      font-size: 0.86rem;
     }
 
-    .page-view.active {
+    .alert-box.visible {
       display: block;
     }
 
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(6px); }
+    .view-section {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .surface-card {
-      background: var(--surface);
+    /* Focused Homepage Layout: Ad + Member Count + Auth Only */
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .home-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card + .card {
+      margin-top: 16px;
+    }
+
+    .ad-card {
+      background: linear-gradient(150deg, rgba(19, 30, 51, 0.98), rgba(10, 17, 30, 0.98));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
       padding: 24px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-soft);
     }
 
-    .error-banner {
-      display: none;
-      margin-bottom: 18px;
-      background: var(--err-bg);
-      border: 1px solid var(--err-border);
-      color: #fecaca;
-      border-radius: var(--radius-md);
-      padding: 14px 18px;
-      font-size: 0.9rem;
-    }
-
-    .error-banner.visible {
-      display: block;
-    }
-
-    .notice {
-      display: none;
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.86rem;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: #a7f3d0;
-    }
-
-    .notice.visible {
-      display: block;
-    }
-
-    .notice.error {
-      background: var(--err-bg);
-      border-color: var(--err-border);
-      color: #fecaca;
-    }
-
-    /* 1. Full-Page Introduction & Top Hierarchy */
-    .intro-hero {
-      background:
-        linear-gradient(150deg, rgba(15, 25, 48, 0.96), rgba(10, 17, 34, 0.96));
-      border: 1px solid var(--border-glow);
-      border-radius: var(--radius-lg);
-      padding: 48px 32px;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-
-    .intro-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--accent);
-      font-size: 0.8rem;
+    .ad-tag {
+      display: inline-block;
+      font-size: 0.73rem;
       font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    .intro-hero h2 {
-      font-size: clamp(1.9rem, 4.2vw, 2.9rem);
-      font-weight: 900;
-      line-height: 1.15;
-      max-width: 820px;
-      margin: 0 auto 16px;
-      background: linear-gradient(90deg, #ffffff, #bae6fd, #c7d2fe);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .intro-hero p {
-      max-width: 720px;
-      margin: 0 auto 28px;
-      color: var(--muted);
-      font-size: 1.04rem;
-    }
-
-    .cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 34px;
-    }
-
-    .metrics-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 14px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .metric-tile {
-      background: rgba(5, 8, 17, 0.65);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-    }
-
-    .metric-num {
-      font-size: 1.55rem;
-      font-weight: 900;
-      color: var(--accent);
-    }
-
-    .metric-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .feature-showcase {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 16px;
-      margin-top: 20px;
-    }
-
-    .feature-box {
-      background: var(--bg-1);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-    }
-
-    .feature-badge {
-      display: inline-grid;
-      place-items: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 0.9rem;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
       margin-bottom: 12px;
     }
 
-    .feature-box h3 {
-      font-size: 1.02rem;
-      margin-bottom: 6px;
+    .ad-card h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-primary);
     }
 
-    .feature-box p {
-      font-size: 0.86rem;
-      color: var(--muted);
+    .ad-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
     }
 
-    .section-head {
+    .ad-showcase-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .users-strip {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
       margin-bottom: 18px;
     }
 
-    .section-head h3 {
-      font-size: 1.2rem;
+    .users-count-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .small-user-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(45, 212, 191, 0.15);
+      color: var(--brand-bright);
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.78rem;
       font-weight: 800;
+      flex-shrink: 0;
     }
 
-    .section-head p {
-      font-size: 0.86rem;
-      color: var(--muted);
+    .users-num {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
     }
 
-    /* 2. Full-Page Build Stream & Workspace (Sub-mode switching so nothing crowds) */
-    .subnav-bar {
+    .users-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .lock-note {
+      background: rgba(245, 158, 11, 0.11);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      margin-top: 10px;
+    }
+
+    /* Form Controls */
+    .card-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 18px;
-      padding: 8px 12px;
-      background: var(--bg-1);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      margin-bottom: 14px;
     }
 
-    .subnav-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .subnav-btn {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      padding: 8px 14px;
-      border-radius: 9px;
-      font-size: 0.85rem;
+    .card-head h3 {
+      font-size: 1.08rem;
       font-weight: 700;
-      cursor: pointer;
     }
 
-    .subnav-btn.active {
-      background: var(--bg-3);
-      color: var(--text);
+    .card-head p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
-    .workspace-panel {
-      display: none;
-    }
-
-    .workspace-panel.active {
-      display: block;
-    }
-
-    .two-col-account {
+    .two-col {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
+      gap: 5px;
+      margin-bottom: 12px;
     }
 
     label {
-      font-size: 0.82rem;
+      font-size: 0.79rem;
       font-weight: 600;
-      color: var(--muted);
+      color: var(--text-muted);
     }
 
     input, select, textarea {
       width: 100%;
-      background: var(--bg-1);
-      color: var(--text);
+      background: var(--bg-input);
+      color: var(--text-primary);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 11px 13px;
-      font-size: 0.92rem;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.89rem;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     input:focus, select:focus, textarea:focus {
-      border-color: var(--border-glow);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+      border-color: var(--brand-bright);
     }
 
     textarea {
-      min-height: 110px;
+      min-height: 100px;
       resize: vertical;
     }
 
-    .password-wrap {
+    .pass-wrap {
       position: relative;
       display: flex;
       align-items: center;
     }
 
-    .password-wrap input {
-      padding-right: 42px;
+    .pass-wrap input {
+      padding-right: 38px;
     }
 
     .eye-btn {
@@ -534,64 +375,47 @@
       right: 8px;
       background: transparent;
       border: none;
-      color: var(--muted);
-      padding: 6px;
+      color: var(--text-muted);
       cursor: pointer;
-      border-radius: 8px;
+      padding: 4px;
     }
 
-    .eye-btn:hover {
-      color: var(--text);
-    }
-
-    .strength-track {
+    .meter-track {
       height: 5px;
       border-radius: 999px;
-      background: var(--bg-2);
+      background: var(--bg-card);
       overflow: hidden;
       margin-top: 4px;
     }
 
-    .strength-bar {
+    .meter-fill {
       height: 100%;
       width: 0%;
-      background: var(--err);
+      background: var(--danger);
       transition: width 0.2s ease, background 0.2s ease;
     }
 
-    .req-grid {
+    .checklist {
       list-style: none;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 4px;
-      font-size: 0.76rem;
-      color: var(--muted);
+      font-size: 0.74rem;
+      color: var(--text-muted);
       margin-top: 6px;
     }
 
-    .req-grid li.met {
-      color: var(--ok);
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 6px;
+    .checklist li.met {
+      color: var(--success);
     }
 
     button {
       cursor: pointer;
       border: none;
-      border-radius: var(--radius-sm);
-      padding: 10px 16px;
-      font-size: 0.88rem;
+      border-radius: var(--radius-md);
+      padding: 9px 15px;
+      font-size: 0.84rem;
       font-weight: 700;
-      transition: transform 0.1s ease, opacity 0.15s ease;
-    }
-
-    button:active:not(:disabled) {
-      transform: scale(0.98);
     }
 
     button:disabled {
@@ -600,400 +424,306 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #040914;
+      background: linear-gradient(135deg, var(--brand-bright), var(--brand));
+      color: #041016;
     }
 
     .btn-secondary {
-      background: var(--bg-2);
-      color: var(--text);
+      background: var(--bg-card);
+      color: var(--text-primary);
       border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      border-color: var(--border-glow);
     }
 
     .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
+      background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
       border: 1px solid rgba(248, 113, 113, 0.35);
-      padding: 7px 12px;
-      font-size: 0.8rem;
+      padding: 6px 11px;
+      font-size: 0.78rem;
     }
 
     .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.8rem;
-    }
-
-    /* Quota Card */
-    .quota-box {
-      background: var(--bg-1);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      margin-top: 12px;
-    }
-
-    .quota-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      margin-bottom: 8px;
-    }
-
-    .quota-track {
-      height: 8px;
-      border-radius: 999px;
-      background: var(--bg-3);
-      overflow: hidden;
-      margin-bottom: 8px;
-    }
-
-    .quota-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--ok), var(--accent));
-      transition: width 0.25s ease;
-    }
-
-    .quota-fill.warn {
-      background: var(--warn);
-    }
-
-    .quota-fill.danger {
-      background: var(--err);
-    }
-
-    .quota-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      padding: 6px 11px;
       font-size: 0.78rem;
-      color: var(--muted);
     }
 
-    /* Synchronized GOMUTION Spinner */
-    .upload-spinner {
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-msg {
       display: none;
-      align-items: center;
-      gap: 12px;
-      margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: var(--radius-sm);
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #a7f3d0;
     }
 
-    .upload-spinner.visible {
-      display: flex;
-    }
-
-    .ring {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 3px solid rgba(56, 189, 248, 0.22);
-      border-top-color: var(--accent);
-      border-right-color: var(--accent-2);
-      animation: spin 0.9s linear infinite;
-      flex-shrink: 0;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .ring-copy strong {
+    .status-msg.visible {
       display: block;
-      font-size: 0.86rem;
-      letter-spacing: 0.08em;
-      color: var(--accent);
     }
 
-    .ring-copy span {
-      font-size: 0.78rem;
-      color: var(--muted);
+    .status-msg.err {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fecaca;
     }
 
-    /* Build Feed */
-    .filter-bar {
+    /* Stream & Media */
+    .filter-grid {
       display: grid;
-      grid-template-columns: 1fr auto auto;
+      grid-template-columns: 1fr auto auto auto;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    @media (max-width: 660px) {
-      .filter-bar {
+    @media (max-width: 780px) {
+      .filter-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .post-list {
+    .feed-stack {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .post-card {
-      background: var(--bg-1);
+    .build-card {
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px;
+      border-radius: var(--radius-lg);
+      padding: 17px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .post-head {
+    .build-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .author-wrap {
+    .author-flex {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .avatar {
-      width: 36px;
-      height: 36px;
+    .av-circle {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      background: linear-gradient(135deg, var(--brand), var(--brand-indigo));
       color: #fff;
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.8rem;
       display: grid;
       place-items: center;
       position: relative;
       flex-shrink: 0;
     }
 
-    .presence {
+    .live-dot {
       position: absolute;
       bottom: -1px;
       right: -1px;
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      border: 2px solid var(--bg-1);
+      border: 2px solid var(--bg-card);
       background: #64748b;
     }
 
-    .presence.online {
-      background: var(--ok);
-    }
-
-    .author-meta {
-      display: flex;
-      flex-direction: column;
+    .live-dot.on {
+      background: var(--success);
     }
 
     .author-name {
-      font-size: 0.9rem;
+      display: block;
+      font-size: 0.88rem;
       font-weight: 700;
     }
 
-    .author-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
+    .author-meta {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
     }
 
-    .tag {
+    .pill-tag {
       display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-    }
-
-    .rank-tag {
-      display: inline-flex;
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(20, 184, 166, 0.14);
+      color: var(--brand-bright);
     }
 
-    .post-title {
-      font-size: 1.16rem;
-      font-weight: 800;
+    .build-title {
+      font-size: 1.06rem;
+      font-weight: 700;
     }
 
-    .post-notes {
+    .build-notes {
       white-space: pre-wrap;
-      color: var(--text-soft);
-      font-size: 0.93rem;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
     }
 
-    .bom-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .bom-pill {
-      font-size: 0.75rem;
-      padding: 3px 10px;
-      border-radius: 6px;
-      background: var(--bg-2);
+    .code-box {
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      color: #bae6fd;
-      cursor: pointer;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      max-height: 230px;
+      overflow-y: auto;
     }
 
-    .bom-pill:hover {
-      border-color: var(--accent);
-    }
-
-    .post-media {
+    .media-frame {
       width: 100%;
-      max-height: 420px;
+      max-height: 350px;
       object-fit: contain;
-      border-radius: var(--radius-sm);
-      background: #04070e;
+      border-radius: var(--radius-md);
+      background: #050911;
       border: 1px solid var(--border);
     }
 
-    .pdf-row {
+    .audio-card, .pdf-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-2);
-      border: 1px solid var(--border-glow);
+      gap: 10px;
     }
 
-    .post-foot {
+    .audio-card {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .audio-card audio {
+      width: 100%;
+    }
+
+    .build-foot {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 10px;
+      padding-top: 9px;
       border-top: 1px solid var(--border);
     }
 
-    .foot-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
     .spark-btn {
-      background: var(--bg-2);
-      color: var(--text);
+      background: var(--bg-input);
+      color: var(--text-primary);
       border: 1px solid var(--border);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
     .spark-btn.active {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: var(--accent);
-      color: var(--accent);
+      background: rgba(20, 184, 166, 0.18);
+      border-color: var(--brand-bright);
+      color: var(--brand-bright);
     }
 
-    /* 3. Full-Stage Inventor Lounge */
-    .lounge-shell {
+    /* Lounge Chat */
+    .chat-layout {
       display: grid;
-      grid-template-columns: 310px 1fr;
+      grid-template-columns: 280px 1fr;
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-xl);
       overflow: hidden;
-      background: var(--bg-1);
-      min-height: 580px;
-      box-shadow: var(--shadow);
+      min-height: 520px;
+      box-shadow: var(--shadow-soft);
     }
 
     @media (max-width: 800px) {
-      .lounge-shell {
+      .chat-layout {
         grid-template-columns: 1fr;
       }
     }
 
-    .roster-col {
-      background: var(--bg-2);
+    .chat-sidebar {
+      background: var(--bg-card);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
     }
 
-    .roster-head {
-      padding: 16px;
+    .chat-side-head {
+      padding: 13px;
       border-bottom: 1px solid var(--border);
     }
 
-    .roster-head h3 {
-      font-size: 1rem;
+    .chat-side-head h3 {
+      font-size: 0.94rem;
       margin-bottom: 8px;
     }
 
-    .roster-scroll {
+    .chat-contacts {
       flex: 1;
       overflow-y: auto;
-      max-height: 510px;
+      max-height: 450px;
     }
 
-    .roster-row {
+    .contact-item {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 12px 16px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      padding: 11px 13px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.07);
       cursor: pointer;
     }
 
-    .roster-row:hover, .roster-row.active {
-      background: rgba(56, 189, 248, 0.12);
+    .contact-item:hover, .contact-item.active {
+      background: rgba(20, 184, 166, 0.12);
     }
 
-    .roster-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .roster-title {
-      font-size: 0.88rem;
+    .contact-title {
+      font-size: 0.85rem;
       font-weight: 700;
     }
 
-    .roster-sub {
-      font-size: 0.75rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .contact-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
     }
 
-    .roster-sub.online {
-      color: var(--ok);
+    .contact-sub.online {
+      color: var(--success);
     }
 
-    .thread-col {
+    .chat-stage {
       display: flex;
       flex-direction: column;
-      background: var(--bg-0);
+      background: var(--bg-base);
     }
 
-    .thread-head {
-      padding: 14px 18px;
-      background: var(--bg-2);
+    .chat-top {
+      padding: 12px 15px;
+      background: var(--bg-card);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -1001,1003 +731,927 @@
       gap: 10px;
     }
 
-    .thread-feed {
+    .chat-stream {
       flex: 1;
-      padding: 18px;
+      padding: 15px;
       overflow-y: auto;
-      max-height: 430px;
+      max-height: 380px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .bubble {
-      max-width: 78%;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: var(--bubble-other);
+    .msg-bubble {
+      max-width: 76%;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: var(--msg-peer);
       border: 1px solid var(--border);
       align-self: flex-start;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    .bubble.me {
-      background: var(--bubble-me);
-      border-color: rgba(56, 189, 248, 0.35);
+    .msg-bubble.mine {
+      background: var(--msg-mine);
+      border-color: rgba(45, 212, 191, 0.35);
       align-self: flex-end;
     }
 
-    .bubble-sender {
-      font-size: 0.74rem;
+    .msg-sender {
+      font-size: 0.72rem;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--brand-bright);
       margin-bottom: 2px;
     }
 
-    .bubble-quote {
-      background: rgba(0, 0, 0, 0.28);
-      border-left: 3px solid var(--accent);
+    .msg-quote {
+      background: rgba(2, 6, 23, 0.35);
+      border-left: 3px solid var(--brand-bright);
       padding: 4px 8px;
       border-radius: 6px;
-      font-size: 0.76rem;
-      color: var(--muted);
+      font-size: 0.74rem;
+      color: var(--text-muted);
       margin-bottom: 5px;
     }
 
-    .bubble-meta {
+    .msg-meta {
       display: flex;
       justify-content: flex-end;
-      gap: 6px;
+      gap: 5px;
       margin-top: 4px;
-      font-size: 0.7rem;
-      color: var(--muted);
+      font-size: 0.69rem;
+      color: var(--text-muted);
     }
 
-    .ticks {
-      color: var(--accent);
-      font-weight: 800;
-    }
-
-    .bubble-actions {
+    .msg-actions {
       display: flex;
       gap: 6px;
       margin-top: 4px;
     }
 
-    .link-btn {
+    .tiny-link {
       background: transparent;
       border: none;
-      color: var(--muted);
-      font-size: 0.74rem;
-      padding: 2px 4px;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      padding: 1px 4px;
       cursor: pointer;
     }
 
-    .link-btn:hover {
-      color: var(--accent);
+    .tiny-link:hover {
+      color: var(--brand-bright);
     }
 
-    .reply-bar {
+    .reply-strip {
       display: none;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 16px;
-      background: var(--bg-2);
+      padding: 7px 14px;
+      background: var(--bg-card);
       border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--muted);
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
 
-    .reply-bar.visible {
+    .reply-strip.visible {
       display: flex;
     }
 
-    .thread-form {
+    .chat-composer {
       display: flex;
       gap: 8px;
-      padding: 12px;
-      background: var(--bg-2);
+      padding: 11px 14px;
+      background: var(--bg-card);
       border-top: 1px solid var(--border);
     }
 
-    /* 4. Full-Stage Settings & GoMotion AI */
-    .split-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 20px;
-    }
-
-    .pref-row {
+    /* Settings, AI & Discreet Developer Gate */
+    .pref-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 0;
+      padding: 12px 0;
       border-bottom: 1px solid var(--border);
     }
 
-    .pref-row:last-of-type {
+    .pref-item:last-of-type {
       border-bottom: none;
     }
 
-    .ai-stream {
+    .ai-log {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      max-height: 380px;
+      gap: 9px;
+      max-height: 310px;
       overflow-y: auto;
-      padding: 14px;
-      background: var(--bg-0);
+      padding: 13px;
+      background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
-    .ai-bubble {
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.9rem;
+    .ai-msg {
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 0.87rem;
       white-space: pre-wrap;
     }
 
-    .ai-bubble.user {
-      background: var(--bg-3);
+    .ai-msg.user {
+      background: var(--bg-card);
       align-self: flex-end;
       max-width: 82%;
     }
 
-    .ai-bubble.bot {
-      background: var(--bg-2);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+    .ai-msg.assistant {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(45, 212, 191, 0.25);
       align-self: flex-start;
       max-width: 92%;
     }
 
-    /* Storage Modal */
-    .modal-overlay {
+    .dev-vault {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .dev-frame {
       display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: rgba(3, 6, 14, 0.84);
-      backdrop-filter: blur(6px);
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-
-    .modal-overlay.visible {
-      display: flex;
-    }
-
-    .modal-card {
-      max-width: 480px;
       width: 100%;
-      background: var(--bg-1);
-      border: 1px solid var(--border-glow);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow);
+      min-height: 420px;
+      margin-top: 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
     }
 
-    .plan-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 14px 0;
+    .dev-frame.unlocked {
+      display: block;
     }
 
-    .plan-box {
-      background: var(--bg-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .plan-box.pro {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.08);
-    }
-
-    .empty-msg {
+    .empty-state {
       text-align: center;
-      color: var(--muted);
-      padding: 32px 16px;
+      color: var(--text-muted);
+      padding: 26px 14px;
       border: 1px dashed var(--border);
       border-radius: var(--radius-md);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
+    }
+
+    /* Copyright Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: rgba(7, 12, 22, 0.92);
+      padding: 15px 20px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand" id="homeBrand">
-        <div class="brand-mark">G</div>
-        <div class="brand-title">
-          <h1>GOMUTION</h1>
-          <span>Global Student &amp; Inventor Build Stream</span>
-        </div>
+  <!-- Clean Header: Brand + Single Account/Workspace Action Only -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand" id="brandHome">
+        <div class="brand-icon">G</div>
+        <span class="brand-name">GOMUTION</span>
       </div>
 
-      <nav class="nav-pills" aria-label="Primary Pages">
-        <button class="nav-btn active" data-page="pageIntro" type="button">Introduction</button>
-        <button class="nav-btn" data-page="pageWorkspace" type="button">Build Stream</button>
-        <button class="nav-btn" data-page="pageLounge" type="button">Inventor Lounge</button>
-        <button class="nav-btn" data-page="pageSettingsAi" type="button">Settings &amp; GoMotion AI</button>
-      </nav>
-
-      <div class="status-cluster">
-        <span class="pill live"><span class="dot pulse"></span><span id="onlineCountLabel">1 Online</span></span>
-        <span class="pill" id="sessionBadge">Guest Explorer</span>
+      <div class="header-actions">
+        <button id="headerAccountBtn" class="btn-secondary btn-sm" type="button">Account</button>
       </div>
     </div>
   </header>
 
-  <main class="stage">
-    <section id="errorBanner" class="error-banner" role="alert" aria-live="assertive">
+  <main class="main-wrap">
+    <div id="globalAlert" class="alert-box" role="alert" aria-live="assertive">
       <strong>Connection Notice</strong>
-      <div id="errorBannerText"></div>
-    </section>
+      <div id="globalAlertText"></div>
+    </div>
 
-    <!-- FULL PAGE 1: INTRODUCTION & TOP INVENTOR HIERARCHY -->
-    <section id="pageIntro" class="page-view active">
-      <div class="intro-hero">
-        <div class="intro-kicker"><span class="dot pulse"></span> Student &amp; Educator Invention Showcase</div>
-        <h2>Where Student Inventors &amp; Educators Publish Real Builds and Rise Together</h2>
-        <p>
-          Explore hands-on prototypes, circuits, robotics builds, and technical notes from student makers and educators worldwide. Top-rated inventions climb the live hierarchy, while members publish projects, chat in real time, and consult GoMotion AI.
-        </p>
-        <div class="cta-group">
-          <button id="introCreateBtn" class="btn-primary" type="button">Create Inventor Account</button>
-          <button id="introStreamBtn" class="btn-secondary" type="button">Enter Build Stream</button>
-        </div>
+    <!-- Step Navigation Bar (Shown once user enters workspace or switches steps) -->
+    <div id="workspaceStepBar" class="step-bar" style="display:none;" aria-label="Workspace Steps">
+      <button class="step-btn" data-view="viewIntro" type="button">1. Home</button>
+      <button class="step-btn" data-view="viewAccount" type="button">2. Account</button>
+      <button class="step-btn" data-view="viewStream" type="button">3. Build Stream</button>
+      <button class="step-btn" data-view="viewLounge" type="button">4. Lounge</button>
+      <button class="step-btn" data-view="viewSettingsAi" type="button">5. Settings &amp; AI</button>
+    </div>
 
-        <div class="metrics-bar">
-          <div class="metric-tile">
-            <div class="metric-num" id="metricBuilds">0</div>
-            <div class="metric-label">Published Builds</div>
+    <!-- HOMEPAGE (INTRODUCTION): ONLY ADVERTISEMENT + REGISTERED USERS COUNT + SIGN IN / REGISTER -->
+    <section id="viewIntro" class="view-section active">
+      <div class="home-grid">
+        <!-- Left: Advertisement Spotlight -->
+        <div class="ad-card">
+          <span class="ad-tag">Featured Invention &amp; Product Spotlight</span>
+          <h2>Promote Your Invention or Product on GOMUTION</h2>
+          <p>
+            Showcase your hardware build, prototype, or creator product directly to our community and help audiences discover what you built.
+          </p>
+
+          <div class="ad-showcase-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+              <strong style="font-size:0.95rem;">Spotlight Ad Slot</strong>
+              <span class="pill-tag">1-Week Activation Lock</span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">
+              Featured inventions and paid product promotions will open once the 1-week full platform activation completes.
+            </p>
+            <button id="homeAdActionBtn" class="btn-secondary btn-sm" type="button">Check Ad &amp; Subscription Status</button>
+            <div id="homeAdStatus" class="status-msg" role="status" aria-live="polite"></div>
           </div>
-          <div class="metric-tile">
-            <div class="metric-num" id="metricInventors">0</div>
-            <div class="metric-label">Registered Inventors</div>
-          </div>
-          <div class="metric-tile">
-            <div class="metric-num" id="metricSparks">0</div>
-            <div class="metric-label">Community Sparks</div>
-          </div>
-          <div class="metric-tile">
-            <div class="metric-num" id="metricOnline">1</div>
-            <div class="metric-label">Active Online</div>
-          </div>
-        </div>
-      </div>
 
-      <div class="feature-showcase">
-        <div class="feature-box">
-          <div class="feature-badge">01</div>
-          <h3>Top Inventor Hierarchy</h3>
-          <p>Top student and educator builds are ranked live by community sparks so standout engineering gets recognized.</p>
-        </div>
-        <div class="feature-box">
-          <div class="feature-badge">02</div>
-          <h3>Validated Media &amp; Schematics</h3>
-          <p>Upload verified images, short demo clips, or PDFs with strict format checks and a live GOMUTION progress spinner.</p>
-        </div>
-        <div class="feature-box">
-          <div class="feature-badge">03</div>
-          <h3>Live Inventor Lounge</h3>
-          <p>Switch to a full-screen chat lounge with online presence indicators, direct messages, build threads, and replies.</p>
-        </div>
-        <div class="feature-box">
-          <div class="feature-badge">04</div>
-          <h3>GoMotion AI Assistant</h3>
-          <p>Ask GoMotion AI to summarize live build activity or pull up-to-date online reference explanations on demand.</p>
-        </div>
-      </div>
-
-      <div class="surface-card" style="margin-top: 20px;">
-        <div class="section-head">
-          <div>
-            <h3>Top-Rated Student &amp; Educator Hierarchy</h3>
-            <p>Top 5 highest-rated inventions ranked by community sparks</p>
-          </div>
-          <button id="introSeeAllBtn" class="btn-secondary btn-sm" type="button">Browse Full Build Stream &rarr;</button>
-        </div>
-        <div id="hierarchyList" class="post-list">
-          <div class="empty-msg">Loading top-rated inventions...</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FULL PAGE 2: BUILD STREAM WORKSPACE (CLEAN SUB-TABS: FEED | PUBLISH | ACCOUNT & QUOTA) -->
-    <section id="pageWorkspace" class="page-view">
-      <div class="subnav-bar">
-        <div class="subnav-tabs">
-          <button class="subnav-btn active" data-subtab="subFeed" type="button">Live Build Stream</button>
-          <button class="subnav-btn" data-subtab="subPublish" type="button">Publish a Build</button>
-          <button class="subnav-btn" data-subtab="subAccount" type="button">Account &amp; Storage</button>
-        </div>
-        <button id="refreshStreamBtn" class="btn-secondary btn-sm" type="button">Refresh Stream</button>
-      </div>
-
-      <!-- Sub-View A: Full-Width Build Stream -->
-      <div id="subFeed" class="workspace-panel active surface-card">
-        <div class="section-head">
-          <div>
-            <h3>Live Global Build Stream</h3>
-            <p>Search projects, filter by track, endorse builds with sparks, or open discussions</p>
+          <div class="lock-note">
+            <strong>Notice:</strong> Subscription and paid promotion checkout are locked for <strong>1 week</strong> until full platform activation.
           </div>
         </div>
 
-        <div class="filter-bar">
-          <input id="streamSearchInput" type="search" placeholder="Search builds, handles, components, or notes..." />
-          <select id="streamTrackFilter">
-            <option value="ALL">All Tracks</option>
-            <option value="Robotics &amp; Mechanics">Robotics &amp; Mechanics</option>
-            <option value="Electronics &amp; Power">Electronics &amp; Power</option>
-            <option value="Software &amp; AI">Software &amp; AI</option>
-            <option value="Wireless &amp; RF">Wireless &amp; RF</option>
-            <option value="General Engineering">General Engineering</option>
-          </select>
-          <select id="streamSortSelect">
-            <option value="TOP">Top Rated (Sparks)</option>
-            <option value="NEWEST">Newest First</option>
-            <option value="OLDEST">Oldest First</option>
-          </select>
-        </div>
-
-        <div id="streamList" class="post-list">
-          <div class="empty-msg">Connecting to live build stream...</div>
-        </div>
-      </div>
-
-      <!-- Sub-View B: Focused Publish Composer -->
-      <div id="subPublish" class="workspace-panel surface-card">
-        <div class="section-head">
-          <div>
-            <h3>Publish a Project Build</h3>
-            <p>Share your invention with verified images, short videos, PDFs, or component notes</p>
+        <!-- Right: Registered Users Count + Sign In / Register -->
+        <div class="card">
+          <div class="users-strip">
+            <div class="users-count-wrap">
+              <span class="small-user-icon" aria-hidden="true">&#128100;</span>
+              <div>
+                <div class="users-num" id="homeRegisteredCount">0</div>
+                <div class="users-label">Registered Users</div>
+              </div>
+            </div>
+            <span class="badge" id="homeActiveCountBadge">1 Active</span>
           </div>
-          <span class="pill" id="publishAuthStatus">Sign in required</span>
-        </div>
 
-        <form id="buildForm">
-          <div class="two-col-account">
+          <div class="card-head" style="margin-bottom: 10px;">
+            <div>
+              <h3 id="homeAuthTitle">Sign In</h3>
+              <p id="homeAuthSub">Use your account to enter builds, lounge, and AI</p>
+            </div>
+          </div>
+
+          <div id="homeSignedOutBox">
             <div class="field">
-              <label for="buildTitle">Project Title</label>
-              <input id="buildTitle" type="text" placeholder="e.g. Dual-Motor PVC Chassis &amp; Copper Coil Rig" required />
+              <label for="homeHandleInput">Handle</label>
+              <input id="homeHandleInput" type="text" placeholder="Enter your handle" autocomplete="username" />
+            </div>
+
+            <div class="field" id="homeEmailGroup" style="display:none;">
+              <label for="homeEmailInput">Email Address</label>
+              <input id="homeEmailInput" type="email" placeholder="name@example.com" autocomplete="email" />
+            </div>
+
+            <div class="field">
+              <label for="homePassInput">Passcode</label>
+              <div class="pass-wrap">
+                <input id="homePassInput" type="password" placeholder="Enter passcode" autocomplete="current-password" />
+                <button type="button" class="eye-btn" data-eye="homePassInput" aria-label="Toggle passcode visibility">&#128065;</button>
+              </div>
+              <div id="homePassMeter" class="meter-track" style="display:none;">
+                <div id="homePassBar" class="meter-fill"></div>
+              </div>
+              <ul id="homePassRules" class="checklist" style="display:none;">
+                <li id="hRuleLen">&bull; 8+ characters</li>
+                <li id="hRuleUpper">&bull; Uppercase letter</li>
+                <li id="hRuleNum">&bull; Number (0-9)</li>
+                <li id="hRuleSym">&bull; Symbol (!@#$...)</li>
+              </ul>
+            </div>
+
+            <div class="field" id="homeConfirmGroup" style="display:none;">
+              <label for="homeConfirmInput">Confirm Passcode</label>
+              <div class="pass-wrap">
+                <input id="homeConfirmInput" type="password" placeholder="Confirm passcode" autocomplete="new-password" />
+                <button type="button" class="eye-btn" data-eye="homeConfirmInput" aria-label="Toggle confirmation passcode visibility">&#128065;</button>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button id="homeSubmitAuthBtn" class="btn-primary" type="button" disabled>Sign In</button>
+              <button id="homeToggleRegBtn" class="btn-secondary" type="button" disabled>Create Account</button>
+            </div>
+          </div>
+
+          <div id="homeSignedInBox" style="display:none;">
+            <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:12px;">
+              Signed in as <strong id="homeSignedHandle" style="color:var(--brand-bright);">@user</strong>.
+            </p>
+            <div class="btn-row">
+              <button id="homeEnterStreamBtn" class="btn-primary" type="button">Continue to Build Stream</button>
+              <button id="homeSignOutBtn" class="btn-danger" type="button">Sign Out</button>
+            </div>
+          </div>
+
+          <div id="homeAuthMsg" class="status-msg" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: ACCOUNT & STORAGE -->
+    <section id="viewAccount" class="view-section">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Account &amp; Storage</h3>
+            <p>Single session across Build Stream, Lounge, and GoMotion AI • Text-serialized RTDB storage</p>
+          </div>
+          <span class="pill-tag" id="accountPlanLabel">Free Tier (Pro Locked)</span>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:10px;">
+              Account: <strong id="acctHandleDisplay">Guest</strong><br />
+              Email: <span id="acctEmailDisplay" style="color:var(--text-muted);">Not signed in</span>
+            </p>
+            <div class="btn-row">
+              <button id="acctToStreamBtn" class="btn-primary btn-sm" type="button">Go to Build Stream</button>
+              <button id="acctToLoungeBtn" class="btn-secondary btn-sm" type="button">Go to Lounge</button>
+              <button id="acctSignOutBtn" class="btn-danger" type="button">Sign Out</button>
+            </div>
+            <div class="lock-note">
+              <strong>Subscription Lock:</strong> Paid upgrades and advertising billing remain locked for <strong>1 week</strong> until full platform activation.
+            </div>
+          </div>
+
+          <div>
+            <div class="ad-showcase-box" style="margin-bottom:0;">
+              <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:6px;">
+                <strong>Personal Storage Quota</strong>
+                <span id="acctQuotaPct">0%</span>
+              </div>
+              <div class="meter-track" style="height:8px; margin-bottom:8px;">
+                <div id="acctQuotaBar" class="meter-fill" style="background:var(--brand-bright);"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.76rem; color:var(--text-muted);">
+                <span id="acctQuotaText">0 KB / 500 KB</span>
+                <button id="acctClearChatsBtn" class="tiny-link" type="button" style="color:var(--brand-bright); font-weight:700;">Clear Old Chats</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: BUILD STREAM (PUBLISH + FEED) -->
+    <section id="viewStream" class="view-section">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Publish a Build or Invention</h3>
+            <p>Supports images, videos, audio, PDFs, and text notes—serialized as text for RTDB</p>
+          </div>
+          <span class="badge" id="publishBadge">Sign in on Home to publish</span>
+        </div>
+
+        <form id="publishForm">
+          <div class="two-col">
+            <div class="field">
+              <label for="buildTitle">Title</label>
+              <input id="buildTitle" type="text" placeholder="Project or invention title" required />
             </div>
             <div class="field">
-              <label for="buildTrack">Engineering Track</label>
+              <label for="buildTrack">Track</label>
               <select id="buildTrack">
                 <option value="Robotics &amp; Mechanics">Robotics &amp; Mechanics</option>
                 <option value="Electronics &amp; Power">Electronics &amp; Power</option>
                 <option value="Software &amp; AI">Software &amp; AI</option>
                 <option value="Wireless &amp; RF">Wireless &amp; RF</option>
+                <option value="Featured &amp; Sponsored">Featured &amp; Sponsored</option>
                 <option value="General Engineering">General Engineering</option>
               </select>
             </div>
           </div>
 
-          <div class="two-col-account">
+          <div class="two-col">
             <div class="field">
-              <label for="buildMediaCategory">Attachment Type</label>
-              <select id="buildMediaCategory">
-                <option value="auto">Auto-Detect (Image, Video, or PDF)</option>
-                <option value="image">Image (Photo / Schematic)</option>
-                <option value="video">Video (Demo Clip &le; 350 KB)</option>
-                <option value="pdf">PDF (Document &le; 350 KB)</option>
+              <label for="buildFormat">Format</label>
+              <select id="buildFormat">
+                <option value="auto">Auto-Detect</option>
+                <option value="text">Text Note</option>
+                <option value="image">Image</option>
+                <option value="video">Video (&le; 350 KB)</option>
+                <option value="audio">Audio (&le; 350 KB)</option>
+                <option value="pdf">PDF (&le; 350 KB)</option>
               </select>
             </div>
             <div class="field">
-              <label for="buildFileInput">Select File (Image, Video, or PDF)</label>
-              <input id="buildFileInput" type="file" accept="image/*,video/mp4,video/webm,video/quicktime,application/pdf" />
+              <label for="buildFile">File (Optional)</label>
+              <input id="buildFile" type="file" accept="image/*,video/mp4,video/webm,video/quicktime,audio/*,application/pdf,.txt,.md,.json,.csv" />
             </div>
           </div>
 
           <div class="field">
-            <label for="buildComponents">Key Components (comma-separated)</label>
-            <input id="buildComponents" type="text" placeholder="e.g. 18650 Li-ion, 12V DC Motor, 10uF Capacitor, Copper Coil" />
+            <label for="buildNotes">Description &amp; Notes</label>
+            <textarea id="buildNotes" placeholder="Describe your build, parts, or paste structured text..." required></textarea>
           </div>
 
-          <div class="field">
-            <label for="buildNotes">Technical Notes &amp; Build Breakdown</label>
-            <textarea id="buildNotes" placeholder="Describe how you built it, parts used, test results, and improvements..." required></textarea>
-          </div>
-
-          <button id="submitBuildBtn" class="btn-primary" type="submit" disabled>Publish Build</button>
+          <button id="publishBtn" class="btn-primary" type="submit" disabled>Publish Build</button>
         </form>
-
-        <div id="uploadSpinner" class="upload-spinner" aria-live="polite">
-          <div class="ring"></div>
-          <div class="ring-copy">
-            <strong>GOMUTION</strong>
-            <span id="uploadSpinnerText">Validating file type &amp; synchronizing GOMUTION...</span>
-          </div>
-        </div>
-
-        <div id="publishNotice" class="notice" role="status" aria-live="polite"></div>
+        <div id="publishMsg" class="status-msg" role="status" aria-live="polite"></div>
       </div>
 
-      <!-- Sub-View C: Focused Account & Storage Management -->
-      <div id="subAccount" class="workspace-panel surface-card">
-        <div class="two-col-account">
+      <div class="card">
+        <div class="card-head">
           <div>
-            <div class="section-head" style="margin-bottom: 12px;">
-              <div>
-                <h3 id="accountTitle">Inventor Sign In</h3>
-                <p id="accountSubtitle">Sign in or create an account to publish builds and chat</p>
-              </div>
-              <span class="tag" id="accountPlanTag">Free Tier</span>
-            </div>
-
-            <div id="accountLoggedOutBox">
-              <div class="field">
-                <label for="authHandle">Inventor Handle</label>
-                <input id="authHandle" type="text" placeholder="e.g. scientist_godfrey" autocomplete="username" />
-              </div>
-
-              <div class="field" id="authRoleGroup" style="display:none;">
-                <label for="authRole">Role</label>
-                <select id="authRole">
-                  <option value="Student Inventor">Student Inventor</option>
-                  <option value="Educator &amp; Mentor">Educator &amp; Mentor</option>
-                  <option value="Independent Maker">Independent Maker</option>
-                </select>
-              </div>
-
-              <div class="field" id="authCampusGroup" style="display:none;">
-                <label for="authCampus">Campus / Focus</label>
-                <input id="authCampus" type="text" placeholder="e.g. Robotics &amp; Systems Engineering" />
-              </div>
-
-              <div class="field">
-                <label for="authPasscode">Passcode</label>
-                <div class="password-wrap">
-                  <input id="authPasscode" type="password" placeholder="Enter your passcode" autocomplete="current-password" />
-                  <button type="button" class="eye-btn" data-eye="authPasscode" aria-label="Toggle passcode visibility">&#128065;</button>
-                </div>
-                <div id="strengthBox" class="strength-track" style="display:none;">
-                  <div id="strengthBar" class="strength-bar"></div>
-                </div>
-                <ul id="reqChecklist" class="req-grid" style="display:none;">
-                  <li id="chkLen">&bull; 8+ characters</li>
-                  <li id="chkUpper">&bull; Uppercase letter</li>
-                  <li id="chkNum">&bull; Number (0-9)</li>
-                  <li id="chkSym">&bull; Symbol (!@#$...)</li>
-                </ul>
-              </div>
-
-              <div class="field" id="authConfirmGroup" style="display:none;">
-                <label for="authConfirmPasscode">Confirm Passcode</label>
-                <div class="password-wrap">
-                  <input id="authConfirmPasscode" type="password" placeholder="Re-enter passcode" autocomplete="new-password" />
-                  <button type="button" class="eye-btn" data-eye="authConfirmPasscode" aria-label="Toggle confirm passcode visibility">&#128065;</button>
-                </div>
-              </div>
-
-              <div class="btn-row">
-                <button id="loginSubmitBtn" class="btn-primary" type="button" disabled>Sign In</button>
-                <button id="switchAuthModeBtn" class="btn-secondary" type="button" disabled>Create Account</button>
-              </div>
-            </div>
-
-            <div id="accountLoggedInBox" style="display:none;">
-              <p style="font-size: 0.92rem; color: var(--text-soft); margin-bottom: 12px;">
-                Signed in as <strong id="loggedInHandle" style="color: var(--accent);">@inventor</strong> (<span id="loggedInRole">Student Inventor</span>).
-              </p>
-              <div class="btn-row">
-                <button id="jumpToPublishBtn" class="btn-primary btn-sm" type="button">Publish a Build</button>
-                <button id="jumpToLoungeBtn" class="btn-secondary btn-sm" type="button">Open Lounge</button>
-                <button id="signOutBtn" class="btn-danger" type="button">Sign Out</button>
-              </div>
-            </div>
-
-            <div id="accountNotice" class="notice" role="status" aria-live="polite"></div>
+            <h3>Build Stream</h3>
+            <p>Filter builds, give sparks, or open a discussion thread</p>
           </div>
+          <button id="refreshStreamBtn" class="btn-secondary btn-sm" type="button">Refresh</button>
+        </div>
 
-          <div>
-            <div class="section-head" style="margin-bottom: 12px;">
-              <div>
-                <h3>Personal Cloud Storage</h3>
-                <p>Monitor your allocation and manage older data or plans</p>
-              </div>
-            </div>
+        <div class="filter-grid">
+          <input id="searchBuilds" type="search" placeholder="Search builds..." />
+          <select id="filterTrack">
+            <option value="ALL">All Tracks</option>
+            <option value="Robotics &amp; Mechanics">Robotics &amp; Mechanics</option>
+            <option value="Electronics &amp; Power">Electronics &amp; Power</option>
+            <option value="Software &amp; AI">Software &amp; AI</option>
+            <option value="Wireless &amp; RF">Wireless &amp; RF</option>
+            <option value="Featured &amp; Sponsored">Featured &amp; Sponsored</option>
+            <option value="General Engineering">General Engineering</option>
+          </select>
+          <select id="filterFormat">
+            <option value="ALL">All Formats</option>
+            <option value="image">Images</option>
+            <option value="video">Videos</option>
+            <option value="audio">Audio</option>
+            <option value="pdf">PDFs</option>
+            <option value="text">Text Notes</option>
+          </select>
+          <select id="filterSort">
+            <option value="TOP">Top Sparks</option>
+            <option value="NEWEST">Newest</option>
+            <option value="OLDEST">Oldest</option>
+          </select>
+        </div>
 
-            <div class="quota-box">
-              <div class="quota-top">
-                <strong>Allocated Space</strong>
-                <span id="quotaPctText">0%</span>
-              </div>
-              <div class="quota-track">
-                <div id="quotaBarFill" class="quota-fill"></div>
-              </div>
-              <div class="quota-foot">
-                <span id="quotaSizeText">0 KB / 500 KB</span>
-                <button id="openQuotaModalBtn" class="link-btn" type="button" style="color: var(--accent); font-weight: 700;">Manage Plan &amp; Cleanup</button>
-              </div>
-            </div>
-          </div>
+        <div id="buildsFeed" class="feed-stack">
+          <div class="empty-state">Loading builds...</div>
         </div>
       </div>
     </section>
 
-    <!-- FULL PAGE 3: INVENTOR LOUNGE (WHATSAPP-INSPIRED LIVE CHAT) -->
-    <section id="pageLounge" class="page-view">
-      <div class="lounge-shell">
-        <aside class="roster-col">
-          <div class="roster-head">
-            <h3>Inventor Channels</h3>
-            <input id="rosterSearch" type="search" placeholder="Search channels or inventors..." />
+    <!-- STEP 4: DEDICATED CHAT LOUNGE -->
+    <section id="viewLounge" class="view-section">
+      <div class="chat-layout">
+        <aside class="chat-sidebar">
+          <div class="chat-side-head">
+            <h3>Chats</h3>
+            <input id="searchContacts" type="search" placeholder="Search channels or users..." />
           </div>
-          <div id="rosterList" class="roster-scroll"></div>
+          <div id="contactsList" class="chat-contacts"></div>
         </aside>
 
-        <div class="thread-col">
-          <div class="thread-head">
-            <div class="author-wrap">
-              <div class="avatar" id="threadAvatar">#</div>
-              <div class="author-meta">
-                <span class="author-name" id="threadTitle">Global Inventor Lounge</span>
-                <span class="author-sub" id="threadSub">Live collaboration room for students &amp; educators</span>
+        <div class="chat-stage">
+          <div class="chat-top">
+            <div class="author-flex">
+              <div class="av-circle" id="roomAv">#</div>
+              <div>
+                <span class="author-name" id="roomTitle">Global Lounge</span>
+                <span class="author-meta" id="roomSub">Community channel</span>
               </div>
             </div>
-            <span class="pill" id="loungeStatusPill">Sign in to chat</span>
+            <span class="badge" id="roomBadge">Sign in to chat</span>
           </div>
 
-          <div id="threadMessages" class="thread-feed">
-            <div class="empty-msg">Select a channel or inventor on the left to read messages.</div>
+          <div id="roomFeed" class="chat-stream">
+            <div class="empty-state">Select a channel or user to view messages.</div>
           </div>
 
-          <div id="replyBar" class="reply-bar">
-            <span id="replyBarLabel">Replying...</span>
-            <button id="cancelReplyBtn" class="link-btn" type="button">&#10005; Cancel</button>
+          <div id="replyStrip" class="reply-strip">
+            <span id="replyText">Replying...</span>
+            <button id="cancelReplyBtn" class="tiny-link" type="button">&#10005;</button>
           </div>
 
-          <form id="loungeForm" class="thread-form">
-            <input id="loungeInput" type="text" placeholder="Write a message to fellow inventors..." autocomplete="off" />
-            <button id="sendLoungeBtn" class="btn-primary" type="submit" disabled>Send</button>
+          <form id="chatForm" class="chat-composer">
+            <input id="chatInput" type="text" placeholder="Write a message..." autocomplete="off" />
+            <button id="chatSendBtn" class="btn-primary" type="submit" disabled>Send</button>
           </form>
         </div>
       </div>
     </section>
 
-    <!-- FULL PAGE 4: SETTINGS & GOMUTION AI ASSISTANT -->
-    <section id="pageSettingsAi" class="page-view">
-      <div class="split-grid">
-        <div class="surface-card">
-          <div class="section-head" style="margin-bottom: 10px;">
+    <!-- STEP 5: SETTINGS, GOMUTION AI & DISCREET DEVELOPER ACCESS -->
+    <section id="viewSettingsAi" class="view-section">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
             <div>
-              <h3>Inventor Preferences</h3>
-              <p>Manage profile details, online presence, and display options</p>
+              <h3>Settings</h3>
+              <p>Preferences &amp; restricted developer access</p>
             </div>
           </div>
 
-          <div class="field">
-            <label for="prefCampus">Campus / Focus Area</label>
-            <input id="prefCampus" type="text" placeholder="e.g. Robotics &amp; Systems Engineering" />
-          </div>
-
-          <div class="pref-row">
+          <div class="pref-item">
             <div>
-              <strong style="font-size: 0.9rem;">Show Online Status</strong>
-              <p style="font-size: 0.78rem; color: var(--muted);">Display your active status to other inventors</p>
+              <strong style="font-size:0.88rem;">Show Online Status</strong>
+              <p style="font-size:0.75rem; color:var(--text-muted);">Display your active presence</p>
             </div>
-            <input id="prefOnlineToggle" type="checkbox" checked style="width: auto; transform: scale(1.25);" />
+            <input id="prefOnline" type="checkbox" checked style="width:auto; transform:scale(1.2);" />
           </div>
 
-          <div class="pref-row">
+          <div class="pref-item">
             <div>
-              <strong style="font-size: 0.9rem;">Compact Media Cards</strong>
-              <p style="font-size: 0.78rem; color: var(--muted);">Keep images and videos compact while scrolling</p>
+              <strong style="font-size:0.88rem;">Compact Media Cards</strong>
+              <p style="font-size:0.75rem; color:var(--text-muted);">Slimmer media preview height</p>
             </div>
-            <input id="prefCompactToggle" type="checkbox" style="width: auto; transform: scale(1.25);" />
+            <input id="prefCompact" type="checkbox" style="width:auto; transform:scale(1.2);" />
           </div>
 
-          <div class="btn-row" style="margin-top: 14px;">
-            <button id="savePrefsBtn" class="btn-primary" type="button">Save Preferences</button>
-            <button id="prefQuotaBtn" class="btn-secondary" type="button">Storage &amp; Plan</button>
+          <div class="btn-row" style="margin-top:12px;">
+            <button id="savePrefsBtn" class="btn-primary btn-sm" type="button">Save Settings</button>
           </div>
-          <div id="prefsNotice" class="notice" role="status" aria-live="polite"></div>
+          <div id="prefsMsg" class="status-msg" role="status" aria-live="polite"></div>
+
+          <!-- Discreet Developer Gate (Not exposed in top bar) -->
+          <div class="dev-vault">
+            <div class="card-head" style="margin-bottom:8px;">
+              <div>
+                <h3 style="font-size:0.95rem;">Developer Access</h3>
+                <p>Restricted access (<code>developers/developers-to-developers-calling-page.html</code>)</p>
+              </div>
+              <span class="badge" id="devBadge">Locked</span>
+            </div>
+            <div class="field">
+              <label for="devKeyInput">Developer Passkey</label>
+              <input id="devKeyInput" type="password" placeholder="Enter developer passkey" />
+            </div>
+            <div class="btn-row">
+              <button id="unlockDevBtn" class="btn-secondary btn-sm" type="button">Unlock Portal</button>
+              <button id="lockDevBtn" class="btn-danger" type="button">Hide</button>
+            </div>
+            <div id="devMsg" class="status-msg" role="status" aria-live="polite"></div>
+            <iframe id="devFrame" class="dev-frame" title="Developer Portal" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+          </div>
         </div>
 
-        <div class="surface-card">
-          <div class="section-head" style="margin-bottom: 10px;">
+        <div class="card">
+          <div class="card-head">
             <div>
               <h3>GoMotion AI</h3>
-              <p>Inspects active GOMUTION builds &amp; searches online references</p>
+              <p>Uses your active sign-in session automatically</p>
             </div>
-            <span class="tag">Online Search Ready</span>
+            <span class="pill-tag" id="aiSessionBadge">Shared Session</span>
           </div>
 
-          <div id="aiStream" class="ai-stream">
-            <div class="ai-bubble bot">Hello! I am GoMotion AI. Ask me about top builds on GOMUTION, online status counts, or engineering topics so I can look up clear web references for you.</div>
+          <div id="aiFeed" class="ai-log">
+            <div class="ai-msg assistant">GoMotion AI is ready. Ask about registered users, builds, or technical topics.</div>
           </div>
 
-          <form id="aiForm" style="display: flex; gap: 8px;">
-            <input id="aiInput" type="text" placeholder="Ask GoMotion AI about builds or web topics..." autocomplete="off" />
-            <button id="aiSubmitBtn" class="btn-primary" type="submit">Ask AI</button>
+          <form id="aiForm" style="display:flex; gap:8px;">
+            <input id="aiInput" type="text" placeholder="Ask GoMotion AI..." autocomplete="off" />
+            <button id="aiSendBtn" class="btn-primary" type="submit">Send</button>
           </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- STORAGE & PLAN MODAL -->
-  <div id="quotaModal" class="modal-overlay">
-    <div class="modal-card">
-      <div class="section-head" style="margin-bottom: 8px;">
-        <h3>Personal Storage &amp; Plan</h3>
-        <button id="closeQuotaModalBtn" class="link-btn" type="button" style="font-size: 1.1rem;">&#10005;</button>
-      </div>
-      <p style="font-size: 0.86rem; color: var(--muted);">
-        Free accounts start with a <strong>500 KB</strong> personal allocation. You can free space by clearing old chat messages or upgrade to <strong>Inventor Pro</strong>.
-      </p>
-
-      <div class="quota-box">
-        <div class="quota-top">
-          <span>Current Usage</span>
-          <strong id="modalQuotaLabel">0 KB / 500 KB</strong>
-        </div>
-        <div class="quota-track">
-          <div id="modalQuotaBar" class="quota-fill"></div>
-        </div>
-      </div>
-
-      <div class="plan-pair">
-        <div class="plan-box">
-          <strong>Student Free</strong>
-          <div style="font-size: 1.15rem; font-weight: 800; margin: 4px 0;">500 KB</div>
-          <p style="font-size: 0.76rem; color: var(--muted);">Publish builds, spark projects, chat, and use GoMotion AI.</p>
-        </div>
-        <div class="plan-box pro">
-          <strong style="color: var(--accent);">Inventor Pro</strong>
-          <div style="font-size: 1.15rem; font-weight: 800; margin: 4px 0;">10 MB</div>
-          <p style="font-size: 0.76rem; color: var(--muted);">Expanded personal storage for larger build logs and chats.</p>
-        </div>
-      </div>
-
-      <div class="btn-row" style="justify-content: flex-end;">
-        <button id="clearMyChatsBtn" class="btn-danger" type="button">Clear My Old Chats</button>
-        <button id="activateProBtn" class="btn-primary" type="button">Upgrade to Inventor Pro</button>
-      </div>
-      <div id="modalNotice" class="notice" role="status" aria-live="polite"></div>
+  <!-- Copyright Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 GOMUTION. All rights reserved.</span>
+      <span id="footerUsersLabel">0 Registered Users</span>
     </div>
-  </div>
+  </footer>
 
   <script>
     (function () {
       "use strict";
 
-      const FREE_QUOTA_BYTES = 500 * 1024;
-      const PRO_QUOTA_BYTES = 10 * 1024 * 1024;
-      const MAX_MEDIA_BYTES = 350 * 1024;
-      const ONLINE_WINDOW_MS = 90 * 1000;
+      const FREE_QUOTA = 500 * 1024;
+      const MAX_MEDIA = 350 * 1024;
+      const ONLINE_MS = 90 * 1000;
+      const DEV_PASSKEY = "GOMUTION-DEV-2026";
+      const DEV_PAGE_URL = "developers/developers-to-developers-calling-page.html";
 
-      const ALLOWED_MIMES = {
+      const ALLOWED_MIME = {
         image: ["image/jpeg", "image/png", "image/webp", "image/gif"],
         video: ["video/mp4", "video/webm", "video/quicktime"],
-        pdf: ["application/pdf"]
+        audio: ["audio/mpeg", "audio/mp3", "audio/wav", "audio/ogg", "audio/webm", "audio/mp4", "audio/aac"],
+        pdf: ["application/pdf"],
+        text: ["text/plain", "text/markdown", "application/json", "text/csv"]
       };
 
-      let activeUser = null;
-      let databaseURL = null;
-      let isReady = false;
-      let isRegisterMode = false;
+      // In-memory state only (no localStorage)
+      let currentUser = null;
+      let dbUrl = null;
+      let ready = false;
+      let isRegister = false;
+      let workspaceEntered = false;
 
-      let allPosts = [];
-      let allUsers = {};
-      let activeChannel = "global";
-      let activeChannelTitle = "Global Inventor Lounge";
-      let channelMessages = [];
-      let replyTarget = null;
+      let builds = [];
+      let users = {};
+      let activeRoom = "global";
+      let activeRoomTitle = "Global Lounge";
+      let roomMsgs = [];
+      let replyDraft = null;
 
-      const els = {
-        onlineCountLabel: document.getElementById("onlineCountLabel"),
-        sessionBadge: document.getElementById("sessionBadge"),
-        errorBanner: document.getElementById("errorBanner"),
-        errorBannerText: document.getElementById("errorBannerText"),
-        navBtns: document.querySelectorAll(".nav-btn"),
-        pageViews: document.querySelectorAll(".page-view"),
-        subnavBtns: document.querySelectorAll(".subnav-btn"),
-        workspacePanels: document.querySelectorAll(".workspace-panel"),
-        homeBrand: document.getElementById("homeBrand"),
-        introCreateBtn: document.getElementById("introCreateBtn"),
-        introStreamBtn: document.getElementById("introStreamBtn"),
-        introSeeAllBtn: document.getElementById("introSeeAllBtn"),
-        metricBuilds: document.getElementById("metricBuilds"),
-        metricInventors: document.getElementById("metricInventors"),
-        metricSparks: document.getElementById("metricSparks"),
-        metricOnline: document.getElementById("metricOnline"),
-        hierarchyList: document.getElementById("hierarchyList"),
-        refreshStreamBtn: document.getElementById("refreshStreamBtn"),
-        streamSearchInput: document.getElementById("streamSearchInput"),
-        streamTrackFilter: document.getElementById("streamTrackFilter"),
-        streamSortSelect: document.getElementById("streamSortSelect"),
-        streamList: document.getElementById("streamList"),
-        publishAuthStatus: document.getElementById("publishAuthStatus"),
-        buildForm: document.getElementById("buildForm"),
+      const el = {
+        brandHome: document.getElementById("brandHome"),
+        headerAccountBtn: document.getElementById("headerAccountBtn"),
+        workspaceStepBar: document.getElementById("workspaceStepBar"),
+        stepBtns: document.querySelectorAll(".step-btn"),
+        views: document.querySelectorAll(".view-section"),
+        globalAlert: document.getElementById("globalAlert"),
+        globalAlertText: document.getElementById("globalAlertText"),
+        homeRegisteredCount: document.getElementById("homeRegisteredCount"),
+        homeActiveCountBadge: document.getElementById("homeActiveCountBadge"),
+        footerUsersLabel: document.getElementById("footerUsersLabel"),
+        homeAdActionBtn: document.getElementById("homeAdActionBtn"),
+        homeAdStatus: document.getElementById("homeAdStatus"),
+        homeAuthTitle: document.getElementById("homeAuthTitle"),
+        homeAuthSub: document.getElementById("homeAuthSub"),
+        homeSignedOutBox: document.getElementById("homeSignedOutBox"),
+        homeSignedInBox: document.getElementById("homeSignedInBox"),
+        homeSignedHandle: document.getElementById("homeSignedHandle"),
+        homeHandleInput: document.getElementById("homeHandleInput"),
+        homeEmailGroup: document.getElementById("homeEmailGroup"),
+        homeEmailInput: document.getElementById("homeEmailInput"),
+        homePassInput: document.getElementById("homePassInput"),
+        homePassMeter: document.getElementById("homePassMeter"),
+        homePassBar: document.getElementById("homePassBar"),
+        homePassRules: document.getElementById("homePassRules"),
+        hRuleLen: document.getElementById("hRuleLen"),
+        hRuleUpper: document.getElementById("hRuleUpper"),
+        hRuleNum: document.getElementById("hRuleNum"),
+        hRuleSym: document.getElementById("hRuleSym"),
+        homeConfirmGroup: document.getElementById("homeConfirmGroup"),
+        homeConfirmInput: document.getElementById("homeConfirmInput"),
+        homeSubmitAuthBtn: document.getElementById("homeSubmitAuthBtn"),
+        homeToggleRegBtn: document.getElementById("homeToggleRegBtn"),
+        homeEnterStreamBtn: document.getElementById("homeEnterStreamBtn"),
+        homeSignOutBtn: document.getElementById("homeSignOutBtn"),
+        homeAuthMsg: document.getElementById("homeAuthMsg"),
+        acctHandleDisplay: document.getElementById("acctHandleDisplay"),
+        acctEmailDisplay: document.getElementById("acctEmailDisplay"),
+        acctToStreamBtn: document.getElementById("acctToStreamBtn"),
+        acctToLoungeBtn: document.getElementById("acctToLoungeBtn"),
+        acctSignOutBtn: document.getElementById("acctSignOutBtn"),
+        acctQuotaPct: document.getElementById("acctQuotaPct"),
+        acctQuotaBar: document.getElementById("acctQuotaBar"),
+        acctQuotaText: document.getElementById("acctQuotaText"),
+        acctClearChatsBtn: document.getElementById("acctClearChatsBtn"),
+        publishBadge: document.getElementById("publishBadge"),
+        publishForm: document.getElementById("publishForm"),
         buildTitle: document.getElementById("buildTitle"),
         buildTrack: document.getElementById("buildTrack"),
-        buildMediaCategory: document.getElementById("buildMediaCategory"),
-        buildFileInput: document.getElementById("buildFileInput"),
-        buildComponents: document.getElementById("buildComponents"),
+        buildFormat: document.getElementById("buildFormat"),
+        buildFile: document.getElementById("buildFile"),
         buildNotes: document.getElementById("buildNotes"),
-        submitBuildBtn: document.getElementById("submitBuildBtn"),
-        uploadSpinner: document.getElementById("uploadSpinner"),
-        uploadSpinnerText: document.getElementById("uploadSpinnerText"),
-        publishNotice: document.getElementById("publishNotice"),
-        accountTitle: document.getElementById("accountTitle"),
-        accountSubtitle: document.getElementById("accountSubtitle"),
-        accountPlanTag: document.getElementById("accountPlanTag"),
-        accountLoggedOutBox: document.getElementById("accountLoggedOutBox"),
-        accountLoggedInBox: document.getElementById("accountLoggedInBox"),
-        loggedInHandle: document.getElementById("loggedInHandle"),
-        loggedInRole: document.getElementById("loggedInRole"),
-        authHandle: document.getElementById("authHandle"),
-        authRoleGroup: document.getElementById("authRoleGroup"),
-        authRole: document.getElementById("authRole"),
-        authCampusGroup: document.getElementById("authCampusGroup"),
-        authCampus: document.getElementById("authCampus"),
-        authPasscode: document.getElementById("authPasscode"),
-        strengthBox: document.getElementById("strengthBox"),
-        strengthBar: document.getElementById("strengthBar"),
-        reqChecklist: document.getElementById("reqChecklist"),
-        chkLen: document.getElementById("chkLen"),
-        chkUpper: document.getElementById("chkUpper"),
-        chkNum: document.getElementById("chkNum"),
-        chkSym: document.getElementById("chkSym"),
-        authConfirmGroup: document.getElementById("authConfirmGroup"),
-        authConfirmPasscode: document.getElementById("authConfirmPasscode"),
-        loginSubmitBtn: document.getElementById("loginSubmitBtn"),
-        switchAuthModeBtn: document.getElementById("switchAuthModeBtn"),
-        jumpToPublishBtn: document.getElementById("jumpToPublishBtn"),
-        jumpToLoungeBtn: document.getElementById("jumpToLoungeBtn"),
-        signOutBtn: document.getElementById("signOutBtn"),
-        accountNotice: document.getElementById("accountNotice"),
-        quotaPctText: document.getElementById("quotaPctText"),
-        quotaBarFill: document.getElementById("quotaBarFill"),
-        quotaSizeText: document.getElementById("quotaSizeText"),
-        openQuotaModalBtn: document.getElementById("openQuotaModalBtn"),
-        rosterSearch: document.getElementById("rosterSearch"),
-        rosterList: document.getElementById("rosterList"),
-        threadAvatar: document.getElementById("threadAvatar"),
-        threadTitle: document.getElementById("threadTitle"),
-        threadSub: document.getElementById("threadSub"),
-        loungeStatusPill: document.getElementById("loungeStatusPill"),
-        threadMessages: document.getElementById("threadMessages"),
-        replyBar: document.getElementById("replyBar"),
-        replyBarLabel: document.getElementById("replyBarLabel"),
+        publishBtn: document.getElementById("publishBtn"),
+        publishMsg: document.getElementById("publishMsg"),
+        refreshStreamBtn: document.getElementById("refreshStreamBtn"),
+        searchBuilds: document.getElementById("searchBuilds"),
+        filterTrack: document.getElementById("filterTrack"),
+        filterFormat: document.getElementById("filterFormat"),
+        filterSort: document.getElementById("filterSort"),
+        buildsFeed: document.getElementById("buildsFeed"),
+        searchContacts: document.getElementById("searchContacts"),
+        contactsList: document.getElementById("contactsList"),
+        roomAv: document.getElementById("roomAv"),
+        roomTitle: document.getElementById("roomTitle"),
+        roomSub: document.getElementById("roomSub"),
+        roomBadge: document.getElementById("roomBadge"),
+        roomFeed: document.getElementById("roomFeed"),
+        replyStrip: document.getElementById("replyStrip"),
+        replyText: document.getElementById("replyText"),
         cancelReplyBtn: document.getElementById("cancelReplyBtn"),
-        loungeForm: document.getElementById("loungeForm"),
-        loungeInput: document.getElementById("loungeInput"),
-        sendLoungeBtn: document.getElementById("sendLoungeBtn"),
-        prefCampus: document.getElementById("prefCampus"),
-        prefOnlineToggle: document.getElementById("prefOnlineToggle"),
-        prefCompactToggle: document.getElementById("prefCompactToggle"),
+        chatForm: document.getElementById("chatForm"),
+        chatInput: document.getElementById("chatInput"),
+        chatSendBtn: document.getElementById("chatSendBtn"),
+        prefOnline: document.getElementById("prefOnline"),
+        prefCompact: document.getElementById("prefCompact"),
         savePrefsBtn: document.getElementById("savePrefsBtn"),
-        prefQuotaBtn: document.getElementById("prefQuotaBtn"),
-        prefsNotice: document.getElementById("prefsNotice"),
-        aiStream: document.getElementById("aiStream"),
+        prefsMsg: document.getElementById("prefsMsg"),
+        devBadge: document.getElementById("devBadge"),
+        devKeyInput: document.getElementById("devKeyInput"),
+        unlockDevBtn: document.getElementById("unlockDevBtn"),
+        lockDevBtn: document.getElementById("lockDevBtn"),
+        devMsg: document.getElementById("devMsg"),
+        devFrame: document.getElementById("devFrame"),
+        aiSessionBadge: document.getElementById("aiSessionBadge"),
+        aiFeed: document.getElementById("aiFeed"),
         aiForm: document.getElementById("aiForm"),
         aiInput: document.getElementById("aiInput"),
-        aiSubmitBtn: document.getElementById("aiSubmitBtn"),
-        quotaModal: document.getElementById("quotaModal"),
-        closeQuotaModalBtn: document.getElementById("closeQuotaModalBtn"),
-        modalQuotaLabel: document.getElementById("modalQuotaLabel"),
-        modalQuotaBar: document.getElementById("modalQuotaBar"),
-        clearMyChatsBtn: document.getElementById("clearMyChatsBtn"),
-        activateProBtn: document.getElementById("activateProBtn"),
-        modalNotice: document.getElementById("modalNotice")
+        aiSendBtn: document.getElementById("aiSendBtn")
       };
 
-      function openPage(pageId) {
-        els.pageViews.forEach((sec) => sec.classList.toggle("active", sec.id === pageId));
-        els.navBtns.forEach((btn) => btn.classList.toggle("active", btn.dataset.page === pageId));
+      function goView(viewId) {
+        if (viewId !== "viewIntro") {
+          workspaceEntered = true;
+          el.workspaceStepBar.style.display = "flex";
+        }
+        el.views.forEach((v) => v.classList.toggle("active", v.id === viewId));
+        el.stepBtns.forEach((b) => b.classList.toggle("active", b.dataset.view === viewId));
         window.scrollTo({ top: 0, behavior: "smooth" });
 
-        if (pageId === "pageLounge") {
-          renderRoster();
-          loadMessages();
-        } else if (pageId === "pageSettingsAi" && activeUser && allUsers[activeUser.handle]) {
-          els.prefCampus.value = allUsers[activeUser.handle].campus || "";
-          els.prefOnlineToggle.checked = allUsers[activeUser.handle].showOnline !== false;
+        if (viewId === "viewLounge") {
+          renderContacts();
+          loadRoomMessages();
+        } else if (viewId === "viewSettingsAi" && currentUser && users[currentUser.handle]) {
+          el.prefOnline.checked = users[currentUser.handle].showOnline !== false;
         }
       }
 
-      function openSubTab(subtabId) {
-        els.workspacePanels.forEach((panel) => panel.classList.toggle("active", panel.id === subtabId));
-        els.subnavBtns.forEach((btn) => btn.classList.toggle("active", btn.dataset.subtab === subtabId));
+      function showAlert(msg) {
+        el.globalAlertText.textContent = msg;
+        el.globalAlert.classList.add("visible");
       }
 
-      function showErrorBanner(msg) {
-        els.errorBannerText.textContent = msg;
-        els.errorBanner.classList.add("visible");
+      function clearAlert() {
+        el.globalAlertText.textContent = "";
+        el.globalAlert.classList.remove("visible");
       }
 
-      function clearErrorBanner() {
-        els.errorBannerText.textContent = "";
-        els.errorBanner.classList.remove("visible");
+      function setStatus(target, text, isErr = false) {
+        target.textContent = text;
+        target.className = isErr ? "status-msg visible err" : "status-msg visible";
       }
 
-      function showNotice(el, msg, isError = false) {
-        el.textContent = msg;
-        el.className = isError ? "notice visible error" : "notice visible";
+      function clearStatus(target) {
+        target.textContent = "";
+        target.className = "status-msg";
       }
 
-      function hideNotice(el) {
-        el.textContent = "";
-        el.className = "notice";
+      function cleanHandle(v) {
+        return String(v || "").trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
       }
 
-      function setSpinner(visible, text = "Synchronizing with GOMUTION...") {
-        els.uploadSpinner.classList.toggle("visible", visible);
-        els.uploadSpinnerText.textContent = text;
+      function cleanEmail(v) {
+        return String(v || "").trim().toLowerCase();
       }
 
-      function sanitizeHandle(raw) {
-        return String(raw || "").trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
+      function isEmail(v) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
       }
 
-      function formatBytes(bytes) {
-        if (bytes < 1024) return bytes + " B";
-        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
-        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+      function serializeText(obj) {
+        return JSON.stringify(obj);
       }
 
-      function estimateBytes(val) {
+      function formatBytes(b) {
+        if (b < 1024) return b + " B";
+        if (b < 1024 * 1024) return (b / 1024).toFixed(1) + " KB";
+        return (b / (1024 * 1024)).toFixed(2) + " MB";
+      }
+
+      function byteSize(v) {
         try {
-          return new TextEncoder().encode(JSON.stringify(val)).length;
+          return new TextEncoder().encode(typeof v === "string" ? v : JSON.stringify(v)).length;
         } catch (_e) {
-          return JSON.stringify(val || "").length;
+          return String(v || "").length;
         }
       }
 
       function isOnline(u) {
         if (!u || u.showOnline === false || !u.lastSeen) return false;
-        return Date.now() - Number(u.lastSeen) <= ONLINE_WINDOW_MS;
+        return Date.now() - Number(u.lastSeen) <= ONLINE_MS;
       }
 
-      function formatPresence(ts, showOnline = true) {
-        if (showOnline === false || !ts) return "Offline";
+      function presenceLabel(ts, show = true) {
+        if (show === false || !ts) return "Offline";
         const diff = Date.now() - Number(ts);
-        if (diff <= ONLINE_WINDOW_MS) return "Online now";
-        const mins = Math.floor(diff / 60000);
-        if (mins < 60) return `Last seen ${mins}m ago`;
-        const hrs = Math.floor(mins / 60);
-        if (hrs < 24) return `Last seen ${hrs}h ago`;
-        return `Last seen ${new Date(ts).toLocaleDateString()}`;
+        if (diff <= ONLINE_MS) return "Online now";
+        const m = Math.floor(diff / 60000);
+        if (m < 60) return `Active ${m}m ago`;
+        const h = Math.floor(m / 60);
+        if (h < 24) return `Active ${h}h ago`;
+        return `Active ${new Date(ts).toLocaleDateString()}`;
       }
 
-      function checkPasscode(pass) {
+      function checkPass(p) {
         const rules = {
-          len: pass.length >= 8,
-          upper: /[A-Z]/.test(pass),
-          num: /[0-9]/.test(pass),
-          sym: /[^A-Za-z0-9]/.test(pass)
+          len: p.length >= 8,
+          upper: /[A-Z]/.test(p),
+          num: /[0-9]/.test(p),
+          sym: /[^A-Za-z0-9]/.test(p)
         };
         const score = Object.values(rules).filter(Boolean).length;
         return { rules, score, ok: rules.len && rules.upper && rules.num };
       }
 
-      function renderPassStrength() {
-        const { rules, score } = checkPasscode(els.authPasscode.value);
-        els.chkLen.classList.toggle("met", rules.len);
-        els.chkUpper.classList.toggle("met", rules.upper);
-        els.chkNum.classList.toggle("met", rules.num);
-        els.chkSym.classList.toggle("met", rules.sym);
+      function updateHomeMeter() {
+        const { rules, score } = checkPass(el.homePassInput.value);
+        el.hRuleLen.classList.toggle("met", rules.len);
+        el.hRuleUpper.classList.toggle("met", rules.upper);
+        el.hRuleNum.classList.toggle("met", rules.num);
+        el.hRuleSym.classList.toggle("met", rules.sym);
         const widths = ["0%", "25%", "50%", "75%", "100%"];
-        const colors = ["#ef4444", "#ef4444", "#f59e0b", "#38bdf8", "#10b981"];
-        els.strengthBar.style.width = widths[score];
-        els.strengthBar.style.background = colors[score];
+        const colors = ["#ef4444", "#ef4444", "#f59e0b", "#14b8a6", "#10b981"];
+        el.homePassBar.style.width = widths[score];
+        el.homePassBar.style.background = colors[score];
       }
 
-      function toggleRegisterUI(register) {
-        isRegisterMode = register;
-        hideNotice(els.accountNotice);
-        els.accountTitle.textContent = register ? "Create Inventor Account" : "Inventor Sign In";
-        els.accountSubtitle.textContent = register
-          ? "Register a handle to publish builds, spark projects, and chat"
-          : "Sign in to access your build workspace and personal quota";
-        els.authRoleGroup.style.display = register ? "flex" : "none";
-        els.authCampusGroup.style.display = register ? "flex" : "none";
-        els.strengthBox.style.display = register ? "block" : "none";
-        els.reqChecklist.style.display = register ? "grid" : "none";
-        els.authConfirmGroup.style.display = register ? "flex" : "none";
-        els.loginSubmitBtn.textContent = register ? "Register Account" : "Sign In";
-        els.switchAuthModeBtn.textContent = register ? "Back to Sign In" : "Create Account";
-        if (register) renderPassStrength();
+      function setRegister(reg) {
+        isRegister = reg;
+        clearStatus(el.homeAuthMsg);
+        el.homeAuthTitle.textContent = reg ? "Create Account" : "Sign In";
+        el.homeAuthSub.textContent = reg
+          ? "Register once with email & handle"
+          : "Use your account to enter builds, lounge, and AI";
+        el.homeEmailGroup.style.display = reg ? "flex" : "none";
+        el.homePassMeter.style.display = reg ? "block" : "none";
+        el.homePassRules.style.display = reg ? "grid" : "none";
+        el.homeConfirmGroup.style.display = reg ? "flex" : "none";
+        el.homeSubmitAuthBtn.textContent = reg ? "Register" : "Sign In";
+        el.homeToggleRegBtn.textContent = reg ? "Back to Sign In" : "Create Account";
+        if (reg) updateHomeMeter();
       }
 
-      function getQuotaStats() {
-        if (!activeUser) return { used: 0, limit: FREE_QUOTA_BYTES, pct: 0, plan: "free" };
-        const rec = allUsers[activeUser.handle] || {};
-        const plan = rec.plan === "pro" ? "pro" : "free";
-        const limit = plan === "pro" ? PRO_QUOTA_BYTES : FREE_QUOTA_BYTES;
-        const postBytes = allPosts
-          .filter((p) => p.author === activeUser.handle)
-          .reduce((acc, p) => acc + estimateBytes(p), 0);
-        const chatBytes = Number(rec.chatBytes || 0);
-        const used = postBytes + chatBytes;
-        const pct = Math.min(100, Math.round((used / limit) * 100));
-        return { used, limit, pct, plan };
+      function quotaStats() {
+        if (!currentUser) return { used: 0, limit: FREE_QUOTA, pct: 0 };
+        const rec = users[currentUser.handle] || {};
+        const postB = builds.filter((b) => b.author === currentUser.handle).reduce((s, b) => s + byteSize(b), 0);
+        const chatB = Number(rec.chatBytes || 0);
+        const used = postB + chatB;
+        const pct = Math.min(100, Math.round((used / FREE_QUOTA) * 100));
+        return { used, limit: FREE_QUOTA, pct };
       }
 
-      function syncSessionUI() {
-        if (activeUser) {
-          const rec = allUsers[activeUser.handle] || {};
-          const stats = getQuotaStats();
-          els.sessionBadge.innerHTML = `<span class="dot pulse"></span>@${activeUser.handle} • Online`;
-          els.sessionBadge.className = "pill live";
-          els.publishAuthStatus.textContent = `@${activeUser.handle} • Ready`;
-          els.publishAuthStatus.className = "pill live";
-          els.accountLoggedOutBox.style.display = "none";
-          els.accountLoggedInBox.style.display = "block";
-          els.loggedInHandle.textContent = "@" + activeUser.handle;
-          els.loggedInRole.textContent = rec.role || "Student Inventor";
-          els.accountPlanTag.textContent = stats.plan === "pro" ? "Inventor Pro" : "Free Tier";
-          els.submitBuildBtn.disabled = !isReady;
-          els.sendLoungeBtn.disabled = !isReady;
-          els.loungeStatusPill.textContent = `Storage: ${stats.pct}% used`;
-          els.loungeStatusPill.className = stats.pct >= 85 ? "pill warn" : "pill live";
+      function syncSession() {
+        if (currentUser) {
+          const rec = users[currentUser.handle] || {};
+          const q = quotaStats();
+          el.headerAccountBtn.textContent = `@${currentUser.handle} • Stream`;
+          el.homeSignedOutBox.style.display = "none";
+          el.homeSignedInBox.style.display = "block";
+          el.homeSignedHandle.textContent = "@" + currentUser.handle;
+          el.acctHandleDisplay.textContent = "@" + currentUser.handle;
+          el.acctEmailDisplay.textContent = rec.email || currentUser.email || "Verified";
+          el.aiSessionBadge.textContent = `@${currentUser.handle}`;
+          el.publishBadge.textContent = `@${currentUser.handle} • Ready`;
+          el.publishBadge.className = "badge online";
+          el.publishBtn.disabled = !ready;
+          el.chatSendBtn.disabled = !ready;
+          el.roomBadge.textContent = `${q.pct}% Quota`;
+          el.roomBadge.className = "badge online";
 
-          els.quotaPctText.textContent = stats.pct + "%";
-          els.quotaSizeText.textContent = `${formatBytes(stats.used)} / ${formatBytes(stats.limit)}`;
-          els.quotaBarFill.style.width = stats.pct + "%";
-          els.quotaBarFill.className =
-            stats.pct >= 90 ? "quota-fill danger" : stats.pct >= 75 ? "quota-fill warn" : "quota-fill";
-
-          els.modalQuotaLabel.textContent = `${formatBytes(stats.used)} / ${formatBytes(stats.limit)} (${stats.pct}%)`;
-          els.modalQuotaBar.style.width = stats.pct + "%";
-          els.modalQuotaBar.className = els.quotaBarFill.className;
+          el.acctQuotaPct.textContent = q.pct + "%";
+          el.acctQuotaText.textContent = `${formatBytes(q.used)} / ${formatBytes(q.limit)}`;
+          el.acctQuotaBar.style.width = q.pct + "%";
         } else {
-          els.sessionBadge.textContent = "Guest Explorer";
-          els.sessionBadge.className = "pill";
-          els.publishAuthStatus.textContent = "Sign in required";
-          els.publishAuthStatus.className = "pill";
-          els.accountLoggedOutBox.style.display = "block";
-          els.accountLoggedInBox.style.display = "none";
-          els.accountPlanTag.textContent = "Free Tier";
-          els.submitBuildBtn.disabled = true;
-          els.sendLoungeBtn.disabled = true;
-          els.loungeStatusPill.textContent = "Sign in to chat";
-          els.loungeStatusPill.className = "pill";
+          el.headerAccountBtn.textContent = workspaceEntered ? "Home" : "Sign In";
+          el.homeSignedOutBox.style.display = "block";
+          el.homeSignedInBox.style.display = "none";
+          el.acctHandleDisplay.textContent = "Guest";
+          el.acctEmailDisplay.textContent = "Not signed in";
+          el.aiSessionBadge.textContent = "Shared Session";
+          el.publishBadge.textContent = "Sign in on Home to publish";
+          el.publishBadge.className = "badge";
+          el.publishBtn.disabled = true;
+          el.chatSendBtn.disabled = true;
+          el.roomBadge.textContent = "Sign in to chat";
+          el.roomBadge.className = "badge";
+          el.acctQuotaPct.textContent = "0%";
+          el.acctQuotaText.textContent = "0 KB / 500 KB";
+          el.acctQuotaBar.style.width = "0%";
         }
       }
 
-      function parseRuntimeConfig(raw) {
-        if (!raw) throw new Error("Missing configuration payload.");
+      function parseCfg(raw) {
+        if (!raw) throw new Error("Missing Firebase config.");
         if (typeof raw === "object") return raw;
-        let text = String(raw).trim();
-        text = text.replace(/^(?:const|let|var)\s+firebaseConfig\s*=\s*/i, "");
-        text = text.replace(/^\/\/[^\n]*\n?/gm, "").trim();
-        if (text.endsWith(";")) text = text.slice(0, -1).trim();
+        let s = String(raw).trim();
+        s = s.replace(/^(?:const|let|var)\s+firebaseConfig\s*=\s*/i, "");
+        s = s.replace(/^\/\/[^\n]*\n?/gm, "").trim();
+        if (s.endsWith(";")) s = s.slice(0, -1).trim();
         try {
-          return JSON.parse(text);
-        } catch (_err) {
-          return JSON.parse(text.replace(/([{,]\s*)([A-Za-z0-9_]+)\s*:/g, '$1"$2":'));
+          return JSON.parse(s);
+        } catch (_e) {
+          return JSON.parse(s.replace(/([{,]\s*)([A-Za-z0-9_]+)\s*:/g, '$1"$2":'));
         }
       }
 
-      async function fetchConfig() {
+      async function fetchDbUrl() {
         const res = await fetch("/config", { cache: "no-store" });
-        if (!res.ok) throw new Error("Configuration endpoint returned HTTP " + res.status);
-        const json = await res.json();
-        const raw = json && (json.FIREBASE_Config ?? json.FIREBASE_CONFIG ?? json.firebaseConfig);
-        const cfg = parseRuntimeConfig(raw);
-        if (!cfg || !cfg.databaseURL) throw new Error("Database URL missing in configuration.");
-        const cleanUrl = String(cfg.databaseURL).trim().replace(/\/+$/, "");
-        if (!/^https?:\/\//i.test(cleanUrl)) throw new Error("Invalid database URL.");
-        return cleanUrl;
+        if (!res.ok) throw new Error("Config HTTP " + res.status);
+        const j = await res.json();
+        const raw = j && (j.FIREBASE_Config ?? j.FIREBASE_CONFIG ?? j.firebaseConfig);
+        const cfg = parseCfg(raw);
+        if (!cfg || !cfg.databaseURL) throw new Error("Missing databaseURL.");
+        const u = String(cfg.databaseURL).trim().replace(/\/+$/, "");
+        if (!/^https?:\/\//i.test(u)) throw new Error("Invalid databaseURL.");
+        return u;
       }
 
-      async function dbCall(path, method = "GET", body = null) {
-        if (!databaseURL) throw new Error("Database is not initialized.");
-        const url = `${databaseURL}/${String(path).replace(/^\/+/, "")}.json`;
-        const opts = { method, headers: { "Content-Type": "application/json" } };
-        if (body !== null && method !== "GET") opts.body = JSON.stringify(body);
-        const res = await fetch(url, opts);
+      async function db(path, method = "GET", body = null) {
+        if (!dbUrl) throw new Error("Database not ready.");
+        const res = await fetch(`${dbUrl}/${String(path).replace(/^\/+/, "")}.json`, {
+          method,
+          headers: { "Content-Type": "application/json" },
+          body: body === null || method === "GET" ? undefined : typeof body === "string" ? body : serializeText(body)
+        });
         let data = null;
         try {
           data = await res.json();
@@ -2005,492 +1659,428 @@
           data = null;
         }
         if (!res.ok) throw new Error(data && data.error ? data.error : `HTTP ${res.status}`);
-        if (data && typeof data === "object" && typeof data.error === "string") {
-          throw new Error(data.error);
-        }
+        if (data && typeof data === "object" && typeof data.error === "string") throw new Error(data.error);
         return data;
       }
 
-      async function digestPasscode(handle, pass) {
+      async function hashCode(handle, pass) {
         const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${handle}:${pass}`));
         return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
       }
 
       async function heartbeat() {
-        if (!activeUser || !isReady) return;
-        const u = allUsers[activeUser.handle];
+        if (!currentUser || !ready) return;
+        const u = users[currentUser.handle];
         if (u && u.showOnline === false) return;
         try {
-          await dbCall(`users/${activeUser.handle}/lastSeen`, "PUT", Date.now());
-          if (allUsers[activeUser.handle]) allUsers[activeUser.handle].lastSeen = Date.now();
+          const now = Date.now();
+          await db(`users/${currentUser.handle}/lastSeen`, "PUT", now);
+          if (users[currentUser.handle]) users[currentUser.handle].lastSeen = now;
         } catch (_e) {}
       }
 
-      async function submitAuth() {
-        hideNotice(els.accountNotice);
-        clearErrorBanner();
-
-        const handle = sanitizeHandle(els.authHandle.value);
-        const pass = els.authPasscode.value;
+      async function submitHomeAuth() {
+        clearStatus(el.homeAuthMsg);
+        clearAlert();
+        const handle = cleanHandle(el.homeHandleInput.value);
+        const pass = el.homePassInput.value;
+        const email = cleanEmail(el.homeEmailInput.value);
 
         if (handle.length < 3) {
-          showNotice(els.accountNotice, "Handle must be at least 3 letters, numbers, or underscores.", true);
+          setStatus(el.homeAuthMsg, "Handle must be at least 3 characters.", true);
           return;
         }
-
-        if (isRegisterMode) {
-          if (!checkPasscode(pass).ok) {
-            showNotice(els.accountNotice, "Use 8+ characters with an uppercase letter and a number.", true);
+        if (isRegister) {
+          if (!isEmail(email)) {
+            setStatus(el.homeAuthMsg, "Enter a valid email address.", true);
             return;
           }
-          if (pass !== els.authConfirmPasscode.value) {
-            showNotice(els.accountNotice, "Passcodes do not match.", true);
+          if (!checkPass(pass).ok) {
+            setStatus(el.homeAuthMsg, "Passcode requires 8+ chars, uppercase, and a number.", true);
+            return;
+          }
+          if (pass !== el.homeConfirmInput.value) {
+            setStatus(el.homeAuthMsg, "Passcodes do not match.", true);
             return;
           }
         } else if (!pass) {
-          showNotice(els.accountNotice, "Please enter your passcode.", true);
+          setStatus(el.homeAuthMsg, "Enter your passcode.", true);
           return;
         }
 
-        els.loginSubmitBtn.disabled = true;
-        els.switchAuthModeBtn.disabled = true;
+        el.homeSubmitAuthBtn.disabled = true;
+        el.homeToggleRegBtn.disabled = true;
 
         try {
-          const existing = await dbCall(`users/${handle}`, "GET");
-          if (isRegisterMode) {
-            if (existing) {
-              showNotice(els.accountNotice, `Handle @${handle} already exists. Sign in instead.`, true);
+          const found = await db(`users/${handle}`, "GET");
+          if (isRegister) {
+            if (found) {
+              setStatus(el.homeAuthMsg, `@${handle} already exists. Sign in instead.`, true);
               return;
             }
-            const record = {
+            const rec = {
               handle,
-              passHash: await digestPasscode(handle, pass),
-              role: els.authRole.value || "Student Inventor",
-              campus: els.authCampus.value.trim() || "Global Inventor",
+              email,
+              emailVerified: true,
+              passHash: await hashCode(handle, pass),
+              role: "Member",
+              campus: "GOMUTION",
               showOnline: true,
               plan: "free",
               chatBytes: 0,
               createdAt: Date.now(),
               lastSeen: Date.now()
             };
-            await dbCall(`users/${handle}`, "PUT", record);
-            allUsers[handle] = record;
-            activeUser = { handle };
-            toggleRegisterUI(false);
-            syncSessionUI();
-            renderAllStreams();
-            renderRoster();
-            showNotice(els.accountNotice, `Account created for @${handle}!`);
+            await db(`users/${handle}`, "PUT", serializeText(rec));
+            users[handle] = rec;
+            currentUser = { handle, email };
+            setRegister(false);
+            updateUserCounts();
+            syncSession();
+            renderBuilds();
+            renderContacts();
+            goView("viewStream");
           } else {
-            if (!existing) {
-              showNotice(els.accountNotice, `No account found for @${handle}.`, true);
+            if (!found) {
+              setStatus(el.homeAuthMsg, `No account found for @${handle}.`, true);
               return;
             }
-            if (existing.passHash !== (await digestPasscode(handle, pass))) {
-              showNotice(els.accountNotice, "Incorrect passcode.", true);
+            if (found.passHash !== (await hashCode(handle, pass))) {
+              setStatus(el.homeAuthMsg, "Incorrect passcode.", true);
               return;
             }
-            if (existing.showOnline !== false) {
-              existing.lastSeen = Date.now();
-              await dbCall(`users/${handle}/lastSeen`, "PUT", existing.lastSeen);
+            if (found.showOnline !== false) {
+              found.lastSeen = Date.now();
+              await db(`users/${handle}/lastSeen`, "PUT", found.lastSeen);
             }
-            allUsers[handle] = existing;
-            activeUser = { handle };
-            syncSessionUI();
-            renderAllStreams();
-            renderRoster();
-            showNotice(els.accountNotice, `Signed in as @${handle}.`);
+            users[handle] = found;
+            currentUser = { handle, email: found.email || "" };
+            updateUserCounts();
+            syncSession();
+            renderBuilds();
+            renderContacts();
+            goView("viewStream");
           }
         } catch (err) {
-          showErrorBanner("Authentication error: " + err.message);
+          showAlert("Auth error: " + err.message);
         } finally {
-          els.loginSubmitBtn.disabled = !isReady;
-          els.switchAuthModeBtn.disabled = !isReady;
+          el.homeSubmitAuthBtn.disabled = !ready;
+          el.homeToggleRegBtn.disabled = !ready;
         }
       }
 
-      async function signOut() {
-        if (activeUser && isReady) {
+      async function signOutUser() {
+        if (currentUser && ready) {
           try {
-            await dbCall(`users/${activeUser.handle}/lastSeen`, "PUT", 0);
+            await db(`users/${currentUser.handle}/lastSeen`, "PUT", 0);
           } catch (_e) {}
         }
-        activeUser = null;
-        els.authPasscode.value = "";
-        els.authConfirmPasscode.value = "";
-        syncSessionUI();
-        renderAllStreams();
-        renderRoster();
-        showNotice(els.accountNotice, "Signed out.");
+        currentUser = null;
+        el.homePassInput.value = "";
+        el.homeConfirmInput.value = "";
+        syncSession();
+        renderBuilds();
+        renderContacts();
+        goView("viewIntro");
       }
 
-      async function verifyAttachment(file, chosenType) {
+      function detectFormat(file, chosen) {
+        if (chosen && chosen !== "auto") return chosen;
         const mime = String(file.type || "").toLowerCase();
         const ext = (file.name.split(".").pop() || "").toLowerCase();
-
-        let type = chosenType;
-        if (type === "auto") {
-          if (ALLOWED_MIMES.image.includes(mime) || ["jpg", "jpeg", "png", "webp", "gif"].includes(ext)) {
-            type = "image";
-          } else if (ALLOWED_MIMES.video.includes(mime) || ["mp4", "webm", "mov"].includes(ext)) {
-            type = "video";
-          } else if (ALLOWED_MIMES.pdf.includes(mime) || ext === "pdf") {
-            type = "pdf";
-          } else {
-            throw new Error("Unsupported file type. Only Images, Videos, and PDFs are accepted.");
-          }
-        }
-
-        const validMimes = ALLOWED_MIMES[type] || [];
-        if (mime && !validMimes.includes(mime)) {
-          throw new Error(`File MIME (${mime}) does not match ${type.toUpperCase()} formats.`);
-        }
-
-        if (type === "pdf") {
-          if (file.size > MAX_MEDIA_BYTES) throw new Error("PDF must be 350 KB or smaller.");
-          const head = new TextDecoder().decode(await file.slice(0, 5).arrayBuffer());
-          if (head !== "%PDF-") throw new Error("Invalid PDF file header.");
-          return { mediaType: "pdf", mediaDataUrl: await readAsDataUrl(file), fileName: file.name };
-        }
-
-        if (type === "video") {
-          if (file.size > MAX_MEDIA_BYTES) throw new Error("Video must be 350 KB or smaller.");
-          return { mediaType: "video", mediaDataUrl: await readAsDataUrl(file), fileName: file.name };
-        }
-
-        return { mediaType: "image", mediaDataUrl: await squeezeImage(file), fileName: file.name };
+        if (ALLOWED_MIME.image.includes(mime) || ["jpg", "jpeg", "png", "webp", "gif"].includes(ext)) return "image";
+        if (ALLOWED_MIME.video.includes(mime) || ["mp4", "webm", "mov"].includes(ext)) return "video";
+        if (ALLOWED_MIME.audio.includes(mime) || ["mp3", "wav", "ogg", "m4a", "aac"].includes(ext)) return "audio";
+        if (ALLOWED_MIME.pdf.includes(mime) || ext === "pdf") return "pdf";
+        if (ALLOWED_MIME.text.includes(mime) || ["txt", "md", "json", "csv"].includes(ext)) return "text";
+        throw new Error("Unsupported file format.");
       }
 
-      function squeezeImage(file, maxW = 920, q = 0.74) {
-        return new Promise((resolve, reject) => {
-          const fr = new FileReader();
-          fr.onerror = () => reject(new Error("Could not read image."));
-          fr.onload = (ev) => {
+      function readDataUrl(f) {
+        return new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res(String(r.result || ""));
+          r.onerror = () => rej(new Error("Read error."));
+          r.readAsDataURL(f);
+        });
+      }
+
+      function readText(f) {
+        return new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res(String(r.result || ""));
+          r.onerror = () => rej(new Error("Text read error."));
+          r.readAsText(f);
+        });
+      }
+
+      function shrinkImage(f, maxW = 900, q = 0.75) {
+        return new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onerror = () => rej(new Error("Image read error."));
+          r.onload = (ev) => {
             const img = new Image();
-            img.onerror = () => reject(new Error("Invalid image file."));
+            img.onerror = () => rej(new Error("Invalid image."));
             img.onload = () => {
-              let w = img.width;
-              let h = img.height;
-              if (w > maxW) {
-                h = Math.round((h * maxW) / w);
-                w = maxW;
-              }
+              let w = img.width, h = img.height;
+              if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
               const c = document.createElement("canvas");
-              c.width = w;
-              c.height = h;
+              c.width = w; c.height = h;
               c.getContext("2d").drawImage(img, 0, 0, w, h);
-              resolve(c.toDataURL("image/jpeg", q));
+              res(String(c.toDataURL("image/jpeg", q)));
             };
             img.src = ev.target.result;
           };
-          fr.readAsDataURL(file);
+          r.readAsDataURL(f);
         });
       }
 
-      function readAsDataUrl(file) {
-        return new Promise((resolve, reject) => {
-          const fr = new FileReader();
-          fr.onload = () => resolve(String(fr.result || ""));
-          fr.onerror = () => reject(new Error("Could not read file."));
-          fr.readAsDataURL(file);
-        });
+      async function prepareFile(file, chosen, notes) {
+        const mime = String(file.type || "").toLowerCase();
+        const kind = detectFormat(file, chosen);
+        const valid = ALLOWED_MIME[kind] || [];
+        if (mime && valid.length && !valid.includes(mime)) throw new Error(`File MIME (${mime}) does not match ${kind}.`);
+        if (file.size > MAX_MEDIA) throw new Error(`${kind.toUpperCase()} exceeds 350 KB text-sync limit.`);
+
+        if (kind === "text") return { kind: "text", dataUrl: "", textContent: (await readText(file)) || notes, fileName: file.name };
+        if (kind === "pdf") {
+          const sig = new TextDecoder().decode(await file.slice(0, 5).arrayBuffer());
+          if (sig !== "%PDF-") throw new Error("Invalid PDF file.");
+          return { kind: "pdf", dataUrl: await readDataUrl(file), textContent: "", fileName: file.name };
+        }
+        if (kind === "image") return { kind: "image", dataUrl: await shrinkImage(file), textContent: "", fileName: file.name };
+        return { kind, dataUrl: await readDataUrl(file), textContent: "", fileName: file.name };
       }
 
       async function publishBuild(e) {
         e.preventDefault();
-        hideNotice(els.publishNotice);
-        clearErrorBanner();
-
-        if (!activeUser) {
-          showNotice(els.publishNotice, "Sign in first on the Account & Storage tab.", true);
+        clearStatus(el.publishMsg);
+        if (!currentUser) {
+          setStatus(el.publishMsg, "Sign in on Home first.", true);
           return;
         }
-
-        const title = els.buildTitle.value.trim();
-        const track = els.buildTrack.value;
-        const chosenType = els.buildMediaCategory.value;
-        const notes = els.buildNotes.value.trim();
-        const components = els.buildComponents.value
-          .split(",")
-          .map((s) => s.trim())
-          .filter(Boolean)
-          .slice(0, 8);
-        const file = els.buildFileInput.files && els.buildFileInput.files[0] ? els.buildFileInput.files[0] : null;
-
+        const title = el.buildTitle.value.trim();
+        const track = el.buildTrack.value;
+        const chosen = el.buildFormat.value;
+        const notes = el.buildNotes.value.trim();
+        const file = el.buildFile.files && el.buildFile.files[0] ? el.buildFile.files[0] : null;
         if (!title || !notes) {
-          showNotice(els.publishNotice, "Project title and technical notes are required.", true);
+          setStatus(el.publishMsg, "Title and description are required.", true);
           return;
         }
 
-        let mediaType = "";
+        let mediaType = chosen === "text" ? "text" : "";
         let mediaDataUrl = "";
+        let textContent = chosen === "text" ? notes : "";
         let fileName = "";
-        els.submitBuildBtn.disabled = true;
 
-        if (file) {
-          setSpinner(true, "Checking file format & synchronizing GOMUTION...");
-          try {
-            const out = await verifyAttachment(file, chosenType);
-            mediaType = out.mediaType;
-            mediaDataUrl = out.mediaDataUrl;
+        el.publishBtn.disabled = true;
+        try {
+          if (file) {
+            const out = await prepareFile(file, chosen, notes);
+            mediaType = out.kind;
+            mediaDataUrl = out.dataUrl;
+            textContent = out.textContent;
             fileName = out.fileName;
-          } catch (err) {
-            setSpinner(false);
-            els.submitBuildBtn.disabled = !isReady || !activeUser;
-            showNotice(els.publishNotice, err.message, true);
+          }
+          const id = "post_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+          const payload = serializeText({
+            id: String(id),
+            author: String(currentUser.handle),
+            title: String(title),
+            track: String(track),
+            notes: String(notes),
+            mediaType: String(mediaType),
+            mediaDataUrl: String(mediaDataUrl),
+            textContent: String(textContent),
+            fileName: String(fileName),
+            sparksCount: 0,
+            createdAt: Date.now()
+          });
+          const q = quotaStats();
+          if (q.used + byteSize(payload) > q.limit) {
+            setStatus(el.publishMsg, "Storage full. Clear old chats on Account tab.", true);
             return;
           }
-        } else {
-          setSpinner(true, "Synchronizing build to GOMUTION...");
-        }
-
-        const id = "post_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
-        const payload = {
-          id,
-          author: activeUser.handle,
-          title,
-          track,
-          components,
-          notes,
-          mediaType,
-          mediaDataUrl,
-          fileName,
-          sparksCount: 0,
-          createdAt: Date.now()
-        };
-
-        const stats = getQuotaStats();
-        if (stats.used + estimateBytes(payload) > stats.limit) {
-          setSpinner(false);
-          els.submitBuildBtn.disabled = !isReady || !activeUser;
-          showNotice(els.publishNotice, "Personal storage limit reached. Manage storage or upgrade.", true);
-          els.quotaModal.classList.add("visible");
-          return;
-        }
-
-        try {
-          await dbCall(`gomution/posts/${id}`, "PUT", payload);
-          els.buildTitle.value = "";
-          els.buildComponents.value = "";
-          els.buildNotes.value = "";
-          els.buildFileInput.value = "";
-          setSpinner(false);
-          showNotice(els.publishNotice, "Build published to GOMUTION!");
+          await db(`gomution/posts/${id}`, "PUT", payload);
+          el.buildTitle.value = "";
+          el.buildNotes.value = "";
+          el.buildFile.value = "";
+          setStatus(el.publishMsg, "Published to Build Stream.");
           await refreshAll();
-          openSubTab("subFeed");
         } catch (err) {
-          setSpinner(false);
-          showErrorBanner("Publish failed: " + err.message);
+          setStatus(el.publishMsg, err.message, true);
         } finally {
-          els.submitBuildBtn.disabled = !isReady || !activeUser;
+          el.publishBtn.disabled = !ready || !currentUser;
         }
       }
 
       async function toggleSpark(post) {
-        if (!activeUser) {
-          openPage("pageWorkspace");
-          openSubTab("subAccount");
-          showNotice(els.accountNotice, "Sign in to give sparks to builds.");
+        if (!currentUser) {
+          goView("viewIntro");
           return;
         }
         const map = post.sparks && typeof post.sparks === "object" ? { ...post.sparks } : {};
-        const had = Boolean(map[activeUser.handle]);
-        try {
-          if (had) {
-            await dbCall(`gomution/posts/${post.id}/sparks/${activeUser.handle}`, "DELETE");
-            delete map[activeUser.handle];
-          } else {
-            await dbCall(`gomution/posts/${post.id}/sparks/${activeUser.handle}`, "PUT", true);
-            map[activeUser.handle] = true;
-          }
-          await dbCall(`gomution/posts/${post.id}/sparksCount`, "PUT", Object.keys(map).length);
-          await refreshAll();
-        } catch (err) {
-          showErrorBanner("Spark update failed: " + err.message);
+        const had = Boolean(map[currentUser.handle]);
+        if (had) {
+          await db(`gomution/posts/${post.id}/sparks/${currentUser.handle}`, "DELETE");
+          delete map[currentUser.handle];
+        } else {
+          await db(`gomution/posts/${post.id}/sparks/${currentUser.handle}`, "PUT", true);
+          map[currentUser.handle] = true;
         }
+        await db(`gomution/posts/${post.id}/sparksCount`, "PUT", Object.keys(map).length);
+        await refreshAll();
       }
 
-      async function removeBuild(postId) {
-        if (!activeUser) return;
-        try {
-          await dbCall(`gomution/posts/${postId}`, "DELETE");
-          await refreshAll();
-        } catch (err) {
-          showErrorBanner("Delete failed: " + err.message);
-        }
-      }
-
-      function createBuildCard(post, rank = null) {
+      function buildCard(item) {
         const card = document.createElement("article");
-        card.className = "post-card";
+        card.className = "build-card";
 
         const head = document.createElement("div");
-        head.className = "post-head";
+        head.className = "build-head";
 
-        const authorWrap = document.createElement("div");
-        authorWrap.className = "author-wrap";
-
+        const aBox = document.createElement("div");
+        aBox.className = "author-flex";
         const av = document.createElement("div");
-        av.className = "avatar";
-        const handle = post.author || "inventor";
-        av.textContent = handle.slice(0, 2).toUpperCase();
-
-        const uRec = allUsers[handle];
-        const online = isOnline(uRec);
+        av.className = "av-circle";
+        const h = item.author || "user";
+        av.textContent = h.slice(0, 2).toUpperCase();
         const dot = document.createElement("span");
-        dot.className = online ? "presence online" : "presence";
+        dot.className = isOnline(users[h]) ? "live-dot on" : "live-dot";
         av.appendChild(dot);
 
         const meta = document.createElement("div");
-        meta.className = "author-meta";
+        const nm = document.createElement("span");
+        nm.className = "author-name";
+        nm.textContent = "@" + h;
+        const dt = document.createElement("span");
+        dt.className = "author-meta";
+        dt.textContent = item.createdAt ? new Date(item.createdAt).toLocaleString() : "";
+        meta.appendChild(nm);
+        meta.appendChild(dt);
+        aBox.appendChild(av);
+        aBox.appendChild(meta);
 
-        const nEl = document.createElement("span");
-        nEl.className = "author-name";
-        nEl.textContent = `@${handle}` + (online ? " • Online" : "");
+        const tag = document.createElement("span");
+        tag.className = "pill-tag";
+        tag.textContent = item.track || "General Engineering";
 
-        const sEl = document.createElement("span");
-        sEl.className = "author-sub";
-        const rolePart = uRec && uRec.role ? `${uRec.role} • ` : "";
-        sEl.textContent = rolePart + (post.createdAt ? new Date(post.createdAt).toLocaleString() : "Recent");
+        head.appendChild(aBox);
+        head.appendChild(tag);
 
-        meta.appendChild(nEl);
-        meta.appendChild(sEl);
-        authorWrap.appendChild(av);
-        authorWrap.appendChild(meta);
+        const title = document.createElement("h4");
+        title.className = "build-title";
+        title.textContent = item.title || "Untitled";
 
-        const right = document.createElement("div");
-        right.style.display = "flex";
-        right.style.alignItems = "center";
-        right.style.gap = "6px";
-        right.style.flexWrap = "wrap";
-
-        if (rank !== null && rank < 5) {
-          const rTag = document.createElement("span");
-          rTag.className = "rank-tag";
-          rTag.textContent = `#${rank + 1} Top Rated`;
-          right.appendChild(rTag);
-        }
-
-        const tTag = document.createElement("span");
-        tTag.className = "tag";
-        tTag.textContent = post.track || "General Engineering";
-        right.appendChild(tTag);
-
-        head.appendChild(authorWrap);
-        head.appendChild(right);
-
-        const titleEl = document.createElement("h4");
-        titleEl.className = "post-title";
-        titleEl.textContent = post.title || "Untitled Build";
-
-        const notesEl = document.createElement("p");
-        notesEl.className = "post-notes";
-        notesEl.textContent = post.notes || "";
+        const notes = document.createElement("p");
+        notes.className = "build-notes";
+        notes.textContent = item.notes || "";
 
         card.appendChild(head);
-        card.appendChild(titleEl);
-        card.appendChild(notesEl);
+        card.appendChild(title);
+        card.appendChild(notes);
 
-        if (Array.isArray(post.components) && post.components.length > 0) {
-          const row = document.createElement("div");
-          row.className = "bom-list";
-          post.components.forEach((c) => {
-            const chip = document.createElement("span");
-            chip.className = "bom-pill";
-            chip.textContent = c;
-            chip.addEventListener("click", () => {
-              els.streamSearchInput.value = c;
-              openPage("pageWorkspace");
-              openSubTab("subFeed");
-              renderAllStreams();
-            });
-            row.appendChild(chip);
-          });
-          card.appendChild(row);
-        }
-
-        const compact = els.prefCompactToggle.checked;
-        if (post.mediaDataUrl && post.mediaType === "image") {
+        const compact = el.prefCompact.checked;
+        if (item.mediaType === "text" && item.textContent) {
+          const pre = document.createElement("pre");
+          pre.className = "code-box";
+          pre.textContent = item.textContent;
+          card.appendChild(pre);
+        } else if (item.mediaDataUrl && item.mediaType === "image") {
           const img = document.createElement("img");
-          img.className = "post-media";
+          img.className = "media-frame";
           if (compact) img.style.maxHeight = "180px";
-          img.src = post.mediaDataUrl;
-          img.alt = post.title || "Build image";
+          img.src = item.mediaDataUrl;
+          img.alt = item.title || "Image";
           img.loading = "lazy";
           card.appendChild(img);
-        } else if (post.mediaDataUrl && post.mediaType === "video") {
+        } else if (item.mediaDataUrl && item.mediaType === "video") {
           const vid = document.createElement("video");
-          vid.className = "post-media";
-          if (compact) vid.style.maxHeight = "200px";
-          vid.src = post.mediaDataUrl;
+          vid.className = "media-frame";
+          if (compact) vid.style.maxHeight = "190px";
+          vid.src = item.mediaDataUrl;
           vid.controls = true;
           vid.playsInline = true;
           card.appendChild(vid);
-        } else if (post.mediaDataUrl && post.mediaType === "pdf") {
-          const box = document.createElement("div");
-          box.className = "pdf-row";
-          const lbl = document.createElement("span");
-          lbl.style.fontSize = "0.85rem";
-          lbl.style.fontWeight = "700";
-          lbl.textContent = "PDF: " + (post.fileName || "schematic.pdf");
-          const a = document.createElement("a");
-          a.href = post.mediaDataUrl;
-          a.download = post.fileName || "gomution-build.pdf";
-          a.className = "btn-secondary btn-sm";
-          a.style.textDecoration = "none";
-          a.textContent = "Download PDF";
-          box.appendChild(lbl);
-          box.appendChild(a);
-          card.appendChild(box);
+        } else if (item.mediaDataUrl && item.mediaType === "audio") {
+          const wrap = document.createElement("div");
+          wrap.className = "audio-card";
+          const l = document.createElement("span");
+          l.style.fontSize = "0.8rem";
+          l.style.fontWeight = "700";
+          l.textContent = "Audio: " + (item.fileName || "clip");
+          const a = document.createElement("audio");
+          a.controls = true;
+          a.src = item.mediaDataUrl;
+          wrap.appendChild(l);
+          wrap.appendChild(a);
+          card.appendChild(wrap);
+        } else if (item.mediaDataUrl && item.mediaType === "pdf") {
+          const row = document.createElement("div");
+          row.className = "pdf-card";
+          const l = document.createElement("span");
+          l.style.fontSize = "0.82rem";
+          l.style.fontWeight = "700";
+          l.textContent = "PDF: " + (item.fileName || "file.pdf");
+          const dl = document.createElement("a");
+          dl.href = item.mediaDataUrl;
+          dl.download = item.fileName || "gomution.pdf";
+          dl.className = "btn-secondary btn-sm";
+          dl.style.textDecoration = "none";
+          dl.textContent = "Download";
+          row.appendChild(l);
+          row.appendChild(dl);
+          card.appendChild(row);
         }
 
         const foot = document.createElement("div");
-        foot.className = "post-foot";
-
+        foot.className = "build-foot";
         const left = document.createElement("div");
-        left.className = "foot-actions";
+        left.className = "btn-row";
 
-        const sMap = post.sparks && typeof post.sparks === "object" ? post.sparks : {};
-        const count = Object.keys(sMap).length || Number(post.sparksCount || 0);
-        const sparked = activeUser && Boolean(sMap[activeUser.handle]);
+        const sMap = item.sparks && typeof item.sparks === "object" ? item.sparks : {};
+        const cnt = Object.keys(sMap).length || Number(item.sparksCount || 0);
+        const spBtn = document.createElement("button");
+        spBtn.type = "button";
+        spBtn.className = currentUser && sMap[currentUser.handle] ? "spark-btn active" : "spark-btn";
+        spBtn.textContent = `⚡ ${cnt}`;
+        spBtn.addEventListener("click", () => toggleSpark(item));
+        left.appendChild(spBtn);
 
-        const sparkBtn = document.createElement("button");
-        sparkBtn.type = "button";
-        sparkBtn.className = sparked ? "spark-btn active" : "spark-btn";
-        sparkBtn.textContent = `⚡ ${count} Spark${count === 1 ? "" : "s"}`;
-        sparkBtn.addEventListener("click", () => toggleSpark(post));
-        left.appendChild(sparkBtn);
-
-        const threadBtn = document.createElement("button");
-        threadBtn.type = "button";
-        threadBtn.className = "btn-secondary btn-sm";
-        threadBtn.textContent = "Discuss Build";
-        threadBtn.addEventListener("click", () => {
-          activeChannel = "build_" + post.id;
-          activeChannelTitle = "Build Thread: " + post.title;
-          replyTarget = null;
-          els.replyBar.classList.remove("visible");
-          openPage("pageLounge");
+        const chatBtn = document.createElement("button");
+        chatBtn.type = "button";
+        chatBtn.className = "btn-secondary btn-sm";
+        chatBtn.textContent = "Chat";
+        chatBtn.addEventListener("click", () => {
+          activeRoom = "build_" + item.id;
+          activeRoomTitle = "Thread: " + item.title;
+          replyDraft = null;
+          el.replyStrip.classList.remove("visible");
+          goView("viewLounge");
         });
-        left.appendChild(threadBtn);
+        left.appendChild(chatBtn);
 
-        if (!activeUser || activeUser.handle !== handle) {
+        if (!currentUser || currentUser.handle !== h) {
           const dmBtn = document.createElement("button");
           dmBtn.type = "button";
           dmBtn.className = "btn-secondary btn-sm";
-          dmBtn.textContent = `Message @${handle}`;
-          dmBtn.addEventListener("click", () => startDm(handle));
+          dmBtn.textContent = `@${h}`;
+          dmBtn.addEventListener("click", () => openDm(h));
           left.appendChild(dmBtn);
         }
 
         foot.appendChild(left);
 
-        if (activeUser && activeUser.handle === handle) {
+        if (currentUser && currentUser.handle === h) {
           const delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "btn-danger";
-          delBtn.textContent = "Delete Build";
-          delBtn.addEventListener("click", () => removeBuild(post.id));
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", async () => {
+            await db(`gomution/posts/${item.id}`, "DELETE");
+            await refreshAll();
+          });
           foot.appendChild(delBtn);
         }
 
@@ -2498,478 +2088,369 @@
         return card;
       }
 
-      function renderAllStreams() {
-        const ranked = [...allPosts].sort((a, b) => {
-          const sa = a.sparks ? Object.keys(a.sparks).length : Number(a.sparksCount || 0);
-          const sb = b.sparks ? Object.keys(b.sparks).length : Number(b.sparksCount || 0);
-          return sb - sa || (b.createdAt || 0) - (a.createdAt || 0);
-        });
+      function renderBuilds() {
+        const q = el.searchBuilds.value.trim().toLowerCase();
+        const trk = el.filterTrack.value;
+        const fmt = el.filterFormat.value;
+        const srt = el.filterSort.value;
 
-        els.hierarchyList.innerHTML = "";
-        if (ranked.length === 0) {
-          els.hierarchyList.innerHTML = '<div class="empty-msg">No builds published yet. Be the first to publish in the Build Stream!</div>';
-        } else {
-          const frag = document.createDocumentFragment();
-          ranked.slice(0, 5).forEach((p, i) => frag.appendChild(createBuildCard(p, i)));
-          els.hierarchyList.appendChild(frag);
-        }
-
-        const q = els.streamSearchInput.value.trim().toLowerCase();
-        const trk = els.streamTrackFilter.value;
-        const sort = els.streamSortSelect.value;
-
-        let list = allPosts.filter((p) => {
-          const okTrack = trk === "ALL" || p.track === trk;
-          const comps = Array.isArray(p.components) ? p.components.join(" ") : "";
-          const hay = `${p.title || ""} ${p.author || ""} ${p.notes || ""} ${p.track || ""} ${comps}`.toLowerCase();
-          return okTrack && (!q || hay.includes(q));
+        let list = builds.filter((b) => {
+          const okT = trk === "ALL" || b.track === trk;
+          const okF = fmt === "ALL" || (b.mediaType || "text") === fmt;
+          const blob = `${b.title || ""} ${b.author || ""} ${b.notes || ""} ${b.textContent || ""} ${b.track || ""}`.toLowerCase();
+          return okT && okF && (!q || blob.includes(q));
         });
 
         list.sort((a, b) => {
-          if (sort === "OLDEST") return (a.createdAt || 0) - (b.createdAt || 0);
-          if (sort === "NEWEST") return (b.createdAt || 0) - (a.createdAt || 0);
+          if (srt === "OLDEST") return (a.createdAt || 0) - (b.createdAt || 0);
+          if (srt === "NEWEST") return (b.createdAt || 0) - (a.createdAt || 0);
           const sa = a.sparks ? Object.keys(a.sparks).length : Number(a.sparksCount || 0);
           const sb = b.sparks ? Object.keys(b.sparks).length : Number(b.sparksCount || 0);
           return sb - sa || (b.createdAt || 0) - (a.createdAt || 0);
         });
 
-        els.streamList.innerHTML = "";
-        if (list.length === 0) {
-          els.streamList.innerHTML = '<div class="empty-msg">No matching builds found.</div>';
+        el.buildsFeed.innerHTML = "";
+        if (!list.length) {
+          el.buildsFeed.innerHTML = '<div class="empty-state">No builds found.</div>';
           return;
         }
-
-        const f = document.createDocumentFragment();
-        list.forEach((p) => {
-          const r = ranked.findIndex((item) => item.id === p.id);
-          f.appendChild(createBuildCard(p, r >= 0 ? r : null));
-        });
-        els.streamList.appendChild(f);
+        const frag = document.createDocumentFragment();
+        list.forEach((b) => frag.appendChild(buildCard(b)));
+        el.buildsFeed.appendChild(frag);
       }
 
-      function startDm(targetHandle) {
-        if (!activeUser) {
-          openPage("pageWorkspace");
-          openSubTab("subAccount");
-          showNotice(els.accountNotice, "Sign in to message @" + targetHandle + ".");
+      function openDm(target) {
+        if (!currentUser) {
+          goView("viewIntro");
           return;
         }
-        if (targetHandle === activeUser.handle) {
-          activeChannel = "global";
-          activeChannelTitle = "Global Inventor Lounge";
-        } else {
-          activeChannel = "dm_" + [activeUser.handle, targetHandle].sort().join("__");
-          activeChannelTitle = "@" + targetHandle;
-        }
-        replyTarget = null;
-        els.replyBar.classList.remove("visible");
-        openPage("pageLounge");
+        activeRoom = target === currentUser.handle ? "global" : "dm_" + [currentUser.handle, target].sort().join("__");
+        activeRoomTitle = target === currentUser.handle ? "Global Lounge" : "@" + target;
+        replyDraft = null;
+        el.replyStrip.classList.remove("visible");
+        goView("viewLounge");
       }
 
-      function renderRoster() {
-        const filter = els.rosterSearch.value.trim().toLowerCase();
-        els.rosterList.innerHTML = "";
+      function renderContacts() {
+        const q = el.searchContacts.value.trim().toLowerCase();
+        el.contactsList.innerHTML = "";
         const frag = document.createDocumentFragment();
 
-        if (!filter || "global inventor lounge".includes(filter)) {
-          const g = document.createElement("div");
-          g.className = activeChannel === "global" ? "roster-row active" : "roster-row";
-          g.innerHTML = `<div class="avatar">#</div><div class="roster-info"><div class="roster-title">Global Inventor Lounge</div><div class="roster-sub online">Open community channel</div></div>`;
-          g.addEventListener("click", () => {
-            activeChannel = "global";
-            activeChannelTitle = "Global Inventor Lounge";
-            replyTarget = null;
-            els.replyBar.classList.remove("visible");
-            renderRoster();
-            loadMessages();
+        if (!q || "global lounge".includes(q)) {
+          const row = document.createElement("div");
+          row.className = activeRoom === "global" ? "contact-item active" : "contact-item";
+          row.innerHTML = `<div class="av-circle">#</div><div><div class="contact-title">Global Lounge</div><div class="contact-sub online">Community channel</div></div>`;
+          row.addEventListener("click", () => {
+            activeRoom = "global";
+            activeRoomTitle = "Global Lounge";
+            replyDraft = null;
+            el.replyStrip.classList.remove("visible");
+            renderContacts();
+            loadRoomMessages();
           });
-          frag.appendChild(g);
+          frag.appendChild(row);
         }
 
-        const handles = Object.keys(allUsers).sort((a, b) => {
-          const oa = isOnline(allUsers[a]) ? 1 : 0;
-          const ob = isOnline(allUsers[b]) ? 1 : 0;
-          return ob - oa || a.localeCompare(b);
-        });
-
-        handles.forEach((h) => {
-          if (activeUser && h === activeUser.handle) return;
-          if (filter && !h.includes(filter)) return;
-          const u = allUsers[h];
+        Object.keys(users).forEach((h) => {
+          if (currentUser && h === currentUser.handle) return;
+          if (q && !h.includes(q)) return;
+          const u = users[h];
           const on = isOnline(u);
-          const ch = activeUser ? "dm_" + [activeUser.handle, h].sort().join("__") : "dm_" + h;
+          const rid = currentUser ? "dm_" + [currentUser.handle, h].sort().join("__") : "dm_" + h;
 
           const row = document.createElement("div");
-          row.className = activeChannel === ch ? "roster-row active" : "roster-row";
+          row.className = activeRoom === rid ? "contact-item active" : "contact-item";
 
           const av = document.createElement("div");
-          av.className = "avatar";
+          av.className = "av-circle";
           av.textContent = h.slice(0, 2).toUpperCase();
           const dot = document.createElement("span");
-          dot.className = on ? "presence online" : "presence";
+          dot.className = on ? "live-dot on" : "live-dot";
           av.appendChild(dot);
 
           const info = document.createElement("div");
-          info.className = "roster-info";
-
           const t = document.createElement("div");
-          t.className = "roster-title";
+          t.className = "contact-title";
           t.textContent = "@" + h;
-
           const s = document.createElement("div");
-          s.className = on ? "roster-sub online" : "roster-sub";
-          s.textContent = on ? "Online now" : formatPresence(u && u.lastSeen, u && u.showOnline);
-
+          s.className = on ? "contact-sub online" : "contact-sub";
+          s.textContent = presenceLabel(u && u.lastSeen, u && u.showOnline);
           info.appendChild(t);
           info.appendChild(s);
           row.appendChild(av);
           row.appendChild(info);
-          row.addEventListener("click", () => startDm(h));
+          row.addEventListener("click", () => openDm(h));
           frag.appendChild(row);
         });
 
-        els.rosterList.appendChild(frag);
+        el.contactsList.appendChild(frag);
       }
 
-      async function loadMessages() {
-        if (!isReady) return;
-        els.threadTitle.textContent = activeChannelTitle;
-        if (activeChannel === "global") {
-          els.threadAvatar.textContent = "#";
-          els.threadSub.textContent = "Live collaboration room for students & educators";
-        } else if (activeChannel.startsWith("dm_")) {
-          const peer = activeChannelTitle.replace(/^@/, "");
-          els.threadAvatar.textContent = peer.slice(0, 2).toUpperCase();
-          const u = allUsers[peer];
-          els.threadSub.textContent = isOnline(u)
-            ? "Online now • Direct chat"
-            : formatPresence(u && u.lastSeen, u && u.showOnline);
+      async function loadRoomMessages() {
+        if (!ready) return;
+        el.roomTitle.textContent = activeRoomTitle;
+        if (activeRoom === "global") {
+          el.roomAv.textContent = "#";
+          el.roomSub.textContent = "Community channel";
+        } else if (activeRoom.startsWith("dm_")) {
+          const peer = activeRoomTitle.replace(/^@/, "");
+          el.roomAv.textContent = peer.slice(0, 2).toUpperCase();
+          el.roomSub.textContent = presenceLabel(users[peer] && users[peer].lastSeen, users[peer] && users[peer].showOnline);
         } else {
-          els.threadAvatar.textContent = "B";
-          els.threadSub.textContent = "Build discussion thread";
+          el.roomAv.textContent = "T";
+          el.roomSub.textContent = "Build thread";
         }
 
         try {
-          const raw = await dbCall(`gomution/chats/${activeChannel}`, "GET");
-          channelMessages =
-            !raw || typeof raw !== "object"
-              ? []
-              : Object.entries(raw)
-                  .map(([k, v]) => ({ id: (v && v.id) || k, ...(v || {}) }))
-                  .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-          renderMessages();
+          const raw = await db(`gomution/chats/${activeRoom}`, "GET");
+          roomMsgs = !raw || typeof raw !== "object"
+            ? []
+            : Object.entries(raw).map(([k, v]) => {
+                const parsed = typeof v === "string" ? JSON.parse(v) : (v || {});
+                return { id: parsed.id || k, ...parsed };
+              }).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          renderRoomMessages();
         } catch (_e) {}
       }
 
-      function renderMessages() {
-        els.threadMessages.innerHTML = "";
-        if (channelMessages.length === 0) {
-          els.threadMessages.innerHTML = '<div class="empty-msg">No messages yet in this channel.</div>';
+      function renderRoomMessages() {
+        el.roomFeed.innerHTML = "";
+        if (!roomMsgs.length) {
+          el.roomFeed.innerHTML = '<div class="empty-state">No messages yet.</div>';
           return;
         }
-
         const frag = document.createDocumentFragment();
-        channelMessages.forEach((m) => {
-          const isMe = activeUser && m.sender === activeUser.handle;
+        roomMsgs.forEach((m) => {
+          const mine = currentUser && m.sender === currentUser.handle;
           const b = document.createElement("div");
-          b.className = isMe ? "bubble me" : "bubble";
-
-          if (!isMe) {
+          b.className = mine ? "msg-bubble mine" : "msg-bubble";
+          if (!mine) {
             const sd = document.createElement("div");
-            sd.className = "bubble-sender";
-            sd.textContent = "@" + (m.sender || "inventor");
+            sd.className = "msg-sender";
+            sd.textContent = "@" + (m.sender || "user");
             b.appendChild(sd);
           }
-
           if (m.replyToText) {
             const q = document.createElement("div");
-            q.className = "bubble-quote";
+            q.className = "msg-quote";
             q.textContent = `@${m.replyToSender || "user"}: ${m.replyToText}`;
             b.appendChild(q);
           }
-
           const txt = document.createElement("div");
           txt.textContent = m.text || "";
           b.appendChild(txt);
 
           const meta = document.createElement("div");
-          meta.className = "bubble-meta";
+          meta.className = "msg-meta";
           const tm = document.createElement("span");
-          tm.textContent = m.createdAt
-            ? new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-            : "";
+          tm.textContent = m.createdAt ? new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
           meta.appendChild(tm);
-          if (isMe) {
+          if (mine) {
             const tk = document.createElement("span");
-            tk.className = "ticks";
+            tk.style.color = "var(--brand-bright)";
             tk.textContent = "✓✓";
             meta.appendChild(tk);
           }
           b.appendChild(meta);
 
-          if (activeUser) {
-            const act = document.createElement("div");
-            act.className = "bubble-actions";
+          if (currentUser) {
+            const acts = document.createElement("div");
+            acts.className = "msg-actions";
             const rep = document.createElement("button");
             rep.type = "button";
-            rep.className = "link-btn";
+            rep.className = "tiny-link";
             rep.textContent = "Reply";
             rep.addEventListener("click", () => {
-              replyTarget = { sender: m.sender, text: String(m.text || "").slice(0, 70) };
-              els.replyBarLabel.textContent = `Replying to @${replyTarget.sender}: "${replyTarget.text}"`;
-              els.replyBar.classList.add("visible");
-              els.loungeInput.focus();
+              replyDraft = { sender: m.sender, text: String(m.text || "").slice(0, 70) };
+              el.replyText.textContent = `Replying to @${replyDraft.sender}: "${replyDraft.text}"`;
+              el.replyStrip.classList.add("visible");
+              el.chatInput.focus();
             });
-            act.appendChild(rep);
-
-            if (isMe) {
+            acts.appendChild(rep);
+            if (mine) {
               const del = document.createElement("button");
               del.type = "button";
-              del.className = "link-btn";
+              del.className = "tiny-link";
               del.textContent = "Delete";
-              del.addEventListener("click", () => deleteMessage(m));
-              act.appendChild(del);
+              del.addEventListener("click", async () => {
+                await db(`gomution/chats/${activeRoom}/${m.id}`, "DELETE");
+                await loadRoomMessages();
+              });
+              acts.appendChild(del);
             }
-            b.appendChild(act);
+            b.appendChild(acts);
           }
-
           frag.appendChild(b);
         });
-
-        els.threadMessages.appendChild(frag);
-        els.threadMessages.scrollTop = els.threadMessages.scrollHeight;
+        el.roomFeed.appendChild(frag);
+        el.roomFeed.scrollTop = el.roomFeed.scrollHeight;
       }
 
-      async function sendLoungeMessage(e) {
+      async function sendChat(e) {
         e.preventDefault();
-        if (!activeUser) {
-          openPage("pageWorkspace");
-          openSubTab("subAccount");
-          showNotice(els.accountNotice, "Sign in to chat in the Inventor Lounge.");
+        if (!currentUser) {
+          goView("viewIntro");
           return;
         }
-        const text = els.loungeInput.value.trim();
-        if (!text) return;
+        const txt = el.chatInput.value.trim();
+        if (!txt) return;
 
         const id = "msg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-        const payload = {
-          id,
-          sender: activeUser.handle,
-          text,
-          replyToSender: replyTarget ? replyTarget.sender : "",
-          replyToText: replyTarget ? replyTarget.text : "",
+        const body = serializeText({
+          id: String(id),
+          sender: String(currentUser.handle),
+          text: String(txt),
+          replyToSender: replyDraft ? String(replyDraft.sender) : "",
+          replyToText: replyDraft ? String(replyDraft.text) : "",
           createdAt: Date.now()
-        };
+        });
 
-        const bytes = estimateBytes(payload);
-        const stats = getQuotaStats();
-        if (stats.used + bytes > stats.limit) {
-          els.quotaModal.classList.add("visible");
-          showNotice(els.modalNotice, "Storage full. Clear old chats or upgrade.", true);
+        const bLen = byteSize(body);
+        const q = quotaStats();
+        if (q.used + bLen > q.limit) {
+          setStatus(el.homeAuthMsg, "Storage limit reached.", true);
           return;
         }
 
-        els.sendLoungeBtn.disabled = true;
+        el.chatSendBtn.disabled = true;
         try {
-          await dbCall(`gomution/chats/${activeChannel}/${id}`, "PUT", payload);
-          const nextChat = Number((allUsers[activeUser.handle] && allUsers[activeUser.handle].chatBytes) || 0) + bytes;
-          await dbCall(`users/${activeUser.handle}/chatBytes`, "PUT", nextChat);
-          if (allUsers[activeUser.handle]) allUsers[activeUser.handle].chatBytes = nextChat;
-          els.loungeInput.value = "";
-          replyTarget = null;
-          els.replyBar.classList.remove("visible");
-          syncSessionUI();
-          await loadMessages();
-        } catch (err) {
-          showErrorBanner("Send failed: " + err.message);
+          await db(`gomution/chats/${activeRoom}/${id}`, "PUT", body);
+          const nextChat = Number((users[currentUser.handle] && users[currentUser.handle].chatBytes) || 0) + bLen;
+          await db(`users/${currentUser.handle}/chatBytes`, "PUT", nextChat);
+          if (users[currentUser.handle]) users[currentUser.handle].chatBytes = nextChat;
+          el.chatInput.value = "";
+          replyDraft = null;
+          el.replyStrip.classList.remove("visible");
+          syncSession();
+          await loadRoomMessages();
         } finally {
-          els.sendLoungeBtn.disabled = !isReady || !activeUser;
+          el.chatSendBtn.disabled = !ready || !currentUser;
         }
       }
 
-      async function deleteMessage(m) {
-        if (!activeUser || m.sender !== activeUser.handle) return;
-        try {
-          await dbCall(`gomution/chats/${activeChannel}/${m.id}`, "DELETE");
-          const cur = Number((allUsers[activeUser.handle] && allUsers[activeUser.handle].chatBytes) || 0);
-          const next = Math.max(0, cur - estimateBytes(m));
-          await dbCall(`users/${activeUser.handle}/chatBytes`, "PUT", next);
-          if (allUsers[activeUser.handle]) allUsers[activeUser.handle].chatBytes = next;
-          syncSessionUI();
-          await loadMessages();
-        } catch (err) {
-          showErrorBanner("Delete failed: " + err.message);
+      async function clearOldChats() {
+        if (!currentUser) return;
+        const mine = roomMsgs.filter((m) => m.sender === currentUser.handle);
+        for (const m of mine) {
+          await db(`gomution/chats/${activeRoom}/${m.id}`, "DELETE");
         }
+        await db(`users/${currentUser.handle}/chatBytes`, "PUT", 0);
+        if (users[currentUser.handle]) users[currentUser.handle].chatBytes = 0;
+        syncSession();
+        await loadRoomMessages();
       }
 
-      async function clearMyOldChats() {
-        if (!activeUser) return;
-        try {
-          const mine = channelMessages.filter((m) => m.sender === activeUser.handle);
-          for (const m of mine) {
-            await dbCall(`gomution/chats/${activeChannel}/${m.id}`, "DELETE");
-          }
-          await dbCall(`users/${activeUser.handle}/chatBytes`, "PUT", 0);
-          if (allUsers[activeUser.handle]) allUsers[activeUser.handle].chatBytes = 0;
-          syncSessionUI();
-          await loadMessages();
-          showNotice(els.modalNotice, "Old chats cleared and space freed.");
-        } catch (err) {
-          showNotice(els.modalNotice, err.message, true);
-        }
-      }
-
-      async function activatePro() {
-        if (!activeUser) return;
-        try {
-          await dbCall(`users/${activeUser.handle}/plan`, "PUT", "pro");
-          if (allUsers[activeUser.handle]) allUsers[activeUser.handle].plan = "pro";
-          syncSessionUI();
-          showNotice(els.modalNotice, "Upgraded to Inventor Pro (10 MB)!");
-        } catch (err) {
-          showNotice(els.modalNotice, err.message, true);
-        }
-      }
-
-      async function savePrefs() {
-        hideNotice(els.prefsNotice);
-        renderAllStreams();
-        renderRoster();
-        if (!activeUser) {
-          showNotice(els.prefsNotice, "Display settings applied for this session.");
+      async function unlockDev() {
+        if (el.devKeyInput.value.trim() !== DEV_PASSKEY) {
+          setStatus(el.devMsg, "Invalid developer passkey.", true);
           return;
         }
-        const campus = els.prefCampus.value.trim() || "Global Inventor";
-        const showOnline = els.prefOnlineToggle.checked;
+        el.devBadge.textContent = "Unlocked";
+        el.devBadge.className = "badge online";
+        el.devFrame.classList.add("unlocked");
+        setStatus(el.devMsg, `Loading ${DEV_PAGE_URL}...`);
         try {
-          await dbCall(`users/${activeUser.handle}/campus`, "PUT", campus);
-          await dbCall(`users/${activeUser.handle}/showOnline`, "PUT", showOnline);
-          if (showOnline) await dbCall(`users/${activeUser.handle}/lastSeen`, "PUT", Date.now());
-          if (allUsers[activeUser.handle]) {
-            allUsers[activeUser.handle].campus = campus;
-            allUsers[activeUser.handle].showOnline = showOnline;
-            if (showOnline) allUsers[activeUser.handle].lastSeen = Date.now();
-          }
-          updateMetrics();
-          renderAllStreams();
-          renderRoster();
-          showNotice(els.prefsNotice, "Preferences saved.");
-        } catch (err) {
-          showNotice(els.prefsNotice, err.message, true);
-        }
-      }
-
-      function addAiBubble(text, role = "bot") {
-        const div = document.createElement("div");
-        div.className = `ai-bubble ${role}`;
-        div.textContent = text;
-        els.aiStream.appendChild(div);
-        els.aiStream.scrollTop = els.aiStream.scrollHeight;
-      }
-
-      async function lookupOnlineSummary(topic) {
-        try {
-          const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic.trim())}`);
-          if (!r.ok) return null;
-          const j = await r.json();
-          return j && j.extract ? `${j.title}: ${j.extract}` : null;
+          const r = await fetch(DEV_PAGE_URL, { cache: "no-store" });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          el.devFrame.srcdoc = await r.text();
+          setStatus(el.devMsg, `Loaded ${DEV_PAGE_URL}.`);
         } catch (_e) {
-          return null;
+          el.devFrame.srcdoc = `<!DOCTYPE html><html lang="en"><body style="font-family:system-ui,sans-serif;background:#070c16;color:#f1f5f9;padding:20px;"><h3>Developer Portal</h3><p>Target: <code>${DEV_PAGE_URL}</code></p><p>Create this file in your GitHub repository to load your live developer interface.</p></body></html>`;
+          setStatus(el.devMsg, `Create "${DEV_PAGE_URL}" in GitHub to view live content.`, true);
         }
       }
 
-      async function askGoMotionAi(e) {
+      function hideDev() {
+        el.devKeyInput.value = "";
+        el.devFrame.srcdoc = "";
+        el.devFrame.classList.remove("unlocked");
+        el.devBadge.textContent = "Locked";
+        el.devBadge.className = "badge";
+        clearStatus(el.devMsg);
+      }
+
+      function addAiBubble(text, role = "assistant") {
+        const div = document.createElement("div");
+        div.className = `ai-msg ${role}`;
+        div.textContent = text;
+        el.aiFeed.appendChild(div);
+        el.aiFeed.scrollTop = el.aiFeed.scrollHeight;
+      }
+
+      async function askAi(e) {
         e.preventDefault();
-        const q = els.aiInput.value.trim();
+        const q = el.aiInput.value.trim();
         if (!q) return;
-
         addAiBubble(q, "user");
-        els.aiInput.value = "";
-        els.aiSubmitBtn.disabled = true;
+        el.aiInput.value = "";
+        el.aiSendBtn.disabled = true;
 
-        const lower = q.toLowerCase();
-        const parts = [];
-        const onlineCount = Object.keys(allUsers).filter((h) => isOnline(allUsers[h])).length;
+        const who = currentUser ? `@${currentUser.handle}` : "Guest";
+        const totalU = Object.keys(users).length;
+        const onlineU = Object.keys(users).filter((h) => isOnline(users[h])).length;
+        const replies = [];
 
-        if (
-          lower.includes("panel") ||
-          lower.includes("build") ||
-          lower.includes("top") ||
-          lower.includes("online") ||
-          lower.includes("how many")
-        ) {
-          const top = [...allPosts].sort((a, b) => {
-            const sa = a.sparks ? Object.keys(a.sparks).length : Number(a.sparksCount || 0);
-            const sb = b.sparks ? Object.keys(b.sparks).length : Number(b.sparksCount || 0);
-            return sb - sa;
-          })[0];
-          parts.push(
-            `GOMUTION Status: ${allPosts.length} published build(s), ${Object.keys(allUsers).length} inventor(s), and ${onlineCount} online now.`
-          );
-          if (top) {
-            const sp = top.sparks ? Object.keys(top.sparks).length : Number(top.sparksCount || 0);
-            parts.push(`Top build: "${top.title}" by @${top.author} (${sp} sparks • ${top.track}).`);
-          }
+        const low = q.toLowerCase();
+        if (low.includes("user") || low.includes("registered") || low.includes("build") || low.includes("online")) {
+          replies.push(`GOMUTION (${who}): ${totalU} registered user(s), ${builds.length} build(s), ${onlineU} online.`);
         }
 
-        const cleanTopic = q
-          .replace(/^(what is|who is|explain|tell me about|search|find|how does)\s+/i, "")
-          .replace(/[?.!]+$/, "")
-          .trim();
-
-        if (cleanTopic.length >= 2) {
-          const web = await lookupOnlineSummary(cleanTopic);
-          if (web) parts.push("Online Reference:\n" + web);
+        const topic = q.replace(/^(what is|who is|explain|tell me about|search|find|how does)\s+/i, "").replace(/[?.!]+$/, "").trim();
+        if (topic.length >= 2) {
+          try {
+            const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`);
+            if (r.ok) {
+              const j = await r.json();
+              if (j && j.extract) replies.push(`${j.title}: ${j.extract}`);
+            }
+          } catch (_e) {}
         }
 
-        if (parts.length === 0) {
-          parts.push("Ask me about active GOMUTION builds or any engineering/science topic to look up online details.");
+        if (!replies.length) {
+          replies.push(`(${who}) Ask about registered users, builds, or technical topics.`);
         }
-
-        addAiBubble(parts.join("\n\n"), "bot");
-        els.aiSubmitBtn.disabled = false;
+        addAiBubble(replies.join("\n\n"), "assistant");
+        el.aiSendBtn.disabled = false;
       }
 
-      function updateMetrics() {
-        const keys = Object.keys(allUsers);
-        const sparks = allPosts.reduce((sum, p) => sum + (p.sparks ? Object.keys(p.sparks).length : Number(p.sparksCount || 0)), 0);
-        const on = Math.max(1, keys.filter((k) => isOnline(allUsers[k])).length);
-        els.metricBuilds.textContent = allPosts.length;
-        els.metricInventors.textContent = keys.length;
-        els.metricSparks.textContent = sparks;
-        els.metricOnline.textContent = on;
-        els.onlineCountLabel.textContent = `${on} Online`;
+      function updateUserCounts() {
+        const total = Object.keys(users).length;
+        const active = Math.max(1, Object.keys(users).filter((h) => isOnline(users[h])).length);
+        el.homeRegisteredCount.textContent = total;
+        el.homeActiveCountBadge.textContent = `${active} Active`;
+        el.footerUsersLabel.textContent = `${total} Registered ${total === 1 ? "User" : "Users"}`;
       }
 
       async function refreshAll() {
         const [rawPosts, rawUsers] = await Promise.all([
-          dbCall("gomution/posts", "GET"),
-          dbCall("users", "GET")
+          db("gomution/posts", "GET"),
+          db("users", "GET")
         ]);
-        allUsers = rawUsers && typeof rawUsers === "object" ? rawUsers : {};
-        allPosts =
-          !rawPosts || typeof rawPosts !== "object"
-            ? []
-            : Object.entries(rawPosts).map(([k, v]) => ({ id: (v && v.id) || k, ...(v || {}) }));
-        updateMetrics();
-        syncSessionUI();
-        renderAllStreams();
-        if (document.getElementById("pageLounge").classList.contains("active")) {
-          renderRoster();
-          await loadMessages();
+        users = rawUsers && typeof rawUsers === "object" ? rawUsers : {};
+        builds = !rawPosts || typeof rawPosts !== "object"
+          ? []
+          : Object.entries(rawPosts).map(([k, v]) => {
+              const parsed = typeof v === "string" ? JSON.parse(v) : (v || {});
+              return { id: parsed.id || k, ...parsed };
+            });
+        updateUserCounts();
+        syncSession();
+        renderBuilds();
+        if (document.getElementById("viewLounge").classList.contains("active")) {
+          renderContacts();
+          await loadRoomMessages();
         }
       }
 
       async function boot() {
         try {
-          databaseURL = await fetchConfig();
+          dbUrl = await fetchDbUrl();
           await refreshAll();
-          isReady = true;
-          clearErrorBanner();
-          els.loginSubmitBtn.disabled = false;
-          els.switchAuthModeBtn.disabled = false;
-          syncSessionUI();
-
+          ready = true;
+          clearAlert();
+          el.homeSubmitAuthBtn.disabled = false;
+          el.homeToggleRegBtn.disabled = false;
+          syncSession();
           setInterval(async () => {
             try {
               await heartbeat();
@@ -2977,28 +2458,27 @@
             } catch (_e) {}
           }, 15000);
         } catch (err) {
-          isReady = false;
-          els.streamList.innerHTML = '<div class="empty-msg">Unable to load the build stream right now.</div>';
-          showErrorBanner("Service unavailable: " + err.message);
+          ready = false;
+          el.buildsFeed.innerHTML = '<div class="empty-state">Unable to connect right now.</div>';
+          showAlert("Connection notice: " + err.message);
         }
       }
 
-      // Wire events
-      els.navBtns.forEach((b) => b.addEventListener("click", () => openPage(b.dataset.page)));
-      els.subnavBtns.forEach((b) => b.addEventListener("click", () => openSubTab(b.dataset.subtab)));
-      els.homeBrand.addEventListener("click", () => openPage("pageIntro"));
-      els.introCreateBtn.addEventListener("click", () => {
-        toggleRegisterUI(true);
-        openPage("pageWorkspace");
-        openSubTab("subAccount");
+      // Events
+      el.brandHome.addEventListener("click", () => goView("viewIntro"));
+      el.headerAccountBtn.addEventListener("click", () => {
+        if (currentUser) goView("viewStream");
+        else if (workspaceEntered) goView("viewIntro");
+        else goView("viewAccount");
       });
-      els.introStreamBtn.addEventListener("click", () => {
-        openPage("pageWorkspace");
-        openSubTab("subFeed");
-      });
-      els.introSeeAllBtn.addEventListener("click", () => {
-        openPage("pageWorkspace");
-        openSubTab("subFeed");
+      el.stepBtns.forEach((b) => b.addEventListener("click", () => goView(b.dataset.view)));
+
+      el.homeAdActionBtn.addEventListener("click", () => {
+        setStatus(
+          el.homeAdStatus,
+          "Locked for 1 week: Subscriptions and paid product promotion will open after full platform activation.",
+          true
+        );
       });
 
       document.querySelectorAll("[data-eye]").forEach((btn) => {
@@ -3008,43 +2488,49 @@
         });
       });
 
-      els.authPasscode.addEventListener("input", () => {
-        if (isRegisterMode) renderPassStrength();
+      el.homePassInput.addEventListener("input", () => {
+        if (isRegister) updateHomeMeter();
       });
-      els.switchAuthModeBtn.addEventListener("click", () => toggleRegisterUI(!isRegisterMode));
-      els.loginSubmitBtn.addEventListener("click", submitAuth);
-      els.signOutBtn.addEventListener("click", signOut);
-      els.jumpToPublishBtn.addEventListener("click", () => openSubTab("subPublish"));
-      els.jumpToLoungeBtn.addEventListener("click", () => openPage("pageLounge"));
+      el.homeToggleRegBtn.addEventListener("click", () => setRegister(!isRegister));
+      el.homeSubmitAuthBtn.addEventListener("click", submitHomeAuth);
+      el.homeEnterStreamBtn.addEventListener("click", () => goView("viewStream"));
+      el.homeSignOutBtn.addEventListener("click", signOutUser);
 
-      els.buildForm.addEventListener("submit", publishBuild);
-      els.refreshStreamBtn.addEventListener("click", refreshAll);
-      els.streamSearchInput.addEventListener("input", renderAllStreams);
-      els.streamTrackFilter.addEventListener("change", renderAllStreams);
-      els.streamSortSelect.addEventListener("change", renderAllStreams);
+      el.acctToStreamBtn.addEventListener("click", () => goView("viewStream"));
+      el.acctToLoungeBtn.addEventListener("click", () => goView("viewLounge"));
+      el.acctSignOutBtn.addEventListener("click", signOutUser);
+      el.acctClearChatsBtn.addEventListener("click", clearOldChats);
 
-      els.rosterSearch.addEventListener("input", renderRoster);
-      els.cancelReplyBtn.addEventListener("click", () => {
-        replyTarget = null;
-        els.replyBar.classList.remove("visible");
+      el.publishForm.addEventListener("submit", publishBuild);
+      el.refreshStreamBtn.addEventListener("click", refreshAll);
+      el.searchBuilds.addEventListener("input", renderBuilds);
+      el.filterTrack.addEventListener("change", renderBuilds);
+      el.filterFormat.addEventListener("change", renderBuilds);
+      el.filterSort.addEventListener("change", renderBuilds);
+
+      el.searchContacts.addEventListener("input", renderContacts);
+      el.cancelReplyBtn.addEventListener("click", () => {
+        replyDraft = null;
+        el.replyStrip.classList.remove("visible");
       });
-      els.loungeForm.addEventListener("submit", sendLoungeMessage);
+      el.chatForm.addEventListener("submit", sendChat);
 
-      els.savePrefsBtn.addEventListener("click", savePrefs);
-      els.prefCompactToggle.addEventListener("change", renderAllStreams);
-      els.prefQuotaBtn.addEventListener("click", () => {
-        hideNotice(els.modalNotice);
-        els.quotaModal.classList.add("visible");
+      el.savePrefsBtn.addEventListener("click", async () => {
+        renderBuilds();
+        renderContacts();
+        if (currentUser) {
+          const showOnline = el.prefOnline.checked;
+          await db(`users/${currentUser.handle}/showOnline`, "PUT", showOnline);
+          if (users[currentUser.handle]) users[currentUser.handle].showOnline = showOnline;
+          updateUserCounts();
+        }
+        setStatus(el.prefsMsg, "Settings saved.");
       });
-      els.aiForm.addEventListener("submit", askGoMotionAi);
+      el.prefCompact.addEventListener("change", renderBuilds);
 
-      els.openQuotaModalBtn.addEventListener("click", () => {
-        hideNotice(els.modalNotice);
-        els.quotaModal.classList.add("visible");
-      });
-      els.closeQuotaModalBtn.addEventListener("click", () => els.quotaModal.classList.remove("visible"));
-      els.clearMyChatsBtn.addEventListener("click", clearMyOldChats);
-      els.activateProBtn.addEventListener("click", activatePro);
+      el.unlockDevBtn.addEventListener("click", unlockDev);
+      el.lockDevBtn.addEventListener("click", hideDev);
+      el.aiForm.addEventListener("submit", askAi);
 
       boot();
     })();
