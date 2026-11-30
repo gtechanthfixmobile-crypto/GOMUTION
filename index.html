@@ -4,44 +4,46 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="UzNTMQta3PAeV2L-dZrBz4-cL1YJtvW6VFN64GGxvvY" />
-  <meta name="description" content="GOMUTION — Discover inventions, share builds, connect in the full-page chat hub, and collaborate with GoMotion AI." />
+  <meta name="description" content="GOMUTION — Discover inventions, share builds, connect in the full-page chat , and collaborate with GoMotion AI." />
   <link rel="canonical" href="https://gomution.pages.dev/" />
 
-  <link rel="icon" type="image/jpeg" href="/IMG-20261127-WA0007.jpg" />
-  <link rel="shortcut icon" type="image/jpeg" href="/IMG-20261127-WA0007.jpg" />
-  <link rel="apple-touch-icon" href="/IMG-20261127-WA0007.jpg" />
+  <!-- Favicon set to 167.png -->
+  <link id="favIconMain" rel="icon" type="image/png" href="/167.png" />
+  <link id="favIconShortcut" rel="shortcut icon" type="image/png" href="/167.png" />
+  <link id="favIconApple" rel="apple-touch-icon" href="/167.png" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="GOMUTION" />
   <meta property="og:title" content="GOMUTION — Inventions, Builds &amp; Community Hub" />
   <meta property="og:description" content="Explore featured inventions, publish builds, chat in real time, and use GoMotion AI." />
   <meta property="og:url" content="https://gomution.pages.dev/" />
-  <meta property="og:image" content="https://gomution.pages.dev/IMG-20261127-WA0007.jpg" />
+  <meta property="og:image" content="https://gomution.pages.dev/167.png" />
 
-  <title>GOMUTION — Inventions, Builds &amp; Community Hub</title>
+  <title>GOMUTION — Inventions, Builds &amp; Community </title>
   <style>
     :root {
-      --bg-base: #070c16;
-      --bg-elevated: #0e1626;
-      --bg-card: #131e33;
-      --bg-input: #0a111e;
-      --border: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(45, 212, 191, 0.36);
-      --text-primary: #f1f5f9;
+      --bg-base: #060b14;
+      --bg-elevated: #0d1526;
+      --bg-card: #121d33;
+      --bg-card-hover: #172540;
+      --bg-input: #09101d;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(45, 212, 191, 0.44);
+      --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
-      --text-muted: #8b9bb4;
+      --text-muted: #94a3b8;
       --brand: #14b8a6;
       --brand-bright: #2dd4bf;
       --brand-indigo: #6366f1;
       --success: #10b981;
       --warning: #f59e0b;
       --danger: #ef4444;
-      --msg-mine: #103b48;
-      --msg-peer: #17243c;
+      --msg-mine: #0f3d4a;
+      --msg-peer: #16233b;
       --radius-xl: 20px;
       --radius-lg: 15px;
       --radius-md: 11px;
-      --shadow-soft: 0 12px 32px rgba(2, 6, 23, 0.45);
+      --shadow-soft: 0 14px 34px rgba(2, 6, 23, 0.5);
     }
 
     * {
@@ -50,11 +52,16 @@
       padding: 0;
     }
 
+    :focus-visible {
+      outline: 2px solid var(--brand-bright);
+      outline-offset: 2px;
+    }
+
     body {
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 14% 0%, rgba(20, 184, 166, 0.13), transparent 42%),
-        radial-gradient(circle at 86% 6%, rgba(99, 102, 241, 0.12), transparent 42%),
+        radial-gradient(circle at 12% 0%, rgba(20, 184, 166, 0.15), transparent 42%),
+        radial-gradient(circle at 88% 4%, rgba(99, 102, 241, 0.14), transparent 42%),
         var(--bg-base);
       color: var(--text-primary);
       min-height: 100vh;
@@ -63,21 +70,38 @@
       flex-direction: column;
     }
 
-    /* Clean Uncluttered Header */
+    body.chat-fullpage-active {
+      overflow: hidden;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Header */
     .header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(7, 12, 22, 0.92);
+      z-index: 60;
+      background: rgba(6, 11, 20, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
     .header-inner {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 11px 20px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
@@ -88,6 +112,10 @@
       align-items: center;
       gap: 10px;
       cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 2px 4px;
+      border-radius: 10px;
     }
 
     .brand-icon {
@@ -100,6 +128,14 @@
       font-size: 1.05rem;
       display: grid;
       place-items: center;
+      overflow: hidden;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .brand-name {
@@ -109,7 +145,6 @@
       color: var(--text-primary);
     }
 
-    /* Dynamic Authenticated Navigation (Hidden on Visitor Homepage) */
     .auth-nav {
       display: none;
       flex-wrap: wrap;
@@ -125,7 +160,7 @@
       background: transparent;
       color: var(--text-muted);
       border: 1px solid transparent;
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 700;
@@ -145,10 +180,21 @@
 
     .main-wrap {
       flex: 1;
-      max-width: 1120px;
+      max-width: 1180px;
       width: 100%;
       margin: 0 auto;
-      padding: 24px 20px 38px;
+      padding: 22px 20px 38px;
+    }
+
+    body.chat-fullpage-active .main-wrap {
+      max-width: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.chat-fullpage-active .footer {
+      display: none;
     }
 
     .alert-box {
@@ -175,21 +221,33 @@
       display: block;
     }
 
+    body.chat-fullpage-active #viewChatHub.active {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 59px);
+    }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Visitor Homepage: Introduction + Ad + Registered Users + Sign In / Register Toggle */
-    .visitor-grid {
+    /* Bento Grid Intro */
+    .bento-intro {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 18px;
       align-items: start;
     }
 
-    @media (max-width: 860px) {
-      .visitor-grid {
+    .bento-left-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .bento-intro {
         grid-template-columns: 1fr;
       }
     }
@@ -203,11 +261,11 @@
     }
 
     .card + .card {
-      margin-top: 16px;
+      margin-top: 18px;
     }
 
     .intro-hero {
-      background: linear-gradient(155deg, rgba(19, 30, 51, 0.98), rgba(10, 17, 30, 0.98));
+      background: linear-gradient(155deg, rgba(18, 29, 51, 0.98), rgba(9, 16, 29, 0.98));
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-xl);
       padding: 24px;
@@ -227,8 +285,8 @@
     }
 
     .intro-hero h1 {
-      font-size: 1.55rem;
-      line-height: 1.25;
+      font-size: clamp(1.38rem, 2.4vw, 1.78rem);
+      line-height: 1.24;
       font-weight: 800;
       margin-bottom: 10px;
     }
@@ -239,27 +297,21 @@
       margin-bottom: 14px;
     }
 
-    .feature-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
+    
 
-    .feature-item {
+    .bento-tile {
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      font-size: 0.84rem;
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      font-size: 0.83rem;
       color: var(--text-secondary);
     }
 
-    .feature-item strong {
+    .bento-tile strong {
       display: block;
       color: var(--text-primary);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
       font-size: 0.88rem;
     }
 
@@ -267,13 +319,14 @@
       background: var(--bg-input);
       border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: var(--radius-lg);
-      padding: 15px;
+      padding: 16px;
     }
 
     .ad-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 6px;
     }
@@ -290,10 +343,10 @@
 
     .lock-note {
       background: rgba(245, 158, 11, 0.11);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      border: 1px solid rgba(245, 158, 11, 0.34);
       color: #fde68a;
       border-radius: var(--radius-md);
-      padding: 10px 12px;
+      padding: 11px 13px;
       font-size: 0.8rem;
       margin-top: 10px;
     }
@@ -307,30 +360,30 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 13px 15px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .users-left {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
     }
 
     .small-user-icon {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
       background: rgba(45, 212, 191, 0.15);
       color: var(--brand-bright);
       display: inline-grid;
       place-items: center;
-      font-size: 0.78rem;
+      font-size: 0.85rem;
       font-weight: 800;
       flex-shrink: 0;
     }
 
     .users-num {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 800;
     }
 
@@ -364,7 +417,7 @@
       color: var(--brand-bright);
     }
 
-    /* Form Controls */
+    /* Controls */
     .card-head {
       display: flex;
       flex-wrap: wrap;
@@ -401,7 +454,7 @@
     label {
       font-size: 0.79rem;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--text-secondary);
     }
 
     input, select, textarea {
@@ -421,7 +474,7 @@
     }
 
     textarea {
-      min-height: 98px;
+      min-height: 96px;
       resize: vertical;
     }
 
@@ -432,6 +485,7 @@
       margin-bottom: 12px;
       font-size: 0.82rem;
       color: var(--text-secondary);
+      cursor: pointer;
     }
 
     .check-row input[type="checkbox"] {
@@ -513,6 +567,10 @@
       border: 1px solid var(--border);
     }
 
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-card-hover);
+    }
+
     .btn-danger {
       background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
@@ -581,10 +639,10 @@
       color: #fecaca;
     }
 
-    /* Stream & Builds */
+    /* Distinct Split-Pattern Build Cards */
     .filter-grid {
       display: grid;
-      grid-template-columns: 1fr auto auto auto;
+      grid-template-columns: 1.4fr auto auto auto;
       gap: 10px;
       margin-bottom: 16px;
     }
@@ -596,14 +654,15 @@
     }
 
     .feed-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
     }
 
     .build-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
+      border-left: 4px solid var(--brand-bright);
       border-radius: var(--radius-lg);
       padding: 17px;
       display: flex;
@@ -626,8 +685,8 @@
     }
 
     .av-circle {
-      width: 34px;
-      height: 34px;
+      width: 35px;
+      height: 35px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--brand), var(--brand-indigo));
       color: #fff;
@@ -667,13 +726,13 @@
     }
 
     .build-title {
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       font-weight: 700;
     }
 
     .build-notes {
       white-space: pre-wrap;
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       color: var(--text-secondary);
     }
 
@@ -683,16 +742,16 @@
       border-radius: var(--radius-md);
       padding: 12px 14px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: #e2e8f0;
       white-space: pre-wrap;
-      max-height: 230px;
+      max-height: 210px;
       overflow-y: auto;
     }
 
     .media-frame {
       width: 100%;
-      max-height: 350px;
+      max-height: 300px;
       object-fit: contain;
       border-radius: var(--radius-md);
       background: #050911;
@@ -725,6 +784,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      margin-top: auto;
       padding-top: 9px;
       border-top: 1px solid var(--border);
     }
@@ -744,21 +804,39 @@
       color: var(--brand-bright);
     }
 
-    /* Full-Page Chat & AI Hub */
+    /* Full-Page WhatsApp-Style Chat & GoMotion AI Hub */
     .chat-shell {
+      flex: 1;
+      width: 100%;
+      height: 100%;
       display: grid;
-      grid-template-columns: 290px 1fr;
+      grid-template-columns: 320px 1fr;
       background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
       overflow: hidden;
-      min-height: 580px;
-      box-shadow: var(--shadow-soft);
+    }
+
+    .mobile-drawer-btn {
+      display: none;
     }
 
     @media (max-width: 820px) {
       .chat-shell {
         grid-template-columns: 1fr;
+      }
+
+      .mobile-drawer-btn {
+        display: inline-flex;
+      }
+
+      .chat-sidebar {
+        display: none;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        max-height: 44vh;
+      }
+
+      .chat-sidebar.mobile-open {
+        display: flex;
       }
     }
 
@@ -767,6 +845,7 @@
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
+      min-height: 0;
     }
 
     .chat-side-head {
@@ -775,14 +854,14 @@
     }
 
     .chat-side-head h3 {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       margin-bottom: 8px;
     }
 
     .chat-contacts {
       flex: 1;
       overflow-y: auto;
-      max-height: 510px;
+      min-height: 0;
     }
 
     .contact-item {
@@ -790,17 +869,23 @@
       align-items: center;
       gap: 10px;
       padding: 11px 13px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.07);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
       cursor: pointer;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border-radius: 0;
+      font-weight: 400;
     }
 
     .contact-item:hover, .contact-item.active {
-      background: rgba(20, 184, 166, 0.12);
+      background: rgba(20, 184, 166, 0.14);
     }
 
     .contact-title {
       font-size: 0.85rem;
       font-weight: 700;
+      color: var(--text-primary);
     }
 
     .contact-sub {
@@ -816,10 +901,11 @@
       display: flex;
       flex-direction: column;
       background: var(--bg-base);
+      min-height: 0;
     }
 
     .chat-top {
-      padding: 12px 16px;
+      padding: 11px 16px;
       background: var(--bg-card);
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -829,11 +915,47 @@
       gap: 10px;
     }
 
+    .call-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      background: rgba(20, 184, 166, 0.14);
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 0.83rem;
+    }
+
+    .call-banner.visible {
+      display: flex;
+    }
+
+    .call-media-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--bg-input);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .call-media-grid.visible {
+      display: grid;
+    }
+
+    .call-media-grid video {
+      width: 100%;
+      max-height: 180px;
+      border-radius: 10px;
+      background: #040811;
+    }
+
     .chat-stream {
       flex: 1;
       padding: 16px;
       overflow-y: auto;
-      max-height: 430px;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -848,6 +970,7 @@
       align-self: flex-start;
       font-size: 0.88rem;
       white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
 
     .msg-bubble.mine {
@@ -884,7 +1007,7 @@
 
     .msg-actions {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       margin-top: 4px;
     }
 
@@ -899,6 +1022,31 @@
 
     .tiny-link:hover {
       color: var(--brand-bright);
+    }
+
+    .voice-live-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: rgba(16, 185, 129, 0.14);
+      border-top: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+      font-size: 0.8rem;
+    }
+
+    .voice-live-bar.active {
+      display: flex;
+    }
+
+    .green-glow-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e, 0 0 18px rgba(34, 197, 94, 0.75);
+      flex-shrink: 0;
     }
 
     .reply-strip {
@@ -918,10 +1066,18 @@
 
     .chat-composer {
       display: flex;
+      align-items: center;
       gap: 8px;
       padding: 11px 14px;
       background: var(--bg-card);
       border-top: 1px solid var(--border);
+    }
+
+    .voice-btn.recording {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: #22c55e;
+      color: #86efac;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.45);
     }
 
     /* Settings & Developer Gate */
@@ -936,12 +1092,6 @@
 
     .pref-item:last-of-type {
       border-bottom: none;
-    }
-
-    .dev-vault {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px dashed var(--border);
     }
 
     .dev-frame {
@@ -969,14 +1119,14 @@
 
     .footer {
       border-top: 1px solid var(--border);
-      background: rgba(7, 12, 22, 0.92);
+      background: rgba(6, 11, 20, 0.94);
       padding: 15px 20px;
       font-size: 0.8rem;
       color: var(--text-muted);
     }
 
     .footer-inner {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -987,13 +1137,17 @@
   </style>
 </head>
 <body>
-  <!-- Clean Header: Brand + Authenticated Navigation (Hidden Until Sign In) -->
-  <header class="header">
+  <div id="liveAnnouncer" class="sr-only" role="status" aria-live="polite"></div>
+
+  <header class="header" role="banner">
     <div class="header-inner">
-      <div class="brand" id="brandLogo">
-        <div class="brand-icon">G</div>
+      <button class="brand" id="brandLogo" type="button" aria-label="GOMUTION Home">
+        <span class="brand-icon" id="headerBrandIcon">
+          <img id="headerBrandImg" src="/167.png" alt="GOMUTION" onerror="this.style.display='none'; document.getElementById('headerBrandFallback').style.display='grid';" />
+          <span id="headerBrandFallback" style="display:none; width:100%; height:100%; place-items:center;">G</span>
+        </span>
         <span class="brand-name">GOMUTION</span>
-      </div>
+      </button>
 
       <nav id="authNav" class="auth-nav" aria-label="Workspace Navigation">
         <button class="nav-pill active" data-view="viewWorkspace" type="button">Account &amp; Builds</button>
@@ -1004,36 +1158,35 @@
     </div>
   </header>
 
-  <main class="main-wrap">
+  <main class="main-wrap" role="main">
     <div id="globalAlert" class="alert-box" role="alert" aria-live="assertive">
       <strong>Connection Notice</strong>
       <div id="globalAlertText"></div>
     </div>
 
-    <!-- PILLAR 1: VISITOR INTRODUCTION PAGE (DEFAULT ENTRY) -->
-    <section id="viewIntro" class="view-section active">
-      <div class="visitor-grid">
-        <div class="intro-hero">
-          <span class="eyebrow">Welcome to GOMUTION</span>
-          <h1>Where Inventions, Builds, and Global Creators Connect</h1>
-          <p>
-            GOMUTION is a community platform built for makers, inventors, students, and builders to showcase projects, exchange ideas in real time, and get guided assistance from GoMotion AI.
-          </p>
+    <!-- PILLAR 1: VISITOR BENTO INTRODUCTION PAGE -->
+    <section id="viewIntro" class="view-section active" aria-labelledby="introHeading">
+      <div class="bento-intro">
+        <div class="bento-left-stack">
+          <div class="intro-hero">
+            <span class="eyebrow">Welcome to GOMUTION</span>
+            <h1 id="introHeading">Where Inventions, Builds, and Global Creators Connect</h1>
+            <p>
+              GOMUTION is a community platform built for makers, inventors, students, and builders to showcase projects, exchange ideas in real time, and collaborate with GoMotion AI across a unified account.
+            </p>
 
-          <ul class="feature-list">
-            <li class="feature-item">
-              <strong>Build &amp; Invention Showcase</strong>
-              Share hardware, software, electronics, and creative builds with media and notes.
-            </li>
-            <li class="feature-item">
-              <strong>Full-Page Chat &amp; GoMotion AI</strong>
-              Message community members directly or ask GoMotion AI for guidance and answers.
-            </li>
-            <li class="feature-item">
-              <strong>Engagement Storage Boost</strong>
-              Earn an extra 3 MB storage boost as you actively participate on the platform.
-            </li>
-          </ul>
+            <div class="bento-tiles">
+              <div class="bento-tile">
+                <strong>Build &amp; Invention Showcase</strong>
+                Publish electronics, robotics, software, and creative builds with code, images, audio, video, or PDFs.
+              </div>
+              <div class="bento-tiles>
+                <strong>Full-Page Chat, Calls &amp; AI</strong>
+                Chat in a full-screen hub, start voice/video calls, send voice notes, or talk with GoMotion AI.
+              </div>
+              <div class="bento-tile">
+            </div>
+          </div>
 
           <div class="ad-box">
             <div class="ad-top">
@@ -1051,7 +1204,7 @@
           </div>
         </div>
 
-        <!-- Registered Users Counter + Sign In / Register Toggle -->
+        <!-- Registered Users Counter + Unified Sign In / Register Card -->
         <div class="card">
           <div class="users-strip">
             <div class="users-left">
@@ -1075,17 +1228,17 @@
           </div>
 
           <div class="field" id="authEmailGroup" style="display:none;">
-            <label for="authEmail">Email Address</label>
+            <label for="authEmail">Email Address (Unified Platform Identity)</label>
             <input id="authEmail" type="email" placeholder="name@example.com" autocomplete="email" />
           </div>
 
           <div class="field" id="authVerifyGroup" style="display:none;">
             <label for="authVerifyCode">Account Verification Code</label>
             <div style="display:flex; gap:8px;">
-              <input id="authVerifyCode" type="text" placeholder="Enter 6-digit code" maxlength="6" />
+              <input id="authVerifyCode" type="text" placeholder="Enter 6-digit code" maxlength="6" inputmode="numeric" />
               <button id="sendVerifyCodeBtn" class="btn-secondary btn-sm" type="button" style="white-space:nowrap;">Send Code</button>
             </div>
-            <span id="verifyHint" style="font-size:0.74rem; color:var(--text-muted);">Required before account creation completes.</span>
+            <span id="verifyHint" style="font-size:0.74rem; color:var(--text-muted);">One-time sign-up unlocks your identity across GOMUTION, Chat, and AI.</span>
           </div>
 
           <div class="field">
@@ -1115,7 +1268,7 @@
 
           <label class="check-row">
             <input id="rememberDeviceCheck" type="checkbox" checked />
-            <span>Remember me on this device</span>
+            <span>Keep me signed in across sessions on this device</span>
           </label>
 
           <button id="submitAuthBtn" class="btn-primary" type="button" style="width:100%;" disabled>Sign In</button>
@@ -1125,11 +1278,11 @@
     </section>
 
     <!-- PILLAR 2: AUTHENTICATED USER ACCOUNT & BUILD STREAM -->
-    <section id="viewWorkspace" class="view-section">
+    <section id="viewWorkspace" class="view-section" aria-labelledby="wsHeading">
       <div class="card">
         <div class="card-head">
           <div>
-            <h2>Member Account &amp; Storage</h2>
+            <h2 id="wsHeading">Member Account &amp; Storage</h2>
             <p>Account: <strong id="wsHandle" style="color:var(--brand-bright);">@member</strong> &bull; Email: <span id="wsEmail" style="color:var(--text-secondary);"></span></p>
           </div>
           <span class="pill-tag" id="wsPlanTag">Standard Access</span>
@@ -1144,15 +1297,15 @@
             <div class="meter-track" style="height:8px; margin-bottom:8px;">
               <div id="wsQuotaBar" class="meter-fill" style="background:var(--brand-bright);"></div>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:var(--text-muted);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:0.78rem; color:var(--text-muted);">
               <span id="wsQuotaText">0 KB / 500 KB</span>
-              <button id="claimBoostBtn" class="btn-secondary btn-sm" type="button">Claim +3 MB Boost</button>
+              <span id="autoBoostStatus" style="color:var(--brand-bright); font-weight:700;">Auto +3 MB Boost: Unlocks on activity</span>
             </div>
             <div id="boostMsg" class="status-msg" role="status" aria-live="polite"></div>
           </div>
 
           <div class="lock-note" style="margin-top:0;">
-            <strong>Account Policy:</strong> Account deletion and restricted administrative controls are protected by strict access rules. Use <strong>Chat &amp; AI</strong> to connect with members or ask GoMotion AI.
+            <strong>Unified Session Active:</strong> Your verified account and email carry seamlessly into <strong>Chat &amp; AI</strong>, WebRTC calling, and <strong>Settings</strong> without signing up again.
           </div>
         </div>
       </div>
@@ -1217,14 +1370,14 @@
         <div class="card-head">
           <div>
             <h3>Community Build Stream</h3>
-            <p>Browse builds, react with sparks, or start a chat thread</p>
+            <p>Browse builds, react with sparks, or jump into a discussion thread</p>
           </div>
           <button id="refreshBuildsBtn" class="btn-secondary btn-sm" type="button">Refresh</button>
         </div>
 
         <div class="filter-grid">
-          <input id="searchBuilds" type="search" placeholder="Search builds..." />
-          <select id="filterTrack">
+          <input id="searchBuilds" type="search" placeholder="Search builds..." aria-label="Search builds" />
+          <select id="filterTrack" aria-label="Filter by category">
             <option value="ALL">All Categories</option>
             <option value="Robotics &amp; Mechanics">Robotics &amp; Mechanics</option>
             <option value="Electronics &amp; Power">Electronics &amp; Power</option>
@@ -1233,7 +1386,7 @@
             <option value="Featured &amp; Sponsored">Featured &amp; Sponsored</option>
             <option value="General Projects">General Projects</option>
           </select>
-          <select id="filterFormat">
+          <select id="filterFormat" aria-label="Filter by format">
             <option value="ALL">All Formats</option>
             <option value="image">Images</option>
             <option value="video">Videos</option>
@@ -1241,7 +1394,7 @@
             <option value="pdf">PDFs</option>
             <option value="text">Text Notes</option>
           </select>
-          <select id="filterSort">
+          <select id="filterSort" aria-label="Sort builds">
             <option value="TOP">Top Sparks</option>
             <option value="NEWEST">Newest</option>
             <option value="OLDEST">Oldest</option>
@@ -1254,13 +1407,13 @@
       </div>
     </section>
 
-    <!-- PILLAR 3: FULL-PAGE CHAT & GOMOTION AI HUB -->
-    <section id="viewChatHub" class="view-section">
+    <!-- PILLAR 3: FULL-PAGE CHAT, CALLS & GOMOTION AI HUB -->
+    <section id="viewChatHub" class="view-section" aria-label="Chat and GoMotion AI Hub">
       <div class="chat-shell">
-        <aside class="chat-sidebar">
+        <aside id="chatSidebar" class="chat-sidebar" aria-label="Conversations">
           <div class="chat-side-head">
             <h3>Chats &amp; GoMotion AI</h3>
-            <input id="searchContacts" type="search" placeholder="Search chats or members..." />
+            <input id="searchContacts" type="search" placeholder="Search chats or members..." aria-label="Search chats or members" />
           </div>
           <div id="contactsList" class="chat-contacts"></div>
         </aside>
@@ -1268,24 +1421,55 @@
         <div class="chat-stage">
           <div class="chat-top">
             <div class="author-flex">
-              <div class="av-circle" id="chatAv">AI</div>
+              <button id="toggleContactsBtn" class="btn-secondary btn-sm mobile-drawer-btn" type="button" aria-expanded="false" aria-controls="chatSidebar">Chats</button>
+              <div class="av-circle" id="chatAv" aria-hidden="true">AI</div>
               <div>
                 <span class="author-name" id="chatTitle">GoMotion AI</span>
                 <span class="author-meta" id="chatSub">Smart assistant for GOMUTION members &amp; builders</span>
               </div>
             </div>
-            <span class="badge online" id="chatModeBadge">GoMotion AI</span>
+
+            <div class="btn-row">
+              <button id="startVoiceCallBtn" class="btn-secondary btn-sm" type="button">Voice Call</button>
+              <button id="startVideoCallBtn" class="btn-secondary btn-sm" type="button">Video Call</button>
+              <button id="toggleAiSpeakBtn" class="btn-secondary btn-sm" type="button" style="display:none;">Voice Reply: ON</button>
+              <span class="badge online" id="chatModeBadge">GoMotion AI</span>
+            </div>
           </div>
 
-          <div id="chatStream" class="chat-stream"></div>
+          <div id="callBanner" class="call-banner" role="region" aria-label="Call status">
+            <span id="callStatusText">Call standby</span>
+            <div class="btn-row">
+              <button id="acceptCallBtn" class="btn-primary btn-sm" type="button" style="display:none;">Answer</button>
+              <button id="hangupCallBtn" class="btn-danger" type="button">End Call</button>
+            </div>
+          </div>
+
+          <div id="callMediaGrid" class="call-media-grid">
+            <video id="localCallVideo" autoplay muted playsinline></video>
+            <video id="remoteCallVideo" autoplay playsinline></video>
+          </div>
+
+          <div id="chatStream" class="chat-stream" role="log" aria-live="polite"></div>
+
+          <div id="voiceLiveBar" class="voice-live-bar" aria-live="polite">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="green-glow-dot" aria-hidden="true"></span>
+              <span id="voiceLiveStatus">Listening &amp; typing voice note...</span>
+            </div>
+            <button id="stopVoiceNoteBtn" class="btn-secondary btn-sm" type="button">Done Voice Note</button>
+          </div>
 
           <div id="replyStrip" class="reply-strip">
             <span id="replyText">Replying...</span>
-            <button id="cancelReplyBtn" class="tiny-link" type="button">&#10005;</button>
+            <button id="cancelReplyBtn" class="tiny-link" type="button" aria-label="Cancel reply">&#10005;</button>
           </div>
 
           <form id="chatComposer" class="chat-composer">
-            <input id="chatInput" type="text" placeholder="Write a message or ask GoMotion AI..." autocomplete="off" />
+            <input id="chatFileInput" type="file" accept="image/*,video/mp4,video/webm,audio/*,application/pdf,.txt,.md,.json,.csv" style="display:none;" />
+            <button id="chatAttachBtn" class="btn-secondary btn-sm" type="button" title="Attach file" aria-label="Attach file">&#128206;</button>
+            <button id="voiceNoteBtn" class="btn-secondary btn-sm voice-btn" type="button" title="Record voice note" aria-label="Record voice note">&#127908;</button>
+            <input id="chatInput" type="text" placeholder="Write a message, attach a file, or ask GoMotion AI..." autocomplete="off" aria-label="Message input" />
             <button id="chatSendBtn" class="btn-primary" type="submit">Send</button>
           </form>
         </div>
@@ -1293,30 +1477,38 @@
     </section>
 
     <!-- SETTINGS & DEVELOPER CREDENTIAL GATE -->
-    <section id="viewSettings" class="view-section">
+    <section id="viewSettings" class="view-section" aria-labelledby="settingsHeading">
       <div class="two-col">
         <div class="card">
           <div class="card-head">
             <div>
-              <h3>Account &amp; Display Settings</h3>
-              <p>Customize presence and build card layout</p>
+              <h2 id="settingsHeading">Account &amp; Platform Settings</h2>
+              <p>Configure presence, card density, AI voice replies, and storage preferences</p>
             </div>
           </div>
 
           <div class="pref-item">
             <div>
-              <strong style="font-size:0.88rem;">Online Presence</strong>
-              <p style="font-size:0.75rem; color:var(--text-muted);">Let other members see when you are active</p>
+              <label for="prefOnline" style="font-size:0.88rem; color:var(--text-primary); font-weight:700;">Online Presence Detection</label>
+              <p style="font-size:0.75rem; color:var(--text-muted);">Show real-time online status to other GOMUTION users</p>
             </div>
             <input id="prefOnline" type="checkbox" checked style="width:auto; transform:scale(1.2);" />
           </div>
 
           <div class="pref-item">
             <div>
-              <strong style="font-size:0.88rem;">Compact Media Cards</strong>
-              <p style="font-size:0.75rem; color:var(--text-muted);">Use a slimmer preview height on build cards</p>
+              <label for="prefCompact" style="font-size:0.88rem; color:var(--text-primary); font-weight:700;">Compact Build Cards</label>
+              <p style="font-size:0.75rem; color:var(--text-muted);">Use a slimmer media preview height in the build feed</p>
             </div>
             <input id="prefCompact" type="checkbox" style="width:auto; transform:scale(1.2);" />
+          </div>
+
+          <div class="pref-item">
+            <div>
+              <label for="prefAiVoice" style="font-size:0.88rem; color:var(--text-primary); font-weight:700;">GoMotion AI Voice Readout</label>
+              <p style="font-size:0.75rem; color:var(--text-muted);">Read GoMotion AI responses aloud using browser speech synthesis</p>
+            </div>
+            <input id="prefAiVoice" type="checkbox" checked style="width:auto; transform:scale(1.2);" />
           </div>
 
           <div class="btn-row" style="margin-top:12px;">
@@ -1359,7 +1551,7 @@
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" role="contentinfo">
     <div class="footer-inner">
       <span>&copy; 2026 GOMUTION. All rights reserved.</span>
       <span id="footerUsersCount">0 Registered Users</span>
@@ -1372,10 +1564,21 @@
 
       const BASE_QUOTA = 500 * 1024;
       const BOOST_QUOTA = 3 * 1024 * 1024;
+      const AUTO_BOOST_THRESHOLD_BYTES = 1024; // Automatically grants +3 MB once user shares at least 1 KB of builds/chats
       const MAX_MEDIA = 350 * 1024;
       const ONLINE_MS = 90 * 1000;
-      const SESSION_STORAGE_KEY = "gomution_device_session_v1";
+      const SESSION_STORAGE_KEY = "gomution_device_session_v2";
       const DEV_PAGE_URL = "developers/developers-to-developers-calling-page.html";
+
+      // Optional GitHub fallback if /167.png isn't found on current origin
+      const GITHUB_FALLBACK_FAVICON = "https://raw.githubusercontent.com/godfreyanthony3245eng-lab/gomution/main/167.png";
+
+      const VIEW_TITLES = {
+        viewIntro: "GOMUTION — Inventions, Builds & Community Hub",
+        viewWorkspace: "Member Account & Builds — GOMUTION",
+        viewChatHub: "Chat, Calls & GoMotion AI — GOMUTION",
+        viewSettings: "Settings — GOMUTION"
+      };
 
       const ALLOWED_MIME = {
         image: ["image/jpeg", "image/png", "image/webp", "image/gif"],
@@ -1387,6 +1590,7 @@
 
       let dbUrl = null;
       let ready = false;
+      let refreshInFlight = false;
       let isRegisterMode = false;
       let pendingVerifyCode = "";
       let verifyCodeSent = false;
@@ -1398,15 +1602,38 @@
       let activeThreadTitle = "GoMotion AI";
       let threadMsgs = [];
       let replyDraft = null;
+      let pendingChatAttachment = null;
+      let aiSpeakEnabled = true;
+
+      // Voice note & live green typing state
+      let isRecordingVoice = false;
+      let mediaRecorder = null;
+      let audioChunks = [];
+      let speechRecognizer = null;
+      let liveTranscriptText = "";
+
+      // WebRTC call state (RTDB signaling)
+      let peerConnection = null;
+      let localStream = null;
+      let activeCallId = null;
+      let activeCallPeer = null;
+      let activeCallType = "voice";
+      let callSignalTimer = null;
+      let appliedRemoteOffer = false;
+      let appliedRemoteAnswer = false;
+      const addedIceCandidates = new Set();
+
       let aiHistory = [
         {
+          id: "ai_welcome_1",
           sender: "GoMotion AI",
-          text: "Welcome to GoMotion AI. Ask me about your profile, registered members, builds, or technical and general topics.",
+          text: "Welcome to GoMotion AI. Ask me questions, share a file, record a voice note, or ask about your profile and GOMUTION builds.",
           createdAt: Date.now()
         }
       ];
 
       const el = {
+        liveAnnouncer: document.getElementById("liveAnnouncer"),
         brandLogo: document.getElementById("brandLogo"),
         authNav: document.getElementById("authNav"),
         navPills: document.querySelectorAll(".nav-pill"),
@@ -1451,7 +1678,7 @@
         wsQuotaPct: document.getElementById("wsQuotaPct"),
         wsQuotaBar: document.getElementById("wsQuotaBar"),
         wsQuotaText: document.getElementById("wsQuotaText"),
-        claimBoostBtn: document.getElementById("claimBoostBtn"),
+        autoBoostStatus: document.getElementById("autoBoostStatus"),
         boostMsg: document.getElementById("boostMsg"),
         wsReadyBadge: document.getElementById("wsReadyBadge"),
         publishForm: document.getElementById("publishForm"),
@@ -1470,23 +1697,42 @@
         buildsFeed: document.getElementById("buildsFeed"),
 
         // Chat & AI Hub
+        chatSidebar: document.getElementById("chatSidebar"),
+        toggleContactsBtn: document.getElementById("toggleContactsBtn"),
         searchContacts: document.getElementById("searchContacts"),
         contactsList: document.getElementById("contactsList"),
         chatAv: document.getElementById("chatAv"),
         chatTitle: document.getElementById("chatTitle"),
         chatSub: document.getElementById("chatSub"),
         chatModeBadge: document.getElementById("chatModeBadge"),
+        startVoiceCallBtn: document.getElementById("startVoiceCallBtn"),
+        startVideoCallBtn: document.getElementById("startVideoCallBtn"),
+        toggleAiSpeakBtn: document.getElementById("toggleAiSpeakBtn"),
+        callBanner: document.getElementById("callBanner"),
+        callStatusText: document.getElementById("callStatusText"),
+        acceptCallBtn: document.getElementById("acceptCallBtn"),
+        hangupCallBtn: document.getElementById("hangupCallBtn"),
+        callMediaGrid: document.getElementById("callMediaGrid"),
+        localCallVideo: document.getElementById("localCallVideo"),
+        remoteCallVideo: document.getElementById("remoteCallVideo"),
         chatStream: document.getElementById("chatStream"),
+        voiceLiveBar: document.getElementById("voiceLiveBar"),
+        voiceLiveStatus: document.getElementById("voiceLiveStatus"),
+        stopVoiceNoteBtn: document.getElementById("stopVoiceNoteBtn"),
         replyStrip: document.getElementById("replyStrip"),
         replyText: document.getElementById("replyText"),
         cancelReplyBtn: document.getElementById("cancelReplyBtn"),
         chatComposer: document.getElementById("chatComposer"),
+        chatFileInput: document.getElementById("chatFileInput"),
+        chatAttachBtn: document.getElementById("chatAttachBtn"),
+        voiceNoteBtn: document.getElementById("voiceNoteBtn"),
         chatInput: document.getElementById("chatInput"),
         chatSendBtn: document.getElementById("chatSendBtn"),
 
         // Settings & Developer Gate
         prefOnline: document.getElementById("prefOnline"),
         prefCompact: document.getElementById("prefCompact"),
+        prefAiVoice: document.getElementById("prefAiVoice"),
         savePrefsBtn: document.getElementById("savePrefsBtn"),
         clearMyChatsBtn: document.getElementById("clearMyChatsBtn"),
         prefsMsg: document.getElementById("prefsMsg"),
@@ -1498,6 +1744,30 @@
         devMsg: document.getElementById("devMsg"),
         devFrame: document.getElementById("devFrame")
       };
+
+      function ensureFaviconFallback() {
+        const probe = new Image();
+        probe.onload = () => {};
+        probe.onerror = () => {
+          ["favIconMain", "favIconShortcut", "favIconApple"].forEach((id) => {
+            const node = document.getElementById(id);
+            if (node) node.href = GITHUB_FALLBACK_FAVICON;
+          });
+          const img = document.getElementById("headerBrandImg");
+          if (img) {
+            img.style.display = "block";
+            img.src = GITHUB_FALLBACK_FAVICON;
+          }
+        };
+        probe.src = "/167.png";
+      }
+
+      function announce(text) {
+        el.liveAnnouncer.textContent = "";
+        setTimeout(() => {
+          el.liveAnnouncer.textContent = text;
+        }, 40);
+      }
 
       function showAlert(msg) {
         el.globalAlertText.textContent = msg;
@@ -1529,6 +1799,13 @@
 
       function isEmail(v) {
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      }
+
+      function isSafeMediaUrl(url) {
+        if (!url || typeof url !== "string") return false;
+        const trimmed = url.trim();
+        return /^data:(image|video|audio|application\/pdf)\/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+/=]+$/i.test(trimmed) ||
+          /^https:\/\//i.test(trimmed);
       }
 
       function serializePayload(obj) {
@@ -1600,7 +1877,7 @@
         pendingVerifyCode = "";
         verifyCodeSent = false;
         el.authVerifyCode.value = "";
-        el.verifyHint.textContent = "Required before account creation completes.";
+        el.verifyHint.textContent = "One-time sign-up unlocks your identity across GOMUTION, Chat, and AI.";
         clearStatus(el.authMsg);
 
         el.tabSignIn.classList.toggle("active", !register);
@@ -1619,13 +1896,12 @@
       }
 
       function getDeviceFingerprint() {
-        const raw = [
+        return [
           navigator.platform || "",
           navigator.language || "",
           screen.width + "x" + screen.height,
           Intl.DateTimeFormat().resolvedOptions().timeZone || ""
         ].join("|");
-        return raw;
       }
 
       async function sha256Hex(text) {
@@ -1635,14 +1911,16 @@
 
       function saveDeviceSession(handle, email) {
         if (!el.rememberDeviceCheck.checked) return;
+        const payload = JSON.stringify({ handle, email, savedAt: Date.now() });
         try {
-          sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ handle, email, savedAt: Date.now() }));
+          localStorage.setItem(SESSION_STORAGE_KEY, payload);
+          sessionStorage.setItem(SESSION_STORAGE_KEY, payload);
         } catch (_e) {}
       }
 
       function readDeviceSession() {
         try {
-          const raw = sessionStorage.getItem(SESSION_STORAGE_KEY);
+          const raw = localStorage.getItem(SESSION_STORAGE_KEY) || sessionStorage.getItem(SESSION_STORAGE_KEY);
           if (!raw) return null;
           const parsed = JSON.parse(raw);
           return parsed && parsed.handle ? parsed : null;
@@ -1653,6 +1931,7 @@
 
       function clearDeviceSession() {
         try {
+          localStorage.removeItem(SESSION_STORAGE_KEY);
           sessionStorage.removeItem(SESSION_STORAGE_KEY);
         } catch (_e) {}
       }
@@ -1662,14 +1941,53 @@
           viewId = "viewIntro";
         }
         el.views.forEach((v) => v.classList.toggle("active", v.id === viewId));
-        el.navPills.forEach((p) => p.classList.toggle("active", p.dataset.view === viewId));
+        el.navPills.forEach((p) => {
+          const isCurrent = p.dataset.view === viewId;
+          p.classList.toggle("active", isCurrent);
+          if (isCurrent) {
+            p.setAttribute("aria-current", "page");
+          } else {
+            p.removeAttribute("aria-current");
+          }
+        });
+
+        document.body.classList.toggle("chat-fullpage-active", Boolean(currentUser && viewId === "viewChatHub"));
+        document.title = VIEW_TITLES[viewId] || "GOMUTION";
+        announce(VIEW_TITLES[viewId] || viewId);
         window.scrollTo({ top: 0, behavior: "smooth" });
 
         if (viewId === "viewChatHub") {
           renderContacts();
           loadActiveThread();
+          checkIncomingCalls();
         } else if (viewId === "viewSettings" && currentUser && users[currentUser.handle]) {
-          el.prefOnline.checked = users[currentUser.handle].showOnline !== false;
+          const rec = users[currentUser.handle];
+          el.prefOnline.checked = rec.showOnline !== false;
+          el.prefAiVoice.checked = rec.aiVoice !== false;
+          aiSpeakEnabled = rec.aiVoice !== false;
+        }
+      }
+
+      function userActivityBytes(handle) {
+        const rec = users[handle] || {};
+        const postBytes = builds
+          .filter((b) => b.author === handle)
+          .reduce((sum, b) => sum + byteSize(b), 0);
+        const chatBytes = Number(rec.chatBytes || 0);
+        return postBytes + chatBytes;
+      }
+
+      async function evaluateAutomaticBoost() {
+        if (!currentUser || !ready) return;
+        const rec = users[currentUser.handle] || {};
+        if (rec.storageBoost3MB) return;
+        const activity = userActivityBytes(currentUser.handle);
+        if (activity >= AUTO_BOOST_THRESHOLD_BYTES) {
+          try {
+            await rtdb(`users/${currentUser.handle}/storageBoost3MB`, "PUT", true);
+            if (users[currentUser.handle]) users[currentUser.handle].storageBoost3MB = true;
+            setStatus(el.boostMsg, "Automatic +3 MB storage boost unlocked from your platform activity.");
+          } catch (_e) {}
         }
       }
 
@@ -1678,11 +1996,7 @@
         const rec = users[currentUser.handle] || {};
         const boosted = Boolean(rec.storageBoost3MB);
         const limit = BASE_QUOTA + (boosted ? BOOST_QUOTA : 0);
-        const postBytes = builds
-          .filter((b) => b.author === currentUser.handle)
-          .reduce((sum, b) => sum + byteSize(b), 0);
-        const chatBytes = Number(rec.chatBytes || 0);
-        const used = postBytes + chatBytes;
+        const used = userActivityBytes(currentUser.handle);
         const pct = Math.min(100, Math.round((used / limit) * 100));
         return { used, limit, pct, boosted };
       }
@@ -1704,12 +2018,14 @@
           el.wsQuotaPct.textContent = q.pct + "%";
           el.wsQuotaText.textContent = `${formatBytes(q.used)} / ${formatBytes(q.limit)}`;
           el.wsQuotaBar.style.width = q.pct + "%";
-          el.claimBoostBtn.disabled = q.boosted || !ready;
-          el.claimBoostBtn.textContent = q.boosted ? "+3 MB Boost Active" : "Claim +3 MB Boost";
+          el.autoBoostStatus.textContent = q.boosted
+            ? "Auto +3 MB Boost: Active"
+            : `Auto +3 MB Boost: ${formatBytes(Math.min(q.used, AUTO_BOOST_THRESHOLD_BYTES))} / ${formatBytes(AUTO_BOOST_THRESHOLD_BYTES)}`;
           el.publishBtn.disabled = !ready;
           el.chatSendBtn.disabled = !ready;
         } else {
           el.authNav.classList.remove("visible");
+          document.body.classList.remove("chat-fullpage-active");
           el.publishBtn.disabled = true;
           el.chatSendBtn.disabled = true;
         }
@@ -1828,6 +2144,7 @@
               deviceHash: el.rememberDeviceCheck.checked ? deviceHash : "",
               role: "member",
               showOnline: true,
+              aiVoice: true,
               storageBoost3MB: false,
               chatBytes: 0,
               createdAt: now,
@@ -1836,6 +2153,7 @@
             await rtdb(`users/${handle}`, "PUT", serializePayload(record));
             users[handle] = record;
             currentUser = { handle, email };
+            aiSpeakEnabled = true;
             saveDeviceSession(handle, email);
             setAuthMode(false);
             el.authPass.value = "";
@@ -1864,6 +2182,7 @@
             }
             users[handle] = existing;
             currentUser = { handle, email: existing.email || "" };
+            aiSpeakEnabled = existing.aiVoice !== false;
             saveDeviceSession(handle, currentUser.email);
             el.authPass.value = "";
             syncUI();
@@ -1878,6 +2197,7 @@
       }
 
       async function signOut() {
+        await hangupCall();
         if (currentUser && ready) {
           try {
             await rtdb(`users/${currentUser.handle}/lastSeen`, "PUT", 0);
@@ -1887,26 +2207,6 @@
         clearDeviceSession();
         syncUI();
         navigateTo("viewIntro");
-      }
-
-      async function claimStorageBoost() {
-        clearStatus(el.boostMsg);
-        if (!currentUser || !ready) return;
-        const q = quotaSummary();
-        if (q.boosted) {
-          setStatus(el.boostMsg, "+3 MB storage boost is already applied to your account.");
-          return;
-        }
-        el.claimBoostBtn.disabled = true;
-        try {
-          await rtdb(`users/${currentUser.handle}/storageBoost3MB`, "PUT", true);
-          if (users[currentUser.handle]) users[currentUser.handle].storageBoost3MB = true;
-          syncUI();
-          setStatus(el.boostMsg, "Congratulations! +3 MB storage boost credited to your account.");
-        } catch (err) {
-          setStatus(el.boostMsg, err.message, true);
-          el.claimBoostBtn.disabled = false;
-        }
       }
 
       function detectMediaKind(file, chosen) {
@@ -2038,7 +2338,7 @@
 
           const q = quotaSummary();
           if (q.used + byteSize(payload) > q.limit) {
-            setStatus(el.publishMsg, "Storage quota reached. Claim +3 MB boost or clear older messages.", true);
+            setStatus(el.publishMsg, "Storage quota reached. Clear older messages or builds.", true);
             return;
           }
 
@@ -2048,6 +2348,8 @@
           el.buildFile.value = "";
           setStatus(el.publishMsg, "Build published to the stream.");
           await refreshData();
+          await evaluateAutomaticBoost();
+          syncUI();
         } catch (err) {
           setStatus(el.publishMsg, err.message, true);
         } finally {
@@ -2123,23 +2425,23 @@
           box.className = "code-box";
           box.textContent = item.textContent;
           card.appendChild(box);
-        } else if (item.mediaDataUrl && item.mediaType === "image") {
+        } else if (item.mediaDataUrl && item.mediaType === "image" && isSafeMediaUrl(item.mediaDataUrl)) {
           const img = document.createElement("img");
           img.className = "media-frame";
-          if (compact) img.style.maxHeight = "180px";
+          if (compact) img.style.maxHeight = "170px";
           img.src = item.mediaDataUrl;
           img.alt = item.title || "Build image";
           img.loading = "lazy";
           card.appendChild(img);
-        } else if (item.mediaDataUrl && item.mediaType === "video") {
+        } else if (item.mediaDataUrl && item.mediaType === "video" && isSafeMediaUrl(item.mediaDataUrl)) {
           const vid = document.createElement("video");
           vid.className = "media-frame";
-          if (compact) vid.style.maxHeight = "190px";
+          if (compact) vid.style.maxHeight = "180px";
           vid.src = item.mediaDataUrl;
           vid.controls = true;
           vid.playsInline = true;
           card.appendChild(vid);
-        } else if (item.mediaDataUrl && item.mediaType === "audio") {
+        } else if (item.mediaDataUrl && item.mediaType === "audio" && isSafeMediaUrl(item.mediaDataUrl)) {
           const wrap = document.createElement("div");
           wrap.className = "audio-card";
           const lbl = document.createElement("span");
@@ -2152,7 +2454,7 @@
           wrap.appendChild(lbl);
           wrap.appendChild(aud);
           card.appendChild(wrap);
-        } else if (item.mediaDataUrl && item.mediaType === "pdf") {
+        } else if (item.mediaDataUrl && item.mediaType === "pdf" && isSafeMediaUrl(item.mediaDataUrl)) {
           const row = document.createElement("div");
           row.className = "pdf-card";
           const lbl = document.createElement("span");
@@ -2214,6 +2516,7 @@
           delBtn.className = "btn-danger";
           delBtn.textContent = "Delete";
           delBtn.addEventListener("click", async () => {
+            if (!window.confirm("Delete this build?")) return;
             await rtdb(`gomution/posts/${item.id}`, "DELETE");
             await refreshData();
           });
@@ -2264,44 +2567,86 @@
         navigateTo("viewChatHub");
       }
 
+      function buildContactRow({ id, initials, title, subtitle, online, isActive, onClick }) {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = isActive ? "contact-item active" : "contact-item";
+        if (id) row.dataset.contactId = id;
+
+        const av = document.createElement("div");
+        av.className = "av-circle";
+        av.textContent = initials;
+
+        if (typeof online === "boolean") {
+          const dot = document.createElement("span");
+          dot.className = online ? "live-dot on" : "live-dot";
+          av.appendChild(dot);
+        }
+
+        const info = document.createElement("div");
+        const t = document.createElement("div");
+        t.className = "contact-title";
+        t.textContent = title;
+
+        const s = document.createElement("div");
+        s.className = online ? "contact-sub online" : "contact-sub";
+        s.textContent = subtitle;
+
+        info.appendChild(t);
+        info.appendChild(s);
+        row.appendChild(av);
+        row.appendChild(info);
+        row.addEventListener("click", () => {
+          el.chatSidebar.classList.remove("mobile-open");
+          el.toggleContactsBtn.setAttribute("aria-expanded", "false");
+          onClick();
+        });
+        return row;
+      }
+
       function renderContacts() {
         const q = el.searchContacts.value.trim().toLowerCase();
         el.contactsList.innerHTML = "";
         const frag = document.createDocumentFragment();
 
-        // GoMotion AI entry
         if (!q || "gomotion ai".includes(q) || "ai".includes(q)) {
-          const aiRow = document.createElement("div");
-          aiRow.className = activeThread === "ai" ? "contact-item active" : "contact-item";
-          aiRow.innerHTML = `<div class="av-circle">AI</div><div><div class="contact-title">GoMotion AI</div><div class="contact-sub online">Smart assistant</div></div>`;
-          aiRow.addEventListener("click", () => {
-            activeThread = "ai";
-            activeThreadTitle = "GoMotion AI";
-            replyDraft = null;
-            el.replyStrip.classList.remove("visible");
-            renderContacts();
-            loadActiveThread();
-          });
-          frag.appendChild(aiRow);
+          frag.appendChild(buildContactRow({
+            id: "ai",
+            initials: "AI",
+            title: "GoMotion AI",
+            subtitle: "Voice, file & smart assistant",
+            online: true,
+            isActive: activeThread === "ai",
+            onClick: () => {
+              activeThread = "ai";
+              activeThreadTitle = "GoMotion AI";
+              replyDraft = null;
+              el.replyStrip.classList.remove("visible");
+              renderContacts();
+              loadActiveThread();
+            }
+          }));
         }
 
-        // Global Community Channel
         if (!q || "global lounge".includes(q) || "community".includes(q)) {
-          const gRow = document.createElement("div");
-          gRow.className = activeThread === "global" ? "contact-item active" : "contact-item";
-          gRow.innerHTML = `<div class="av-circle">#</div><div><div class="contact-title">Global Lounge</div><div class="contact-sub online">Community channel</div></div>`;
-          gRow.addEventListener("click", () => {
-            activeThread = "global";
-            activeThreadTitle = "Global Lounge";
-            replyDraft = null;
-            el.replyStrip.classList.remove("visible");
-            renderContacts();
-            loadActiveThread();
-          });
-          frag.appendChild(gRow);
+          frag.appendChild(buildContactRow({
+            id: "global",
+            initials: "#",
+            title: "Global Lounge",
+            subtitle: "Community channel",
+            online: true,
+            isActive: activeThread === "global",
+            onClick: () => {
+              activeThread = "global";
+              activeThreadTitle = "Global Lounge";
+              replyDraft = null;
+              el.replyStrip.classList.remove("visible");
+              renderContacts();
+              loadActiveThread();
+            }
+          }));
         }
 
-        // Registered Members
         Object.keys(users).forEach((h) => {
           if (h === "developer") return;
           if (currentUser && h === currentUser.handle) return;
@@ -2311,36 +2656,32 @@
           const on = isOnline(u);
           const dmId = currentUser ? "dm_" + [currentUser.handle, h].sort().join("__") : "dm_" + h;
 
-          const row = document.createElement("div");
-          row.className = activeThread === dmId ? "contact-item active" : "contact-item";
-
-          const av = document.createElement("div");
-          av.className = "av-circle";
-          av.textContent = h.slice(0, 2).toUpperCase();
-          const dot = document.createElement("span");
-          dot.className = on ? "live-dot on" : "live-dot";
-          av.appendChild(dot);
-
-          const info = document.createElement("div");
-          const t = document.createElement("div");
-          t.className = "contact-title";
-          t.textContent = "@" + h;
-          const s = document.createElement("div");
-          s.className = on ? "contact-sub online" : "contact-sub";
-          s.textContent = presenceText(u && u.lastSeen, u && u.showOnline);
-          info.appendChild(t);
-          info.appendChild(s);
-          row.appendChild(av);
-          row.appendChild(info);
-          row.addEventListener("click", () => openDirectChat(h));
-          frag.appendChild(row);
+          frag.appendChild(buildContactRow({
+            id: dmId,
+            initials: h.slice(0, 2).toUpperCase(),
+            title: "@" + h,
+            subtitle: presenceText(u && u.lastSeen, u && u.showOnline),
+            online: on,
+            isActive: activeThread === dmId,
+            onClick: () => openDirectChat(h)
+          }));
         });
 
         el.contactsList.appendChild(frag);
       }
 
+      function updateCallButtonsForThread() {
+        const isDm = activeThread.startsWith("dm_") && currentUser;
+        el.startVoiceCallBtn.disabled = !isDm || !ready;
+        el.startVideoCallBtn.disabled = !isDm || !ready;
+        el.toggleAiSpeakBtn.style.display = activeThread === "ai" ? "inline-flex" : "none";
+        el.toggleAiSpeakBtn.textContent = aiSpeakEnabled ? "Voice Reply: ON" : "Voice Reply: OFF";
+      }
+
       async function loadActiveThread() {
         el.chatTitle.textContent = activeThreadTitle;
+        updateCallButtonsForThread();
+
         if (activeThread === "ai") {
           el.chatAv.textContent = "AI";
           el.chatSub.textContent = "Assistant connected to your GOMUTION profile";
@@ -2406,9 +2747,49 @@
             bubble.appendChild(quote);
           }
 
-          const body = document.createElement("div");
-          body.textContent = m.text || "";
-          bubble.appendChild(body);
+          if (m.text) {
+            const body = document.createElement("div");
+            body.textContent = m.text;
+            bubble.appendChild(body);
+          }
+
+          if (m.attachmentDataUrl && isSafeMediaUrl(m.attachmentDataUrl)) {
+            if (m.attachmentKind === "image") {
+              const img = document.createElement("img");
+              img.className = "media-frame";
+              img.style.maxHeight = "210px";
+              img.style.marginTop = "6px";
+              img.src = m.attachmentDataUrl;
+              img.alt = m.attachmentName || "Shared image";
+              bubble.appendChild(img);
+            } else if (m.attachmentKind === "audio") {
+              const aud = document.createElement("audio");
+              aud.controls = true;
+              aud.style.width = "100%";
+              aud.style.marginTop = "6px";
+              aud.src = m.attachmentDataUrl;
+              bubble.appendChild(aud);
+            } else if (m.attachmentKind === "video") {
+              const vid = document.createElement("video");
+              vid.controls = true;
+              vid.playsInline = true;
+              vid.className = "media-frame";
+              vid.style.maxHeight = "210px";
+              vid.style.marginTop = "6px";
+              vid.src = m.attachmentDataUrl;
+              bubble.appendChild(vid);
+            } else {
+              const link = document.createElement("a");
+              link.href = m.attachmentDataUrl;
+              link.download = m.attachmentName || "attachment";
+              link.className = "btn-secondary btn-sm";
+              link.style.display = "inline-block";
+              link.style.marginTop = "6px";
+              link.style.textDecoration = "none";
+              link.textContent = "Download: " + (m.attachmentName || "File");
+              bubble.appendChild(link);
+            }
+          }
 
           const meta = document.createElement("div");
           meta.className = "msg-meta";
@@ -2430,12 +2811,21 @@
           repBtn.className = "tiny-link";
           repBtn.textContent = "Reply";
           repBtn.addEventListener("click", () => {
-            replyDraft = { sender: m.sender, text: String(m.text || "").slice(0, 70) };
+            replyDraft = { sender: m.sender, text: String(m.text || m.attachmentName || "Message").slice(0, 70) };
             el.replyText.textContent = `Replying to ${replyDraft.sender}: "${replyDraft.text}"`;
             el.replyStrip.classList.add("visible");
             el.chatInput.focus();
           });
           acts.appendChild(repBtn);
+
+          if (isAi && m.text && "speechSynthesis" in window) {
+            const speakBtn = document.createElement("button");
+            speakBtn.type = "button";
+            speakBtn.className = "tiny-link";
+            speakBtn.textContent = "Listen";
+            speakBtn.addEventListener("click", () => speakText(m.text));
+            acts.appendChild(speakBtn);
+          }
 
           if (mine && activeThread !== "ai" && m.id) {
             const delBtn = document.createElement("button");
@@ -2457,14 +2847,28 @@
         el.chatStream.scrollTop = el.chatStream.scrollHeight;
       }
 
-      async function generateAiReply(promptText) {
+      function speakText(text) {
+        if (!aiSpeakEnabled || !("speechSynthesis" in window) || !text) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(String(text).slice(0, 400));
+          utter.rate = 1.02;
+          window.speechSynthesis.speak(utter);
+        } catch (_e) {}
+      }
+
+      async function generateAiReply(promptText, attachment) {
         const handle = currentUser ? currentUser.handle : "member";
         const rec = currentUser && users[handle] ? users[handle] : {};
         const email = rec.email || (currentUser && currentUser.email) || "not set";
         const totalUsers = Object.keys(users).filter((k) => k !== "developer").length;
         const userBuilds = builds.filter((b) => b.author === handle).length;
-        const low = promptText.toLowerCase();
+        const low = (promptText || "").toLowerCase();
         const parts = [];
+
+        if (attachment) {
+          parts.push(`Received attachment "${attachment.fileName}" (${attachment.kind}).`);
+        }
 
         if (low.includes("my profile") || low.includes("my email") || low.includes("who am i") || low.includes("my info") || low.includes("my name")) {
           parts.push(`Profile for @${handle}: Email is ${email}, and you have ${userBuilds} published build(s) on GOMUTION.`);
@@ -2474,14 +2878,14 @@
           parts.push(`GOMUTION currently has ${totalUsers} registered member(s) and ${builds.length} total build(s) in the stream.`);
         }
 
-        const topic = promptText
-          .replace(/^(what is|who is|explain|tell me about|how does|define)\s+/i, "")
+        const cleanedQuery = (promptText || "")
+          .replace(/^(what is|who is|explain|tell me about|how does|define|show image of|fetch)\s+/i, "")
           .replace(/[?.!]+$/, "")
           .trim();
 
-        if (topic.length >= 2) {
+        if (cleanedQuery.length >= 2) {
           try {
-            const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`);
+            const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cleanedQuery)}`);
             if (res.ok) {
               const info = await res.json();
               if (info && info.extract) {
@@ -2492,7 +2896,7 @@
         }
 
         if (!parts.length) {
-          parts.push(`Hi @${handle}, I can help you check your profile (${email}), explore GOMUTION builds, or explain technical and general topics.`);
+          parts.push(`Hi @${handle}, I'm GoMotion AI. Ask me any question, share an allowed file, or use your voice note button to talk hands-free.`);
         }
 
         return parts.join("\n\n");
@@ -2505,18 +2909,25 @@
           return;
         }
         const text = el.chatInput.value.trim();
-        if (!text) return;
+        if (!text && !pendingChatAttachment) return;
+
+        const att = pendingChatAttachment;
 
         if (activeThread === "ai") {
           aiHistory.push({
             id: "ai_u_" + Date.now(),
             sender: currentUser.handle,
-            text,
+            text: text || (att ? `Sent ${att.fileName}` : ""),
+            attachmentKind: att ? att.kind : "",
+            attachmentDataUrl: att ? att.dataUrl : "",
+            attachmentName: att ? att.fileName : "",
             replyToSender: replyDraft ? replyDraft.sender : "",
             replyToText: replyDraft ? replyDraft.text : "",
             createdAt: Date.now()
           });
           el.chatInput.value = "";
+          pendingChatAttachment = null;
+          el.chatFileInput.value = "";
           replyDraft = null;
           el.replyStrip.classList.remove("visible");
           threadMsgs = [...aiHistory];
@@ -2524,7 +2935,7 @@
 
           el.chatSendBtn.disabled = true;
           try {
-            const answer = await generateAiReply(text);
+            const answer = await generateAiReply(text, att);
             aiHistory.push({
               id: "ai_a_" + Date.now(),
               sender: "GoMotion AI",
@@ -2533,6 +2944,7 @@
             });
             threadMsgs = [...aiHistory];
             renderThreadMessages();
+            speakText(answer);
           } finally {
             el.chatSendBtn.disabled = !ready;
           }
@@ -2543,7 +2955,10 @@
         const payload = serializePayload({
           id,
           sender: currentUser.handle,
-          text,
+          text: text || (att ? `Shared ${att.fileName}` : ""),
+          attachmentKind: att ? att.kind : "",
+          attachmentDataUrl: att ? att.dataUrl : "",
+          attachmentName: att ? att.fileName : "",
           replyToSender: replyDraft ? replyDraft.sender : "",
           replyToText: replyDraft ? replyDraft.text : "",
           createdAt: Date.now()
@@ -2552,7 +2967,7 @@
         const msgBytes = byteSize(payload);
         const q = quotaSummary();
         if (q.used + msgBytes > q.limit) {
-          showAlert("Storage limit reached. Claim +3 MB boost or clear older messages.");
+          showAlert("Storage limit reached. Clear older messages or builds.");
           return;
         }
 
@@ -2563,8 +2978,11 @@
           await rtdb(`users/${currentUser.handle}/chatBytes`, "PUT", nextChatBytes);
           if (users[currentUser.handle]) users[currentUser.handle].chatBytes = nextChatBytes;
           el.chatInput.value = "";
+          pendingChatAttachment = null;
+          el.chatFileInput.value = "";
           replyDraft = null;
           el.replyStrip.classList.remove("visible");
+          await evaluateAutomaticBoost();
           syncUI();
           await loadActiveThread();
         } finally {
@@ -2572,9 +2990,279 @@
         }
       }
 
+      // Voice Note Recording with Green Typing Indicator & Speech-to-Text
+      async function startVoiceNote() {
+        if (!currentUser || isRecordingVoice) return;
+        isRecordingVoice = true;
+        audioChunks = [];
+        liveTranscriptText = "";
+        el.voiceNoteBtn.classList.add("recording");
+        el.voiceLiveBar.classList.add("active");
+        el.voiceLiveStatus.textContent = "Recording voice note & typing live...";
+
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRec) {
+          try {
+            speechRecognizer = new SpeechRec();
+            speechRecognizer.continuous = true;
+            speechRecognizer.interimResults = true;
+            speechRecognizer.onresult = (ev) => {
+              let transcript = "";
+              for (let i = 0; i < ev.results.length; i++) {
+                transcript += ev.results[i][0].transcript;
+              }
+              liveTranscriptText = transcript.trim();
+              el.chatInput.value = liveTranscriptText;
+              el.voiceLiveStatus.textContent = liveTranscriptText
+                ? `Typing voice note: "${liveTranscriptText}"`
+                : "Listening & typing voice note...";
+            };
+            speechRecognizer.start();
+          } catch (_e) {}
+        }
+
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRecorder = new MediaRecorder(stream);
+            mediaRecorder.ondataavailable = (ev) => {
+              if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
+            };
+            mediaRecorder.onstop = async () => {
+              stream.getTracks().forEach((t) => t.stop());
+              if (audioChunks.length) {
+                const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+                if (blob.size <= MAX_MEDIA) {
+                  const dataUrl = await new Promise((res) => {
+                    const r = new FileReader();
+                    r.onload = () => res(String(r.result || ""));
+                    r.readAsDataURL(blob);
+                  });
+                  pendingChatAttachment = {
+                    kind: "audio",
+                    dataUrl,
+                    fileName: "voice-note.webm"
+                  };
+                }
+              }
+            };
+            mediaRecorder.start();
+          } catch (_e) {}
+        }
+      }
+
+      function stopVoiceNote() {
+        if (!isRecordingVoice) return;
+        isRecordingVoice = false;
+        el.voiceNoteBtn.classList.remove("recording");
+        el.voiceLiveBar.classList.remove("active");
+        if (speechRecognizer) {
+          try { speechRecognizer.stop(); } catch (_e) {}
+          speechRecognizer = null;
+        }
+        if (mediaRecorder && mediaRecorder.state !== "inactive") {
+          try { mediaRecorder.stop(); } catch (_e) {}
+        }
+        el.chatInput.focus();
+      }
+
+      // WebRTC Voice & Video Call Signaling over RTDB
+      async function startCall(callType) {
+        if (!currentUser || !ready || !activeThread.startsWith("dm_")) return;
+        const peer = activeThreadTitle.replace(/^@/, "");
+        if (!peer || peer === currentUser.handle) return;
+
+        await hangupCall();
+        activeCallType = callType;
+        activeCallPeer = peer;
+        activeCallId = "call_" + [currentUser.handle, peer].sort().join("__");
+        appliedRemoteOffer = false;
+        appliedRemoteAnswer = false;
+        addedIceCandidates.clear();
+
+        el.callBanner.classList.add("visible");
+        el.acceptCallBtn.style.display = "none";
+        el.callStatusText.textContent = `Calling @${peer} (${callType})...`;
+
+        try {
+          localStream = await navigator.mediaDevices.getUserMedia({
+            audio: true,
+            video: callType === "video"
+          });
+          el.callMediaGrid.classList.toggle("visible", callType === "video");
+          if (callType === "video") el.localCallVideo.srcObject = localStream;
+
+          peerConnection = new RTCPeerConnection({
+            iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
+          });
+
+          localStream.getTracks().forEach((track) => peerConnection.addTrack(track, localStream));
+          peerConnection.ontrack = (ev) => {
+            if (ev.streams && ev.streams[0]) {
+              el.callMediaGrid.classList.add("visible");
+              el.remoteCallVideo.srcObject = ev.streams[0];
+            }
+          };
+
+          peerConnection.onicecandidate = async (ev) => {
+            if (ev.candidate) {
+              const candKey = "c_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+              await rtdb(`gomution/calls/${activeCallId}/candidates/${currentUser.handle}/${candKey}`, "PUT", serializePayload(ev.candidate));
+            }
+          };
+
+          const offer = await peerConnection.createOffer();
+          await peerConnection.setLocalDescription(offer);
+
+          await rtdb(`gomution/calls/${activeCallId}`, "PUT", serializePayload({
+            id: activeCallId,
+            caller: currentUser.handle,
+            callee: peer,
+            callType,
+            status: "ringing",
+            offer: JSON.stringify(offer),
+            updatedAt: Date.now()
+          }));
+
+          startCallSignalLoop(true);
+        } catch (err) {
+          el.callStatusText.textContent = "Call failed: " + err.message;
+        }
+      }
+
+      async function acceptIncomingCall(callRec) {
+        if (!callRec || !currentUser) return;
+        activeCallId = callRec.id;
+        activeCallPeer = callRec.caller;
+        activeCallType = callRec.callType || "voice";
+        appliedRemoteOffer = false;
+        appliedRemoteAnswer = false;
+        addedIceCandidates.clear();
+
+        el.callBanner.classList.add("visible");
+        el.acceptCallBtn.style.display = "none";
+        el.callStatusText.textContent = `Connecting ${activeCallType} call with @${activeCallPeer}...`;
+
+        localStream = await navigator.mediaDevices.getUserMedia({
+          audio: true,
+          video: activeCallType === "video"
+        });
+        el.callMediaGrid.classList.toggle("visible", activeCallType === "video");
+        if (activeCallType === "video") el.localCallVideo.srcObject = localStream;
+
+        peerConnection = new RTCPeerConnection({
+          iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
+        });
+
+        localStream.getTracks().forEach((track) => peerConnection.addTrack(track, localStream));
+        peerConnection.ontrack = (ev) => {
+          if (ev.streams && ev.streams[0]) {
+            el.callMediaGrid.classList.add("visible");
+            el.remoteCallVideo.srcObject = ev.streams[0];
+          }
+        };
+
+        peerConnection.onicecandidate = async (ev) => {
+          if (ev.candidate) {
+            const candKey = "c_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+            await rtdb(`gomution/calls/${activeCallId}/candidates/${currentUser.handle}/${candKey}`, "PUT", serializePayload(ev.candidate));
+          }
+        };
+
+        if (callRec.offer) {
+          await peerConnection.setRemoteDescription(new RTCSessionDescription(JSON.parse(callRec.offer)));
+          appliedRemoteOffer = true;
+        }
+        const answer = await peerConnection.createAnswer();
+        await peerConnection.setLocalDescription(answer);
+        await rtdb(`gomution/calls/${activeCallId}/answer`, "PUT", JSON.stringify(answer));
+        await rtdb(`gomution/calls/${activeCallId}/status`, "PUT", "active");
+        el.callStatusText.textContent = `In ${activeCallType} call with @${activeCallPeer}`;
+        startCallSignalLoop(false);
+      }
+
+      function startCallSignalLoop(isCaller) {
+        if (callSignalTimer) clearInterval(callSignalTimer);
+        callSignalTimer = setInterval(async () => {
+          if (!activeCallId || !peerConnection) return;
+          try {
+            const raw = await rtdb(`gomution/calls/${activeCallId}`, "GET");
+            const rec = parseRecord(raw, activeCallId);
+            if (!rec || rec.status === "ended") {
+              await hangupCall(false);
+              return;
+            }
+            if (isCaller && rec.answer && !appliedRemoteAnswer) {
+              await peerConnection.setRemoteDescription(new RTCSessionDescription(JSON.parse(rec.answer)));
+              appliedRemoteAnswer = true;
+              el.callStatusText.textContent = `Connected (${activeCallType}) with @${activeCallPeer}`;
+            }
+            const peerCandidatesNode = rec.candidates && rec.candidates[activeCallPeer];
+            if (peerCandidatesNode && typeof peerCandidatesNode === "object") {
+              for (const [k, cVal] of Object.entries(peerCandidatesNode)) {
+                if (!addedIceCandidates.has(k)) {
+                  addedIceCandidates.add(k);
+                  const candObj = typeof cVal === "string" ? JSON.parse(cVal) : cVal;
+                  if (candObj) await peerConnection.addIceCandidate(new RTCIceCandidate(candObj));
+                }
+              }
+            }
+          } catch (_e) {}
+        }, 1500);
+      }
+
+      async function checkIncomingCalls() {
+        if (!currentUser || !ready) return;
+        try {
+          const allCalls = await rtdb("gomution/calls", "GET");
+          if (!allCalls || typeof allCalls !== "object") return;
+          for (const [cid, cRaw] of Object.entries(allCalls)) {
+            const c = parseRecord(cRaw, cid);
+            if (c && c.callee === currentUser.handle && c.status === "ringing" && !activeCallId) {
+              activeCallId = c.id;
+              activeCallPeer = c.caller;
+              el.callBanner.classList.add("visible");
+              el.acceptCallBtn.style.display = "inline-flex";
+              el.callStatusText.textContent = `Incoming ${c.callType || "voice"} call from @${c.caller}`;
+              el.acceptCallBtn.onclick = () => acceptIncomingCall(c);
+              break;
+            }
+          }
+        } catch (_e) {}
+      }
+
+      async function hangupCall(notifyRemote = true) {
+        if (callSignalTimer) {
+          clearInterval(callSignalTimer);
+          callSignalTimer = null;
+        }
+        if (notifyRemote && activeCallId && ready) {
+          try {
+            await rtdb(`gomution/calls/${activeCallId}/status`, "PUT", "ended");
+          } catch (_e) {}
+        }
+        if (peerConnection) {
+          try { peerConnection.close(); } catch (_e) {}
+          peerConnection = null;
+        }
+        if (localStream) {
+          localStream.getTracks().forEach((t) => t.stop());
+          localStream = null;
+        }
+        el.localCallVideo.srcObject = null;
+        el.remoteCallVideo.srcObject = null;
+        el.callMediaGrid.classList.remove("visible");
+        el.callBanner.classList.remove("visible");
+        el.acceptCallBtn.style.display = "none";
+        activeCallId = null;
+        activeCallPeer = null;
+      }
+
       async function clearMyMessagesInThread() {
         clearStatus(el.prefsMsg);
         if (!currentUser || !ready) return;
+        if (!window.confirm("Remove your messages from the active conversation?")) return;
+
         if (activeThread === "ai") {
           aiHistory = [aiHistory[0]];
           threadMsgs = [...aiHistory];
@@ -2674,33 +3362,42 @@
       }
 
       async function refreshData() {
-        const [rawPosts, rawUsers] = await Promise.all([
-          rtdb("gomution/posts", "GET"),
-          rtdb("users", "GET")
-        ]);
+        if (refreshInFlight) return;
+        refreshInFlight = true;
+        try {
+          const [rawPosts, rawUsers] = await Promise.all([
+            rtdb("gomution/posts", "GET"),
+            rtdb("users", "GET")
+          ]);
 
-        const nextUsers = {};
-        if (rawUsers && typeof rawUsers === "object") {
-          Object.entries(rawUsers).forEach(([k, v]) => {
-            const parsed = parseRecord(v, k);
-            if (parsed) nextUsers[k] = parsed;
-          });
-        }
-        users = nextUsers;
+          const nextUsers = {};
+          if (rawUsers && typeof rawUsers === "object") {
+            Object.entries(rawUsers).forEach(([k, v]) => {
+              const parsed = parseRecord(v, k);
+              if (parsed) nextUsers[k] = parsed;
+            });
+          }
+          users = nextUsers;
 
-        builds = !rawPosts || typeof rawPosts !== "object"
-          ? []
-          : Object.entries(rawPosts).map(([k, v]) => parseRecord(v, k)).filter(Boolean);
+          builds = !rawPosts || typeof rawPosts !== "object"
+            ? []
+            : Object.entries(rawPosts).map(([k, v]) => parseRecord(v, k)).filter(Boolean);
 
-        syncUI();
-        renderBuilds();
-        if (currentUser && document.getElementById("viewChatHub").classList.contains("active")) {
-          renderContacts();
-          await loadActiveThread();
+          await evaluateAutomaticBoost();
+          syncUI();
+          renderBuilds();
+          if (currentUser && document.getElementById("viewChatHub").classList.contains("active")) {
+            renderContacts();
+            await loadActiveThread();
+            await checkIncomingCalls();
+          }
+        } finally {
+          refreshInFlight = false;
         }
       }
 
       async function boot() {
+        ensureFaviconFallback();
         try {
           dbUrl = await fetchDatabaseUrl();
           await refreshData();
@@ -2714,7 +3411,9 @@
             const currentDevHash = await sha256Hex(getDeviceFingerprint());
             if (!rec.deviceHash || rec.deviceHash === currentDevHash) {
               currentUser = { handle: saved.handle, email: rec.email || saved.email || "" };
+              aiSpeakEnabled = rec.aiVoice !== false;
               await sendHeartbeat();
+              await evaluateAutomaticBoost();
               syncUI();
               renderBuilds();
               navigateTo("viewWorkspace");
@@ -2726,7 +3425,7 @@
               await sendHeartbeat();
               await refreshData();
             } catch (_e) {}
-          }, 15000);
+          }, 12000);
         } catch (err) {
           ready = false;
           el.buildsFeed.innerHTML = '<div class="empty-state">Unable to connect to service right now.</div>';
@@ -2768,7 +3467,6 @@
         });
       });
 
-      el.claimBoostBtn.addEventListener("click", claimStorageBoost);
       el.publishForm.addEventListener("submit", handlePublish);
       el.refreshBuildsBtn.addEventListener("click", refreshData);
       el.searchBuilds.addEventListener("input", renderBuilds);
@@ -2776,21 +3474,62 @@
       el.filterFormat.addEventListener("change", renderBuilds);
       el.filterSort.addEventListener("change", renderBuilds);
 
+      el.toggleContactsBtn.addEventListener("click", () => {
+        const open = el.chatSidebar.classList.toggle("mobile-open");
+        el.toggleContactsBtn.setAttribute("aria-expanded", String(open));
+      });
       el.searchContacts.addEventListener("input", renderContacts);
+      el.startVoiceCallBtn.addEventListener("click", () => startCall("voice"));
+      el.startVideoCallBtn.addEventListener("click", () => startCall("video"));
+      el.hangupCallBtn.addEventListener("click", () => hangupCall(true));
+      el.toggleAiSpeakBtn.addEventListener("click", () => {
+        aiSpeakEnabled = !aiSpeakEnabled;
+        el.prefAiVoice.checked = aiSpeakEnabled;
+        updateCallButtonsForThread();
+      });
+
+      el.chatAttachBtn.addEventListener("click", () => el.chatFileInput.click());
+      el.chatFileInput.addEventListener("change", async () => {
+        const f = el.chatFileInput.files && el.chatFileInput.files[0];
+        if (!f) return;
+        try {
+          pendingChatAttachment = await processAttachment(f, "auto", el.chatInput.value.trim());
+          el.replyText.textContent = `Attached (${pendingChatAttachment.kind}): ${pendingChatAttachment.fileName}`;
+          el.replyStrip.classList.add("visible");
+        } catch (err) {
+          showAlert("Attachment error: " + err.message);
+          el.chatFileInput.value = "";
+        }
+      });
+
+      el.voiceNoteBtn.addEventListener("click", () => {
+        if (isRecordingVoice) stopVoiceNote();
+        else startVoiceNote();
+      });
+      el.stopVoiceNoteBtn.addEventListener("click", stopVoiceNote);
+
       el.cancelReplyBtn.addEventListener("click", () => {
         replyDraft = null;
+        pendingChatAttachment = null;
+        el.chatFileInput.value = "";
         el.replyStrip.classList.remove("visible");
       });
       el.chatComposer.addEventListener("submit", handleChatSend);
 
       el.savePrefsBtn.addEventListener("click", async () => {
         clearStatus(el.prefsMsg);
+        aiSpeakEnabled = el.prefAiVoice.checked;
         renderBuilds();
         renderContacts();
+        updateCallButtonsForThread();
         if (currentUser && ready) {
           const showOnline = el.prefOnline.checked;
           await rtdb(`users/${currentUser.handle}/showOnline`, "PUT", showOnline);
-          if (users[currentUser.handle]) users[currentUser.handle].showOnline = showOnline;
+          await rtdb(`users/${currentUser.handle}/aiVoice`, "PUT", aiSpeakEnabled);
+          if (users[currentUser.handle]) {
+            users[currentUser.handle].showOnline = showOnline;
+            users[currentUser.handle].aiVoice = aiSpeakEnabled;
+          }
           syncUI();
         }
         setStatus(el.prefsMsg, "Settings saved.");
