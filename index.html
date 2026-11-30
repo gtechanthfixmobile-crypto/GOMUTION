@@ -4,10 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="UzNTMQta3PAeV2L-dZrBz4-cL1YJtvW6VFN64GGxvvY" />
-  <meta name="description" content="GOMUTION — Discover inventions, share builds, connect in the full-page chat , and collaborate with GoMotion AI." />
+  <meta name="description" content="GOMUTION — Discover inventions, share builds, connect in the chat hub, and collaborate with GoMotion AI." />
   <link rel="canonical" href="https://gomution.pages.dev/" />
 
-  <!-- Favicon set to 167.png -->
   <link id="favIconMain" rel="icon" type="image/png" href="/167.png" />
   <link id="favIconShortcut" rel="shortcut icon" type="image/png" href="/167.png" />
   <link id="favIconApple" rel="apple-touch-icon" href="/167.png" />
@@ -19,7 +18,7 @@
   <meta property="og:url" content="https://gomution.pages.dev/" />
   <meta property="og:image" content="https://gomution.pages.dev/167.png" />
 
-  <title>GOMUTION — Inventions, Builds &amp; Community </title>
+  <title>GOMUTION — Inventions, Builds &amp; Community Hub</title>
   <style>
     :root {
       --bg-base: #060b14;
@@ -28,7 +27,7 @@
       --bg-card-hover: #172540;
       --bg-input: #09101d;
       --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(45, 212, 191, 0.44);
+      --border-strong: rgba(45, 212, 191, 0.45);
       --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
@@ -38,8 +37,7 @@
       --success: #10b981;
       --warning: #f59e0b;
       --danger: #ef4444;
-      --msg-mine: #0f3d4a;
-      --msg-peer: #16233b;
+      --read-tick: #38bdf8;
       --radius-xl: 20px;
       --radius-lg: 15px;
       --radius-md: 11px;
@@ -60,7 +58,7 @@
     body {
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 12% 0%, rgba(20, 184, 166, 0.15), transparent 42%),
+        radial-gradient(circle at 12% 0%, rgba(20, 184, 166, 0.14), transparent 42%),
         radial-gradient(circle at 88% 4%, rgba(99, 102, 241, 0.14), transparent 42%),
         var(--bg-base);
       color: var(--text-primary);
@@ -68,6 +66,7 @@
       line-height: 1.55;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
 
     body.chat-fullpage-active {
@@ -91,17 +90,16 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(6, 11, 20, 0.94);
+      background: rgba(6, 11, 20, 0.95);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
     .header-inner {
-      max-width: 1180px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 11px 20px;
+      padding: 11px 18px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
@@ -119,8 +117,8 @@
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       border-radius: 9px;
       background: linear-gradient(135deg, var(--brand-bright), var(--brand-indigo));
       color: #041016;
@@ -129,6 +127,7 @@
       display: grid;
       place-items: center;
       overflow: hidden;
+      box-shadow: 0 4px 12px rgba(45, 212, 191, 0.25);
     }
 
     .brand-icon img {
@@ -139,51 +138,53 @@
     }
 
     .brand-name {
-      font-size: 1.05rem;
+      font-size: 1.22rem;
       font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--text-primary);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff, var(--text-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .auth-nav {
-      display: none;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .auth-nav.visible {
+    .header-actions {
       display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .nav-pill {
-      background: transparent;
-      color: var(--text-muted);
-      border: 1px solid transparent;
-      padding: 7px 13px;
+    .nav-user-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
       cursor: pointer;
     }
 
-    .nav-pill:hover {
-      color: var(--text-primary);
-      background: var(--bg-elevated);
+    .nav-user-pill.visible {
+      display: flex;
     }
 
-    .nav-pill.active {
-      background: rgba(20, 184, 166, 0.16);
+    .nav-user-pill:hover {
+      background: var(--bg-card-hover);
       border-color: var(--border-strong);
+    }
+
+    .nav-handle {
+      font-size: 0.84rem;
+      font-weight: 700;
       color: var(--brand-bright);
     }
 
     .main-wrap {
       flex: 1;
-      max-width: 1180px;
+      max-width: 1280px;
       width: 100%;
       margin: 0 auto;
-      padding: 22px 20px 38px;
+      padding: 20px 18px 36px;
     }
 
     body.chat-fullpage-active .main-wrap {
@@ -225,7 +226,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      height: calc(100vh - 59px);
+      height: calc(100vh - 61px);
     }
 
     @keyframes fadeIn {
@@ -260,16 +261,17 @@
       box-shadow: var(--shadow-soft);
     }
 
-    .card + .card {
-      margin-top: 18px;
-    }
-
+    /* Hero section using 671.png as background */
     .intro-hero {
-      background: linear-gradient(155deg, rgba(18, 29, 51, 0.98), rgba(9, 16, 29, 0.98));
+      position: relative;
+      background:
+        linear-gradient(155deg, rgba(6, 11, 20, 0.86), rgba(13, 21, 38, 0.90)),
+        url("/671.png") center/cover no-repeat;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-xl);
-      padding: 24px;
+      padding: 26px;
       box-shadow: var(--shadow-soft);
+      overflow: hidden;
     }
 
     .eyebrow {
@@ -277,7 +279,7 @@
       font-size: 0.74rem;
       font-weight: 700;
       color: var(--brand-bright);
-      background: rgba(20, 184, 166, 0.14);
+      background: rgba(20, 184, 166, 0.16);
       border: 1px solid var(--border-strong);
       padding: 3px 10px;
       border-radius: 999px;
@@ -285,27 +287,33 @@
     }
 
     .intro-hero h1 {
-      font-size: clamp(1.38rem, 2.4vw, 1.78rem);
+      font-size: clamp(1.38rem, 2.5vw, 1.85rem);
       line-height: 1.24;
       font-weight: 800;
       margin-bottom: 10px;
     }
 
     .intro-hero p {
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       color: var(--text-secondary);
       margin-bottom: 14px;
     }
 
-    
+    .bento-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 6px;
+    }
 
     .bento-tile {
-      background: var(--bg-input);
+      background: rgba(9, 16, 29, 0.86);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 14px;
       font-size: 0.83rem;
       color: var(--text-secondary);
+      backdrop-filter: blur(6px);
     }
 
     .bento-tile strong {
@@ -319,7 +327,7 @@
       background: var(--bg-input);
       border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 18px;
     }
 
     .ad-top {
@@ -346,9 +354,9 @@
       border: 1px solid rgba(245, 158, 11, 0.34);
       color: #fde68a;
       border-radius: var(--radius-md);
-      padding: 11px 13px;
-      font-size: 0.8rem;
-      margin-top: 10px;
+      padding: 11px 14px;
+      font-size: 0.81rem;
+      margin-top: 12px;
     }
 
     .users-strip {
@@ -410,6 +418,7 @@
       border-radius: 8px;
       font-size: 0.83rem;
       font-weight: 700;
+      cursor: pointer;
     }
 
     .mode-btn.active {
@@ -417,7 +426,6 @@
       color: var(--brand-bright);
     }
 
-    /* Controls */
     .card-head {
       display: flex;
       flex-wrap: wrap;
@@ -428,7 +436,7 @@
     }
 
     .card-head h2, .card-head h3 {
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       font-weight: 700;
     }
 
@@ -440,7 +448,7 @@
 
     .two-col {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
     }
 
@@ -474,7 +482,7 @@
     }
 
     textarea {
-      min-height: 96px;
+      min-height: 98px;
       resize: vertical;
     }
 
@@ -569,6 +577,7 @@
 
     .btn-secondary:hover:not(:disabled) {
       background: var(--bg-card-hover);
+      border-color: var(--border-strong);
     }
 
     .btn-danger {
@@ -588,6 +597,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
     }
 
     .badge {
@@ -610,7 +620,7 @@
 
     .pill-tag {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 700;
@@ -639,12 +649,12 @@
       color: #fecaca;
     }
 
-    /* Distinct Split-Pattern Build Cards */
+    /* Screen-Aligned Build Stream */
     .filter-grid {
       display: grid;
       grid-template-columns: 1.4fr auto auto auto;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     @media (max-width: 780px) {
@@ -653,45 +663,127 @@
       }
     }
 
-    .feed-stack {
+    .feed-pillars {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
 
-    .build-card {
+    @media (max-width: 480px) {
+      .feed-pillars {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .build-pillar {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--brand-bright);
       border-radius: var(--radius-lg);
-      padding: 17px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-soft);
+      min-width: 0;
+    }
+
+    .media-container {
+      width: 100%;
+      background: #040912;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .full-zoom-media {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .code-pillar-box {
+      background: var(--bg-input);
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 260px;
+      overflow-y: auto;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .audio-pillar-card, .pdf-pillar-box {
+      background: var(--bg-input);
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .audio-pillar-card {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .build-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .audio-pillar-card audio {
+      width: 100%;
     }
 
-    .author-flex {
+    .pdf-pillar-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .pdf-overflow-protector {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pdf-name-tag {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .build-pillar-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .pillar-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pillar-author {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
     .av-circle {
-      width: 35px;
-      height: 35px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--brand), var(--brand-indigo));
       color: #fff;
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       display: grid;
       place-items: center;
       position: relative;
@@ -702,8 +794,8 @@
       position: absolute;
       bottom: -1px;
       right: -1px;
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       border: 2px solid var(--bg-card);
       background: #64748b;
@@ -713,79 +805,39 @@
       background: var(--success);
     }
 
-    .author-name {
+    .pillar-author-text strong {
       display: block;
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
     }
 
-    .author-meta {
-      display: block;
+    .pillar-author-text span {
       font-size: 0.74rem;
       color: var(--text-muted);
     }
 
-    .build-title {
-      font-size: 1.05rem;
-      font-weight: 700;
+    .pillar-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
     }
 
-    .build-notes {
+    .pillar-notes {
       white-space: pre-wrap;
-      font-size: 0.88rem;
+      overflow-wrap: anywhere;
+      font-size: 0.89rem;
       color: var(--text-secondary);
+      flex: 1;
     }
 
-    .code-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.81rem;
-      color: #e2e8f0;
-      white-space: pre-wrap;
-      max-height: 210px;
-      overflow-y: auto;
-    }
-
-    .media-frame {
-      width: 100%;
-      max-height: 300px;
-      object-fit: contain;
-      border-radius: var(--radius-md);
-      background: #050911;
-      border: 1px solid var(--border);
-    }
-
-    .audio-card, .pdf-card {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 11px 14px;
+    .pillar-foot-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-    }
-
-    .audio-card {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .audio-card audio {
-      width: 100%;
-    }
-
-    .build-foot {
-      display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 9px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
     }
 
@@ -793,24 +845,28 @@
       background: var(--bg-input);
       color: var(--text-primary);
       border: 1px solid var(--border);
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .spark-btn.active {
-      background: rgba(20, 184, 166, 0.18);
+      background: rgba(20, 184, 166, 0.2);
       border-color: var(--brand-bright);
       color: var(--brand-bright);
     }
 
-    /* Full-Page WhatsApp-Style Chat & GoMotion AI Hub */
+    /* WhatsApp-Style Chat Hub */
     .chat-shell {
       flex: 1;
       width: 100%;
       height: 100%;
       display: grid;
-      grid-template-columns: 320px 1fr;
+      grid-template-columns: 340px 1fr;
       background: var(--bg-elevated);
       overflow: hidden;
     }
@@ -819,7 +875,7 @@
       display: none;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 850px) {
       .chat-shell {
         grid-template-columns: 1fr;
       }
@@ -831,12 +887,14 @@
       .chat-sidebar {
         display: none;
         border-right: none;
-        border-bottom: 1px solid var(--border);
-        max-height: 44vh;
       }
 
       .chat-sidebar.mobile-open {
         display: flex;
+      }
+
+      .chat-stage.drawer-hidden {
+        display: none;
       }
     }
 
@@ -849,13 +907,48 @@
     }
 
     .chat-side-head {
-      padding: 13px;
+      padding: 16px;
       border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .chat-side-head h3 {
-      font-size: 0.96rem;
-      margin-bottom: 8px;
+    .chat-side-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chat-side-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--brand-bright);
+    }
+
+    .chat-nav-menu {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-input);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .chat-nav-btn {
+      flex: 1;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+
+    .chat-nav-btn.active {
+      background: var(--bg-card);
+      color: var(--brand-bright);
     }
 
     .chat-contacts {
@@ -867,52 +960,81 @@
     .contact-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 11px 13px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.06);
       cursor: pointer;
       width: 100%;
       text-align: left;
       background: transparent;
       border-radius: 0;
-      font-weight: 400;
     }
 
     .contact-item:hover, .contact-item.active {
-      background: rgba(20, 184, 166, 0.14);
+      background: rgba(20, 184, 166, 0.12);
+    }
+
+    .contact-info {
+      flex: 1;
+      min-width: 0;
     }
 
     .contact-title {
-      font-size: 0.85rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .contact-sub {
-      font-size: 0.73rem;
+    .contact-preview {
+      font-size: 0.8rem;
       color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .contact-sub.online {
+    .contact-preview.online {
       color: var(--success);
     }
 
     .chat-stage {
       display: flex;
       flex-direction: column;
-      background: var(--bg-base);
+      background: #040811;
       min-height: 0;
+      position: relative;
     }
 
     .chat-top {
-      padding: 11px 16px;
+      padding: 13px 18px;
       background: var(--bg-card);
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+    }
+
+    .author-flex {
+      display: flex;
+      align-items: center;
       gap: 10px;
+    }
+
+    .author-name {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .author-meta {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
     }
 
     .call-banner {
@@ -921,10 +1043,10 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      padding: 10px 16px;
+      padding: 11px 18px;
       background: rgba(20, 184, 166, 0.14);
       border-bottom: 1px solid var(--border-strong);
-      font-size: 0.83rem;
+      font-size: 0.85rem;
     }
 
     .call-banner.visible {
@@ -933,9 +1055,9 @@
 
     .call-media-grid {
       display: none;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-      padding: 10px 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      padding: 14px 18px;
       background: var(--bg-input);
       border-bottom: 1px solid var(--border);
     }
@@ -946,77 +1068,90 @@
 
     .call-media-grid video {
       width: 100%;
-      max-height: 180px;
-      border-radius: 10px;
-      background: #040811;
+      max-height: 200px;
+      border-radius: var(--radius-md);
+      background: #02050b;
     }
 
     .chat-stream {
       flex: 1;
-      padding: 16px;
+      padding: 18px;
       overflow-y: auto;
       min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .msg-bubble {
       max-width: 78%;
-      padding: 10px 13px;
-      border-radius: 13px;
-      background: var(--msg-peer);
+      padding: 11px 15px;
+      border-radius: 16px;
+      background: rgba(22, 35, 59, 0.9);
       border: 1px solid var(--border);
       align-self: flex-start;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
 
     .msg-bubble.mine {
-      background: var(--msg-mine);
-      border-color: rgba(45, 212, 191, 0.35);
+      background: linear-gradient(135deg, rgba(15, 61, 74, 0.95), rgba(9, 38, 46, 0.95));
+      border-color: rgba(45, 212, 191, 0.38);
       align-self: flex-end;
     }
 
     .msg-sender {
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--brand-bright);
-      margin-bottom: 2px;
+      margin-bottom: 4px;
     }
 
     .msg-quote {
-      background: rgba(2, 6, 23, 0.35);
+      background: rgba(2, 6, 23, 0.55);
       border-left: 3px solid var(--brand-bright);
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      margin-bottom: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
     }
 
     .msg-meta {
       display: flex;
       justify-content: flex-end;
-      gap: 5px;
-      margin-top: 4px;
-      font-size: 0.69rem;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 0.71rem;
       color: var(--text-muted);
+    }
+
+    .tick-marks {
+      font-weight: 800;
+      letter-spacing: -2px;
+      color: var(--text-muted);
+    }
+
+    .tick-marks.read {
+      color: var(--read-tick);
     }
 
     .msg-actions {
       display: flex;
       gap: 8px;
-      margin-top: 4px;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .tiny-link {
       background: transparent;
       border: none;
       color: var(--text-muted);
-      font-size: 0.72rem;
-      padding: 1px 4px;
+      font-size: 0.74rem;
+      padding: 2px 6px;
       cursor: pointer;
     }
 
@@ -1029,11 +1164,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 8px 14px;
-      background: rgba(16, 185, 129, 0.14);
-      border-top: 1px solid rgba(16, 185, 129, 0.45);
+      padding: 10px 18px;
+      background: rgba(16, 185, 129, 0.16);
+      border-top: 1px solid rgba(16, 185, 129, 0.5);
       color: #a7f3d0;
-      font-size: 0.8rem;
+      font-size: 0.84rem;
     }
 
     .voice-live-bar.active {
@@ -1041,11 +1176,11 @@
     }
 
     .green-glow-dot {
-      width: 10px;
-      height: 10px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       background: #22c55e;
-      box-shadow: 0 0 10px #22c55e, 0 0 18px rgba(34, 197, 94, 0.75);
+      box-shadow: 0 0 12px #22c55e;
       flex-shrink: 0;
     }
 
@@ -1053,10 +1188,10 @@
       display: none;
       align-items: center;
       justify-content: space-between;
-      padding: 7px 14px;
+      padding: 8px 18px;
       background: var(--bg-card);
       border-top: 1px solid var(--border);
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
@@ -1068,25 +1203,94 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 11px 14px;
+      padding: 12px 16px;
       background: var(--bg-card);
       border-top: 1px solid var(--border);
     }
 
     .voice-btn.recording {
-      background: rgba(34, 197, 94, 0.22);
+      background: rgba(34, 197, 94, 0.25);
       border-color: #22c55e;
       color: #86efac;
-      box-shadow: 0 0 12px rgba(34, 197, 94, 0.45);
     }
 
-    /* Settings & Developer Gate */
+    /* Settings Page */
+    .settings-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .settings-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .settings-nav {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .settings-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: transparent;
+      text-align: left;
+    }
+
+    .settings-nav-item:hover, .settings-nav-item.active {
+      background: rgba(20, 184, 166, 0.14);
+      color: var(--brand-bright);
+    }
+
+    .settings-content {
+      display: grid;
+      gap: 20px;
+    }
+
+    .settings-section-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+    }
+
+    .settings-section-head {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .settings-section-head h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .settings-section-head p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
     .pref-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
+      gap: 16px;
+      padding: 15px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -1094,45 +1298,152 @@
       border-bottom: none;
     }
 
-    .dev-frame {
-      display: none;
-      width: 100%;
-      min-height: 440px;
-      margin-top: 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      background: var(--bg-input);
+    .pref-info h4 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 2px;
     }
 
-    .dev-frame.unlocked {
-      display: block;
+    .pref-info p {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      transition: 0.25s;
+      border-radius: 999px;
+    }
+
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--text-muted);
+      transition: 0.25s;
+      border-radius: 50%;
+    }
+
+    input:checked + .toggle-slider {
+      background-color: rgba(20, 184, 166, 0.25);
+      border-color: var(--brand-bright);
+    }
+
+    input:checked + .toggle-slider:before {
+      transform: translateX(22px);
+      background-color: var(--brand-bright);
+    }
+
+    .profile-avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .profile-big-av {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand), var(--brand-indigo));
+      color: #fff;
+      font-size: 1.7rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .uploads-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .my-uploads-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .tree-branch {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+
+    .tree-branch-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--brand-bright);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tree-children {
+      display: grid;
+      gap: 10px;
+      padding-left: 12px;
+      border-left: 2px solid rgba(45, 212, 191, 0.28);
+    }
+
+    .my-upload-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .empty-state {
       text-align: center;
       color: var(--text-muted);
-      padding: 26px 14px;
+      padding: 36px 18px;
       border: 1px dashed var(--border);
-      border-radius: var(--radius-md);
-      font-size: 0.86rem;
+      border-radius: var(--radius-lg);
+      font-size: 0.88rem;
     }
 
     .footer {
       border-top: 1px solid var(--border);
-      background: rgba(6, 11, 20, 0.94);
-      padding: 15px 20px;
-      font-size: 0.8rem;
+      background: rgba(6, 11, 20, 0.95);
+      padding: 18px 20px;
+      font-size: 0.81rem;
       color: var(--text-muted);
-    }
-
-    .footer-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      text-align: center;
     }
   </style>
 </head>
@@ -1149,12 +1460,12 @@
         <span class="brand-name">GOMUTION</span>
       </button>
 
-      <nav id="authNav" class="auth-nav" aria-label="Workspace Navigation">
-        <button class="nav-pill active" data-view="viewWorkspace" type="button">Account &amp; Builds</button>
-        <button class="nav-pill" data-view="viewChatHub" type="button">Chat &amp; AI</button>
-        <button class="nav-pill" data-view="viewSettings" type="button">Settings</button>
-        <button id="headerSignOutBtn" class="btn-danger" type="button">Sign Out</button>
-      </nav>
+      <div class="header-actions">
+        <button id="navUserPill" class="nav-user-pill" type="button" aria-label="Open settings">
+          <div class="small-user-icon" id="navUserAv" aria-hidden="true">&#128100;</div>
+          <span class="nav-handle" id="navUserText">@member</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -1164,15 +1475,18 @@
       <div id="globalAlertText"></div>
     </div>
 
-    <!-- PILLAR 1: VISITOR BENTO INTRODUCTION PAGE -->
+    <!-- VISITOR INTRO PAGE -->
     <section id="viewIntro" class="view-section active" aria-labelledby="introHeading">
       <div class="bento-intro">
         <div class="bento-left-stack">
           <div class="intro-hero">
-            <span class="eyebrow">Welcome to GOMUTION</span>
+            <span class="eyebrow">About GOMUTION &amp; Our Future</span>
             <h1 id="introHeading">Where Inventions, Builds, and Global Creators Connect</h1>
             <p>
-              GOMUTION is a community platform built for makers, inventors, students, and builders to showcase projects, exchange ideas in real time, and collaborate with GoMotion AI across a unified account.
+              GOMUTION is built for hands-on makers, inventors, engineers, and students—starting from Asaba and connecting builders everywhere—to document real hardware and software builds, exchange ideas in real time, and collaborate with GoMotion AI under one unified account.
+            </p>
+            <p>
+              Our future focuses on practical engineering showcases, categorized project trees, instant peer-to-peer communication, and accessible tools for creators working from both mobile devices and desktops.
             </p>
 
             <div class="bento-tiles">
@@ -1180,17 +1494,20 @@
                 <strong>Build &amp; Invention Showcase</strong>
                 Publish electronics, robotics, software, and creative builds with code, images, audio, video, or PDFs.
               </div>
-              <div class="bento-tiles>
-                <strong>Full-Page Chat, Calls &amp; AI</strong>
-                Chat in a full-screen hub, start voice/video calls, send voice notes, or talk with GoMotion AI.
+              <div class="bento-tile">
+                <strong>Dynamic Chat, Calls &amp; AI</strong>
+                Tap any contact for a dedicated chat view, start voice/video calls, record voice notes, or invoke GoMotion AI.
               </div>
               <div class="bento-tile">
+                <strong>Automatic +3 MB Boost</strong>
+                Active participation unlocks an automatic +3 MB storage boost on top of your base capacity.
+              </div>
             </div>
           </div>
 
           <div class="ad-box">
             <div class="ad-top">
-              <strong style="font-size:0.94rem;">Featured Invention &amp; Product Spotlight</strong>
+              <strong style="font-size:0.95rem;">Featured Invention &amp; Product Spotlight</strong>
               <span class="ad-pill">1-Week Activation Lock</span>
             </div>
             <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">
@@ -1277,20 +1594,24 @@
       </div>
     </section>
 
-    <!-- PILLAR 2: AUTHENTICATED USER ACCOUNT & BUILD STREAM -->
+    <!-- AUTHENTICATED WORKSPACE & COMMUNITY BUILD STREAM -->
     <section id="viewWorkspace" class="view-section" aria-labelledby="wsHeading">
-      <div class="card">
+      <div class="card" style="margin-bottom:22px;">
         <div class="card-head">
           <div>
             <h2 id="wsHeading">Member Account &amp; Storage</h2>
             <p>Account: <strong id="wsHandle" style="color:var(--brand-bright);">@member</strong> &bull; Email: <span id="wsEmail" style="color:var(--text-secondary);"></span></p>
           </div>
-          <span class="pill-tag" id="wsPlanTag">Standard Access</span>
+          <div class="btn-row">
+            <span class="pill-tag" id="wsPlanTag">Standard Access</span>
+            <button id="openChatFromWsBtn" class="btn-primary btn-sm" type="button">Chat &amp; AI</button>
+            <button id="openSettingsFromWsBtn" class="btn-secondary btn-sm" type="button">Settings &amp; Publish</button>
+          </div>
         </div>
 
         <div class="two-col">
           <div>
-            <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:6px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:6px;">
               <strong>Storage Capacity</strong>
               <span id="wsQuotaPct">0%</span>
             </div>
@@ -1305,74 +1626,18 @@
           </div>
 
           <div class="lock-note" style="margin-top:0;">
-            <strong>Unified Session Active:</strong> Your verified account and email carry seamlessly into <strong>Chat &amp; AI</strong>, WebRTC calling, and <strong>Settings</strong> without signing up again.
+            <strong>Community Feed Note:</strong> Browse builds shared by other creators here. To publish new builds or view, edit, and organize your own uploads, open <strong>Settings</strong>.
           </div>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h3>Publish a Build or Invention</h3>
-            <p>Share project notes, code/text, images, audio, short video, or PDFs</p>
-          </div>
-          <span class="badge online" id="wsReadyBadge">Ready</span>
-        </div>
-
-        <form id="publishForm">
-          <div class="two-col">
-            <div class="field">
-              <label for="buildTitle">Title</label>
-              <input id="buildTitle" type="text" placeholder="Build or invention title" required />
-            </div>
-            <div class="field">
-              <label for="buildTrack">Category</label>
-              <select id="buildTrack">
-                <option value="Robotics &amp; Mechanics">Robotics &amp; Mechanics</option>
-                <option value="Electronics &amp; Power">Electronics &amp; Power</option>
-                <option value="Software &amp; AI">Software &amp; AI</option>
-                <option value="Wireless &amp; RF">Wireless &amp; RF</option>
-                <option value="Featured &amp; Sponsored">Featured &amp; Sponsored</option>
-                <option value="General Projects">General Projects</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="two-col">
-            <div class="field">
-              <label for="buildFormat">Format</label>
-              <select id="buildFormat">
-                <option value="auto">Auto-Detect</option>
-                <option value="text">Text Note</option>
-                <option value="image">Image</option>
-                <option value="video">Video (&le; 350 KB)</option>
-                <option value="audio">Audio (&le; 350 KB)</option>
-                <option value="pdf">PDF (&le; 350 KB)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="buildFile">Attachment (Optional)</label>
-              <input id="buildFile" type="file" accept="image/*,video/mp4,video/webm,video/quicktime,audio/*,application/pdf,.txt,.md,.json,.csv" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="buildNotes">Details &amp; Notes</label>
-            <textarea id="buildNotes" placeholder="Write what you built, key features, or notes..." required></textarea>
-          </div>
-
-          <button id="publishBtn" class="btn-primary" type="submit">Publish to Stream</button>
-        </form>
-        <div id="publishMsg" class="status-msg" role="status" aria-live="polite"></div>
       </div>
 
       <div class="card">
         <div class="card-head">
           <div>
             <h3>Community Build Stream</h3>
-            <p>Browse builds, react with sparks, or jump into a discussion thread</p>
+            <p>Explore builds from other creators, react with sparks, or open a discussion thread</p>
           </div>
-          <button id="refreshBuildsBtn" class="btn-secondary btn-sm" type="button">Refresh</button>
+          <button id="refreshBuildsBtn" class="btn-secondary btn-sm" type="button">Refresh Feed</button>
         </div>
 
         <div class="filter-grid">
@@ -1401,27 +1666,37 @@
           </select>
         </div>
 
-        <div id="buildsFeed" class="feed-stack">
-          <div class="empty-state">Loading builds...</div>
+        <div id="buildsFeed" class="feed-pillars">
+          <div class="empty-state">Loading build stream...</div>
         </div>
       </div>
     </section>
 
-    <!-- PILLAR 3: FULL-PAGE CHAT, CALLS & GOMOTION AI HUB -->
+    <!-- WHATSAPP-STYLE CHAT & GOMOTION AI HUB -->
     <section id="viewChatHub" class="view-section" aria-label="Chat and GoMotion AI Hub">
       <div class="chat-shell">
         <aside id="chatSidebar" class="chat-sidebar" aria-label="Conversations">
           <div class="chat-side-head">
-            <h3>Chats &amp; GoMotion AI</h3>
+            <div class="chat-side-top">
+              <div class="chat-side-title">Chats &amp; AI</div>
+              <div class="btn-row">
+                <button id="toWorkspacesBtn" class="btn-secondary btn-sm" type="button">Stream</button>
+                <button id="chatMenuSettingsBtn" class="btn-secondary btn-sm" type="button">Settings</button>
+              </div>
+            </div>
+            <div class="chat-nav-menu" role="tablist" aria-label="Chat Channels">
+              <button id="tabChatAll" class="chat-nav-btn active" type="button" role="tab" aria-selected="true">All Chats</button>
+              <button id="tabChatAi" class="chat-nav-btn" type="button" role="tab" aria-selected="false">GoMotion AI</button>
+            </div>
             <input id="searchContacts" type="search" placeholder="Search chats or members..." aria-label="Search chats or members" />
           </div>
           <div id="contactsList" class="chat-contacts"></div>
         </aside>
 
-        <div class="chat-stage">
+        <div id="chatStage" class="chat-stage">
           <div class="chat-top">
             <div class="author-flex">
-              <button id="toggleContactsBtn" class="btn-secondary btn-sm mobile-drawer-btn" type="button" aria-expanded="false" aria-controls="chatSidebar">Chats</button>
+              <button id="toggleContactsBtn" class="btn-secondary btn-sm mobile-drawer-btn" type="button" aria-expanded="false" aria-controls="chatSidebar">&larr; Chats</button>
               <div class="av-circle" id="chatAv" aria-hidden="true">AI</div>
               <div>
                 <span class="author-name" id="chatTitle">GoMotion AI</span>
@@ -1432,7 +1707,7 @@
             <div class="btn-row">
               <button id="startVoiceCallBtn" class="btn-secondary btn-sm" type="button">Voice Call</button>
               <button id="startVideoCallBtn" class="btn-secondary btn-sm" type="button">Video Call</button>
-              <button id="toggleAiSpeakBtn" class="btn-secondary btn-sm" type="button" style="display:none;">Voice Reply: ON</button>
+              <button id="toggleAiSpeakBtn" class="btn-secondary btn-sm" type="button">Voice Reply: ON</button>
               <span class="badge online" id="chatModeBadge">GoMotion AI</span>
             </div>
           </div>
@@ -1453,9 +1728,9 @@
           <div id="chatStream" class="chat-stream" role="log" aria-live="polite"></div>
 
           <div id="voiceLiveBar" class="voice-live-bar" aria-live="polite">
-            <div style="display:flex; align-items:center; gap:8px;">
+            <div style="display:flex; align-items:center; gap:10px;">
               <span class="green-glow-dot" aria-hidden="true"></span>
-              <span id="voiceLiveStatus">Listening &amp; typing voice note...</span>
+              <span id="voiceLiveStatus">Listening &amp; transcribing voice note...</span>
             </div>
             <button id="stopVoiceNoteBtn" class="btn-secondary btn-sm" type="button">Done Voice Note</button>
           </div>
@@ -1469,93 +1744,233 @@
             <input id="chatFileInput" type="file" accept="image/*,video/mp4,video/webm,audio/*,application/pdf,.txt,.md,.json,.csv" style="display:none;" />
             <button id="chatAttachBtn" class="btn-secondary btn-sm" type="button" title="Attach file" aria-label="Attach file">&#128206;</button>
             <button id="voiceNoteBtn" class="btn-secondary btn-sm voice-btn" type="button" title="Record voice note" aria-label="Record voice note">&#127908;</button>
-            <input id="chatInput" type="text" placeholder="Write a message, attach a file, or ask GoMotion AI..." autocomplete="off" aria-label="Message input" />
+            <input id="chatInput" type="text" placeholder="Type a message, use @ai / prompt code, or ask GoMotion AI..." autocomplete="off" aria-label="Message input" />
             <button id="chatSendBtn" class="btn-primary" type="submit">Send</button>
           </form>
         </div>
       </div>
     </section>
 
-    <!-- SETTINGS & DEVELOPER CREDENTIAL GATE -->
+    <!-- RESTYLED SETTINGS PAGE (WITH OWN UPLOADS TREE & BUILD PUBLISHER) -->
     <section id="viewSettings" class="view-section" aria-labelledby="settingsHeading">
-      <div class="two-col">
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <h2 id="settingsHeading">Account &amp; Platform Settings</h2>
-              <p>Configure presence, card density, AI voice replies, and storage preferences</p>
-            </div>
-          </div>
-
-          <div class="pref-item">
-            <div>
-              <label for="prefOnline" style="font-size:0.88rem; color:var(--text-primary); font-weight:700;">Online Presence Detection</label>
-              <p style="font-size:0.75rem; color:var(--text-muted);">Show real-time online status to other GOMUTION users</p>
-            </div>
-            <input id="prefOnline" type="checkbox" checked style="width:auto; transform:scale(1.2);" />
-          </div>
-
-          <div class="pref-item">
-            <div>
-              <label for="prefCompact" style="font-size:0.88rem; color:var(--text-primary); font-weight:700;">Compact Build Cards</label>
-              <p style="font-size:0.75rem; color:var(--text-muted);">Use a slimmer media preview height in the build feed</p>
-            </div>
-            <input id="prefCompact" type="checkbox" style="width:auto; transform:scale(1.2);" />
-          </div>
-
-          <div class="pref-item">
-            <div>
-              <label for="prefAiVoice" style="font-size:0.88rem; color:var(--text-primary); font-weight:700;">GoMotion AI Voice Readout</label>
-              <p style="font-size:0.75rem; color:var(--text-muted);">Read GoMotion AI responses aloud using browser speech synthesis</p>
-            </div>
-            <input id="prefAiVoice" type="checkbox" checked style="width:auto; transform:scale(1.2);" />
-          </div>
-
-          <div class="btn-row" style="margin-top:12px;">
-            <button id="savePrefsBtn" class="btn-primary btn-sm" type="button">Save Settings</button>
-            <button id="clearMyChatsBtn" class="btn-secondary btn-sm" type="button">Clear My Messages</button>
-          </div>
-          <div id="prefsMsg" class="status-msg" role="status" aria-live="polite"></div>
+      <div class="card-head" style="margin-bottom:18px;">
+        <div>
+          <h2 id="settingsHeading">Platform Settings &amp; Creator Studio</h2>
+          <p>Manage your account, own uploads tree, build submissions, preferences, and session</p>
         </div>
-
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <h3>Developer Portal Access</h3>
-              <p>Verified against your Firebase <code>developer</code> credentials</p>
-            </div>
-            <span class="badge" id="devBadge">Locked</span>
-          </div>
-
-          <div class="field">
-            <label for="devEmailInput">Developer Email</label>
-            <input id="devEmailInput" type="email" placeholder="developer@example.com" />
-          </div>
-
-          <div class="field">
-            <label for="devKeyInput">Developer Key / Passcode</label>
-            <div class="pass-wrap">
-              <input id="devKeyInput" type="password" placeholder="Enter developer key or passcode" />
-              <button type="button" class="eye-btn" data-eye="devKeyInput" aria-label="Toggle developer key visibility">&#128065;</button>
-            </div>
-          </div>
-
-          <div class="btn-row">
-            <button id="unlockDevBtn" class="btn-primary btn-sm" type="button">Verify &amp; Open</button>
-            <button id="lockDevBtn" class="btn-danger" type="button">Lock</button>
-          </div>
-          <div id="devMsg" class="status-msg" role="status" aria-live="polite"></div>
-          <iframe id="devFrame" class="dev-frame" title="Developer Calling Portal" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+        <div class="btn-row">
+          <button id="backToChatFromSettingsBtn" class="btn-secondary btn-sm" type="button">Chat Hub</button>
+          <button id="backToStreamFromSettingsBtn" class="btn-secondary btn-sm" type="button">Build Stream</button>
         </div>
+      </div>
+
+      <div class="settings-layout">
+        <aside class="settings-nav" aria-label="Settings Navigation">
+          <button type="button" class="settings-nav-item active" data-tab="secAccount">
+            <span>&#128100;</span> Profile &amp; My Uploads
+          </button>
+          <button type="button" class="settings-nav-item" data-tab="secPublish">
+            <span>&#10133;</span> Publish Build
+          </button>
+          <button type="button" class="settings-nav-item" data-tab="secPlatform">
+            <span>&#9881;</span> Preferences
+          </button>
+          <button type="button" class="settings-nav-item" data-tab="secStorage">
+            <span>&#128194;</span> Storage &amp; Session
+          </button>
+          <button type="button" class="settings-nav-item" style="color:var(--danger);" id="sideSignOutBtn">
+            <span>&#128682;</span> Sign Out
+          </button>
+        </aside>
+
+        <main class="settings-content">
+          <!-- Profile & My Uploads -->
+          <div id="secAccount" class="settings-section-card">
+            <div class="settings-section-head">
+              <h3>Account Profile &amp; My Uploads</h3>
+              <p>Update your profile details and inspect, edit, or delete your own published builds</p>
+            </div>
+
+            <div class="profile-avatar-row">
+              <div class="profile-big-av" id="setAvatar">&#128100;</div>
+              <div>
+                <strong style="display:block; font-size:1.12rem;" id="setHandleDisplay">@member</strong>
+                <span style="font-size:0.83rem; color:var(--text-muted);" id="setEmailDisplay">Verified GOMUTION Member</span>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="setChangeEmail">Platform Email</label>
+                <input id="setChangeEmail" type="email" placeholder="name@example.com" />
+              </div>
+              <div class="field">
+                <label for="setChangePass">New Passcode</label>
+                <input id="setChangePass" type="password" placeholder="Leave blank to keep current" />
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button id="saveAccountSettingsBtn" class="btn-primary" type="button">Save Profile</button>
+            </div>
+            <div id="accountSettingsMsg" class="status-msg" role="status" aria-live="polite"></div>
+
+            <div class="uploads-toolbar">
+              <div>
+                <h4 style="font-size:1rem; font-weight:800;">My Published Builds</h4>
+                <p style="font-size:0.8rem; color:var(--text-muted);">Organized cleanly in a category tree or flat list.</p>
+              </div>
+              <div class="btn-row">
+                <button id="uploadViewTreeBtn" class="btn-secondary btn-sm" type="button">Tree View</button>
+                <button id="uploadViewListBtn" class="btn-secondary btn-sm" type="button">List View</button>
+              </div>
+            </div>
+            <div id="myUploadsList" class="my-uploads-list"></div>
+          </div>
+
+          <!-- Publish Build Section -->
+          <div id="secPublish" class="settings-section-card" style="display:none;">
+            <div class="settings-section-head">
+              <h3>Publish a Build or Invention</h3>
+              <p>Share project notes, code/text, images, audio, video, or PDFs (up to 100 MB per file)</p>
+            </div>
+
+            <form id="publishForm">
+              <div class="two-col">
+                <div class="field">
+                  <label for="buildTitle">Title</label>
+                  <input id="buildTitle" type="text" placeholder="Build or invention title" required />
+                </div>
+                <div class="field">
+                  <label for="buildTrack">Category</label>
+                  <select id="buildTrack">
+                    <option value="Robotics &amp; Mechanics">Robotics &amp; Mechanics</option>
+                    <option value="Electronics &amp; Power">Electronics &amp; Power</option>
+                    <option value="Software &amp; AI">Software &amp; AI</option>
+                    <option value="Wireless &amp; RF">Wireless &amp; RF</option>
+                    <option value="Featured &amp; Sponsored">Featured &amp; Sponsored</option>
+                    <option value="General Projects">General Projects</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="field">
+                  <label for="buildFormat">Format</label>
+                  <select id="buildFormat">
+                    <option value="auto">Auto-Detect</option>
+                    <option value="text">Text Note</option>
+                    <option value="image">Image</option>
+                    <option value="video">Video</option>
+                    <option value="audio">Audio</option>
+                    <option value="pdf">PDF</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="buildFile">Attachment (Optional)</label>
+                  <input id="buildFile" type="file" accept="image/*,video/mp4,video/webm,video/quicktime,audio/*,application/pdf,.txt,.md,.json,.csv" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="buildNotes">Details &amp; Notes</label>
+                <textarea id="buildNotes" placeholder="Write what you built, key features, or notes..." required></textarea>
+              </div>
+
+              <button id="publishBtn" class="btn-primary" type="submit">Publish to Stream</button>
+            </form>
+            <div id="publishMsg" class="status-msg" role="status" aria-live="polite"></div>
+          </div>
+
+          <!-- Platform Preferences -->
+          <div id="secPlatform" class="settings-section-card" style="display:none;">
+            <div class="settings-section-head">
+              <h3>Platform Preferences</h3>
+              <p>Configure presence detection, feed layout, and GoMotion AI speech output</p>
+            </div>
+
+            <div class="pref-item">
+              <div class="pref-info">
+                <h4>Online Presence Detection</h4>
+                <p>Show real-time online status to other GOMUTION members</p>
+              </div>
+              <label class="toggle-switch" aria-label="Online Presence Detection">
+                <input id="prefOnline" type="checkbox" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="pref-item">
+              <div class="pref-info">
+                <h4>Compact Media Preview</h4>
+                <p>Use a slimmer media height in the build stream</p>
+              </div>
+              <label class="toggle-switch" aria-label="Compact Media Preview">
+                <input id="prefCompact" type="checkbox" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="pref-item">
+              <div class="pref-info">
+                <h4>GoMotion AI Voice Readout</h4>
+                <p>Read GoMotion AI responses aloud using browser speech synthesis</p>
+              </div>
+              <label class="toggle-switch" aria-label="GoMotion AI Voice Readout">
+                <input id="prefAiVoice" type="checkbox" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="btn-row" style="margin-top:16px;">
+              <button id="savePlatformSettingsBtn" class="btn-primary" type="button">Save Preferences</button>
+            </div>
+            <div id="platformSettingsMsg" class="status-msg" role="status" aria-live="polite"></div>
+          </div>
+
+          <!-- Storage & Session -->
+          <div id="secStorage" class="settings-section-card" style="display:none;">
+            <div class="settings-section-head">
+              <h3>Storage &amp; Session Management</h3>
+              <p>Monitor your storage quota, clear chat messages, or sign out</p>
+            </div>
+
+            <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:var(--radius-lg); padding:18px; margin-bottom:18px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom:8px;">
+                <strong>Allocated Storage Capacity</strong>
+                <span id="settingsQuotaPct" style="color:var(--brand-bright); font-weight:700;">0%</span>
+              </div>
+              <div class="meter-track" style="height:8px; margin-bottom:10px;">
+                <div id="settingsQuotaBar" class="meter-fill" style="background:var(--brand-bright);"></div>
+              </div>
+              <div style="font-size:0.83rem; color:var(--text-secondary);" id="settingsQuotaText">0 KB / 500 KB allocated storage</div>
+            </div>
+
+            <div class="pref-item">
+              <div class="pref-info">
+                <h4>Clear My Chat Messages</h4>
+                <p>Remove your messages from the active conversation thread</p>
+              </div>
+              <button id="clearMyChatsBtn" class="btn-danger btn-sm" type="button">Clear Messages</button>
+            </div>
+
+            <div class="pref-item">
+              <div class="pref-info">
+                <h4>Sign Out of Device</h4>
+                <p>End your active session on this browser/device</p>
+              </div>
+              <button id="signoutDeviceBtn" class="btn-danger btn-sm" type="button">Sign Out</button>
+            </div>
+
+            <div id="storageMsg" class="status-msg" role="status" aria-live="polite"></div>
+          </div>
+        </main>
       </div>
     </section>
   </main>
 
   <footer class="footer" role="contentinfo">
-    <div class="footer-inner">
-      <span>&copy; 2026 GOMUTION. All rights reserved.</span>
-      <span id="footerUsersCount">0 Registered Users</span>
-    </div>
+    <span>&copy; 2026 GOMUTION. All rights reserved.</span>
   </footer>
 
   <script>
@@ -1564,20 +1979,20 @@
 
       const BASE_QUOTA = 500 * 1024;
       const BOOST_QUOTA = 3 * 1024 * 1024;
-      const AUTO_BOOST_THRESHOLD_BYTES = 1024; // Automatically grants +3 MB once user shares at least 1 KB of builds/chats
-      const MAX_MEDIA = 350 * 1024;
+      const AUTO_BOOST_THRESHOLD_BYTES = 1024;
+      const MAX_UPLOAD_BYTES = 100 * 1024 * 1024; // 100 MB maximum upload limit
       const ONLINE_MS = 90 * 1000;
-      const SESSION_STORAGE_KEY = "gomution_device_session_v2";
-      const DEV_PAGE_URL = "developers/developers-to-developers-calling-page.html";
+      const SESSION_STORAGE_KEY = "gomution_device_session_v3";
+      const DEVELOPER_ACCESS_CODE = "GM-DEV-2026";
+      const DEVELOPER_PORTAL_URL = "https://godfreyanthony3245eng-lab.github.io/gomution/developer.html";
 
-      // Optional GitHub fallback if /167.png isn't found on current origin
       const GITHUB_FALLBACK_FAVICON = "https://raw.githubusercontent.com/godfreyanthony3245eng-lab/gomution/main/167.png";
 
       const VIEW_TITLES = {
         viewIntro: "GOMUTION — Inventions, Builds & Community Hub",
-        viewWorkspace: "Member Account & Builds — GOMUTION",
+        viewWorkspace: "Community Build Stream — GOMUTION",
         viewChatHub: "Chat, Calls & GoMotion AI — GOMUTION",
-        viewSettings: "Settings — GOMUTION"
+        viewSettings: "Settings & Creator Studio — GOMUTION"
       };
 
       const ALLOWED_MIME = {
@@ -1591,6 +2006,9 @@
       let dbUrl = null;
       let ready = false;
       let refreshInFlight = false;
+      let authBusy = false;
+      let publishBusy = false;
+      let sendBusy = false;
       let isRegisterMode = false;
       let pendingVerifyCode = "";
       let verifyCodeSent = false;
@@ -1598,6 +2016,7 @@
 
       let users = {};
       let builds = [];
+      let myUploadsTreeMode = true;
       let activeThread = "ai";
       let activeThreadTitle = "GoMotion AI";
       let threadMsgs = [];
@@ -1605,14 +2024,14 @@
       let pendingChatAttachment = null;
       let aiSpeakEnabled = true;
 
-      // Voice note & live green typing state
+      // Voice note state
       let isRecordingVoice = false;
       let mediaRecorder = null;
       let audioChunks = [];
       let speechRecognizer = null;
       let liveTranscriptText = "";
 
-      // WebRTC call state (RTDB signaling)
+      // WebRTC call state
       let peerConnection = null;
       let localStream = null;
       let activeCallId = null;
@@ -1627,7 +2046,7 @@
         {
           id: "ai_welcome_1",
           sender: "GoMotion AI",
-          text: "Welcome to GoMotion AI. Ask me questions, share a file, record a voice note, or ask about your profile and GOMUTION builds.",
+          text: "Welcome to GoMotion AI. Ask me questions, share a file, record a voice note, or enter your developer access key code to get the link to developer.html.",
           createdAt: Date.now()
         }
       ];
@@ -1635,17 +2054,16 @@
       const el = {
         liveAnnouncer: document.getElementById("liveAnnouncer"),
         brandLogo: document.getElementById("brandLogo"),
-        authNav: document.getElementById("authNav"),
-        navPills: document.querySelectorAll(".nav-pill"),
-        headerSignOutBtn: document.getElementById("headerSignOutBtn"),
+        navUserPill: document.getElementById("navUserPill"),
+        navUserAv: document.getElementById("navUserAv"),
+        navUserText: document.getElementById("navUserText"),
         views: document.querySelectorAll(".view-section"),
         globalAlert: document.getElementById("globalAlert"),
         globalAlertText: document.getElementById("globalAlertText"),
 
-        // Visitor Intro
+        // Intro
         introRegisteredCount: document.getElementById("introRegisteredCount"),
         introActiveBadge: document.getElementById("introActiveBadge"),
-        footerUsersCount: document.getElementById("footerUsersCount"),
         introAdBtn: document.getElementById("introAdBtn"),
         introAdMsg: document.getElementById("introAdMsg"),
         tabSignIn: document.getElementById("tabSignIn"),
@@ -1680,7 +2098,8 @@
         wsQuotaText: document.getElementById("wsQuotaText"),
         autoBoostStatus: document.getElementById("autoBoostStatus"),
         boostMsg: document.getElementById("boostMsg"),
-        wsReadyBadge: document.getElementById("wsReadyBadge"),
+        openChatFromWsBtn: document.getElementById("openChatFromWsBtn"),
+        openSettingsFromWsBtn: document.getElementById("openSettingsFromWsBtn"),
         publishForm: document.getElementById("publishForm"),
         buildTitle: document.getElementById("buildTitle"),
         buildTrack: document.getElementById("buildTrack"),
@@ -1696,8 +2115,13 @@
         filterSort: document.getElementById("filterSort"),
         buildsFeed: document.getElementById("buildsFeed"),
 
-        // Chat & AI Hub
+        // Chat Hub
         chatSidebar: document.getElementById("chatSidebar"),
+        chatStage: document.getElementById("chatStage"),
+        toWorkspacesBtn: document.getElementById("toWorkspacesBtn"),
+        chatMenuSettingsBtn: document.getElementById("chatMenuSettingsBtn"),
+        tabChatAll: document.getElementById("tabChatAll"),
+        tabChatAi: document.getElementById("tabChatAi"),
         toggleContactsBtn: document.getElementById("toggleContactsBtn"),
         searchContacts: document.getElementById("searchContacts"),
         contactsList: document.getElementById("contactsList"),
@@ -1729,25 +2153,40 @@
         chatInput: document.getElementById("chatInput"),
         chatSendBtn: document.getElementById("chatSendBtn"),
 
-        // Settings & Developer Gate
+        // Settings
+        backToChatFromSettingsBtn: document.getElementById("backToChatFromSettingsBtn"),
+        backToStreamFromSettingsBtn: document.getElementById("backToStreamFromSettingsBtn"),
+        settingsNavItems: document.querySelectorAll(".settings-nav-item[data-tab]"),
+        secAccount: document.getElementById("secAccount"),
+        secPublish: document.getElementById("secPublish"),
+        secPlatform: document.getElementById("secPlatform"),
+        secStorage: document.getElementById("secStorage"),
+        setAvatar: document.getElementById("setAvatar"),
+        setHandleDisplay: document.getElementById("setHandleDisplay"),
+        setEmailDisplay: document.getElementById("setEmailDisplay"),
+        setChangeEmail: document.getElementById("setChangeEmail"),
+        setChangePass: document.getElementById("setChangePass"),
+        saveAccountSettingsBtn: document.getElementById("saveAccountSettingsBtn"),
+        accountSettingsMsg: document.getElementById("accountSettingsMsg"),
+        uploadViewTreeBtn: document.getElementById("uploadViewTreeBtn"),
+        uploadViewListBtn: document.getElementById("uploadViewListBtn"),
+        myUploadsList: document.getElementById("myUploadsList"),
         prefOnline: document.getElementById("prefOnline"),
         prefCompact: document.getElementById("prefCompact"),
         prefAiVoice: document.getElementById("prefAiVoice"),
-        savePrefsBtn: document.getElementById("savePrefsBtn"),
+        savePlatformSettingsBtn: document.getElementById("savePlatformSettingsBtn"),
+        platformSettingsMsg: document.getElementById("platformSettingsMsg"),
+        settingsQuotaPct: document.getElementById("settingsQuotaPct"),
+        settingsQuotaBar: document.getElementById("settingsQuotaBar"),
+        settingsQuotaText: document.getElementById("settingsQuotaText"),
         clearMyChatsBtn: document.getElementById("clearMyChatsBtn"),
-        prefsMsg: document.getElementById("prefsMsg"),
-        devBadge: document.getElementById("devBadge"),
-        devEmailInput: document.getElementById("devEmailInput"),
-        devKeyInput: document.getElementById("devKeyInput"),
-        unlockDevBtn: document.getElementById("unlockDevBtn"),
-        lockDevBtn: document.getElementById("lockDevBtn"),
-        devMsg: document.getElementById("devMsg"),
-        devFrame: document.getElementById("devFrame")
+        signoutDeviceBtn: document.getElementById("signoutDeviceBtn"),
+        sideSignOutBtn: document.getElementById("sideSignOutBtn"),
+        storageMsg: document.getElementById("storageMsg")
       };
 
       function ensureFaviconFallback() {
         const probe = new Image();
-        probe.onload = () => {};
         probe.onerror = () => {
           ["favIconMain", "favIconShortcut", "favIconApple"].forEach((id) => {
             const node = document.getElementById(id);
@@ -1814,15 +2253,25 @@
 
       function parseRecord(raw, fallbackId) {
         if (!raw) return null;
-        const obj = typeof raw === "string" ? JSON.parse(raw) : raw;
+        let obj = null;
+        if (typeof raw === "string") {
+          try {
+            obj = JSON.parse(raw);
+          } catch (_e) {
+            return null;
+          }
+        } else {
+          obj = raw;
+        }
         if (!obj || typeof obj !== "object") return null;
         return { id: obj.id || fallbackId, ...obj };
       }
 
       function formatBytes(b) {
-        if (b < 1024) return b + " B";
-        if (b < 1024 * 1024) return (b / 1024).toFixed(1) + " KB";
-        return (b / (1024 * 1024)).toFixed(2) + " MB";
+        const n = Number(b) || 0;
+        if (n < 1024) return n + " B";
+        if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+        return (n / (1024 * 1024)).toFixed(2) + " MB";
       }
 
       function byteSize(v) {
@@ -1909,9 +2358,14 @@
         return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
       }
 
-      function saveDeviceSession(handle, email) {
+      function saveDeviceSession(handle, email, token) {
         if (!el.rememberDeviceCheck.checked) return;
-        const payload = JSON.stringify({ handle, email, savedAt: Date.now() });
+        const payload = JSON.stringify({
+          handle: String(handle || ""),
+          email: String(email || ""),
+          token: String(token || ""),
+          savedAt: Date.now()
+        });
         try {
           localStorage.setItem(SESSION_STORAGE_KEY, payload);
           sessionStorage.setItem(SESSION_STORAGE_KEY, payload);
@@ -1921,10 +2375,17 @@
       function readDeviceSession() {
         try {
           const raw = localStorage.getItem(SESSION_STORAGE_KEY) || sessionStorage.getItem(SESSION_STORAGE_KEY);
-          if (!raw) return null;
+          if (!raw || typeof raw !== "string") return null;
           const parsed = JSON.parse(raw);
-          return parsed && parsed.handle ? parsed : null;
+          if (!parsed || typeof parsed !== "object" || !parsed.handle) return null;
+          return {
+            handle: cleanHandle(parsed.handle),
+            email: cleanEmail(parsed.email),
+            token: String(parsed.token || ""),
+            savedAt: Number(parsed.savedAt || 0)
+          };
         } catch (_e) {
+          clearDeviceSession();
           return null;
         }
       }
@@ -1936,20 +2397,32 @@
         } catch (_e) {}
       }
 
+      function switchSettingsTab(tabId) {
+        el.settingsNavItems.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === tabId);
+        });
+        ["secAccount", "secPublish", "secPlatform", "secStorage"].forEach((id) => {
+          const sec = document.getElementById(id);
+          if (sec) sec.style.display = id === tabId ? "block" : "none";
+        });
+        if (tabId === "secAccount") {
+          renderMyUploads();
+        }
+      }
+
       function navigateTo(viewId) {
         if (!currentUser && viewId !== "viewIntro") {
           viewId = "viewIntro";
         }
         el.views.forEach((v) => v.classList.toggle("active", v.id === viewId));
-        el.navPills.forEach((p) => {
-          const isCurrent = p.dataset.view === viewId;
-          p.classList.toggle("active", isCurrent);
-          if (isCurrent) {
-            p.setAttribute("aria-current", "page");
-          } else {
-            p.removeAttribute("aria-current");
-          }
-        });
+
+        if (currentUser) {
+          el.navUserPill.classList.add("visible");
+          el.navUserAv.textContent = currentUser.handle.slice(0, 2).toUpperCase();
+          el.navUserText.textContent = "@" + currentUser.handle;
+        } else {
+          el.navUserPill.classList.remove("visible");
+        }
 
         document.body.classList.toggle("chat-fullpage-active", Boolean(currentUser && viewId === "viewChatHub"));
         document.title = VIEW_TITLES[viewId] || "GOMUTION";
@@ -1957,14 +2430,27 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
 
         if (viewId === "viewChatHub") {
+          if (window.innerWidth <= 850) {
+            el.chatSidebar.classList.add("mobile-open");
+            el.chatStage.classList.add("drawer-hidden");
+          }
           renderContacts();
           loadActiveThread();
           checkIncomingCalls();
-        } else if (viewId === "viewSettings" && currentUser && users[currentUser.handle]) {
-          const rec = users[currentUser.handle];
+        } else if (viewId === "viewSettings" && currentUser) {
+          const rec = users[currentUser.handle] || {};
           el.prefOnline.checked = rec.showOnline !== false;
+          el.prefCompact.checked = Boolean(rec.compactFeed);
           el.prefAiVoice.checked = rec.aiVoice !== false;
           aiSpeakEnabled = rec.aiVoice !== false;
+          el.setChangeEmail.value = rec.email || currentUser.email || "";
+          el.setEmailDisplay.textContent = rec.email || currentUser.email || "Verified GOMUTION Member";
+          el.setHandleDisplay.textContent = "@" + currentUser.handle;
+          el.setAvatar.textContent = currentUser.handle.slice(0, 2).toUpperCase();
+          updateStorageMeter();
+          renderMyUploads();
+        } else if (viewId === "viewWorkspace") {
+          renderBuilds();
         }
       }
 
@@ -2001,17 +2487,22 @@
         return { used, limit, pct, boosted };
       }
 
+      function updateStorageMeter() {
+        const q = quotaSummary();
+        el.settingsQuotaPct.textContent = q.pct + "%";
+        el.settingsQuotaText.textContent = `${formatBytes(q.used)} / ${formatBytes(q.limit)} allocated storage`;
+        el.settingsQuotaBar.style.width = q.pct + "%";
+      }
+
       function syncUI() {
         const total = Object.keys(users).length;
         const active = Math.max(1, Object.keys(users).filter((h) => isOnline(users[h])).length);
         el.introRegisteredCount.textContent = total;
         el.introActiveBadge.textContent = `${active} Active`;
-        el.footerUsersCount.textContent = `${total} Registered ${total === 1 ? "User" : "Users"}`;
 
         if (currentUser) {
           const rec = users[currentUser.handle] || {};
           const q = quotaSummary();
-          el.authNav.classList.add("visible");
           el.wsHandle.textContent = "@" + currentUser.handle;
           el.wsEmail.textContent = rec.email || currentUser.email || "Verified member";
           el.wsPlanTag.textContent = q.boosted ? "Boosted (+3 MB)" : "Standard Access";
@@ -2021,13 +2512,14 @@
           el.autoBoostStatus.textContent = q.boosted
             ? "Auto +3 MB Boost: Active"
             : `Auto +3 MB Boost: ${formatBytes(Math.min(q.used, AUTO_BOOST_THRESHOLD_BYTES))} / ${formatBytes(AUTO_BOOST_THRESHOLD_BYTES)}`;
-          el.publishBtn.disabled = !ready;
-          el.chatSendBtn.disabled = !ready;
+          el.publishBtn.disabled = !ready || publishBusy;
+          el.chatSendBtn.disabled = !ready || sendBusy;
+          el.submitAuthBtn.disabled = !ready || authBusy;
         } else {
-          el.authNav.classList.remove("visible");
           document.body.classList.remove("chat-fullpage-active");
           el.publishBtn.disabled = true;
           el.chatSendBtn.disabled = true;
+          el.submitAuthBtn.disabled = !ready || authBusy;
         }
       }
 
@@ -2089,7 +2581,39 @@
         setStatus(el.authMsg, `Verification code ${pendingVerifyCode} ready for ${email}.`);
       }
 
+      async function restoreRememberedSession() {
+        const saved = readDeviceSession();
+        if (!saved || !saved.handle || !ready) return false;
+        try {
+          const rec = users[saved.handle] || (await rtdb(`users/${saved.handle}`, "GET"));
+          if (!rec || typeof rec !== "object") {
+            clearDeviceSession();
+            return false;
+          }
+          const currentDeviceHash = await sha256Hex(getDeviceFingerprint());
+          if (rec.deviceHash && saved.token && rec.deviceHash !== saved.token && rec.deviceHash !== currentDeviceHash) {
+            return false;
+          }
+          const now = Date.now();
+          if (rec.showOnline !== false) {
+            await rtdb(`users/${saved.handle}/lastSeen`, "PUT", now);
+            rec.lastSeen = now;
+          }
+          users[saved.handle] = rec;
+          currentUser = { handle: saved.handle, email: rec.email || saved.email || "" };
+          aiSpeakEnabled = rec.aiVoice !== false;
+          el.prefCompact.checked = Boolean(rec.compactFeed);
+          syncUI();
+          renderBuilds();
+          navigateTo("viewWorkspace");
+          return true;
+        } catch (_e) {
+          return false;
+        }
+      }
+
       async function handleAuthSubmit() {
+        if (authBusy || !ready) return;
         clearStatus(el.authMsg);
         clearAlert();
 
@@ -2124,6 +2648,7 @@
           return;
         }
 
+        authBusy = true;
         el.submitAuthBtn.disabled = true;
         try {
           const existing = await rtdb(`users/${handle}`, "GET");
@@ -2144,6 +2669,7 @@
               deviceHash: el.rememberDeviceCheck.checked ? deviceHash : "",
               role: "member",
               showOnline: true,
+              compactFeed: false,
               aiVoice: true,
               storageBoost3MB: false,
               chatBytes: 0,
@@ -2154,7 +2680,11 @@
             users[handle] = record;
             currentUser = { handle, email };
             aiSpeakEnabled = true;
-            saveDeviceSession(handle, email);
+            if (el.rememberDeviceCheck.checked) {
+              saveDeviceSession(handle, email, deviceHash);
+            } else {
+              clearDeviceSession();
+            }
             setAuthMode(false);
             el.authPass.value = "";
             el.authConfirm.value = "";
@@ -2171,10 +2701,10 @@
               return;
             }
             const now = Date.now();
-            const updatedDeviceHash = el.rememberDeviceCheck.checked ? deviceHash : (existing.deviceHash || "");
-            if (updatedDeviceHash && existing.deviceHash !== updatedDeviceHash) {
-              await rtdb(`users/${handle}/deviceHash`, "PUT", updatedDeviceHash);
-              existing.deviceHash = updatedDeviceHash;
+            const tokenToSave = el.rememberDeviceCheck.checked ? deviceHash : "";
+            if (tokenToSave && existing.deviceHash !== tokenToSave) {
+              await rtdb(`users/${handle}/deviceHash`, "PUT", tokenToSave);
+              existing.deviceHash = tokenToSave;
             }
             if (existing.showOnline !== false) {
               await rtdb(`users/${handle}/lastSeen`, "PUT", now);
@@ -2183,7 +2713,12 @@
             users[handle] = existing;
             currentUser = { handle, email: existing.email || "" };
             aiSpeakEnabled = existing.aiVoice !== false;
-            saveDeviceSession(handle, currentUser.email);
+            el.prefCompact.checked = Boolean(existing.compactFeed);
+            if (el.rememberDeviceCheck.checked) {
+              saveDeviceSession(handle, currentUser.email, existing.deviceHash || deviceHash);
+            } else {
+              clearDeviceSession();
+            }
             el.authPass.value = "";
             syncUI();
             renderBuilds();
@@ -2192,12 +2727,17 @@
         } catch (err) {
           showAlert("Authentication error: " + err.message);
         } finally {
+          authBusy = false;
           el.submitAuthBtn.disabled = !ready;
         }
       }
 
       async function signOut() {
         await hangupCall();
+        stopVoiceNote();
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (_e) {}
+        }
         if (currentUser && ready) {
           try {
             await rtdb(`users/${currentUser.handle}/lastSeen`, "PUT", 0);
@@ -2239,58 +2779,31 @@
         });
       }
 
-      function compressImage(f, maxW = 900, quality = 0.75) {
-        return new Promise((res, rej) => {
-          const r = new FileReader();
-          r.onerror = () => rej(new Error("Could not read image."));
-          r.onload = (ev) => {
-            const img = new Image();
-            img.onerror = () => rej(new Error("Invalid image file."));
-            img.onload = () => {
-              let w = img.width;
-              let h = img.height;
-              if (w > maxW) {
-                h = Math.round((h * maxW) / w);
-                w = maxW;
-              }
-              const c = document.createElement("canvas");
-              c.width = w;
-              c.height = h;
-              c.getContext("2d").drawImage(img, 0, 0, w, h);
-              res(String(c.toDataURL("image/jpeg", quality)));
-            };
-            img.src = ev.target.result;
-          };
-          r.readAsDataURL(f);
-        });
-      }
-
       async function processAttachment(file, chosen, notes) {
+        if (!file) return null;
+        if (file.size > MAX_UPLOAD_BYTES) {
+          throw new Error(`File exceeds the maximum allowed limit of 100 MB (${formatBytes(file.size)} selected).`);
+        }
         const mime = String(file.type || "").toLowerCase();
         const kind = detectMediaKind(file, chosen);
         const valid = ALLOWED_MIME[kind] || [];
         if (mime && valid.length && !valid.includes(mime)) {
-          throw new Error(`File format (${mime}) does not match ${kind}.`);
-        }
-        if (file.size > MAX_MEDIA) {
-          throw new Error(`${kind.toUpperCase()} exceeds 350 KB upload limit.`);
+          throw new Error(`Selected file type (${mime}) does not match ${kind}.`);
         }
         if (kind === "text") {
           return { kind: "text", dataUrl: "", textContent: (await readAsText(file)) || notes, fileName: file.name };
         }
         if (kind === "pdf") {
           const header = new TextDecoder().decode(await file.slice(0, 5).arrayBuffer());
-          if (header !== "%PDF-") throw new Error("Invalid PDF file.");
+          if (header !== "%PDF-") throw new Error("Invalid PDF file header.");
           return { kind: "pdf", dataUrl: await readAsDataUrl(file), textContent: "", fileName: file.name };
-        }
-        if (kind === "image") {
-          return { kind: "image", dataUrl: await compressImage(file), textContent: "", fileName: file.name };
         }
         return { kind, dataUrl: await readAsDataUrl(file), textContent: "", fileName: file.name };
       }
 
       async function handlePublish(e) {
         e.preventDefault();
+        if (publishBusy) return;
         clearStatus(el.publishMsg);
         if (!currentUser) {
           navigateTo("viewIntro");
@@ -2312,6 +2825,7 @@
         let textContent = chosen === "text" ? notes : "";
         let fileName = "";
 
+        publishBusy = true;
         el.publishBtn.disabled = true;
         try {
           if (file) {
@@ -2338,7 +2852,7 @@
 
           const q = quotaSummary();
           if (q.used + byteSize(payload) > q.limit) {
-            setStatus(el.publishMsg, "Storage quota reached. Clear older messages or builds.", true);
+            setStatus(el.publishMsg, "Allocated account storage reached. Clear older items or unlock boost.", true);
             return;
           }
 
@@ -2346,13 +2860,15 @@
           el.buildTitle.value = "";
           el.buildNotes.value = "";
           el.buildFile.value = "";
-          setStatus(el.publishMsg, "Build published to the stream.");
+          setStatus(el.publishMsg, "Build published successfully.");
           await refreshData();
           await evaluateAutomaticBoost();
           syncUI();
+          renderMyUploads();
         } catch (err) {
           setStatus(el.publishMsg, err.message, true);
         } finally {
+          publishBusy = false;
           el.publishBtn.disabled = !ready || !currentUser;
         }
       }
@@ -2371,15 +2887,90 @@
         await refreshData();
       }
 
-      function createBuildCard(item) {
-        const card = document.createElement("article");
-        card.className = "build-card";
+      function createBuildPillar(item, allowOwnerActions = false) {
+        const pillar = document.createElement("article");
+        pillar.className = "build-pillar";
 
-        const head = document.createElement("div");
-        head.className = "build-head";
+        const compact = el.prefCompact.checked;
+        const hasMedia = Boolean(item.mediaDataUrl);
 
-        const aBox = document.createElement("div");
-        aBox.className = "author-flex";
+        if (item.mediaType === "text" && item.textContent) {
+          const box = document.createElement("pre");
+          box.className = "code-pillar-box";
+          box.textContent = item.textContent;
+          pillar.appendChild(box);
+        } else if (hasMedia && item.mediaType === "image" && isSafeMediaUrl(item.mediaDataUrl)) {
+          const mediaContainer = document.createElement("div");
+          mediaContainer.className = "media-container";
+          const img = document.createElement("img");
+          img.className = "full-zoom-media";
+          if (compact) img.style.maxHeight = "240px";
+          img.src = item.mediaDataUrl;
+          img.alt = item.title || "Build image";
+          img.loading = "lazy";
+          mediaContainer.appendChild(img);
+          pillar.appendChild(mediaContainer);
+        } else if (hasMedia && item.mediaType === "video" && isSafeMediaUrl(item.mediaDataUrl)) {
+          const mediaContainer = document.createElement("div");
+          mediaContainer.className = "media-container";
+          const vid = document.createElement("video");
+          vid.className = "full-zoom-media";
+          if (compact) vid.style.maxHeight = "260px";
+          vid.src = item.mediaDataUrl;
+          vid.controls = true;
+          vid.playsInline = true;
+          mediaContainer.appendChild(vid);
+          pillar.appendChild(mediaContainer);
+        } else if (hasMedia && item.mediaType === "audio" && isSafeMediaUrl(item.mediaDataUrl)) {
+          const wrap = document.createElement("div");
+          wrap.className = "audio-pillar-card";
+          const lbl = document.createElement("span");
+          lbl.style.fontSize = "0.84rem";
+          lbl.style.fontWeight = "700";
+          lbl.textContent = "Audio: " + (item.fileName || "recording");
+          const aud = document.createElement("audio");
+          aud.controls = true;
+          aud.src = item.mediaDataUrl;
+          wrap.appendChild(lbl);
+          wrap.appendChild(aud);
+          pillar.appendChild(wrap);
+        } else if (hasMedia && item.mediaType === "pdf" && isSafeMediaUrl(item.mediaDataUrl)) {
+          const row = document.createElement("div");
+          row.className = "pdf-pillar-box";
+          const prot = document.createElement("div");
+          prot.className = "pdf-overflow-protector";
+          const lbl = document.createElement("span");
+          lbl.style.display = "block";
+          lbl.style.fontSize = "0.72rem";
+          lbl.style.textTransform = "uppercase";
+          lbl.style.color = "var(--brand-bright)";
+          lbl.textContent = "PDF Document";
+          const nm = document.createElement("div");
+          nm.className = "pdf-name-tag";
+          nm.textContent = item.fileName || "document.pdf";
+          prot.appendChild(lbl);
+          prot.appendChild(nm);
+
+          const dl = document.createElement("a");
+          dl.href = item.mediaDataUrl;
+          dl.download = item.fileName || "gomution-build.pdf";
+          dl.className = "btn-secondary btn-sm";
+          dl.style.textDecoration = "none";
+          dl.style.flexShrink = "0";
+          dl.textContent = "Download";
+          row.appendChild(prot);
+          row.appendChild(dl);
+          pillar.appendChild(row);
+        }
+
+        const body = document.createElement("div");
+        body.className = "build-pillar-body";
+
+        const metaBar = document.createElement("div");
+        metaBar.className = "pillar-meta-bar";
+
+        const authBox = document.createElement("div");
+        authBox.className = "pillar-author";
         const av = document.createElement("div");
         av.className = "av-circle";
         const author = item.author || "member";
@@ -2388,92 +2979,38 @@
         dot.className = isOnline(users[author]) ? "live-dot on" : "live-dot";
         av.appendChild(dot);
 
-        const meta = document.createElement("div");
-        const nm = document.createElement("span");
-        nm.className = "author-name";
-        nm.textContent = "@" + author;
-        const dt = document.createElement("span");
-        dt.className = "author-meta";
-        dt.textContent = item.createdAt ? new Date(item.createdAt).toLocaleString() : "";
-        meta.appendChild(nm);
-        meta.appendChild(dt);
-        aBox.appendChild(av);
-        aBox.appendChild(meta);
+        const atxt = document.createElement("div");
+        atxt.className = "pillar-author-text";
+        const st = document.createElement("strong");
+        st.textContent = "@" + author;
+        const tm = document.createElement("span");
+        tm.textContent = item.createdAt ? new Date(item.createdAt).toLocaleString() : "";
+        atxt.appendChild(st);
+        atxt.appendChild(tm);
+        authBox.appendChild(av);
+        authBox.appendChild(atxt);
 
         const tag = document.createElement("span");
         tag.className = "pill-tag";
         tag.textContent = item.track || "General Projects";
 
-        head.appendChild(aBox);
-        head.appendChild(tag);
+        metaBar.appendChild(authBox);
+        metaBar.appendChild(tag);
 
         const title = document.createElement("h4");
-        title.className = "build-title";
+        title.className = "pillar-title";
         title.textContent = item.title || "Untitled Build";
 
         const notes = document.createElement("p");
-        notes.className = "build-notes";
+        notes.className = "pillar-notes";
         notes.textContent = item.notes || "";
 
-        card.appendChild(head);
-        card.appendChild(title);
-        card.appendChild(notes);
-
-        const compact = el.prefCompact.checked;
-        if (item.mediaType === "text" && item.textContent) {
-          const box = document.createElement("pre");
-          box.className = "code-box";
-          box.textContent = item.textContent;
-          card.appendChild(box);
-        } else if (item.mediaDataUrl && item.mediaType === "image" && isSafeMediaUrl(item.mediaDataUrl)) {
-          const img = document.createElement("img");
-          img.className = "media-frame";
-          if (compact) img.style.maxHeight = "170px";
-          img.src = item.mediaDataUrl;
-          img.alt = item.title || "Build image";
-          img.loading = "lazy";
-          card.appendChild(img);
-        } else if (item.mediaDataUrl && item.mediaType === "video" && isSafeMediaUrl(item.mediaDataUrl)) {
-          const vid = document.createElement("video");
-          vid.className = "media-frame";
-          if (compact) vid.style.maxHeight = "180px";
-          vid.src = item.mediaDataUrl;
-          vid.controls = true;
-          vid.playsInline = true;
-          card.appendChild(vid);
-        } else if (item.mediaDataUrl && item.mediaType === "audio" && isSafeMediaUrl(item.mediaDataUrl)) {
-          const wrap = document.createElement("div");
-          wrap.className = "audio-card";
-          const lbl = document.createElement("span");
-          lbl.style.fontSize = "0.8rem";
-          lbl.style.fontWeight = "700";
-          lbl.textContent = "Audio: " + (item.fileName || "recording");
-          const aud = document.createElement("audio");
-          aud.controls = true;
-          aud.src = item.mediaDataUrl;
-          wrap.appendChild(lbl);
-          wrap.appendChild(aud);
-          card.appendChild(wrap);
-        } else if (item.mediaDataUrl && item.mediaType === "pdf" && isSafeMediaUrl(item.mediaDataUrl)) {
-          const row = document.createElement("div");
-          row.className = "pdf-card";
-          const lbl = document.createElement("span");
-          lbl.style.fontSize = "0.82rem";
-          lbl.style.fontWeight = "700";
-          lbl.textContent = "PDF: " + (item.fileName || "document.pdf");
-          const dl = document.createElement("a");
-          dl.href = item.mediaDataUrl;
-          dl.download = item.fileName || "gomution-build.pdf";
-          dl.className = "btn-secondary btn-sm";
-          dl.style.textDecoration = "none";
-          dl.textContent = "Download";
-          row.appendChild(lbl);
-          row.appendChild(dl);
-          card.appendChild(row);
-        }
+        body.appendChild(metaBar);
+        body.appendChild(title);
+        body.appendChild(notes);
 
         const foot = document.createElement("div");
-        foot.className = "build-foot";
+        foot.className = "pillar-foot-bar";
         const left = document.createElement("div");
         left.className = "btn-row";
 
@@ -2482,7 +3019,7 @@
         const spBtn = document.createElement("button");
         spBtn.type = "button";
         spBtn.className = currentUser && sMap[currentUser.handle] ? "spark-btn active" : "spark-btn";
-        spBtn.textContent = `⚡ ${count}`;
+        spBtn.innerHTML = `<span>⚡</span><span>${count}</span>`;
         spBtn.addEventListener("click", () => toggleSpark(item));
         left.appendChild(spBtn);
 
@@ -2510,7 +3047,7 @@
 
         foot.appendChild(left);
 
-        if (currentUser && currentUser.handle === author) {
+        if (allowOwnerActions && currentUser && currentUser.handle === author) {
           const delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "btn-danger";
@@ -2519,14 +3056,17 @@
             if (!window.confirm("Delete this build?")) return;
             await rtdb(`gomution/posts/${item.id}`, "DELETE");
             await refreshData();
+            renderMyUploads();
           });
           foot.appendChild(delBtn);
         }
 
-        card.appendChild(foot);
-        return card;
+        body.appendChild(foot);
+        pillar.appendChild(body);
+        return pillar;
       }
 
+      // Main stream displays other users' builds so user's own uploads live in Settings -> Profile & My Uploads
       function renderBuilds() {
         const q = el.searchBuilds.value.trim().toLowerCase();
         const trk = el.filterTrack.value;
@@ -2534,6 +3074,7 @@
         const srt = el.filterSort.value;
 
         let list = builds.filter((b) => {
+          if (currentUser && b.author === currentUser.handle) return false;
           const matchTrack = trk === "ALL" || b.track === trk;
           const matchFmt = fmt === "ALL" || (b.mediaType || "text") === fmt;
           const blob = `${b.title || ""} ${b.author || ""} ${b.notes || ""} ${b.textContent || ""} ${b.track || ""}`.toLowerCase();
@@ -2550,12 +3091,112 @@
 
         el.buildsFeed.innerHTML = "";
         if (!list.length) {
-          el.buildsFeed.innerHTML = '<div class="empty-state">No builds match your current filter.</div>';
+          el.buildsFeed.innerHTML = '<div class="empty-state">No community builds match your filter right now.</div>';
           return;
         }
         const frag = document.createDocumentFragment();
-        list.forEach((b) => frag.appendChild(createBuildCard(b)));
+        list.forEach((b) => frag.appendChild(createBuildPillar(b, false)));
         el.buildsFeed.appendChild(frag);
+      }
+
+      function createUploadRow(item) {
+        const row = document.createElement("div");
+        row.className = "my-upload-item";
+
+        const left = document.createElement("div");
+        const t = document.createElement("strong");
+        t.style.display = "block";
+        t.style.fontSize = "0.94rem";
+        t.textContent = item.title || "Untitled Build";
+
+        const meta = document.createElement("span");
+        meta.style.fontSize = "0.78rem";
+        meta.style.color = "var(--text-muted)";
+        meta.textContent = `${item.track || "General"} • ${item.mediaType || "text"} • ${item.createdAt ? new Date(item.createdAt).toLocaleString() : ""}`;
+
+        left.appendChild(t);
+        left.appendChild(meta);
+
+        const actions = document.createElement("div");
+        actions.className = "btn-row";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn-secondary btn-sm";
+        editBtn.textContent = "Edit Notes";
+        editBtn.addEventListener("click", async () => {
+          const nextNotes = window.prompt("Update build notes:", item.notes || "");
+          if (nextNotes === null) return;
+          const trimmed = nextNotes.trim();
+          if (!trimmed) return;
+          await rtdb(`gomution/posts/${item.id}/notes`, "PUT", trimmed);
+          await refreshData();
+          renderMyUploads();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-danger";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", async () => {
+          if (!window.confirm("Delete this build permanently?")) return;
+          await rtdb(`gomution/posts/${item.id}`, "DELETE");
+          await refreshData();
+          renderMyUploads();
+          syncUI();
+        });
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+        row.appendChild(left);
+        row.appendChild(actions);
+        return row;
+      }
+
+      function renderMyUploads() {
+        if (!currentUser) return;
+        const mine = builds
+          .filter((b) => b.author === currentUser.handle)
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+        el.uploadViewTreeBtn.classList.toggle("active", myUploadsTreeMode);
+        el.uploadViewListBtn.classList.toggle("active", !myUploadsTreeMode);
+        el.myUploadsList.innerHTML = "";
+
+        if (!mine.length) {
+          el.myUploadsList.innerHTML = '<div class="empty-state">You have not published any builds yet. Use "Publish Build" in Settings to upload one.</div>';
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        if (!myUploadsTreeMode) {
+          mine.forEach((item) => frag.appendChild(createUploadRow(item)));
+        } else {
+          const grouped = new Map();
+          mine.forEach((item) => {
+            const cat = item.track || "General Projects";
+            if (!grouped.has(cat)) grouped.set(cat, []);
+            grouped.get(cat).push(item);
+          });
+
+          grouped.forEach((items, cat) => {
+            const branch = document.createElement("div");
+            branch.className = "tree-branch";
+
+            const head = document.createElement("div");
+            head.className = "tree-branch-title";
+            head.innerHTML = `<span>📁 ${cat}</span><span class="pill-tag">${items.length}</span>`;
+
+            const children = document.createElement("div");
+            children.className = "tree-children";
+            items.forEach((item) => children.appendChild(createUploadRow(item)));
+
+            branch.appendChild(head);
+            branch.appendChild(children);
+            frag.appendChild(branch);
+          });
+        }
+        el.myUploadsList.appendChild(frag);
       }
 
       function openDirectChat(targetHandle) {
@@ -2584,12 +3225,12 @@
         }
 
         const info = document.createElement("div");
+        info.className = "contact-info";
         const t = document.createElement("div");
         t.className = "contact-title";
         t.textContent = title;
-
         const s = document.createElement("div");
-        s.className = online ? "contact-sub online" : "contact-sub";
+        s.className = online ? "contact-preview online" : "contact-preview";
         s.textContent = subtitle;
 
         info.appendChild(t);
@@ -2597,7 +3238,10 @@
         row.appendChild(av);
         row.appendChild(info);
         row.addEventListener("click", () => {
-          el.chatSidebar.classList.remove("mobile-open");
+          if (window.innerWidth <= 850) {
+            el.chatSidebar.classList.remove("mobile-open");
+            el.chatStage.classList.remove("drawer-hidden");
+          }
           el.toggleContactsBtn.setAttribute("aria-expanded", "false");
           onClick();
         });
@@ -2608,27 +3252,9 @@
         const q = el.searchContacts.value.trim().toLowerCase();
         el.contactsList.innerHTML = "";
         const frag = document.createDocumentFragment();
+        const aiOnly = el.tabChatAi.classList.contains("active");
 
-        if (!q || "gomotion ai".includes(q) || "ai".includes(q)) {
-          frag.appendChild(buildContactRow({
-            id: "ai",
-            initials: "AI",
-            title: "GoMotion AI",
-            subtitle: "Voice, file & smart assistant",
-            online: true,
-            isActive: activeThread === "ai",
-            onClick: () => {
-              activeThread = "ai";
-              activeThreadTitle = "GoMotion AI";
-              replyDraft = null;
-              el.replyStrip.classList.remove("visible");
-              renderContacts();
-              loadActiveThread();
-            }
-          }));
-        }
-
-        if (!q || "global lounge".includes(q) || "community".includes(q)) {
+        if (!aiOnly) {
           frag.appendChild(buildContactRow({
             id: "global",
             initials: "#",
@@ -2647,407 +3273,415 @@
           }));
         }
 
-        Object.keys(users).forEach((h) => {
-          if (h === "developer") return;
-          if (currentUser && h === currentUser.handle) return;
-          if (q && !h.includes(q)) return;
+        frag.appendChild(buildContactRow({
+          id: "ai",
+          initials: "AI",
+          title: "GoMotion AI",
+          subtitle: "Assistant, voice & developer portal key",
+          online: true,
+          isActive: activeThread === "ai",
+          onClick: () => {
+            activeThread = "ai";
+            activeThreadTitle = "GoMotion AI";
+            replyDraft = null;
+            el.replyStrip.classList.remove("visible");
+            renderContacts();
+            loadActiveThread();
+          }
+        }));
 
-          const u = users[h];
-          const on = isOnline(u);
-          const dmId = currentUser ? "dm_" + [currentUser.handle, h].sort().join("__") : "dm_" + h;
+        if (!aiOnly) {
+          Object.keys(users).forEach((h) => {
+            if (currentUser && h === currentUser.handle) return;
+            if (q && !h.includes(q)) return;
+            const u = users[h];
+            const on = isOnline(u);
+            const dmId = currentUser ? "dm_" + [currentUser.handle, h].sort().join("__") : "dm_" + h;
 
-          frag.appendChild(buildContactRow({
-            id: dmId,
-            initials: h.slice(0, 2).toUpperCase(),
-            title: "@" + h,
-            subtitle: presenceText(u && u.lastSeen, u && u.showOnline),
-            online: on,
-            isActive: activeThread === dmId,
-            onClick: () => openDirectChat(h)
-          }));
-        });
+            frag.appendChild(buildContactRow({
+              id: dmId,
+              initials: h.slice(0, 2).toUpperCase(),
+              title: "@" + h,
+              subtitle: presenceText(u && u.lastSeen, u && u.showOnline),
+              online: on,
+              isActive: activeThread === dmId,
+              onClick: () => openDirectChat(h)
+            }));
+          });
+        }
 
         el.contactsList.appendChild(frag);
       }
 
       function updateCallButtonsForThread() {
-        const isDm = activeThread.startsWith("dm_") && currentUser;
+        const isDm = Boolean(activeThread.startsWith("dm_") && currentUser);
         el.startVoiceCallBtn.disabled = !isDm || !ready;
         el.startVideoCallBtn.disabled = !isDm || !ready;
-        el.toggleAiSpeakBtn.style.display = activeThread === "ai" ? "inline-flex" : "none";
-        el.toggleAiSpeakBtn.textContent = aiSpeakEnabled ? "Voice Reply: ON" : "Voice Reply: OFF";
       }
 
-      async function loadActiveThread() {
-        el.chatTitle.textContent = activeThreadTitle;
-        updateCallButtonsForThread();
+      function getPeerFromDmThread() {
+        if (!activeThread.startsWith("dm_") || !currentUser) return null;
+        const parts = activeThread.slice(3).split("__");
+        return parts.find((p) => p && p !== currentUser.handle) || null;
+      }
 
+      function getMessageReceiptTicks(msg) {
+        if (!currentUser || msg.sender !== currentUser.handle) return null;
         if (activeThread === "ai") {
-          el.chatAv.textContent = "AI";
-          el.chatSub.textContent = "Assistant connected to your GOMUTION profile";
-          el.chatModeBadge.textContent = "GoMotion AI";
-          threadMsgs = [...aiHistory];
-          renderThreadMessages();
-          return;
+          return { symbol: "✓✓", isRead: true, label: "Read" };
         }
-
-        if (activeThread === "global") {
-          el.chatAv.textContent = "#";
-          el.chatSub.textContent = "Community channel";
-          el.chatModeBadge.textContent = "Community";
-        } else if (activeThread.startsWith("dm_")) {
-          const peer = activeThreadTitle.replace(/^@/, "");
-          el.chatAv.textContent = peer.slice(0, 2).toUpperCase();
-          el.chatSub.textContent = presenceText(users[peer] && users[peer].lastSeen, users[peer] && users[peer].showOnline);
-          el.chatModeBadge.textContent = "Direct Chat";
-        } else {
-          el.chatAv.textContent = "T";
-          el.chatSub.textContent = "Build discussion thread";
-          el.chatModeBadge.textContent = "Build Thread";
+        const peer = getPeerFromDmThread();
+        if (peer && users[peer]) {
+          const peerOnline = isOnline(users[peer]);
+          const seenByPeer = Boolean(msg.readBy && msg.readBy[peer]);
+          if (seenByPeer) return { symbol: "✓✓", isRead: true, label: "Read" };
+          if (peerOnline) return { symbol: "✓✓", isRead: false, label: "Delivered" };
+          return { symbol: "✓", isRead: false, label: "Sent" };
         }
-
-        if (!ready) return;
-        try {
-          const raw = await rtdb(`gomution/chats/${activeThread}`, "GET");
-          threadMsgs = !raw || typeof raw !== "object"
-            ? []
-            : Object.entries(raw).map(([k, v]) => {
-                const parsed = parseRecord(v, k);
-                return parsed || { id: k };
-              }).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-          renderThreadMessages();
-        } catch (_e) {}
+        return { symbol: "✓✓", isRead: false, label: "Sent" };
       }
 
-      function renderThreadMessages() {
+      function renderMessages() {
         el.chatStream.innerHTML = "";
         if (!threadMsgs.length) {
-          el.chatStream.innerHTML = '<div class="empty-state">No messages in this conversation yet.</div>';
+          el.chatStream.innerHTML = '<div class="empty-state">No messages yet in this conversation.</div>';
           return;
         }
-
         const frag = document.createDocumentFragment();
-        threadMsgs.forEach((m) => {
-          const isAi = m.sender === "GoMotion AI";
-          const mine = currentUser && m.sender === currentUser.handle;
-          const bubble = document.createElement("div");
-          bubble.className = mine ? "msg-bubble mine" : "msg-bubble";
 
-          if (!mine) {
-            const sender = document.createElement("div");
-            sender.className = "msg-sender";
-            sender.textContent = isAi ? "GoMotion AI" : "@" + (m.sender || "member");
-            bubble.appendChild(sender);
-          }
+        threadMsgs.forEach((m) => {
+          const mine = currentUser && m.sender === currentUser.handle;
+          const b = document.createElement("div");
+          b.className = mine ? "msg-bubble mine" : "msg-bubble";
+
+          const snd = document.createElement("div");
+          snd.className = "msg-sender";
+          snd.textContent = mine ? "@" + m.sender : m.sender === "GoMotion AI" ? "GoMotion AI" : "@" + m.sender;
+          b.appendChild(snd);
 
           if (m.replyToText) {
-            const quote = document.createElement("div");
-            quote.className = "msg-quote";
-            quote.textContent = `${m.replyToSender}: ${m.replyToText}`;
-            bubble.appendChild(quote);
+            const q = document.createElement("div");
+            q.className = "msg-quote";
+            q.textContent = `↩ ${m.replyToSender || "member"}: ${m.replyToText}`;
+            b.appendChild(q);
           }
 
           if (m.text) {
-            const body = document.createElement("div");
-            body.textContent = m.text;
-            bubble.appendChild(body);
+            const txt = document.createElement("div");
+            txt.textContent = m.text;
+            b.appendChild(txt);
           }
 
-          if (m.attachmentDataUrl && isSafeMediaUrl(m.attachmentDataUrl)) {
-            if (m.attachmentKind === "image") {
-              const img = document.createElement("img");
-              img.className = "media-frame";
-              img.style.maxHeight = "210px";
-              img.style.marginTop = "6px";
-              img.src = m.attachmentDataUrl;
-              img.alt = m.attachmentName || "Shared image";
-              bubble.appendChild(img);
-            } else if (m.attachmentKind === "audio") {
-              const aud = document.createElement("audio");
-              aud.controls = true;
-              aud.style.width = "100%";
-              aud.style.marginTop = "6px";
-              aud.src = m.attachmentDataUrl;
-              bubble.appendChild(aud);
-            } else if (m.attachmentKind === "video") {
-              const vid = document.createElement("video");
-              vid.controls = true;
-              vid.playsInline = true;
-              vid.className = "media-frame";
-              vid.style.maxHeight = "210px";
-              vid.style.marginTop = "6px";
-              vid.src = m.attachmentDataUrl;
-              bubble.appendChild(vid);
-            } else {
-              const link = document.createElement("a");
-              link.href = m.attachmentDataUrl;
-              link.download = m.attachmentName || "attachment";
-              link.className = "btn-secondary btn-sm";
-              link.style.display = "inline-block";
-              link.style.marginTop = "6px";
-              link.style.textDecoration = "none";
-              link.textContent = "Download: " + (m.attachmentName || "File");
-              bubble.appendChild(link);
-            }
+          if (m.mediaDataUrl && m.mediaType === "image" && isSafeMediaUrl(m.mediaDataUrl)) {
+            const img = document.createElement("img");
+            img.className = "full-zoom-media";
+            img.style.marginTop = "8px";
+            img.style.maxHeight = "220px";
+            img.style.borderRadius = "10px";
+            img.src = m.mediaDataUrl;
+            img.alt = m.fileName || "Shared image";
+            b.appendChild(img);
+          } else if (m.mediaDataUrl && m.mediaType === "video" && isSafeMediaUrl(m.mediaDataUrl)) {
+            const vid = document.createElement("video");
+            vid.className = "full-zoom-media";
+            vid.style.marginTop = "8px";
+            vid.style.maxHeight = "220px";
+            vid.style.borderRadius = "10px";
+            vid.src = m.mediaDataUrl;
+            vid.controls = true;
+            vid.playsInline = true;
+            b.appendChild(vid);
+          } else if (m.mediaDataUrl && m.mediaType === "audio" && isSafeMediaUrl(m.mediaDataUrl)) {
+            const aud = document.createElement("audio");
+            aud.controls = true;
+            aud.src = m.mediaDataUrl;
+            aud.style.marginTop = "8px";
+            aud.style.width = "100%";
+            b.appendChild(aud);
+          } else if (m.mediaDataUrl && m.mediaType === "pdf" && isSafeMediaUrl(m.mediaDataUrl)) {
+            const dl = document.createElement("a");
+            dl.href = m.mediaDataUrl;
+            dl.download = m.fileName || "attachment.pdf";
+            dl.className = "btn-secondary btn-sm";
+            dl.style.display = "inline-block";
+            dl.style.marginTop = "8px";
+            dl.style.textDecoration = "none";
+            dl.textContent = "PDF: " + (m.fileName || "document.pdf");
+            b.appendChild(dl);
           }
 
           const meta = document.createElement("div");
           meta.className = "msg-meta";
-          const tm = document.createElement("span");
-          tm.textContent = m.createdAt ? new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
-          meta.appendChild(tm);
-          if (mine) {
-            const ticks = document.createElement("span");
-            ticks.style.color = "var(--brand-bright)";
-            ticks.textContent = "✓✓";
-            meta.appendChild(ticks);
+          const timeSpan = document.createElement("span");
+          timeSpan.textContent = m.createdAt ? new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+          meta.appendChild(timeSpan);
+
+          const tick = getMessageReceiptTicks(m);
+          if (tick) {
+            const tickSpan = document.createElement("span");
+            tickSpan.className = tick.isRead ? "tick-marks read" : "tick-marks";
+            tickSpan.textContent = tick.symbol;
+            tickSpan.title = tick.label;
+            meta.appendChild(tickSpan);
           }
-          bubble.appendChild(meta);
+          b.appendChild(meta);
 
           const acts = document.createElement("div");
           acts.className = "msg-actions";
-          const repBtn = document.createElement("button");
-          repBtn.type = "button";
-          repBtn.className = "tiny-link";
-          repBtn.textContent = "Reply";
-          repBtn.addEventListener("click", () => {
-            replyDraft = { sender: m.sender, text: String(m.text || m.attachmentName || "Message").slice(0, 70) };
-            el.replyText.textContent = `Replying to ${replyDraft.sender}: "${replyDraft.text}"`;
+          const rep = document.createElement("button");
+          rep.type = "button";
+          rep.className = "tiny-link";
+          rep.textContent = "Reply";
+          rep.addEventListener("click", () => {
+            replyDraft = { id: m.id, sender: m.sender, text: m.text || m.fileName || "Media attachment" };
+            el.replyText.textContent = `Replying to ${replyDraft.sender}: ${replyDraft.text.slice(0, 70)}`;
             el.replyStrip.classList.add("visible");
             el.chatInput.focus();
           });
-          acts.appendChild(repBtn);
+          acts.appendChild(rep);
 
-          if (isAi && m.text && "speechSynthesis" in window) {
-            const speakBtn = document.createElement("button");
-            speakBtn.type = "button";
-            speakBtn.className = "tiny-link";
-            speakBtn.textContent = "Listen";
-            speakBtn.addEventListener("click", () => speakText(m.text));
-            acts.appendChild(speakBtn);
-          }
-
-          if (mine && activeThread !== "ai" && m.id) {
-            const delBtn = document.createElement("button");
-            delBtn.type = "button";
-            delBtn.className = "tiny-link";
-            delBtn.textContent = "Delete";
-            delBtn.addEventListener("click", async () => {
+          if (mine && activeThread !== "ai") {
+            const del = document.createElement("button");
+            del.type = "button";
+            del.className = "tiny-link";
+            del.textContent = "Delete";
+            del.addEventListener("click", async () => {
               await rtdb(`gomution/chats/${activeThread}/${m.id}`, "DELETE");
               await loadActiveThread();
             });
-            acts.appendChild(delBtn);
+            acts.appendChild(del);
           }
+          b.appendChild(acts);
 
-          bubble.appendChild(acts);
-          frag.appendChild(bubble);
+          frag.appendChild(b);
         });
 
         el.chatStream.appendChild(frag);
         el.chatStream.scrollTop = el.chatStream.scrollHeight;
       }
 
-      function speakText(text) {
-        if (!aiSpeakEnabled || !("speechSynthesis" in window) || !text) return;
+      async function markIncomingMessagesRead() {
+        if (!currentUser || !ready || activeThread === "ai") return;
+        for (const m of threadMsgs) {
+          if (m.sender && m.sender !== currentUser.handle && (!m.readBy || !m.readBy[currentUser.handle])) {
+            try {
+              await rtdb(`gomution/chats/${activeThread}/${m.id}/readBy/${currentUser.handle}`, "PUT", true);
+              m.readBy = { ...(m.readBy || {}), [currentUser.handle]: true };
+            } catch (_e) {}
+          }
+        }
+      }
+
+      async function loadActiveThread() {
+        updateCallButtonsForThread();
+        const isAi = activeThread === "ai";
+        el.chatAv.textContent = isAi ? "AI" : activeThread.startsWith("global") ? "#" : activeThreadTitle.replace(/^@/, "").slice(0, 2).toUpperCase();
+        el.chatTitle.textContent = activeThreadTitle;
+        el.chatModeBadge.textContent = isAi ? "GoMotion AI" : activeThread.startsWith("global") ? "Global Lounge" : "Direct Chat";
+        el.toggleAiSpeakBtn.style.display = isAi ? "inline-block" : "none";
+
+        if (isAi) {
+          el.chatSub.textContent = "Smart assistant • Ask questions or enter developer key code";
+          threadMsgs = [...aiHistory];
+          renderMessages();
+          return;
+        }
+
+        const peer = getPeerFromDmThread();
+        el.chatSub.textContent = peer && users[peer]
+          ? presenceText(users[peer].lastSeen, users[peer].showOnline)
+          : "Real-time community conversation";
+
+        if (!ready) return;
+        const raw = await rtdb(`gomution/chats/${activeThread}`, "GET");
+        const arr = [];
+        if (raw && typeof raw === "object") {
+          Object.keys(raw).forEach((k) => {
+            const rec = parseRecord(raw[k], k);
+            if (rec) arr.push(rec);
+          });
+        }
+        arr.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        threadMsgs = arr;
+        await markIncomingMessagesRead();
+        renderMessages();
+      }
+
+      function speakAi(text) {
+        if (!aiSpeakEnabled || !("speechSynthesis" in window)) return;
         try {
           window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(String(text).slice(0, 400));
-          utter.rate = 1.02;
-          window.speechSynthesis.speak(utter);
+          const u = new SpeechSynthesisUtterance(String(text || "").slice(0, 320));
+          u.rate = 1.02;
+          window.speechSynthesis.speak(u);
         } catch (_e) {}
       }
 
-      async function generateAiReply(promptText, attachment) {
-        const handle = currentUser ? currentUser.handle : "member";
-        const rec = currentUser && users[handle] ? users[handle] : {};
-        const email = rec.email || (currentUser && currentUser.email) || "not set";
-        const totalUsers = Object.keys(users).filter((k) => k !== "developer").length;
-        const userBuilds = builds.filter((b) => b.author === handle).length;
-        const low = (promptText || "").toLowerCase();
-        const parts = [];
+      function generateGoMotionAiReply(promptText, att) {
+        const clean = String(promptText || "").trim();
+        const lower = clean.toLowerCase();
 
-        if (attachment) {
-          parts.push(`Received attachment "${attachment.fileName}" (${attachment.kind}).`);
+        if (clean.includes(DEVELOPER_ACCESS_CODE) || lower.includes("developer portal") || lower.includes("developer.html")) {
+          if (clean.includes(DEVELOPER_ACCESS_CODE)) {
+            return `Access key verified. Here is your link to the developer portal file in your GitHub repository:\n${DEVELOPER_PORTAL_URL}`;
+          }
+          return "To open the developer portal (developer.html) from GoMotion AI, provide your valid developer access key code.";
         }
 
-        if (low.includes("my profile") || low.includes("my email") || low.includes("who am i") || low.includes("my info") || low.includes("my name")) {
-          parts.push(`Profile for @${handle}: Email is ${email}, and you have ${userBuilds} published build(s) on GOMUTION.`);
+        if (att) {
+          return `Received your ${att.kind} attachment (${att.fileName || "file"}). Mention how you want to test, debug, or document it in GOMUTION.`;
         }
-
-        if (low.includes("users") || low.includes("members") || low.includes("builds") || low.includes("platform")) {
-          parts.push(`GOMUTION currently has ${totalUsers} registered member(s) and ${builds.length} total build(s) in the stream.`);
+        if (!clean) {
+          return "Send a message, attach a file, or record a voice note and I will help right away.";
         }
-
-        const cleanedQuery = (promptText || "")
-          .replace(/^(what is|who is|explain|tell me about|how does|define|show image of|fetch)\s+/i, "")
-          .replace(/[?.!]+$/, "")
-          .trim();
-
-        if (cleanedQuery.length >= 2) {
-          try {
-            const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cleanedQuery)}`);
-            if (res.ok) {
-              const info = await res.json();
-              if (info && info.extract) {
-                parts.push(`${info.title}: ${info.extract}`);
-              }
-            }
-          } catch (_e) {}
+        if (lower.includes("boost") || lower.includes("storage")) {
+          return "Your account starts with 500 KB and unlocks an automatic +3 MB boost once your activity reaches 1 KB.";
         }
-
-        if (!parts.length) {
-          parts.push(`Hi @${handle}, I'm GoMotion AI. Ask me any question, share an allowed file, or use your voice note button to talk hands-free.`);
-        }
-
-        return parts.join("\n\n");
+        return `GoMotion AI noted: "${clean}". You can share project details, ask for troubleshooting steps, or request your developer portal link with your access key.`;
       }
 
       async function handleChatSend(e) {
         e.preventDefault();
-        if (!currentUser) {
-          navigateTo("viewIntro");
-          return;
-        }
+        if (sendBusy || !currentUser || !ready) return;
         const text = el.chatInput.value.trim();
-        if (!text && !pendingChatAttachment) return;
-
         const att = pendingChatAttachment;
+        if (!text && !att) return;
 
-        if (activeThread === "ai") {
-          aiHistory.push({
-            id: "ai_u_" + Date.now(),
+        sendBusy = true;
+        el.chatSendBtn.disabled = true;
+
+        try {
+          const payload = {
+            id: "msg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
             sender: currentUser.handle,
-            text: text || (att ? `Sent ${att.fileName}` : ""),
-            attachmentKind: att ? att.kind : "",
-            attachmentDataUrl: att ? att.dataUrl : "",
-            attachmentName: att ? att.fileName : "",
+            text,
+            mediaType: att ? att.kind : "",
+            mediaDataUrl: att ? att.dataUrl : "",
+            fileName: att ? att.fileName : "",
+            replyToId: replyDraft ? replyDraft.id : "",
             replyToSender: replyDraft ? replyDraft.sender : "",
             replyToText: replyDraft ? replyDraft.text : "",
+            readBy: {},
             createdAt: Date.now()
-          });
+          };
+
           el.chatInput.value = "";
+          el.chatInput.placeholder = "Type a message, use @ai / prompt code, or ask GoMotion AI...";
           pendingChatAttachment = null;
           el.chatFileInput.value = "";
           replyDraft = null;
           el.replyStrip.classList.remove("visible");
-          threadMsgs = [...aiHistory];
-          renderThreadMessages();
 
-          el.chatSendBtn.disabled = true;
-          try {
-            const answer = await generateAiReply(text, att);
-            aiHistory.push({
-              id: "ai_a_" + Date.now(),
+          const invokerPattern = /^(?:@ai|\/ai|ai:)\s*(.*)$/i;
+          const invokedMatch = text.match(invokerPattern);
+          const aiPromptText = invokedMatch ? invokedMatch[1].trim() : text;
+
+          if (activeThread === "ai" || invokedMatch) {
+            if (activeThread !== "ai") {
+              await rtdb(`gomution/chats/${activeThread}/${payload.id}`, "PUT", serializePayload(payload));
+              threadMsgs.push(payload);
+              renderMessages();
+            } else {
+              aiHistory.push(payload);
+              threadMsgs = [...aiHistory];
+              renderMessages();
+            }
+
+            const replyText = generateGoMotionAiReply(aiPromptText, att);
+            const aiMsg = {
+              id: "ai_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
               sender: "GoMotion AI",
-              text: answer,
+              text: replyText,
               createdAt: Date.now()
-            });
-            threadMsgs = [...aiHistory];
-            renderThreadMessages();
-            speakText(answer);
-          } finally {
-            el.chatSendBtn.disabled = !ready;
+            };
+
+            if (activeThread === "ai") {
+              aiHistory.push(aiMsg);
+              threadMsgs = [...aiHistory];
+              renderMessages();
+            } else {
+              await rtdb(`gomution/chats/${activeThread}/${aiMsg.id}`, "PUT", serializePayload(aiMsg));
+              await loadActiveThread();
+            }
+            speakAi(replyText);
+            return;
           }
-          return;
-        }
 
-        const id = "msg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-        const payload = serializePayload({
-          id,
-          sender: currentUser.handle,
-          text: text || (att ? `Shared ${att.fileName}` : ""),
-          attachmentKind: att ? att.kind : "",
-          attachmentDataUrl: att ? att.dataUrl : "",
-          attachmentName: att ? att.fileName : "",
-          replyToSender: replyDraft ? replyDraft.sender : "",
-          replyToText: replyDraft ? replyDraft.text : "",
-          createdAt: Date.now()
-        });
-
-        const msgBytes = byteSize(payload);
-        const q = quotaSummary();
-        if (q.used + msgBytes > q.limit) {
-          showAlert("Storage limit reached. Clear older messages or builds.");
-          return;
-        }
-
-        el.chatSendBtn.disabled = true;
-        try {
-          await rtdb(`gomution/chats/${activeThread}/${id}`, "PUT", payload);
-          const nextChatBytes = Number((users[currentUser.handle] && users[currentUser.handle].chatBytes) || 0) + msgBytes;
-          await rtdb(`users/${currentUser.handle}/chatBytes`, "PUT", nextChatBytes);
-          if (users[currentUser.handle]) users[currentUser.handle].chatBytes = nextChatBytes;
-          el.chatInput.value = "";
-          pendingChatAttachment = null;
-          el.chatFileInput.value = "";
-          replyDraft = null;
-          el.replyStrip.classList.remove("visible");
+          const serialized = serializePayload(payload);
+          await rtdb(`gomution/chats/${activeThread}/${payload.id}`, "PUT", serialized);
+          const nextBytes = Number((users[currentUser.handle] && users[currentUser.handle].chatBytes) || 0) + byteSize(serialized);
+          await rtdb(`users/${currentUser.handle}/chatBytes`, "PUT", nextBytes);
+          if (users[currentUser.handle]) users[currentUser.handle].chatBytes = nextBytes;
           await evaluateAutomaticBoost();
           syncUI();
           await loadActiveThread();
+        } catch (err) {
+          showAlert("Message send error: " + err.message);
         } finally {
-          el.chatSendBtn.disabled = !ready;
+          sendBusy = false;
+          el.chatSendBtn.disabled = !ready || !currentUser;
         }
       }
 
-      // Voice Note Recording with Green Typing Indicator & Speech-to-Text
+      // Voice note recording with live transcription & safe feature guards
       async function startVoiceNote() {
-        if (!currentUser || isRecordingVoice) return;
-        isRecordingVoice = true;
-        audioChunks = [];
+        if (isRecordingVoice || !currentUser) return;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+          showAlert("Voice note recording is not supported in this browser context.");
+          return;
+        }
         liveTranscriptText = "";
-        el.voiceNoteBtn.classList.add("recording");
-        el.voiceLiveBar.classList.add("active");
-        el.voiceLiveStatus.textContent = "Recording voice note & typing live...";
+        audioChunks = [];
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
+          };
+          mediaRecorder.onstop = async () => {
+            stream.getTracks().forEach((t) => t.stop());
+            const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+            if (blob.size <= MAX_UPLOAD_BYTES) {
+              const reader = new FileReader();
+              reader.onload = () => {
+                pendingChatAttachment = {
+                  kind: "audio",
+                  dataUrl: String(reader.result || ""),
+                  fileName: "voice-note.webm"
+                };
+                if (liveTranscriptText && !el.chatInput.value.trim()) {
+                  el.chatInput.value = liveTranscriptText;
+                }
+                el.chatInput.focus();
+              };
+              reader.readAsDataURL(blob);
+            }
+          };
+          mediaRecorder.start();
 
-        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (SpeechRec) {
-          try {
-            speechRecognizer = new SpeechRec();
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (SR) {
+            speechRecognizer = new SR();
             speechRecognizer.continuous = true;
             speechRecognizer.interimResults = true;
-            speechRecognizer.onresult = (ev) => {
+            speechRecognizer.onresult = (event) => {
               let transcript = "";
-              for (let i = 0; i < ev.results.length; i++) {
-                transcript += ev.results[i][0].transcript;
+              for (let i = 0; i < event.results.length; i++) {
+                transcript += event.results[i][0].transcript + " ";
               }
               liveTranscriptText = transcript.trim();
+              el.voiceLiveStatus.textContent = liveTranscriptText ? `"${liveTranscriptText}"` : "Listening & transcribing voice note...";
               el.chatInput.value = liveTranscriptText;
-              el.voiceLiveStatus.textContent = liveTranscriptText
-                ? `Typing voice note: "${liveTranscriptText}"`
-                : "Listening & typing voice note...";
             };
             speechRecognizer.start();
-          } catch (_e) {}
-        }
+          }
 
-        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-          try {
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            mediaRecorder = new MediaRecorder(stream);
-            mediaRecorder.ondataavailable = (ev) => {
-              if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
-            };
-            mediaRecorder.onstop = async () => {
-              stream.getTracks().forEach((t) => t.stop());
-              if (audioChunks.length) {
-                const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
-                if (blob.size <= MAX_MEDIA) {
-                  const dataUrl = await new Promise((res) => {
-                    const r = new FileReader();
-                    r.onload = () => res(String(r.result || ""));
-                    r.readAsDataURL(blob);
-                  });
-                  pendingChatAttachment = {
-                    kind: "audio",
-                    dataUrl,
-                    fileName: "voice-note.webm"
-                  };
-                }
-              }
-            };
-            mediaRecorder.start();
-          } catch (_e) {}
+          isRecordingVoice = true;
+          el.voiceNoteBtn.classList.add("recording");
+          el.voiceLiveBar.classList.add("active");
+          el.voiceLiveStatus.textContent = "Listening & transcribing voice note...";
+        } catch (err) {
+          showAlert("Microphone access error: " + err.message);
         }
       }
 
@@ -3056,189 +3690,124 @@
         isRecordingVoice = false;
         el.voiceNoteBtn.classList.remove("recording");
         el.voiceLiveBar.classList.remove("active");
-        if (speechRecognizer) {
-          try { speechRecognizer.stop(); } catch (_e) {}
-          speechRecognizer = null;
-        }
-        if (mediaRecorder && mediaRecorder.state !== "inactive") {
-          try { mediaRecorder.stop(); } catch (_e) {}
-        }
-        el.chatInput.focus();
+        try {
+          if (speechRecognizer) speechRecognizer.stop();
+        } catch (_e) {}
+        try {
+          if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+        } catch (_e) {}
       }
 
-      // WebRTC Voice & Video Call Signaling over RTDB
-      async function startCall(callType) {
-        if (!currentUser || !ready || !activeThread.startsWith("dm_")) return;
-        const peer = activeThreadTitle.replace(/^@/, "");
-        if (!peer || peer === currentUser.handle) return;
+      // WebRTC Call Signaling
+      function callRoomId(a, b) {
+        return "call_" + [cleanHandle(a), cleanHandle(b)].sort().join("__");
+      }
 
+      async function createPeerConnection(roomId, wantVideo) {
+        if (typeof RTCPeerConnection === "undefined" || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error("Real-time calls require WebRTC media support in this browser.");
+        }
+        const pc = new RTCPeerConnection({
+          iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
+        });
+
+        localStream = await navigator.mediaDevices.getUserMedia({
+          audio: true,
+          video: Boolean(wantVideo)
+        });
+
+        localStream.getTracks().forEach((track) => pc.addTrack(track, localStream));
+        el.localCallVideo.srcObject = localStream;
+        el.callMediaGrid.classList.toggle("visible", Boolean(wantVideo));
+
+        pc.ontrack = (ev) => {
+          if (ev.streams && ev.streams[0]) {
+            el.remoteCallVideo.srcObject = ev.streams[0];
+          }
+        };
+
+        pc.onicecandidate = async (ev) => {
+          if (ev.candidate && currentUser) {
+            const cid = "cand_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+            await rtdb(`gomution/calls/${roomId}/candidates/${currentUser.handle}/${cid}`, "PUT", serializePayload(ev.candidate.toJSON()));
+          }
+        };
+
+        return pc;
+      }
+
+      async function startCall(wantVideo) {
+        const peer = getPeerFromDmThread();
+        if (!currentUser || !peer || !ready) return;
         await hangupCall();
-        activeCallType = callType;
-        activeCallPeer = peer;
-        activeCallId = "call_" + [currentUser.handle, peer].sort().join("__");
-        appliedRemoteOffer = false;
-        appliedRemoteAnswer = false;
-        addedIceCandidates.clear();
-
-        el.callBanner.classList.add("visible");
-        el.acceptCallBtn.style.display = "none";
-        el.callStatusText.textContent = `Calling @${peer} (${callType})...`;
 
         try {
-          localStream = await navigator.mediaDevices.getUserMedia({
-            audio: true,
-            video: callType === "video"
-          });
-          el.callMediaGrid.classList.toggle("visible", callType === "video");
-          if (callType === "video") el.localCallVideo.srcObject = localStream;
+          activeCallType = wantVideo ? "video" : "voice";
+          activeCallPeer = peer;
+          activeCallId = callRoomId(currentUser.handle, peer);
+          appliedRemoteOffer = false;
+          appliedRemoteAnswer = false;
+          addedIceCandidates.clear();
 
-          peerConnection = new RTCPeerConnection({
-            iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
-          });
-
-          localStream.getTracks().forEach((track) => peerConnection.addTrack(track, localStream));
-          peerConnection.ontrack = (ev) => {
-            if (ev.streams && ev.streams[0]) {
-              el.callMediaGrid.classList.add("visible");
-              el.remoteCallVideo.srcObject = ev.streams[0];
-            }
-          };
-
-          peerConnection.onicecandidate = async (ev) => {
-            if (ev.candidate) {
-              const candKey = "c_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-              await rtdb(`gomution/calls/${activeCallId}/candidates/${currentUser.handle}/${candKey}`, "PUT", serializePayload(ev.candidate));
-            }
-          };
-
+          await rtdb(`gomution/calls/${activeCallId}`, "DELETE");
+          peerConnection = await createPeerConnection(activeCallId, wantVideo);
           const offer = await peerConnection.createOffer();
           await peerConnection.setLocalDescription(offer);
 
           await rtdb(`gomution/calls/${activeCallId}`, "PUT", serializePayload({
-            id: activeCallId,
             caller: currentUser.handle,
             callee: peer,
-            callType,
+            callType: activeCallType,
             status: "ringing",
             offer: JSON.stringify(offer),
             updatedAt: Date.now()
           }));
 
-          startCallSignalLoop(true);
+          el.callBanner.classList.add("visible");
+          el.acceptCallBtn.style.display = "none";
+          el.callStatusText.textContent = `Calling @${peer} (${activeCallType})...`;
+          startCallPolling();
         } catch (err) {
-          el.callStatusText.textContent = "Call failed: " + err.message;
+          await hangupCall();
+          showAlert("Call setup error: " + err.message);
         }
       }
 
-      async function acceptIncomingCall(callRec) {
-        if (!callRec || !currentUser) return;
-        activeCallId = callRec.id;
-        activeCallPeer = callRec.caller;
-        activeCallType = callRec.callType || "voice";
-        appliedRemoteOffer = false;
-        appliedRemoteAnswer = false;
-        addedIceCandidates.clear();
-
-        el.callBanner.classList.add("visible");
-        el.acceptCallBtn.style.display = "none";
-        el.callStatusText.textContent = `Connecting ${activeCallType} call with @${activeCallPeer}...`;
-
-        localStream = await navigator.mediaDevices.getUserMedia({
-          audio: true,
-          video: activeCallType === "video"
-        });
-        el.callMediaGrid.classList.toggle("visible", activeCallType === "video");
-        if (activeCallType === "video") el.localCallVideo.srcObject = localStream;
-
-        peerConnection = new RTCPeerConnection({
-          iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
-        });
-
-        localStream.getTracks().forEach((track) => peerConnection.addTrack(track, localStream));
-        peerConnection.ontrack = (ev) => {
-          if (ev.streams && ev.streams[0]) {
-            el.callMediaGrid.classList.add("visible");
-            el.remoteCallVideo.srcObject = ev.streams[0];
-          }
-        };
-
-        peerConnection.onicecandidate = async (ev) => {
-          if (ev.candidate) {
-            const candKey = "c_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-            await rtdb(`gomution/calls/${activeCallId}/candidates/${currentUser.handle}/${candKey}`, "PUT", serializePayload(ev.candidate));
-          }
-        };
-
-        if (callRec.offer) {
-          await peerConnection.setRemoteDescription(new RTCSessionDescription(JSON.parse(callRec.offer)));
-          appliedRemoteOffer = true;
-        }
-        const answer = await peerConnection.createAnswer();
-        await peerConnection.setLocalDescription(answer);
-        await rtdb(`gomution/calls/${activeCallId}/answer`, "PUT", JSON.stringify(answer));
-        await rtdb(`gomution/calls/${activeCallId}/status`, "PUT", "active");
-        el.callStatusText.textContent = `In ${activeCallType} call with @${activeCallPeer}`;
-        startCallSignalLoop(false);
-      }
-
-      function startCallSignalLoop(isCaller) {
-        if (callSignalTimer) clearInterval(callSignalTimer);
-        callSignalTimer = setInterval(async () => {
-          if (!activeCallId || !peerConnection) return;
-          try {
-            const raw = await rtdb(`gomution/calls/${activeCallId}`, "GET");
-            const rec = parseRecord(raw, activeCallId);
-            if (!rec || rec.status === "ended") {
-              await hangupCall(false);
-              return;
-            }
-            if (isCaller && rec.answer && !appliedRemoteAnswer) {
-              await peerConnection.setRemoteDescription(new RTCSessionDescription(JSON.parse(rec.answer)));
-              appliedRemoteAnswer = true;
-              el.callStatusText.textContent = `Connected (${activeCallType}) with @${activeCallPeer}`;
-            }
-            const peerCandidatesNode = rec.candidates && rec.candidates[activeCallPeer];
-            if (peerCandidatesNode && typeof peerCandidatesNode === "object") {
-              for (const [k, cVal] of Object.entries(peerCandidatesNode)) {
-                if (!addedIceCandidates.has(k)) {
-                  addedIceCandidates.add(k);
-                  const candObj = typeof cVal === "string" ? JSON.parse(cVal) : cVal;
-                  if (candObj) await peerConnection.addIceCandidate(new RTCIceCandidate(candObj));
-                }
-              }
-            }
-          } catch (_e) {}
-        }, 1500);
-      }
-
-      async function checkIncomingCalls() {
-        if (!currentUser || !ready) return;
+      async function acceptIncomingCall() {
+        if (!activeCallId || !currentUser) return;
         try {
-          const allCalls = await rtdb("gomution/calls", "GET");
-          if (!allCalls || typeof allCalls !== "object") return;
-          for (const [cid, cRaw] of Object.entries(allCalls)) {
-            const c = parseRecord(cRaw, cid);
-            if (c && c.callee === currentUser.handle && c.status === "ringing" && !activeCallId) {
-              activeCallId = c.id;
-              activeCallPeer = c.caller;
-              el.callBanner.classList.add("visible");
-              el.acceptCallBtn.style.display = "inline-flex";
-              el.callStatusText.textContent = `Incoming ${c.callType || "voice"} call from @${c.caller}`;
-              el.acceptCallBtn.onclick = () => acceptIncomingCall(c);
-              break;
-            }
-          }
-        } catch (_e) {}
+          const room = await rtdb(`gomution/calls/${activeCallId}`, "GET");
+          const parsed = parseRecord(room, activeCallId);
+          if (!parsed || !parsed.offer) return;
+
+          const wantVideo = parsed.callType === "video";
+          peerConnection = await createPeerConnection(activeCallId, wantVideo);
+          const offerObj = JSON.parse(parsed.offer);
+          await peerConnection.setRemoteDescription(new RTCSessionDescription(offerObj));
+          appliedRemoteOffer = true;
+
+          const answer = await peerConnection.createAnswer();
+          await peerConnection.setLocalDescription(answer);
+          await rtdb(`gomution/calls/${activeCallId}/answer`, "PUT", JSON.stringify(answer));
+          await rtdb(`gomution/calls/${activeCallId}/status`, "PUT", "active");
+
+          el.acceptCallBtn.style.display = "none";
+          el.callStatusText.textContent = `Connected with @${parsed.caller}`;
+          startCallPolling();
+        } catch (err) {
+          await hangupCall();
+          showAlert("Unable to answer call: " + err.message);
+        }
       }
 
-      async function hangupCall(notifyRemote = true) {
+      async function hangupCall() {
         if (callSignalTimer) {
           clearInterval(callSignalTimer);
           callSignalTimer = null;
         }
-        if (notifyRemote && activeCallId && ready) {
+        if (activeCallId && ready) {
           try {
-            await rtdb(`gomution/calls/${activeCallId}/status`, "PUT", "ended");
+            await rtdb(`gomution/calls/${activeCallId}`, "DELETE");
           } catch (_e) {}
         }
         if (peerConnection) {
@@ -3256,290 +3825,364 @@
         el.acceptCallBtn.style.display = "none";
         activeCallId = null;
         activeCallPeer = null;
+        appliedRemoteOffer = false;
+        appliedRemoteAnswer = false;
+        addedIceCandidates.clear();
       }
 
-      async function clearMyMessagesInThread() {
-        clearStatus(el.prefsMsg);
-        if (!currentUser || !ready) return;
-        if (!window.confirm("Remove your messages from the active conversation?")) return;
-
-        if (activeThread === "ai") {
-          aiHistory = [aiHistory[0]];
-          threadMsgs = [...aiHistory];
-          renderThreadMessages();
-          setStatus(el.prefsMsg, "Cleared GoMotion AI session messages.");
-          return;
-        }
-        const mine = threadMsgs.filter((m) => m.sender === currentUser.handle && m.id);
-        for (const m of mine) {
-          await rtdb(`gomution/chats/${activeThread}/${m.id}`, "DELETE");
-        }
-        await rtdb(`users/${currentUser.handle}/chatBytes`, "PUT", 0);
-        if (users[currentUser.handle]) users[currentUser.handle].chatBytes = 0;
-        syncUI();
-        await loadActiveThread();
-        setStatus(el.prefsMsg, "Removed your messages from the active chat.");
-      }
-
-      async function verifyAndUnlockDeveloper() {
-        clearStatus(el.devMsg);
-        const inputEmail = cleanEmail(el.devEmailInput.value);
-        const inputKey = el.devKeyInput.value.trim();
-
-        if (!inputEmail || !inputKey) {
-          setStatus(el.devMsg, "Enter both the developer email and developer key/passcode.", true);
-          return;
-        }
-
-        el.unlockDevBtn.disabled = true;
-        try {
-          const [devUserNode, devConfigNode] = await Promise.all([
-            rtdb("users/developer", "GET"),
-            rtdb("gomution/developer", "GET")
-          ]);
-
-          const parsedUserDev = parseRecord(devUserNode, "developer");
-          const parsedCfgDev = parseRecord(devConfigNode, "developer");
-          const devRecord = parsedUserDev || parsedCfgDev;
-
-          if (!devRecord) {
-            setStatus(el.devMsg, "No 'developer' credentials record found in Firebase.", true);
-            return;
-          }
-
-          const storedEmail = cleanEmail(devRecord.email || "");
-          const storedKey = String(devRecord.key || devRecord.passcode || devRecord.password || "").trim();
-          const storedHash = String(devRecord.passHash || devRecord.keyHash || "").trim();
-          const inputHash = await sha256Hex(inputKey);
-
-          const emailMatches = storedEmail && inputEmail === storedEmail;
-          const keyMatches = (storedKey && inputKey === storedKey) || (storedHash && inputHash === storedHash);
-
-          if (!emailMatches || !keyMatches) {
-            setStatus(el.devMsg, "Developer email or key does not match your Firebase 'developer' record.", true);
-            return;
-          }
-
-          el.devBadge.textContent = "Verified";
-          el.devBadge.className = "badge online";
-          el.devFrame.classList.add("unlocked");
-          setStatus(el.devMsg, `Verified. Loading ${DEV_PAGE_URL}...`);
-
+      function startCallPolling() {
+        if (callSignalTimer) clearInterval(callSignalTimer);
+        callSignalTimer = setInterval(async () => {
+          if (!activeCallId || !peerConnection || !currentUser || !ready) return;
           try {
-            const pageRes = await fetch(DEV_PAGE_URL, { cache: "no-store" });
-            if (!pageRes.ok) throw new Error("HTTP " + pageRes.status);
-            el.devFrame.srcdoc = await pageRes.text();
-            setStatus(el.devMsg, `Loaded ${DEV_PAGE_URL}.`);
-          } catch (_e) {
-            el.devFrame.srcdoc = `<!DOCTYPE html><html lang="en"><body style="font-family:system-ui,sans-serif;background:#070c16;color:#f1f5f9;padding:20px;"><h3>GOMUTION Developer Calling Portal</h3><p>Target file: <code>${DEV_PAGE_URL}</code></p><p>Create this file in your repository to render your calling interface here.</p></body></html>`;
-            setStatus(el.devMsg, `Verified. Create "${DEV_PAGE_URL}" to display the calling page.`, true);
-          }
-        } catch (err) {
-          setStatus(el.devMsg, "Verification error: " + err.message, true);
-        } finally {
-          el.unlockDevBtn.disabled = false;
+            const room = await rtdb(`gomution/calls/${activeCallId}`, "GET");
+            if (!room) {
+              await hangupCall();
+              return;
+            }
+            const parsed = parseRecord(room, activeCallId);
+            if (!parsed) return;
+
+            if (parsed.answer && !appliedRemoteAnswer && peerConnection.signalingState === "have-local-offer") {
+              await peerConnection.setRemoteDescription(new RTCSessionDescription(JSON.parse(parsed.answer)));
+              appliedRemoteAnswer = true;
+              el.callStatusText.textContent = `Connected with @${activeCallPeer || parsed.callee}`;
+            }
+
+            const remoteHandle = parsed.caller === currentUser.handle ? parsed.callee : parsed.caller;
+            const cands = parsed.candidates && parsed.candidates[remoteHandle];
+            if (cands && typeof cands === "object" && peerConnection.remoteDescription) {
+              for (const k of Object.keys(cands)) {
+                if (addedIceCandidates.has(k)) continue;
+                const cand = parseRecord(cands[k], k);
+                if (cand) {
+                  await peerConnection.addIceCandidate(new RTCIceCandidate(cand));
+                  addedIceCandidates.add(k);
+                }
+              }
+            }
+          } catch (_e) {}
+        }, 2000);
+      }
+
+      async function checkIncomingCalls() {
+        if (!currentUser || !ready || activeCallId) return;
+        const peer = getPeerFromDmThread();
+        if (!peer) return;
+        const rid = callRoomId(currentUser.handle, peer);
+        const room = await rtdb(`gomution/calls/${rid}`, "GET");
+        const parsed = parseRecord(room, rid);
+        if (parsed && parsed.callee === currentUser.handle && parsed.status === "ringing" && parsed.offer) {
+          activeCallId = rid;
+          activeCallPeer = parsed.caller;
+          activeCallType = parsed.callType || "voice";
+          el.callBanner.classList.add("visible");
+          el.acceptCallBtn.style.display = "inline-block";
+          el.callMediaGrid.classList.toggle("visible", activeCallType === "video");
+          el.callStatusText.textContent = `Incoming ${activeCallType} call from @${parsed.caller}`;
         }
-      }
-
-      function lockDeveloperPortal() {
-        el.devKeyInput.value = "";
-        el.devFrame.srcdoc = "";
-        el.devFrame.classList.remove("unlocked");
-        el.devBadge.textContent = "Locked";
-        el.devBadge.className = "badge";
-        clearStatus(el.devMsg);
-      }
-
-      async function sendHeartbeat() {
-        if (!currentUser || !ready) return;
-        const rec = users[currentUser.handle];
-        if (rec && rec.showOnline === false) return;
-        try {
-          const now = Date.now();
-          await rtdb(`users/${currentUser.handle}/lastSeen`, "PUT", now);
-          if (users[currentUser.handle]) users[currentUser.handle].lastSeen = now;
-        } catch (_e) {}
       }
 
       async function refreshData() {
-        if (refreshInFlight) return;
+        if (!ready || refreshInFlight) return;
         refreshInFlight = true;
         try {
-          const [rawPosts, rawUsers] = await Promise.all([
-            rtdb("gomution/posts", "GET"),
-            rtdb("users", "GET")
+          const [rawUsers, rawPosts] = await Promise.all([
+            rtdb("users", "GET"),
+            rtdb("gomution/posts", "GET")
           ]);
 
           const nextUsers = {};
           if (rawUsers && typeof rawUsers === "object") {
-            Object.entries(rawUsers).forEach(([k, v]) => {
-              const parsed = parseRecord(v, k);
-              if (parsed) nextUsers[k] = parsed;
+            Object.keys(rawUsers).forEach((k) => {
+              const rec = parseRecord(rawUsers[k], k);
+              if (rec) nextUsers[cleanHandle(rec.handle || k)] = rec;
             });
           }
           users = nextUsers;
 
-          builds = !rawPosts || typeof rawPosts !== "object"
-            ? []
-            : Object.entries(rawPosts).map(([k, v]) => parseRecord(v, k)).filter(Boolean);
+          const nextBuilds = [];
+          if (rawPosts && typeof rawPosts === "object") {
+            Object.keys(rawPosts).forEach((k) => {
+              const rec = parseRecord(rawPosts[k], k);
+              if (rec) nextBuilds.push(rec);
+            });
+          }
+          builds = nextBuilds;
 
-          await evaluateAutomaticBoost();
           syncUI();
-          renderBuilds();
-          if (currentUser && document.getElementById("viewChatHub").classList.contains("active")) {
+          if (document.getElementById("viewWorkspace").classList.contains("active")) {
+            renderBuilds();
+          }
+          if (document.getElementById("viewSettings").classList.contains("active")) {
+            renderMyUploads();
+            updateStorageMeter();
+          }
+          if (document.getElementById("viewChatHub").classList.contains("active")) {
             renderContacts();
-            await loadActiveThread();
+            if (activeThread !== "ai") {
+              await loadActiveThread();
+            }
             await checkIncomingCalls();
           }
+        } catch (err) {
+          showAlert("Sync notice: " + err.message);
         } finally {
           refreshInFlight = false;
         }
       }
 
+      function bindEvents() {
+        document.querySelectorAll("[data-eye]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const inp = document.getElementById(btn.dataset.eye);
+            if (!inp) return;
+            inp.type = inp.type === "password" ? "text" : "password";
+          });
+        });
+
+        el.brandLogo.addEventListener("click", () => {
+          navigateTo(currentUser ? "viewWorkspace" : "viewIntro");
+        });
+
+        el.navUserPill.addEventListener("click", () => {
+          if (currentUser) navigateTo("viewSettings");
+        });
+
+        el.openChatFromWsBtn.addEventListener("click", () => navigateTo("viewChatHub"));
+        el.openSettingsFromWsBtn.addEventListener("click", () => navigateTo("viewSettings"));
+        el.toWorkspacesBtn.addEventListener("click", () => navigateTo("viewWorkspace"));
+        el.chatMenuSettingsBtn.addEventListener("click", () => navigateTo("viewSettings"));
+        el.backToChatFromSettingsBtn.addEventListener("click", () => navigateTo("viewChatHub"));
+        el.backToStreamFromSettingsBtn.addEventListener("click", () => navigateTo("viewWorkspace"));
+
+        el.uploadViewTreeBtn.addEventListener("click", () => {
+          myUploadsTreeMode = true;
+          renderMyUploads();
+        });
+        el.uploadViewListBtn.addEventListener("click", () => {
+          myUploadsTreeMode = false;
+          renderMyUploads();
+        });
+
+        el.tabChatAll.addEventListener("click", () => {
+          el.tabChatAll.classList.add("active");
+          el.tabChatAll.setAttribute("aria-selected", "true");
+          el.tabChatAi.classList.remove("active");
+          el.tabChatAi.setAttribute("aria-selected", "false");
+          renderContacts();
+        });
+
+        el.tabChatAi.addEventListener("click", () => {
+          el.tabChatAi.classList.add("active");
+          el.tabChatAi.setAttribute("aria-selected", "true");
+          el.tabChatAll.classList.remove("active");
+          el.tabChatAll.setAttribute("aria-selected", "false");
+          renderContacts();
+        });
+
+        el.toggleContactsBtn.addEventListener("click", () => {
+          const isOpen = el.chatSidebar.classList.toggle("mobile-open");
+          el.chatStage.classList.toggle("drawer-hidden", isOpen);
+          el.toggleContactsBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        el.searchContacts.addEventListener("input", renderContacts);
+
+        el.introAdBtn.addEventListener("click", () => {
+          setStatus(el.introAdMsg, "Spotlight & paid promotion checkout remain locked for the 1-week activation period.");
+        });
+
+        el.tabSignIn.addEventListener("click", () => setAuthMode(false));
+        el.tabRegister.addEventListener("click", () => setAuthMode(true));
+        el.authPass.addEventListener("input", () => {
+          if (isRegisterMode) updatePassMeter();
+        });
+        el.sendVerifyCodeBtn.addEventListener("click", sendVerificationCode);
+        el.submitAuthBtn.addEventListener("click", handleAuthSubmit);
+
+        el.publishForm.addEventListener("submit", handlePublish);
+        el.refreshBuildsBtn.addEventListener("click", refreshData);
+        el.searchBuilds.addEventListener("input", renderBuilds);
+        el.filterTrack.addEventListener("change", renderBuilds);
+        el.filterFormat.addEventListener("change", renderBuilds);
+        el.filterSort.addEventListener("change", renderBuilds);
+
+        el.chatComposer.addEventListener("submit", handleChatSend);
+        el.chatAttachBtn.addEventListener("click", () => el.chatFileInput.click());
+        el.chatFileInput.addEventListener("change", async () => {
+          const f = el.chatFileInput.files && el.chatFileInput.files[0];
+          if (!f) return;
+          try {
+            pendingChatAttachment = await processAttachment(f, "auto", "");
+            el.chatInput.placeholder = `Attached (${pendingChatAttachment.fileName}) — add caption & send`;
+          } catch (err) {
+            showAlert("Attachment error: " + err.message);
+            el.chatFileInput.value = "";
+          }
+        });
+
+        el.voiceNoteBtn.addEventListener("click", () => {
+          if (isRecordingVoice) stopVoiceNote();
+          else startVoiceNote();
+        });
+        el.stopVoiceNoteBtn.addEventListener("click", stopVoiceNote);
+
+        el.cancelReplyBtn.addEventListener("click", () => {
+          replyDraft = null;
+          el.replyStrip.classList.remove("visible");
+        });
+
+        el.toggleAiSpeakBtn.addEventListener("click", () => {
+          aiSpeakEnabled = !aiSpeakEnabled;
+          el.toggleAiSpeakBtn.textContent = aiSpeakEnabled ? "Voice Reply: ON" : "Voice Reply: OFF";
+          if (!aiSpeakEnabled && "speechSynthesis" in window) {
+            try { window.speechSynthesis.cancel(); } catch (_e) {}
+          }
+        });
+
+        el.startVoiceCallBtn.addEventListener("click", () => startCall(false));
+        el.startVideoCallBtn.addEventListener("click", () => startCall(true));
+        el.acceptCallBtn.addEventListener("click", acceptIncomingCall);
+        el.hangupCallBtn.addEventListener("click", hangupCall);
+
+        el.settingsNavItems.forEach((btn) => {
+          btn.addEventListener("click", () => switchSettingsTab(btn.dataset.tab));
+        });
+
+        el.saveAccountSettingsBtn.addEventListener("click", async () => {
+          clearStatus(el.accountSettingsMsg);
+          if (!currentUser || !ready) return;
+          const newEmail = cleanEmail(el.setChangeEmail.value);
+          const newPass = el.setChangePass.value;
+
+          if (!isEmail(newEmail)) {
+            setStatus(el.accountSettingsMsg, "Please enter a valid email address.", true);
+            return;
+          }
+          if (newPass && !checkPass(newPass).ok) {
+            setStatus(el.accountSettingsMsg, "New passcode must be 8+ characters with an uppercase letter and a number.", true);
+            return;
+          }
+
+          el.saveAccountSettingsBtn.disabled = true;
+          try {
+            await rtdb(`users/${currentUser.handle}/email`, "PUT", newEmail);
+            currentUser.email = newEmail;
+            if (users[currentUser.handle]) users[currentUser.handle].email = newEmail;
+            el.setEmailDisplay.textContent = newEmail;
+
+            if (newPass) {
+              const newHash = await sha256Hex(`${currentUser.handle}:${newPass}`);
+              await rtdb(`users/${currentUser.handle}/passHash`, "PUT", newHash);
+              if (users[currentUser.handle]) users[currentUser.handle].passHash = newHash;
+              el.setChangePass.value = "";
+            }
+
+            const saved = readDeviceSession();
+            if (saved && saved.handle === currentUser.handle) {
+              saveDeviceSession(currentUser.handle, newEmail, saved.token);
+            }
+            syncUI();
+            setStatus(el.accountSettingsMsg, "Account profile saved.");
+          } catch (err) {
+            setStatus(el.accountSettingsMsg, err.message, true);
+          } finally {
+            el.saveAccountSettingsBtn.disabled = false;
+          }
+        });
+
+        el.savePlatformSettingsBtn.addEventListener("click", async () => {
+          clearStatus(el.platformSettingsMsg);
+          if (!currentUser || !ready) return;
+          const showOnline = el.prefOnline.checked;
+          const compactFeed = el.prefCompact.checked;
+          const aiVoice = el.prefAiVoice.checked;
+          aiSpeakEnabled = aiVoice;
+          el.toggleAiSpeakBtn.textContent = aiVoice ? "Voice Reply: ON" : "Voice Reply: OFF";
+
+          el.savePlatformSettingsBtn.disabled = true;
+          try {
+            await rtdb(`users/${currentUser.handle}/showOnline`, "PUT", showOnline);
+            await rtdb(`users/${currentUser.handle}/compactFeed`, "PUT", compactFeed);
+            await rtdb(`users/${currentUser.handle}/aiVoice`, "PUT", aiVoice);
+            if (showOnline) {
+              const now = Date.now();
+              await rtdb(`users/${currentUser.handle}/lastSeen`, "PUT", now);
+              if (users[currentUser.handle]) users[currentUser.handle].lastSeen = now;
+            }
+            if (users[currentUser.handle]) {
+              users[currentUser.handle].showOnline = showOnline;
+              users[currentUser.handle].compactFeed = compactFeed;
+              users[currentUser.handle].aiVoice = aiVoice;
+            }
+            renderBuilds();
+            setStatus(el.platformSettingsMsg, "Platform preferences saved.");
+          } catch (err) {
+            setStatus(el.platformSettingsMsg, err.message, true);
+          } finally {
+            el.savePlatformSettingsBtn.disabled = false;
+          }
+        });
+
+        el.clearMyChatsBtn.addEventListener("click", async () => {
+          clearStatus(el.storageMsg);
+          if (!currentUser || !ready) return;
+          el.clearMyChatsBtn.disabled = true;
+          try {
+            if (activeThread === "ai") {
+              aiHistory = aiHistory.slice(0, 1);
+              renderMessages();
+              setStatus(el.storageMsg, "Cleared local GoMotion AI conversation history.");
+              return;
+            }
+            const mine = threadMsgs.filter((m) => m.sender === currentUser.handle);
+            for (const m of mine) {
+              await rtdb(`gomution/chats/${activeThread}/${m.id}`, "DELETE");
+            }
+            await loadActiveThread();
+            setStatus(el.storageMsg, "Removed your messages from this thread.");
+          } catch (err) {
+            setStatus(el.storageMsg, err.message, true);
+          } finally {
+            el.clearMyChatsBtn.disabled = false;
+          }
+        });
+
+        el.signoutDeviceBtn.addEventListener("click", signOut);
+        el.sideSignOutBtn.addEventListener("click", signOut);
+
+        setInterval(async () => {
+          if (currentUser && ready && users[currentUser.handle] && users[currentUser.handle].showOnline !== false) {
+            try {
+              const now = Date.now();
+              await rtdb(`users/${currentUser.handle}/lastSeen`, "PUT", now);
+              users[currentUser.handle].lastSeen = now;
+            } catch (_e) {}
+          }
+          if (ready) await refreshData();
+        }, 12000);
+      }
+
       async function boot() {
         ensureFaviconFallback();
+        bindEvents();
+        setAuthMode(false);
+        syncUI();
+
         try {
           dbUrl = await fetchDatabaseUrl();
-          await refreshData();
           ready = true;
           clearAlert();
           el.submitAuthBtn.disabled = false;
-
-          const saved = readDeviceSession();
-          if (saved && users[saved.handle]) {
-            const rec = users[saved.handle];
-            const currentDevHash = await sha256Hex(getDeviceFingerprint());
-            if (!rec.deviceHash || rec.deviceHash === currentDevHash) {
-              currentUser = { handle: saved.handle, email: rec.email || saved.email || "" };
-              aiSpeakEnabled = rec.aiVoice !== false;
-              await sendHeartbeat();
-              await evaluateAutomaticBoost();
-              syncUI();
-              renderBuilds();
-              navigateTo("viewWorkspace");
-            }
-          }
-
-          setInterval(async () => {
-            try {
-              await sendHeartbeat();
-              await refreshData();
-            } catch (_e) {}
-          }, 12000);
+          await refreshData();
+          await restoreRememberedSession();
         } catch (err) {
           ready = false;
-          el.buildsFeed.innerHTML = '<div class="empty-state">Unable to connect to service right now.</div>';
-          showAlert("Connection notice: " + err.message);
+          el.submitAuthBtn.disabled = true;
+          showAlert("Unable to initialize database connection: " + err.message);
         }
       }
-
-      // Event Bindings
-      el.brandLogo.addEventListener("click", () => {
-        navigateTo(currentUser ? "viewWorkspace" : "viewIntro");
-      });
-
-      el.navPills.forEach((pill) => {
-        pill.addEventListener("click", () => navigateTo(pill.dataset.view));
-      });
-
-      el.headerSignOutBtn.addEventListener("click", signOut);
-
-      el.introAdBtn.addEventListener("click", () => {
-        setStatus(
-          el.introAdMsg,
-          "Locked for 1 week: Paid product promotions and subscriptions open after full platform activation.",
-          true
-        );
-      });
-
-      el.tabSignIn.addEventListener("click", () => setAuthMode(false));
-      el.tabRegister.addEventListener("click", () => setAuthMode(true));
-      el.sendVerifyCodeBtn.addEventListener("click", sendVerificationCode);
-      el.authPass.addEventListener("input", () => {
-        if (isRegisterMode) updatePassMeter();
-      });
-      el.submitAuthBtn.addEventListener("click", handleAuthSubmit);
-
-      document.querySelectorAll("[data-eye]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const inp = document.getElementById(btn.dataset.eye);
-          if (inp) inp.type = inp.type === "password" ? "text" : "password";
-        });
-      });
-
-      el.publishForm.addEventListener("submit", handlePublish);
-      el.refreshBuildsBtn.addEventListener("click", refreshData);
-      el.searchBuilds.addEventListener("input", renderBuilds);
-      el.filterTrack.addEventListener("change", renderBuilds);
-      el.filterFormat.addEventListener("change", renderBuilds);
-      el.filterSort.addEventListener("change", renderBuilds);
-
-      el.toggleContactsBtn.addEventListener("click", () => {
-        const open = el.chatSidebar.classList.toggle("mobile-open");
-        el.toggleContactsBtn.setAttribute("aria-expanded", String(open));
-      });
-      el.searchContacts.addEventListener("input", renderContacts);
-      el.startVoiceCallBtn.addEventListener("click", () => startCall("voice"));
-      el.startVideoCallBtn.addEventListener("click", () => startCall("video"));
-      el.hangupCallBtn.addEventListener("click", () => hangupCall(true));
-      el.toggleAiSpeakBtn.addEventListener("click", () => {
-        aiSpeakEnabled = !aiSpeakEnabled;
-        el.prefAiVoice.checked = aiSpeakEnabled;
-        updateCallButtonsForThread();
-      });
-
-      el.chatAttachBtn.addEventListener("click", () => el.chatFileInput.click());
-      el.chatFileInput.addEventListener("change", async () => {
-        const f = el.chatFileInput.files && el.chatFileInput.files[0];
-        if (!f) return;
-        try {
-          pendingChatAttachment = await processAttachment(f, "auto", el.chatInput.value.trim());
-          el.replyText.textContent = `Attached (${pendingChatAttachment.kind}): ${pendingChatAttachment.fileName}`;
-          el.replyStrip.classList.add("visible");
-        } catch (err) {
-          showAlert("Attachment error: " + err.message);
-          el.chatFileInput.value = "";
-        }
-      });
-
-      el.voiceNoteBtn.addEventListener("click", () => {
-        if (isRecordingVoice) stopVoiceNote();
-        else startVoiceNote();
-      });
-      el.stopVoiceNoteBtn.addEventListener("click", stopVoiceNote);
-
-      el.cancelReplyBtn.addEventListener("click", () => {
-        replyDraft = null;
-        pendingChatAttachment = null;
-        el.chatFileInput.value = "";
-        el.replyStrip.classList.remove("visible");
-      });
-      el.chatComposer.addEventListener("submit", handleChatSend);
-
-      el.savePrefsBtn.addEventListener("click", async () => {
-        clearStatus(el.prefsMsg);
-        aiSpeakEnabled = el.prefAiVoice.checked;
-        renderBuilds();
-        renderContacts();
-        updateCallButtonsForThread();
-        if (currentUser && ready) {
-          const showOnline = el.prefOnline.checked;
-          await rtdb(`users/${currentUser.handle}/showOnline`, "PUT", showOnline);
-          await rtdb(`users/${currentUser.handle}/aiVoice`, "PUT", aiSpeakEnabled);
-          if (users[currentUser.handle]) {
-            users[currentUser.handle].showOnline = showOnline;
-            users[currentUser.handle].aiVoice = aiSpeakEnabled;
-          }
-          syncUI();
-        }
-        setStatus(el.prefsMsg, "Settings saved.");
-      });
-
-      el.prefCompact.addEventListener("change", renderBuilds);
-      el.clearMyChatsBtn.addEventListener("click", clearMyMessagesInThread);
-
-      el.unlockDevBtn.addEventListener("click", verifyAndUnlockDeveloper);
-      el.lockDevBtn.addEventListener("click", lockDeveloperPortal);
 
       boot();
     })();
