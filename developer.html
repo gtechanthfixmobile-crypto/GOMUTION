@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOMUTION Developer Command Portal — developer.html</title>
+  <style>
+    :root {
+      --bg-base: #05070c;
+      --bg-elevated: #0b1019;
+      --bg-card: #111826;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(34, 211, 238, 0.42);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-cyan: #22d3ee;
+      --accent-teal: #14b8a6;
+      --accent-crimson: #ef4444;
+      --radius-xl: 18px;
+      --radius-md: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: var(--bg-base); color: var(--text-primary); min-height: 100vh; }
+    
+    .topbar { position: sticky; top: 0; z-index: 50; background: rgba(5, 7, 12, 0.94); border-bottom: 1px solid var(--border); padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .brand-title { font-size: 1.08rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .dev-badge { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: rgba(239, 68, 68, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45); }
+    
+    .wrap { max-width: 1380px; margin: 0 auto; padding: 20px 18px; }
+    
+    .gate-card { max-width: 500px; margin: 36px auto; background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-xl); padding: 26px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55); }
+    .gate-card h1 { font-size: 1.32rem; font-weight: 800; margin-bottom: 6px; }
+    .gate-card p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; }
+    
+    .console-shell { display: none; }
+    .console-shell.unlocked { display: block; }
+    
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    label { font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); }
+    input { width: 100%; background: #070b12; color: var(--text-primary); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 12px; font-size: 0.88rem; }
+    input:focus { outline: none; border-color: var(--accent-cyan); }
+    
+    button { cursor: pointer; border: none; border-radius: var(--radius-md); padding: 9px 15px; font-size: 0.83rem; font-weight: 700; width: 100%; }
+    .btn-cyan { background: linear-gradient(135deg, var(--accent-cyan), var(--accent-teal)); color: #041016; }
+    
+    .status-box { display: none; margin-top: 12px; padding: 10px 13px; border-radius: var(--radius-md); font-size: 0.82rem; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(248, 113, 113, 0.45); color: #fecaca; }
+    .status-box.visible { display: block; }
+    
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: var(--bg-card); color: var(--accent-cyan); border: 1px solid rgba(34, 211, 238, 0.35); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-title">
+      <span>GOMUTION DEV PORTAL</span>
+      <span class="dev-badge">Single-Owner</span>
+    </div>
+    <span id="dbStatusPill" class="pill">DB: Connecting...</span>
+  </header>
+
+  <main class="wrap">
+    <!-- Single-Owner Gate -->
+    <section id="gateSection" class="gate-card">
+      <h1>Developer Authentication</h1>
+      <p>Authenticating against root <code>developer</code> node in Firebase.</p>
+
+      <div class="field">
+        <label for="devName">Developer Name</label>
+        <input id="devName" type="text" placeholder="Enter name" />
+      </div>
+      <div class="field">
+        <label for="devPassword">Password</label>
+        <input id="devPassword" type="password" placeholder="Enter password" />
+      </div>
+      <div class="field">
+        <label for="devDob">Date of Birth (DD-MM-YYYY)</label>
+        <input id="devDob" type="text" placeholder="DD-MM-YYYY" />
+      </div>
+      <div class="field">
+        <label for="devGender">Gender</label>
+        <input id="devGender" type="text" placeholder="Enter gender" />
+      </div>
+
+      <button id="unlockPortalBtn" class="btn-cyan">Authenticate & Unlock Console</button>
+      <div id="gateMsg" class="status-box"></div>
+    </section>
+
+    <!-- Main Developer Console -->
+    <section id="consoleSection" class="console-shell">
+      <h2>Developer Command Center Unlocked</h2>
+      <p>System operational.</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      let dbUrl = null;
+
+      async function initDb() {
+        try {
+          const res = await fetch("/config", { cache: "no-store" });
+          if (!res.ok) throw new Error("Failed to fetch config");
+          const j = await res.json();
+          const raw = j.FIREBASE_Config || j.FIREBASE_CONFIG || j.firebaseConfig;
+          const cfg = typeof raw === "string" ? JSON.parse(raw) : raw;
+          dbUrl = String(cfg.databaseURL).trim().replace(/\/+$/, "");
+          document.getElementById("dbStatusPill").textContent = "DB: Connected";
+        } catch (err) {
+          document.getElementById("dbStatusPill").textContent = "DB: Offline";
+        }
+      }
+
+      async function unlockPortal() {
+        const msgBox = document.getElementById("gateMsg");
+        msgBox.classList.remove("visible");
+
+        if (!dbUrl) {
+          msgBox.textContent = "Database not connected.";
+          msgBox.classList.add("visible");
+          return;
+        }
+
+        const inputName = document.getElementById("devName").value.trim();
+        const inputPass = document.getElementById("devPassword").value.trim();
+        const inputDob = document.getElementById("devDob").value.trim();
+        const inputGender = document.getElementById("devGender").value.trim();
+
+        try {
+          const res = await fetch(`${dbUrl}/developer.json`);
+          if (!res.ok) throw new Error("Could not fetch developer node.");
+          const data = await res.json();
+
+          if (!data) {
+            msgBox.textContent = "Developer profile not found.";
+            msgBox.classList.add("visible");
+            return;
+          }
+
+          const isMatch = 
+            data.name === inputName &&
+            data.password === inputPass &&
+            data.DOB === inputDob &&
+            data.gender === inputGender &&
+            data.status === "approved";
+
+          if (isMatch) {
+            document.getElementById("gateSection").style.display = "none";
+            document.getElementById("consoleSection").classList.add("unlocked");
+          } else {
+            msgBox.textContent = "Authentication failed. Invalid credentials or unapproved status.";
+            msgBox.classList.add("visible");
+          }
+        } catch (err) {
+          msgBox.textContent = "Error verifying credentials: " + err.message;
+          msgBox.classList.add("visible");
+        }
+      }
+
+      document.getElementById("unlockPortalBtn").addEventListener("click", unlockPortal);
+      initDb();
+    })();
+  </script>
+</body>
+</html>
