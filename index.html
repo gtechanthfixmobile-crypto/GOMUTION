@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="UzNTMQta3PAeV2L-dZrBz4-cL1YJtvW6VFN64GGxvvY" />
-  <meta name="description" content="GOMUTION — Discover inventions, share builds, connect in the chat hub, and collaborate with GoMotion AI." />
+  <meta name="description" content="GOMUTION — Discover inventions, watch creator builds, connect in WhatsApp-style chat & WebRTC calls, and collaborate with GoMotion AI." />
   <link rel="canonical" href="https://gomution.pages.dev/" />
 
   <link id="favIconMain" rel="icon" type="image/png" href="/167.png" />
@@ -13,36 +13,48 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="GOMUTION" />
-  <meta property="og:title" content="GOMUTION — Inventions, Builds &amp; Community Hub" />
-  <meta property="og:description" content="Explore featured inventions, publish builds, chat in real time, and use GoMotion AI." />
+  <meta property="og:title" content="GOMUTION — Inventions, Video Tube & Community Hub" />
+  <meta property="og:description" content="Explore featured inventions, watch creator builds, chat in real time with WebRTC calls, and use GoMotion AI." />
   <meta property="og:url" content="https://gomution.pages.dev/" />
   <meta property="og:image" content="https://gomution.pages.dev/167.png" />
 
-  <title>GOMUTION — Inventions, Builds &amp; Community Hub</title>
+  <title>GOMUTION — Inventions, Video Tube &amp; Community Hub</title>
   <style>
     :root {
-      --bg-base: #050912;
-      --bg-elevated: #0c1424;
-      --bg-card: #121e36;
-      --bg-card-hover: #182847;
-      --bg-input: #080f1c;
-      --border: rgba(148, 163, 184, 0.2);
-      --border-strong: rgba(45, 212, 191, 0.55);
-      --text-primary: #f8fafc;
-      --text-secondary: #e2e8f0;
-      --text-muted: #94a3b8;
-      --brand: #14b8a6;
-      --brand-bright: #2dd4bf;
+      /* Unified Deep Slate + Emerald/Teal Accent Palette */
+      --bg-base: #060a10;
+      --bg-elevated: #0d141f;
+      --bg-card: #131d2c;
+      --bg-card-hover: #19263a;
+      --bg-input: #090e17;
+
+      /* WhatsApp-Inspired Chat Surfaces */
+      --wa-sidebar: #111b21;
+      --wa-header: #202c33;
+      --wa-wallpaper: #0b141a;
+      --wa-incoming: #202c33;
+      --wa-outgoing: #005c4b;
+      --wa-accent: #00a884;
+      --wa-tick-read: #53bdeb;
+
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(0, 168, 132, 0.5);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #8696a0;
+      --brand: #00a884;
+      --brand-bright: #25d366;
+      --brand-cyan: #22d3ee;
       --brand-indigo: #6366f1;
-      --success: #10b981;
+      --success: #25d366;
       --warning: #f59e0b;
       --danger: #ef4444;
-      --read-tick: #38bdf8;
-      --radius-xl: 22px;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --shadow-soft: 0 18px 40px rgba(2, 6, 23, 0.65);
-      --shadow-glow: 0 0 28px rgba(45, 212, 191, 0.22);
+
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.6);
+      --shadow-glow: 0 0 24px rgba(0, 168, 132, 0.22);
     }
 
     * {
@@ -59,12 +71,12 @@
     body {
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 12% 0%, rgba(20, 184, 166, 0.18), transparent 45%),
-        radial-gradient(circle at 88% 4%, rgba(99, 102, 241, 0.18), transparent 45%),
+        radial-gradient(circle at 12% 0%, rgba(0, 168, 132, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 4%, rgba(34, 211, 238, 0.12), transparent 42%),
         var(--bg-base);
       color: var(--text-primary);
       min-height: 100vh;
-      line-height: 1.55;
+      line-height: 1.5;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
@@ -87,24 +99,24 @@
       border: 0;
     }
 
-    /* Header */
+    /* Top Header */
     .header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(5, 9, 18, 0.92);
-      backdrop-filter: blur(16px);
+      background: rgba(11, 20, 26, 0.94);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
     .header-inner {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
@@ -119,17 +131,17 @@
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--brand-bright), var(--brand-indigo));
+      background: linear-gradient(135deg, var(--brand-bright), var(--brand-cyan));
       color: #041016;
       font-weight: 900;
       font-size: 1.1rem;
       display: grid;
       place-items: center;
       overflow: hidden;
-      box-shadow: 0 4px 14px rgba(45, 212, 191, 0.35);
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
     }
 
     .brand-icon img {
@@ -140,8 +152,8 @@
     }
 
     .brand-name {
-      font-size: 1.25rem;
-      font-weight: 800;
+      font-size: 1.2rem;
+      font-weight: 900;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       background: linear-gradient(135deg, #ffffff, var(--brand-bright));
@@ -149,10 +161,39 @@
       -webkit-text-fill-color: transparent;
     }
 
+    /* Primary Member Nav Bar */
+    .member-nav-tabs {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 999px;
+    }
+
+    .member-nav-tabs.visible {
+      display: flex;
+    }
+
+    .top-nav-tab {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .top-nav-tab.active {
+      background: var(--wa-accent);
+      color: #04120e;
+    }
+
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .visitor-header-btns {
@@ -167,10 +208,9 @@
       gap: 8px;
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
-      padding: 6px 13px;
+      padding: 5px 12px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease;
     }
 
     .nav-user-pill.visible {
@@ -179,21 +219,30 @@
 
     .nav-user-pill:hover {
       background: var(--bg-card-hover);
-      transform: translateY(-1px);
     }
 
     .nav-handle {
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 700;
       color: var(--brand-bright);
     }
 
+    @media (max-width: 720px) {
+      .nav-handle {
+        display: none;
+      }
+      .top-nav-tab {
+        padding: 6px 10px;
+        font-size: 0.78rem;
+      }
+    }
+
     .main-wrap {
       flex: 1;
-      max-width: 1280px;
+      max-width: 1320px;
       width: 100%;
       margin: 0 auto;
-      padding: 22px 18px 40px;
+      padding: 18px 16px 36px;
     }
 
     body.chat-fullpage-active .main-wrap {
@@ -209,13 +258,13 @@
 
     .alert-box {
       display: none;
-      margin-bottom: 16px;
-      padding: 13px 16px;
+      margin-bottom: 14px;
+      padding: 12px 16px;
       border-radius: var(--radius-md);
       background: rgba(239, 68, 68, 0.16);
       border: 1px solid rgba(248, 113, 113, 0.5);
       color: #fecaca;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .alert-box.visible {
@@ -224,7 +273,7 @@
 
     .view-section {
       display: none;
-      animation: fadeIn 0.22s ease;
+      animation: fadeIn 0.2s ease;
     }
 
     .view-section.active {
@@ -235,30 +284,29 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      height: calc(100vh - 65px);
+      height: calc(100vh - 61px);
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Full-Width Visitor Intro Experience */
+    /* Visitor Intro Page */
     .intro-stack {
       display: grid;
-      gap: 22px;
+      gap: 20px;
     }
 
     .intro-hero {
       position: relative;
       background:
-        linear-gradient(155deg, rgba(5, 9, 18, 0.82), rgba(12, 20, 36, 0.88)),
+        linear-gradient(155deg, rgba(6, 10, 16, 0.85), rgba(13, 20, 31, 0.92)),
         url("/671.png") center/cover no-repeat;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-xl);
-      padding: clamp(24px, 4vw, 42px);
+      padding: clamp(22px, 4vw, 40px);
       box-shadow: var(--shadow-soft), var(--shadow-glow);
-      overflow: hidden;
     }
 
     .hero-top-bar {
@@ -266,19 +314,18 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 800;
-      letter-spacing: 0.03em;
       color: var(--brand-bright);
-      background: rgba(20, 184, 166, 0.18);
+      background: rgba(0, 168, 132, 0.18);
       border: 1px solid var(--border-strong);
       padding: 5px 12px;
       border-radius: 999px;
@@ -288,27 +335,26 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: rgba(8, 15, 28, 0.88);
+      background: rgba(9, 14, 23, 0.9);
       border: 1px solid var(--border);
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: var(--text-secondary);
     }
 
     .intro-hero h1 {
-      font-size: clamp(1.6rem, 3.3vw, 2.4rem);
+      font-size: clamp(1.55rem, 3.2vw, 2.35rem);
       line-height: 1.2;
       font-weight: 900;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       max-width: 820px;
-      color: #ffffff;
     }
 
     .intro-hero p {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--text-secondary);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       max-width: 820px;
     }
 
@@ -317,39 +363,27 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 12px;
-      margin: 22px 0 26px;
+      margin: 20px 0 24px;
     }
 
     .btn-hero-primary {
       background: linear-gradient(135deg, var(--brand-bright), var(--brand));
-      color: #031217;
-      padding: 13px 24px;
-      font-size: 0.95rem;
+      color: #03120d;
+      padding: 12px 24px;
+      font-size: 0.94rem;
       font-weight: 800;
       border-radius: var(--radius-md);
-      box-shadow: 0 8px 24px rgba(45, 212, 191, 0.35);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .btn-hero-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(45, 212, 191, 0.48);
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.3);
     }
 
     .btn-hero-secondary {
-      background: rgba(18, 30, 54, 0.9);
+      background: var(--bg-card);
       color: var(--text-primary);
       border: 1px solid var(--border-strong);
-      padding: 13px 22px;
-      font-size: 0.95rem;
+      padding: 12px 20px;
+      font-size: 0.94rem;
       font-weight: 700;
       border-radius: var(--radius-md);
-      transition: background 0.16s ease, transform 0.16s ease;
-    }
-
-    .btn-hero-secondary:hover {
-      background: var(--bg-card-hover);
-      transform: translateY(-2px);
     }
 
     .bento-tiles {
@@ -359,13 +393,12 @@
     }
 
     .bento-tile {
-      background: rgba(8, 15, 28, 0.9);
+      background: rgba(9, 14, 23, 0.92);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 18px;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       color: var(--text-secondary);
-      backdrop-filter: blur(8px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -375,8 +408,8 @@
     .bento-tile strong {
       display: block;
       color: var(--brand-bright);
-      margin-bottom: 6px;
-      font-size: 0.96rem;
+      margin-bottom: 5px;
+      font-size: 0.95rem;
     }
 
     .intro-bottom-grid {
@@ -395,7 +428,7 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
-      padding: 22px;
+      padding: 20px;
       box-shadow: var(--shadow-soft);
     }
 
@@ -403,8 +436,7 @@
       background: var(--bg-elevated);
       border: 1px solid rgba(245, 158, 11, 0.42);
       border-radius: var(--radius-xl);
-      padding: 22px;
-      box-shadow: var(--shadow-soft);
+      padding: 20px;
     }
 
     .ad-top {
@@ -417,7 +449,7 @@
     }
 
     .ad-pill {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
       color: #fde68a;
       background: rgba(245, 158, 11, 0.18);
@@ -428,299 +460,47 @@
 
     .lock-note {
       background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.38);
+      border: 1px solid rgba(245, 158, 11, 0.36);
       color: #fde68a;
       border-radius: var(--radius-md);
-      padding: 12px 14px;
-      font-size: 0.83rem;
-      margin-top: 12px;
+      padding: 11px 13px;
+      font-size: 0.82rem;
+      margin-top: 10px;
     }
 
     .users-strip {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      margin-bottom: 14px;
-    }
-
-    .users-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
     }
 
     .small-user-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: rgba(45, 212, 191, 0.18);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(37, 211, 102, 0.18);
       color: var(--brand-bright);
       display: inline-grid;
       place-items: center;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 800;
       flex-shrink: 0;
     }
 
-    .users-num {
-      font-size: 1.18rem;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .users-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* Floating Auth & Custom Dialog Modals */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: rgba(3, 7, 15, 0.82);
-      backdrop-filter: blur(12px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      overflow-y: auto;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .floating-modal-card {
-      width: 100%;
-      max-width: 460px;
-      background: linear-gradient(165deg, #101b30, #0a1220);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-xl);
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), var(--shadow-glow);
-      position: relative;
-      margin: auto;
-      animation: popScale 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @keyframes popScale {
-      from { opacity: 0; transform: scale(0.94) translateY(10px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .modal-header-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .modal-title-group h2 {
-      font-size: 1.22rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .modal-title-group p {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .modal-close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      display: grid;
-      place-items: center;
-      font-size: 1rem;
-      padding: 0;
-    }
-
-    .modal-close-btn:hover {
-      border-color: var(--brand-bright);
-      color: var(--brand-bright);
-    }
-
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: var(--radius-md);
-      margin-bottom: 16px;
-    }
-
-    .mode-btn {
-      background: transparent;
-      color: var(--text-muted);
-      padding: 9px 10px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .mode-btn.active {
-      background: var(--bg-card);
-      color: var(--brand-bright);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-    }
-
-    .card-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .card-head h2, .card-head h3 {
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
-
-    .card-head p {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 13px;
-    }
-
-    label {
-      font-size: 0.81rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    input, select, textarea {
-      width: 100%;
-      background: var(--bg-input);
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 11px 13px;
-      font-size: 0.91rem;
-      font-family: inherit;
-      outline: none;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--brand-bright);
-      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14);
-    }
-
-    textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
-
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 14px;
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .check-row input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--brand-bright);
-      cursor: pointer;
-    }
-
-    .pass-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .pass-wrap input {
-      padding-right: 40px;
-    }
-
-    .eye-btn {
-      position: absolute;
-      right: 8px;
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 5px;
-    }
-
-    .eye-btn:hover {
-      color: var(--brand-bright);
-    }
-
-    .meter-track {
-      height: 6px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      overflow: hidden;
-      margin-top: 5px;
-    }
-
-    .meter-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--danger);
-      transition: width 0.2s ease, background 0.2s ease;
-    }
-
-    .checklist {
-      list-style: none;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    .checklist li.met {
-      color: var(--success);
-      font-weight: 600;
-    }
-
+    /* Buttons & Inputs */
     button {
       cursor: pointer;
       border: none;
       border-radius: var(--radius-md);
-      padding: 10px 16px;
-      font-size: 0.85rem;
+      padding: 9px 15px;
+      font-size: 0.84rem;
       font-weight: 700;
-      transition: opacity 0.15s ease, transform 0.15s ease, background 0.15s ease;
+      transition: opacity 0.15s ease, transform 0.12s ease, background 0.15s ease;
     }
 
     button:disabled {
@@ -730,11 +510,7 @@
 
     .btn-primary {
       background: linear-gradient(135deg, var(--brand-bright), var(--brand));
-      color: #031217;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      filter: brightness(1.06);
+      color: #03120d;
     }
 
     .btn-secondary {
@@ -751,14 +527,14 @@
     .btn-danger {
       background: rgba(239, 68, 68, 0.16);
       color: #fca5a5;
-      border: 1px solid rgba(248, 113, 113, 0.4);
+      border: 1px solid rgba(248, 113, 113, 0.42);
       padding: 6px 12px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
     }
 
     .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.8rem;
+      padding: 6px 12px;
+      font-size: 0.79rem;
     }
 
     .btn-row {
@@ -772,9 +548,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       background: var(--bg-card);
       color: var(--text-secondary);
@@ -783,27 +559,62 @@
 
     .badge.online {
       color: var(--success);
-      border-color: rgba(16, 185, 129, 0.45);
+      border-color: rgba(37, 211, 102, 0.45);
     }
 
     .pill-tag {
       display: inline-block;
-      padding: 4px 11px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
-      background: rgba(20, 184, 166, 0.18);
+      background: rgba(0, 168, 132, 0.2);
       color: var(--brand-bright);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--brand-bright);
+      box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.14);
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
     }
 
     .status-msg {
       display: none;
-      margin-top: 11px;
-      padding: 10px 13px;
+      margin-top: 10px;
+      padding: 10px 12px;
       border-radius: var(--radius-md);
-      font-size: 0.83rem;
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(52, 211, 153, 0.45);
+      font-size: 0.82rem;
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(37, 211, 102, 0.42);
       color: #a7f3d0;
     }
 
@@ -813,11 +624,84 @@
 
     .status-msg.err {
       background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(248, 113, 113, 0.5);
+      border-color: rgba(248, 113, 113, 0.48);
       color: #fecaca;
     }
 
-    /* Screen-Aligned Build Stream */
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-head h2, .card-head h3 {
+      font-size: 1.14rem;
+      font-weight: 800;
+    }
+
+    .card-head p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .meter-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--brand-bright);
+      transition: width 0.2s ease;
+    }
+
+    /* Stream Mode Switcher (YouTube Video Tube vs All Builds & Multi-Format) */
+    .stream-mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stream-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stream-pill-btn {
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .stream-pill-btn.active {
+      background: var(--wa-accent);
+      color: #03120d;
+      border-color: var(--wa-accent);
+    }
+
     .filter-grid {
       display: grid;
       grid-template-columns: 1.4fr auto auto auto;
@@ -831,10 +715,17 @@
       }
     }
 
+    /* YouTube-Style Video Tube & Multi-Format Build Pillars */
     .feed-pillars {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
       gap: 18px;
+    }
+
+    .feed-pillars.tube-theater {
+      grid-template-columns: 1fr;
+      max-width: 820px;
+      margin: 0 auto;
     }
 
     @media (max-width: 480px) {
@@ -856,41 +747,56 @@
 
     .media-container {
       width: 100%;
-      background: #040912;
+      background: #02050a;
       overflow: hidden;
       display: grid;
       place-items: center;
+      position: relative;
     }
 
     .full-zoom-media,
     .media-frame {
       width: 100%;
-      max-height: 420px;
+      max-height: 440px;
       object-fit: cover;
       display: block;
-      border-radius: var(--radius-md);
     }
 
-    .full-zoom-media {
-      border-radius: 0;
+    .tube-theater .full-zoom-media {
+      max-height: 540px;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .tube-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(239, 68, 68, 0.9);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
     }
 
     .code-pillar-box {
       background: var(--bg-input);
-      padding: 16px;
+      padding: 15px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       color: #e2e8f0;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
-      max-height: 260px;
+      max-height: 250px;
       overflow-y: auto;
       border-bottom: 1px solid var(--border);
     }
 
     .audio-pillar-card, .pdf-pillar-box {
       background: var(--bg-input);
-      padding: 16px;
+      padding: 15px;
       border-bottom: 1px solid var(--border);
       min-width: 0;
     }
@@ -910,7 +816,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      overflow: hidden;
     }
 
     .pdf-overflow-protector {
@@ -919,21 +824,19 @@
     }
 
     .pdf-name-tag {
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      color: var(--text-primary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .build-pillar-body {
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       flex: 1;
-      gap: 12px;
-      min-width: 0;
+      gap: 10px;
     }
 
     .pillar-meta-bar {
@@ -960,7 +863,7 @@
 
     .author-meta {
       display: block;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
@@ -968,10 +871,10 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--brand), var(--brand-indigo));
+      background: linear-gradient(135deg, var(--wa-accent), var(--brand-indigo));
       color: #fff;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       display: grid;
       place-items: center;
       position: relative;
@@ -995,17 +898,16 @@
 
     .pillar-author-text strong {
       display: block;
-      font-size: 0.91rem;
-      color: var(--text-primary);
+      font-size: 0.9rem;
     }
 
     .pillar-author-text span {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
     }
 
     .pillar-title {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 800;
       line-height: 1.32;
       overflow-wrap: anywhere;
@@ -1014,7 +916,7 @@
     .pillar-notes {
       white-space: pre-wrap;
       overflow-wrap: anywhere;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-secondary);
       flex: 1;
     }
@@ -1023,9 +925,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      padding-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
     }
 
@@ -1033,9 +935,9 @@
       background: var(--bg-input);
       color: var(--text-primary);
       border: 1px solid var(--border);
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -1043,19 +945,19 @@
     }
 
     .spark-btn.active {
-      background: rgba(20, 184, 166, 0.22);
+      background: rgba(0, 168, 132, 0.22);
       border-color: var(--brand-bright);
       color: var(--brand-bright);
     }
 
-    /* WhatsApp-Style Chat Hub */
+    /* AUTHENTIC WHATSAPP CHAT & CALL INTERFACE */
     .chat-shell {
       flex: 1;
       width: 100%;
       height: 100%;
       display: grid;
-      grid-template-columns: 340px 1fr;
-      background: var(--bg-elevated);
+      grid-template-columns: 350px 1fr;
+      background: var(--wa-wallpaper);
       overflow: hidden;
     }
 
@@ -1067,36 +969,33 @@
       .chat-shell {
         grid-template-columns: 1fr;
       }
-
       .mobile-drawer-btn {
         display: inline-flex;
       }
-
       .chat-sidebar {
         display: none;
         border-right: none;
       }
-
       .chat-sidebar.mobile-open {
         display: flex;
       }
-
       .chat-stage.drawer-hidden {
         display: none;
       }
     }
 
     .chat-sidebar {
-      background: var(--bg-card);
-      border-right: 1px solid var(--border);
+      background: var(--wa-sidebar);
+      border-right: 1px solid rgba(134, 150, 160, 0.15);
       display: flex;
       flex-direction: column;
       min-height: 0;
     }
 
     .chat-side-head {
-      padding: 16px;
-      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      background: var(--wa-header);
+      border-bottom: 1px solid rgba(134, 150, 160, 0.14);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -1110,33 +1009,41 @@
     }
 
     .chat-side-title {
-      font-size: 1.14rem;
+      font-size: 1.15rem;
       font-weight: 800;
-      color: var(--brand-bright);
+      color: #e9edef;
     }
 
     .chat-nav-menu {
       display: flex;
       gap: 6px;
-      background: var(--bg-input);
+      background: var(--wa-sidebar);
       padding: 4px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
+      border-radius: 999px;
     }
 
     .chat-nav-btn {
       flex: 1;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 7px 10px;
-      border-radius: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
     }
 
     .chat-nav-btn.active {
-      background: var(--bg-card);
+      background: rgba(0, 168, 132, 0.22);
       color: var(--brand-bright);
+    }
+
+    .wa-search-box {
+      background: var(--wa-sidebar);
+      border: 1px solid rgba(134, 150, 160, 0.18);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      color: #e9edef;
     }
 
     .chat-contacts {
@@ -1149,8 +1056,8 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 13px 16px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      padding: 12px 15px;
+      border-bottom: 1px solid rgba(134, 150, 160, 0.1);
       cursor: pointer;
       width: 100%;
       text-align: left;
@@ -1158,8 +1065,12 @@
       border-radius: 0;
     }
 
-    .contact-item:hover, .contact-item.active {
-      background: rgba(20, 184, 166, 0.14);
+    .contact-item:hover {
+      background: #202c33;
+    }
+
+    .contact-item.active {
+      background: #2a3942;
     }
 
     .contact-info {
@@ -1168,9 +1079,9 @@
     }
 
     .contact-title {
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       font-weight: 700;
-      color: var(--text-primary);
+      color: #e9edef;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1185,38 +1096,55 @@
     }
 
     .contact-preview.online {
-      color: var(--success);
+      color: var(--brand-bright);
     }
 
     .chat-stage {
       display: flex;
       flex-direction: column;
-      background: #040811;
+      background-color: var(--wa-wallpaper);
+      background-image: radial-gradient(rgba(134, 150, 160, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
       min-height: 0;
       position: relative;
     }
 
     .chat-top {
-      padding: 13px 18px;
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      background: var(--wa-header);
+      border-bottom: 1px solid rgba(134, 150, 160, 0.15);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
+    .wa-call-icon-btn {
+      background: rgba(0, 168, 132, 0.16);
+      color: var(--brand-bright);
+      border: 1px solid rgba(0, 168, 132, 0.35);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* WhatsApp-Style Active Call Overlay */
     .call-banner {
       display: none;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      padding: 11px 18px;
-      background: rgba(20, 184, 166, 0.18);
-      border-bottom: 1px solid var(--border-strong);
-      font-size: 0.86rem;
+      padding: 12px 18px;
+      background: linear-gradient(90deg, #005c4b, #0b3d35);
+      border-bottom: 1px solid var(--brand-bright);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
     }
 
     .call-banner.visible {
@@ -1228,8 +1156,8 @@
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
       padding: 14px 18px;
-      background: var(--bg-input);
-      border-bottom: 1px solid var(--border);
+      background: #070d11;
+      border-bottom: 1px solid rgba(134, 150, 160, 0.2);
     }
 
     .call-media-grid.visible {
@@ -1238,96 +1166,102 @@
 
     .call-media-grid video {
       width: 100%;
-      max-height: 210px;
-      border-radius: var(--radius-md);
-      background: #02050b;
-      border: 1px solid var(--border);
+      max-height: 230px;
+      border-radius: 14px;
+      background: #000;
+      border: 1px solid rgba(0, 168, 132, 0.4);
     }
 
     .chat-stream {
       flex: 1;
-      padding: 18px;
+      padding: 16px 20px;
       overflow-y: auto;
       min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
     }
 
     .msg-bubble {
-      max-width: 78%;
-      padding: 11px 15px;
-      border-radius: 16px;
-      background: rgba(22, 35, 59, 0.94);
-      border: 1px solid var(--border);
+      max-width: 76%;
+      padding: 8px 12px 7px;
+      border-radius: 12px;
+      border-top-left-radius: 2px;
+      background: var(--wa-incoming);
+      color: #e9edef;
       align-self: flex-start;
       font-size: 0.91rem;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     }
 
     .msg-bubble.mine {
-      background: linear-gradient(135deg, rgba(15, 68, 82, 0.96), rgba(9, 41, 50, 0.96));
-      border-color: rgba(45, 212, 191, 0.42);
+      background: var(--wa-outgoing);
+      border-top-left-radius: 12px;
+      border-top-right-radius: 2px;
       align-self: flex-end;
     }
 
     .msg-sender {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      color: var(--brand-bright);
-      margin-bottom: 4px;
+      color: var(--brand-cyan);
+      margin-bottom: 3px;
+    }
+
+    .msg-bubble.mine .msg-sender {
+      color: #86efac;
     }
 
     .msg-quote {
-      background: rgba(2, 6, 23, 0.6);
+      background: rgba(0, 0, 0, 0.28);
       border-left: 3px solid var(--brand-bright);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.79rem;
-      color: var(--text-secondary);
-      margin-bottom: 8px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: #d1d7db;
+      margin-bottom: 6px;
     }
 
     .msg-meta {
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      gap: 6px;
-      margin-top: 6px;
-      font-size: 0.72rem;
-      color: var(--text-muted);
+      gap: 5px;
+      margin-top: 4px;
+      font-size: 0.69rem;
+      color: rgba(233, 237, 239, 0.68);
     }
 
     .tick-marks {
       font-weight: 800;
       letter-spacing: -2px;
-      color: var(--text-muted);
+      color: rgba(233, 237, 239, 0.68);
     }
 
     .tick-marks.read {
-      color: var(--read-tick);
+      color: var(--wa-tick-read);
     }
 
     .msg-actions {
       display: flex;
       gap: 8px;
-      margin-top: 6px;
-      padding-top: 6px;
+      margin-top: 4px;
+      padding-top: 4px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .tiny-link {
       background: transparent;
       border: none;
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      padding: 2px 6px;
-      cursor: pointer;
+      color: rgba(233, 237, 239, 0.72);
+      font-size: 0.73rem;
+      padding: 2px 5px;
     }
 
     .tiny-link:hover {
-      color: var(--brand-bright);
+      color: #ffffff;
     }
 
     .voice-live-bar {
@@ -1335,11 +1269,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 18px;
-      background: rgba(16, 185, 129, 0.18);
-      border-top: 1px solid rgba(16, 185, 129, 0.55);
+      padding: 10px 16px;
+      background: rgba(0, 168, 132, 0.22);
+      border-top: 1px solid var(--brand-bright);
       color: #a7f3d0;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .voice-live-bar.active {
@@ -1347,11 +1281,11 @@
     }
 
     .green-glow-dot {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 12px #22c55e;
+      background: var(--brand-bright);
+      box-shadow: 0 0 12px var(--brand-bright);
       flex-shrink: 0;
     }
 
@@ -1359,11 +1293,11 @@
       display: none;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 18px;
-      background: var(--bg-card);
-      border-top: 1px solid var(--border);
-      font-size: 0.83rem;
-      color: var(--text-secondary);
+      padding: 8px 16px;
+      background: var(--wa-header);
+      border-top: 1px solid rgba(134, 150, 160, 0.16);
+      font-size: 0.82rem;
+      color: #d1d7db;
     }
 
     .reply-strip.visible {
@@ -1374,22 +1308,111 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 16px;
-      background: var(--bg-card);
-      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      background: var(--wa-header);
+    }
+
+    .wa-input-pill {
+      flex: 1;
+      background: #2a3942;
+      border: none;
+      border-radius: 22px;
+      padding: 10px 16px;
+      color: #e9edef;
+      font-size: 0.92rem;
+    }
+
+    .wa-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
     }
 
     .voice-btn.recording {
-      background: rgba(34, 197, 94, 0.28);
-      border-color: #22c55e;
+      background: rgba(37, 211, 102, 0.3);
       color: #86efac;
     }
 
-    /* Settings Page */
+    /* TIKTOK + WHATSAPP HYBRID CREATOR PROFILE & SETTINGS */
+    .hybrid-profile-hero {
+      background: linear-gradient(160deg, #111b21, #0d141f);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 26px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .tiktok-avatar-ring {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--brand-cyan), var(--brand-bright), #f43f5e);
+      display: grid;
+      place-items: center;
+    }
+
+    .tiktok-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #111b21;
+      color: #ffffff;
+      font-size: 1.8rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+
+    .wa-about-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 168, 132, 0.16);
+      border: 1px solid rgba(0, 168, 132, 0.4);
+      color: var(--brand-bright);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin: 6px 0 10px;
+    }
+
+    .tiktok-stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin: 14px auto;
+      padding: 12px 16px;
+      max-width: 440px;
+      background: rgba(9, 14, 23, 0.7);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .stat-col strong {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .stat-col span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
     .settings-layout {
       display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: 24px;
+      grid-template-columns: 250px 1fr;
+      gap: 20px;
       align-items: start;
     }
 
@@ -1403,19 +1426,19 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
-      padding: 12px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .settings-nav-item {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: var(--radius-md);
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--text-secondary);
       background: transparent;
@@ -1423,37 +1446,21 @@
     }
 
     .settings-nav-item:hover, .settings-nav-item.active {
-      background: rgba(20, 184, 166, 0.16);
+      background: rgba(0, 168, 132, 0.18);
       color: var(--brand-bright);
-    }
-
-    .settings-content {
-      display: grid;
-      gap: 20px;
     }
 
     .settings-section-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
-      padding: 24px;
+      padding: 22px;
     }
 
     .settings-section-head {
-      margin-bottom: 18px;
-      padding-bottom: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
-    }
-
-    .settings-section-head h3 {
-      font-size: 1.2rem;
-      font-weight: 800;
-    }
-
-    .settings-section-head p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 4px;
     }
 
     .pref-item {
@@ -1461,7 +1468,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 15px 0;
+      padding: 14px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -1469,22 +1476,11 @@
       border-bottom: none;
     }
 
-    .pref-info h4 {
-      font-size: 0.97rem;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .pref-info p {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
     .toggle-switch {
       position: relative;
       display: inline-block;
-      width: 50px;
-      height: 28px;
+      width: 48px;
+      height: 26px;
       flex-shrink: 0;
     }
 
@@ -1507,8 +1503,8 @@
     .toggle-slider:before {
       position: absolute;
       content: "";
-      height: 20px;
-      width: 20px;
+      height: 18px;
+      width: 18px;
       left: 3px;
       bottom: 3px;
       background-color: var(--text-muted);
@@ -1517,7 +1513,7 @@
     }
 
     input:checked + .toggle-slider {
-      background-color: rgba(20, 184, 166, 0.28);
+      background-color: rgba(0, 168, 132, 0.3);
       border-color: var(--brand-bright);
     }
 
@@ -1526,37 +1522,17 @@
       background-color: var(--brand-bright);
     }
 
-    .profile-avatar-row {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 20px;
-    }
-
-    .profile-big-av {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--brand), var(--brand-indigo));
-      color: #fff;
-      font-size: 1.7rem;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
     .my-uploads-list {
       display: grid;
       gap: 12px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     .my-upload-item {
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1564,20 +1540,145 @@
       flex-wrap: wrap;
     }
 
+    /* Floating Auth & Dialog Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(3, 7, 15, 0.84);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .floating-modal-card {
+      width: 100%;
+      max-width: 450px;
+      background: linear-gradient(165deg, #111b21, #0b141a);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), var(--shadow-glow);
+      margin: auto;
+    }
+
+    .modal-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      padding: 0;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .mode-btn.active {
+      background: var(--wa-header);
+      color: var(--brand-bright);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--brand-bright);
+    }
+
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .pass-wrap input {
+      padding-right: 38px;
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 5px;
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .checklist li.met {
+      color: var(--success);
+      font-weight: 700;
+    }
+
     .empty-state {
       text-align: center;
       color: var(--text-muted);
-      padding: 36px 18px;
+      padding: 34px 16px;
       border: 1px dashed var(--border);
       border-radius: var(--radius-lg);
-      font-size: 0.89rem;
+      font-size: 0.88rem;
     }
 
     .footer {
       border-top: 1px solid var(--border);
-      background: rgba(5, 9, 18, 0.95);
-      padding: 18px 20px;
-      font-size: 0.82rem;
+      background: rgba(6, 10, 16, 0.95);
+      padding: 16px 20px;
+      font-size: 0.81rem;
       color: var(--text-muted);
       text-align: center;
     }
@@ -1596,13 +1697,20 @@
         <span class="brand-name">GOMUTION</span>
       </button>
 
+      <!-- Authenticated Top Navigation Tabs -->
+      <nav id="memberNavTabs" class="member-nav-tabs" aria-label="Primary Navigation">
+        <button id="navTabStream" class="top-nav-tab active" type="button">Stream &amp; Tube</button>
+        <button id="navTabChats" class="top-nav-tab" type="button">Chats &amp; Calls</button>
+        <button id="navTabProfile" class="top-nav-tab" type="button">Profile &amp; Studio</button>
+      </nav>
+
       <div class="header-actions">
         <div id="visitorHeaderBtns" class="visitor-header-btns">
           <button id="headerSignInBtn" class="btn-secondary btn-sm" type="button">Sign In</button>
           <button id="headerGetStartedBtn" class="btn-primary btn-sm" type="button">Get Started</button>
         </div>
 
-        <button id="navUserPill" class="nav-user-pill" type="button" aria-label="Open settings">
+        <button id="navUserPill" class="nav-user-pill" type="button" aria-label="Open creator profile and settings">
           <div class="small-user-icon" id="navUserAv" aria-hidden="true">&#128100;</div>
           <span class="nav-handle" id="navUserText">@member</span>
         </button>
@@ -1616,7 +1724,7 @@
       <div id="globalAlertText"></div>
     </div>
 
-    <!-- VISITOR INTRO PAGE (FULL WIDTH WITH FLOATING AUTH TRIGGERS) -->
+    <!-- VISITOR INTRO PAGE -->
     <section id="viewIntro" class="view-section active" aria-labelledby="introHeading">
       <div class="intro-stack">
         <div class="intro-hero">
@@ -1629,12 +1737,9 @@
             </div>
           </div>
 
-          <h1 id="introHeading">Where Inventions, Builds, and Global Creators Connect</h1>
+          <h1 id="introHeading">Where Inventions, Video Builds, and Global Creators Connect</h1>
           <p>
-            GOMUTION is built for hands-on makers, inventors, engineers, and students—starting from Asaba and connecting builders everywhere—to document real hardware and software builds, exchange ideas in real time, and collaborate with GoMotion AI under one unified account.
-          </p>
-          <p>
-            Our future focuses on practical engineering showcases, structured project trees, instant peer-to-peer WebRTC voice/video communication, and accessible tools for creators working from both mobile devices and desktops.
+            GOMUTION brings hands-on makers, engineers, and students together to watch project videos in Video Tube, share multi-format schematics and code, chat in a WhatsApp-style messaging hub, and place free peer-to-peer WebRTC voice and video calls.
           </p>
 
           <div class="hero-cta-row">
@@ -1645,22 +1750,22 @@
           <div class="bento-tiles">
             <div class="bento-tile">
               <div>
-                <strong>Build &amp; Invention Showcase</strong>
-                Publish electronics, robotics, software, and creative builds with code, images, audio, video, or PDFs.
+                <strong>Video Tube &amp; Multi-Format Builds</strong>
+                Scroll creator videos YouTube-style or inspect shared images, audio, PDFs, and code files.
               </div>
               <button class="btn-secondary btn-sm open-auth-trigger" data-mode="register" type="button">Get Started &rarr;</button>
             </div>
             <div class="bento-tile">
               <div>
-                <strong>Dynamic Chat, Calls &amp; AI</strong>
-                Tap any contact for a dedicated chat view, start WebRTC voice/video calls, record voice notes, or invoke GoMotion AI.
+                <strong>WhatsApp-Style Chat &amp; WebRTC Calls</strong>
+                Instant contact search, read ticks, voice notes, direct WebRTC calls, and GoMotion AI.
               </div>
               <button class="btn-secondary btn-sm open-auth-trigger" data-mode="register" type="button">Get Started &rarr;</button>
             </div>
             <div class="bento-tile">
               <div>
-                <strong>Automatic +3 MB Boost</strong>
-                Active participation unlocks an automatic +3 MB storage boost on top of your base capacity.
+                <strong>Hybrid Creator Profile &amp; +3 MB Boost</strong>
+                Showcase your bio, status, sparks, and builds while automatically unlocking +3 MB storage.
               </div>
               <button class="btn-secondary btn-sm open-auth-trigger" data-mode="register" type="button">Get Started &rarr;</button>
             </div>
@@ -1673,8 +1778,8 @@
               <strong style="font-size:1rem;">Featured Invention &amp; Product Spotlight</strong>
               <span class="ad-pill">1-Week Activation Lock</span>
             </div>
-            <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:12px;">
-              Spotlight advertising and paid product promotions unlock once the 1-week full platform activation window completes. Join early to reserve your creator profile.
+            <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:12px;">
+              Spotlight advertising and paid product promotions unlock once the 1-week full platform activation window completes.
             </p>
             <div class="btn-row">
               <button id="introAdBtn" class="btn-secondary btn-sm" type="button">Check Promotion Status</button>
@@ -1688,16 +1793,14 @@
 
           <div class="card">
             <div class="users-strip">
-              <div class="users-left">
-                <span class="small-user-icon" aria-hidden="true">&#9889;</span>
-                <div>
-                  <div class="users-num">Unified Creator Pass</div>
-                  <div class="users-sub">Stream &bull; WebRTC Calls &bull; GoMotion AI</div>
-                </div>
+              <span class="small-user-icon" aria-hidden="true">&#9889;</span>
+              <div>
+                <div style="font-weight:800; font-size:1.05rem;">Unified Creator Pass</div>
+                <div style="font-size:0.79rem; color:var(--text-muted);">Video Tube &bull; WhatsApp Chat &bull; WebRTC &bull; AI</div>
               </div>
             </div>
-            <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:16px;">
-              One free account unlocks full access to the Community Build Stream, direct peer-to-peer WebRTC voice &amp; video calling, and GoMotion AI assistance with persistent device sign-in.
+            <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:14px;">
+              Sign up once with Remember Me enabled to stay signed in across sessions on your device.
             </p>
             <button class="btn-primary open-auth-trigger" data-mode="register" type="button" style="width:100%;">Get Started Now</button>
           </div>
@@ -1705,31 +1808,30 @@
       </div>
     </section>
 
-    <!-- AUTHENTICATED WORKSPACE & COMMUNITY BUILD STREAM -->
+    <!-- MAIN FEED: YOUTUBE VIDEO TUBE + MULTI-FORMAT COMMUNITY STREAM -->
     <section id="viewWorkspace" class="view-section" aria-labelledby="wsHeading">
-      <div class="card" style="margin-bottom:22px;">
+      <div class="card" style="margin-bottom:18px;">
         <div class="card-head">
           <div>
-            <h2 id="wsHeading">Member Account &amp; Storage</h2>
-            <p>Account: <strong id="wsHandle" style="color:var(--brand-bright);">@member</strong> &bull; Email: <span id="wsEmail" style="color:var(--text-secondary);"></span></p>
+            <h2 id="wsHeading">Creator Hub &amp; Storage</h2>
+            <p>Signed in as <strong id="wsHandle" style="color:var(--brand-bright);">@member</strong> &bull; <span id="wsEmail" style="color:var(--text-secondary);"></span></p>
           </div>
           <div class="btn-row">
             <span class="pill-tag" id="wsPlanTag">Standard Access</span>
-            <button id="openChatFromWsBtn" class="btn-primary btn-sm" type="button">Chat &amp; AI</button>
-            <button id="openSettingsFromWsBtn" class="btn-secondary btn-sm" type="button">Settings &amp; Publish</button>
+            <button id="openPublishShortcutBtn" class="btn-primary btn-sm" type="button">+ Publish Build</button>
           </div>
         </div>
 
         <div class="two-col">
           <div>
-            <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:6px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:5px;">
               <strong>Storage Capacity</strong>
               <span id="wsQuotaPct">0%</span>
             </div>
-            <div class="meter-track" style="height:8px; margin-bottom:8px;">
-              <div id="wsQuotaBar" class="meter-fill" style="background:var(--brand-bright);"></div>
+            <div class="meter-track" style="height:7px; margin-bottom:6px;">
+              <div id="wsQuotaBar" class="meter-fill"></div>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:0.79rem; color:var(--text-muted);">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.78rem; color:var(--text-muted);">
               <span id="wsQuotaText">0 KB / 500 KB</span>
               <span id="autoBoostStatus" style="color:var(--brand-bright); font-weight:700;">Auto +3 MB Boost: Unlocks on activity</span>
             </div>
@@ -1737,22 +1839,22 @@
           </div>
 
           <div class="lock-note" style="margin-top:0;">
-            <strong>Community Feed Note:</strong> Browse builds shared by other creators here. To publish new builds or view, edit, and manage your own uploads, open <strong>Settings</strong>.
+            <strong>Discover &amp; Watch:</strong> Switch between <strong>All Builds</strong> and <strong>Video Tube</strong> below to watch community videos or inspect schematics, audio, PDFs, and code.
           </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-head">
-          <div>
-            <h3>Community Build Stream</h3>
-            <p>Explore builds from other creators, react with sparks, or open a discussion thread</p>
+        <div class="stream-mode-bar">
+          <div class="stream-pills" role="tablist" aria-label="Feed View Mode">
+            <button id="streamModeAllBtn" class="stream-pill-btn active" type="button">All Builds &amp; Files</button>
+            <button id="streamModeTubeBtn" class="stream-pill-btn" type="button">&#9654; Video Tube</button>
           </div>
           <button id="refreshBuildsBtn" class="btn-secondary btn-sm" type="button">Refresh Feed</button>
         </div>
 
         <div class="filter-grid">
-          <input id="searchBuilds" type="search" placeholder="Search builds..." aria-label="Search builds" />
+          <input id="searchBuilds" type="search" placeholder="Search videos, schematics, code, or creators..." aria-label="Search builds" />
           <select id="filterTrack" aria-label="Filter by category">
             <option value="ALL">All Categories</option>
             <option value="Robotics &amp; Mechanics">Robotics &amp; Mechanics</option>
@@ -1764,42 +1866,42 @@
           </select>
           <select id="filterFormat" aria-label="Filter by format">
             <option value="ALL">All Formats</option>
+            <option value="video">Videos (Video Tube)</option>
             <option value="image">Images</option>
-            <option value="video">Videos</option>
             <option value="audio">Audio</option>
             <option value="pdf">PDFs</option>
-            <option value="text">Text Notes</option>
+            <option value="text">Code &amp; Text Notes</option>
           </select>
           <select id="filterSort" aria-label="Sort builds">
+            <option value="NEWEST">Newest First</option>
             <option value="TOP">Top Sparks</option>
-            <option value="NEWEST">Newest</option>
-            <option value="OLDEST">Oldest</option>
+            <option value="OLDEST">Oldest First</option>
           </select>
         </div>
 
         <div id="buildsFeed" class="feed-pillars">
-          <div class="empty-state">Loading build stream...</div>
+          <div class="empty-state">Loading community builds...</div>
         </div>
       </div>
     </section>
 
-    <!-- WHATSAPP-STYLE CHAT & GOMOTION AI HUB -->
-    <section id="viewChatHub" class="view-section" aria-label="Chat and GoMotion AI Hub">
+    <!-- WHATSAPP-STYLE CHAT & WEBRTC CALL HUB -->
+    <section id="viewChatHub" class="view-section" aria-label="WhatsApp-Style Chat and Call Hub">
       <div class="chat-shell">
-        <aside id="chatSidebar" class="chat-sidebar" aria-label="Conversations">
+        <aside id="chatSidebar" class="chat-sidebar" aria-label="Chats List">
           <div class="chat-side-head">
             <div class="chat-side-top">
-              <div class="chat-side-title">Chats &amp; AI</div>
+              <div class="chat-side-title">Chats</div>
               <div class="btn-row">
                 <button id="toWorkspacesBtn" class="btn-secondary btn-sm" type="button">Stream</button>
-                <button id="chatMenuSettingsBtn" class="btn-secondary btn-sm" type="button">Settings</button>
+                <button id="chatMenuSettingsBtn" class="btn-secondary btn-sm" type="button">Profile</button>
               </div>
             </div>
-            <div class="chat-nav-menu" role="tablist" aria-label="Chat Channels">
+            <div class="chat-nav-menu" role="tablist" aria-label="Chat Filters">
               <button id="tabChatAll" class="chat-nav-btn active" type="button" role="tab" aria-selected="true">All Chats</button>
               <button id="tabChatAi" class="chat-nav-btn" type="button" role="tab" aria-selected="false">GoMotion AI</button>
             </div>
-            <input id="searchContacts" type="search" placeholder="Search chats or members..." aria-label="Search chats or members" />
+            <input id="searchContacts" class="wa-search-box" type="search" placeholder="Search or start new chat..." aria-label="Search contacts" />
           </div>
           <div id="contactsList" class="chat-contacts"></div>
         </aside>
@@ -1811,25 +1913,24 @@
               <div class="av-circle" id="chatAv" aria-hidden="true">AI</div>
               <div>
                 <span class="author-name" id="chatTitle">GoMotion AI</span>
-                <span class="author-meta" id="chatSub">Smart assistant for GOMUTION members &amp; builders</span>
+                <span class="author-meta" id="chatSub">Online &bull; Assistant &amp; Developer Portal Link</span>
               </div>
             </div>
 
             <div class="btn-row">
-              <button id="startVoiceCallBtn" class="btn-secondary btn-sm" type="button">Voice Call</button>
-              <button id="startVideoCallBtn" class="btn-secondary btn-sm" type="button">Video Call</button>
-              <button id="toggleAiSpeakBtn" class="btn-secondary btn-sm" type="button">Voice Reply: ON</button>
-              <span class="badge online" id="chatModeBadge">GoMotion AI</span>
+              <button id="startVoiceCallBtn" class="wa-call-icon-btn" type="button" title="WebRTC Voice Call">&#128222; Voice</button>
+              <button id="startVideoCallBtn" class="wa-call-icon-btn" type="button" title="WebRTC Video Call">&#128249; Video</button>
+              <button id="toggleAiSpeakBtn" class="btn-secondary btn-sm" type="button">Voice: ON</button>
             </div>
           </div>
 
-          <div id="callBanner" class="call-banner" role="region" aria-label="Call status">
-            <span id="callStatusText">Call standby</span>
+          <div id="callBanner" class="call-banner" role="region" aria-label="WebRTC Call Controls">
+            <span id="callStatusText">Connecting WebRTC call...</span>
             <div class="btn-row">
-              <button id="toggleMicBtn" class="btn-secondary btn-sm" type="button" style="display:none;">Mute Mic</button>
-              <button id="toggleCamBtn" class="btn-secondary btn-sm" type="button" style="display:none;">Camera Off</button>
+              <button id="toggleMicBtn" class="btn-secondary btn-sm" type="button" style="display:none;">Mute</button>
+              <button id="toggleCamBtn" class="btn-secondary btn-sm" type="button" style="display:none;">Cam Off</button>
               <button id="acceptCallBtn" class="btn-primary btn-sm" type="button" style="display:none;">Answer</button>
-              <button id="hangupCallBtn" class="btn-danger" type="button">End Call</button>
+              <button id="hangupCallBtn" class="btn-danger" type="button">End</button>
             </div>
           </div>
 
@@ -1843,9 +1944,9 @@
           <div id="voiceLiveBar" class="voice-live-bar" aria-live="polite">
             <div style="display:flex; align-items:center; gap:10px;">
               <span class="green-glow-dot" aria-hidden="true"></span>
-              <span id="voiceLiveStatus">Listening &amp; transcribing voice note...</span>
+              <span id="voiceLiveStatus">Recording voice note...</span>
             </div>
-            <button id="stopVoiceNoteBtn" class="btn-secondary btn-sm" type="button">Done Voice Note</button>
+            <button id="stopVoiceNoteBtn" class="btn-primary btn-sm" type="button">Attach Voice Note</button>
           </div>
 
           <div id="replyStrip" class="reply-strip">
@@ -1855,38 +1956,60 @@
 
           <form id="chatComposer" class="chat-composer">
             <input id="chatFileInput" type="file" accept="image/*,video/mp4,video/webm,audio/*,application/pdf,.txt,.md,.json,.csv" style="display:none;" />
-            <button id="chatAttachBtn" class="btn-secondary btn-sm" type="button" title="Attach file" aria-label="Attach file">&#128206;</button>
-            <button id="voiceNoteBtn" class="btn-secondary btn-sm voice-btn" type="button" title="Record voice note" aria-label="Record voice note">&#127908;</button>
-            <input id="chatInput" type="text" placeholder="Type a message, use @ai / prompt code, or ask GoMotion AI..." autocomplete="off" aria-label="Message input" />
-            <button id="chatSendBtn" class="btn-primary" type="submit">Send</button>
+            <button id="chatAttachBtn" class="btn-secondary wa-circle-btn" type="button" title="Attach file" aria-label="Attach file">&#128206;</button>
+            <input id="chatInput" class="wa-input-pill" type="text" placeholder="Message" autocomplete="off" aria-label="Message" />
+            <button id="voiceNoteBtn" class="btn-secondary wa-circle-btn voice-btn" type="button" title="Voice note" aria-label="Record voice note">&#127908;</button>
+            <button id="chatSendBtn" class="btn-primary wa-circle-btn" type="submit" title="Send message" aria-label="Send message">&#10148;</button>
           </form>
         </div>
       </div>
     </section>
 
-    <!-- SETTINGS PAGE (WITH OWN UPLOADS & BUILD PUBLISHER) -->
+    <!-- TIKTOK + WHATSAPP HYBRID CREATOR PROFILE & SETTINGS -->
     <section id="viewSettings" class="view-section" aria-labelledby="settingsHeading">
-      <div class="card-head" style="margin-bottom:18px;">
-        <div>
-          <h2 id="settingsHeading">Platform Settings &amp; Creator Studio</h2>
-          <p>Manage your account, own uploads, build submissions, preferences, and session</p>
+      <!-- Hybrid Profile Header -->
+      <div class="hybrid-profile-hero">
+        <div class="tiktok-avatar-ring">
+          <div class="tiktok-avatar-inner" id="setAvatar">GM</div>
         </div>
-        <div class="btn-row">
-          <button id="backToChatFromSettingsBtn" class="btn-secondary btn-sm" type="button">Chat Hub</button>
+        <h2 id="setHandleDisplay" style="font-size:1.3rem; font-weight:900;">@member</h2>
+        <div class="wa-about-pill" id="setStatusBadge">Building the future on GOMUTION</div>
+        <p id="setBioDisplay" style="font-size:0.86rem; color:var(--text-secondary); max-width:520px; margin:0 auto;">
+          Hardware &amp; Software Inventor &bull; Verified GOMUTION Creator
+        </p>
+
+        <div class="tiktok-stats-row">
+          <div class="stat-col">
+            <strong id="profStatBuilds">0</strong>
+            <span>Builds</span>
+          </div>
+          <div class="stat-col">
+            <strong id="profStatSparks">0</strong>
+            <span>Sparks</span>
+          </div>
+          <div class="stat-col">
+            <strong id="profStatBuilders">0</strong>
+            <span>Builders</span>
+          </div>
+        </div>
+
+        <div class="btn-row" style="justify-content:center;">
+          <button id="quickPublishTabBtn" class="btn-primary btn-sm" type="button">+ Publish Build / Video</button>
+          <button id="backToChatFromSettingsBtn" class="btn-secondary btn-sm" type="button">Open Chats</button>
           <button id="backToStreamFromSettingsBtn" class="btn-secondary btn-sm" type="button">Build Stream</button>
         </div>
       </div>
 
       <div class="settings-layout">
-        <aside class="settings-nav" aria-label="Settings Navigation">
+        <aside class="settings-nav" aria-label="Profile and Settings Navigation">
           <button type="button" class="settings-nav-item active" data-tab="secAccount">
             <span>&#128100;</span> Profile &amp; My Uploads
           </button>
           <button type="button" class="settings-nav-item" data-tab="secPublish">
-            <span>&#10133;</span> Publish Build
+            <span>&#10133;</span> Publish Build / Video
           </button>
           <button type="button" class="settings-nav-item" data-tab="secPlatform">
-            <span>&#9881;</span> Preferences
+            <span>&#9881;</span> Chat &amp; Feed Preferences
           </button>
           <button type="button" class="settings-nav-item" data-tab="secStorage">
             <span>&#128194;</span> Storage &amp; Session
@@ -1897,30 +2020,32 @@
         </aside>
 
         <main class="settings-content">
-          <!-- Profile & My Uploads -->
+          <!-- Profile Bio, Status & Own Uploads -->
           <div id="secAccount" class="settings-section-card">
             <div class="settings-section-head">
-              <h3>Account Profile &amp; My Uploads</h3>
-              <p>Update your profile details and view, edit, or delete your own published builds</p>
-            </div>
-
-            <div class="profile-avatar-row">
-              <div class="profile-big-av" id="setAvatar">&#128100;</div>
-              <div>
-                <strong style="display:block; font-size:1.12rem;" id="setHandleDisplay">@member</strong>
-                <span style="font-size:0.84rem; color:var(--text-muted);" id="setEmailDisplay">Verified GOMUTION Member</span>
-              </div>
+              <h3 id="settingsHeading">Creator Identity &amp; My Uploads</h3>
+              <p>Customize your TikTok-style bio, WhatsApp-style status, and manage your published builds</p>
             </div>
 
             <div class="two-col">
               <div class="field">
+                <label for="setStatusInput">WhatsApp-Style Status Line</label>
+                <input id="setStatusInput" type="text" maxlength="80" placeholder="e.g. Available • Testing circuits" />
+              </div>
+              <div class="field">
                 <label for="setChangeEmail">Platform Email</label>
                 <input id="setChangeEmail" type="email" placeholder="name@example.com" />
               </div>
-              <div class="field">
-                <label for="setChangePass">New Passcode</label>
-                <input id="setChangePass" type="password" placeholder="Leave blank to keep current" />
-              </div>
+            </div>
+
+            <div class="field">
+              <label for="setBioInput">Creator Bio (TikTok Style)</label>
+              <textarea id="setBioInput" rows="2" maxlength="220" placeholder="Share what you invent, build, or code..."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="setChangePass">New Passcode (Optional)</label>
+              <input id="setChangePass" type="password" placeholder="Leave blank to keep current passcode" />
             </div>
 
             <div class="btn-row">
@@ -1928,25 +2053,25 @@
             </div>
             <div id="accountSettingsMsg" class="status-msg" role="status" aria-live="polite"></div>
 
-            <div style="margin-top:26px; padding-top:20px; border-top:1px solid var(--border);">
-              <h4 style="font-size:1rem; font-weight:800; margin-bottom:6px;">My Published Builds</h4>
-              <p style="font-size:0.83rem; color:var(--text-muted);">Only you can manage your own uploads here—other members' builds appear in the Community Build Stream.</p>
+            <div style="margin-top:24px; padding-top:18px; border-top:1px solid var(--border);">
+              <h4 style="font-size:0.98rem; font-weight:800; margin-bottom:4px;">My Published Builds &amp; Videos</h4>
+              <p style="font-size:0.82rem; color:var(--text-muted);">Edit or delete your own uploads below.</p>
               <div id="myUploadsList" class="my-uploads-list"></div>
             </div>
           </div>
 
-          <!-- Publish Build Section -->
+          <!-- Publish Build / Video -->
           <div id="secPublish" class="settings-section-card" style="display:none;">
             <div class="settings-section-head">
-              <h3>Publish a Build or Invention</h3>
-              <p>Share project notes, code/text, images, audio, video, or PDFs (up to 100 MB per file)</p>
+              <h3>Publish to Build Stream &amp; Video Tube</h3>
+              <p>Upload videos for Video Tube or share images, audio, PDFs, and code (up to 100 MB)</p>
             </div>
 
             <form id="publishForm">
               <div class="two-col">
                 <div class="field">
                   <label for="buildTitle">Title</label>
-                  <input id="buildTitle" type="text" placeholder="Build or invention title" required />
+                  <input id="buildTitle" type="text" placeholder="Project or video title" required />
                 </div>
                 <div class="field">
                   <label for="buildTrack">Category</label>
@@ -1965,12 +2090,12 @@
                 <div class="field">
                   <label for="buildFormat">Format</label>
                   <select id="buildFormat">
-                    <option value="auto">Auto-Detect</option>
-                    <option value="text">Text Note</option>
+                    <option value="auto">Auto-Detect File Type</option>
+                    <option value="video">Video (Video Tube)</option>
                     <option value="image">Image</option>
-                    <option value="video">Video</option>
                     <option value="audio">Audio</option>
-                    <option value="pdf">PDF</option>
+                    <option value="pdf">PDF Document</option>
+                    <option value="text">Code / Text Note</option>
                   </select>
                 </div>
                 <div class="field">
@@ -1981,25 +2106,25 @@
 
               <div class="field">
                 <label for="buildNotes">Details &amp; Notes</label>
-                <textarea id="buildNotes" placeholder="Write what you built, key features, or notes..." required></textarea>
+                <textarea id="buildNotes" placeholder="Describe how it works, components used, or paste code..." required></textarea>
               </div>
 
-              <button id="publishBtn" class="btn-primary" type="submit">Publish to Stream</button>
+              <button id="publishBtn" class="btn-primary" type="submit">Publish Now</button>
             </form>
             <div id="publishMsg" class="status-msg" role="status" aria-live="polite"></div>
           </div>
 
-          <!-- Platform Preferences -->
+          <!-- Preferences -->
           <div id="secPlatform" class="settings-section-card" style="display:none;">
             <div class="settings-section-head">
-              <h3>Platform Preferences</h3>
-              <p>Configure presence detection, feed layout, and GoMotion AI speech output</p>
+              <h3>Chat &amp; Feed Preferences</h3>
+              <p>Control online presence, media density, and GoMotion AI voice output</p>
             </div>
 
             <div class="pref-item">
-              <div class="pref-info">
-                <h4>Online Presence Detection</h4>
-                <p>Show real-time online status to other GOMUTION members</p>
+              <div>
+                <h4 style="font-size:0.95rem;">Online Presence Detection</h4>
+                <p style="font-size:0.81rem; color:var(--text-muted);">Show real-time online status in WhatsApp-style chats</p>
               </div>
               <label class="toggle-switch" aria-label="Online Presence Detection">
                 <input id="prefOnline" type="checkbox" checked />
@@ -2008,9 +2133,9 @@
             </div>
 
             <div class="pref-item">
-              <div class="pref-info">
-                <h4>Compact Media Preview</h4>
-                <p>Use a slimmer media height in the build stream</p>
+              <div>
+                <h4 style="font-size:0.95rem;">Compact Media Preview</h4>
+                <p style="font-size:0.81rem; color:var(--text-muted);">Use a slimmer media height in the stream</p>
               </div>
               <label class="toggle-switch" aria-label="Compact Media Preview">
                 <input id="prefCompact" type="checkbox" />
@@ -2019,9 +2144,9 @@
             </div>
 
             <div class="pref-item">
-              <div class="pref-info">
-                <h4>GoMotion AI Voice Readout</h4>
-                <p>Read GoMotion AI responses aloud using browser speech synthesis</p>
+              <div>
+                <h4 style="font-size:0.95rem;">GoMotion AI Voice Readout</h4>
+                <p style="font-size:0.81rem; color:var(--text-muted);">Read GoMotion AI responses aloud</p>
               </div>
               <label class="toggle-switch" aria-label="GoMotion AI Voice Readout">
                 <input id="prefAiVoice" type="checkbox" checked />
@@ -2029,7 +2154,7 @@
               </label>
             </div>
 
-            <div class="btn-row" style="margin-top:16px;">
+            <div class="btn-row" style="margin-top:14px;">
               <button id="savePlatformSettingsBtn" class="btn-primary" type="button">Save Preferences</button>
             </div>
             <div id="platformSettingsMsg" class="status-msg" role="status" aria-live="polite"></div>
@@ -2038,33 +2163,33 @@
           <!-- Storage & Session -->
           <div id="secStorage" class="settings-section-card" style="display:none;">
             <div class="settings-section-head">
-              <h3>Storage &amp; Session Management</h3>
-              <p>Monitor your storage quota, clear chat messages, or sign out</p>
+              <h3>Storage &amp; Device Session</h3>
+              <p>Manage storage quota, chat cleanup, or sign out</p>
             </div>
 
-            <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:var(--radius-lg); padding:18px; margin-bottom:18px;">
-              <div style="display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom:8px;">
+            <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:var(--radius-lg); padding:16px; margin-bottom:16px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.88rem; margin-bottom:6px;">
                 <strong>Allocated Storage Capacity</strong>
                 <span id="settingsQuotaPct" style="color:var(--brand-bright); font-weight:700;">0%</span>
               </div>
-              <div class="meter-track" style="height:8px; margin-bottom:10px;">
-                <div id="settingsQuotaBar" class="meter-fill" style="background:var(--brand-bright);"></div>
+              <div class="meter-track" style="height:7px; margin-bottom:8px;">
+                <div id="settingsQuotaBar" class="meter-fill"></div>
               </div>
-              <div style="font-size:0.84rem; color:var(--text-secondary);" id="settingsQuotaText">0 KB / 500 KB allocated storage</div>
+              <div style="font-size:0.82rem; color:var(--text-secondary);" id="settingsQuotaText">0 KB / 500 KB allocated storage</div>
             </div>
 
             <div class="pref-item">
-              <div class="pref-info">
-                <h4>Clear My Chat Messages</h4>
-                <p>Remove your messages from the active conversation thread</p>
+              <div>
+                <h4 style="font-size:0.95rem;">Clear My Chat Messages</h4>
+                <p style="font-size:0.81rem; color:var(--text-muted);">Remove your messages from the currently open chat thread</p>
               </div>
               <button id="clearMyChatsBtn" class="btn-danger btn-sm" type="button">Clear Messages</button>
             </div>
 
             <div class="pref-item">
-              <div class="pref-info">
-                <h4>Sign Out of Device</h4>
-                <p>End your active session and clear saved login on this browser/device</p>
+              <div>
+                <h4 style="font-size:0.95rem;">Sign Out of Device</h4>
+                <p style="font-size:0.81rem; color:var(--text-muted);">End your active session and clear Remember Me data</p>
               </div>
               <button id="signoutDeviceBtn" class="btn-danger btn-sm" type="button">Sign Out</button>
             </div>
@@ -2076,13 +2201,13 @@
     </section>
   </main>
 
-  <!-- FLOATING SIGN IN / SIGN UP MODAL CONTAINER -->
+  <!-- FLOATING SIGN IN / SIGN UP MODAL -->
   <div id="authModalOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="authModalHeading">
     <div class="floating-modal-card">
       <div class="modal-header-bar">
-        <div class="modal-title-group">
-          <h2 id="authModalHeading">Welcome to GOMUTION</h2>
-          <p id="authModalSub">Sign in or create your unified builder account</p>
+        <div>
+          <h2 id="authModalHeading" style="font-size:1.18rem; font-weight:800;">Welcome to GOMUTION</h2>
+          <p id="authModalSub" style="font-size:0.81rem; color:var(--text-muted);">Sign in or create your unified creator account</p>
         </div>
         <button id="closeAuthModalBtn" class="modal-close-btn" type="button" aria-label="Close modal">&#10005;</button>
       </div>
@@ -2099,17 +2224,17 @@
         </div>
 
         <div class="field" id="authEmailGroup" style="display:none;">
-          <label for="authEmail">Email Address (Unified Platform Identity)</label>
+          <label for="authEmail">Email Address</label>
           <input id="authEmail" type="email" placeholder="name@example.com" autocomplete="email" />
         </div>
 
         <div class="field" id="authVerifyGroup" style="display:none;">
-          <label for="authVerifyCode">Account Verification Code</label>
+          <label for="authVerifyCode">Verification Code</label>
           <div style="display:flex; gap:8px;">
-            <input id="authVerifyCode" type="text" placeholder="Enter 6-digit code" maxlength="6" inputmode="numeric" />
+            <input id="authVerifyCode" type="text" placeholder="6-digit code" maxlength="6" inputmode="numeric" />
             <button id="sendVerifyCodeBtn" class="btn-secondary btn-sm" type="button" style="white-space:nowrap;">Send Code</button>
           </div>
-          <span id="verifyHint" style="font-size:0.75rem; color:var(--text-muted);">One-time sign-up unlocks your identity across GOMUTION, Chat, and AI.</span>
+          <span id="verifyHint" style="font-size:0.74rem; color:var(--text-muted);">Unlocks Build Stream, Video Tube, Chats &amp; GoMotion AI.</span>
         </div>
 
         <div class="field">
@@ -2118,7 +2243,7 @@
             <input id="authPass" type="password" placeholder="Enter passcode" autocomplete="current-password" required />
             <button type="button" class="eye-btn" data-eye="authPass" aria-label="Toggle passcode visibility">&#128065;</button>
           </div>
-          <div id="passMeter" class="meter-track" style="display:none;">
+          <div id="passMeter" class="meter-track" style="display:none; margin-top:5px;">
             <div id="passBar" class="meter-fill"></div>
           </div>
           <ul id="passRules" class="checklist" style="display:none;">
@@ -2139,7 +2264,7 @@
 
         <label class="check-row">
           <input id="rememberDeviceCheck" type="checkbox" checked />
-          <span>Remember me &mdash; Keep me signed in on this device</span>
+          <span>Remember me &mdash; Stay signed in on this device</span>
         </label>
 
         <button id="submitAuthBtn" class="btn-primary" type="submit" style="width:100%;" disabled>Sign In</button>
@@ -2148,20 +2273,20 @@
     </div>
   </div>
 
-  <!-- CUSTOM ACTION MODAL (REPLACES BROWSER PROMPT / CONFIRM) -->
+  <!-- CUSTOM ACTION DIALOG MODAL -->
   <div id="customDialogOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="customDialogTitle">
-    <div class="floating-modal-card" style="max-width:420px;">
+    <div class="floating-modal-card" style="max-width:410px;">
       <div class="modal-header-bar">
-        <div class="modal-title-group">
-          <h2 id="customDialogTitle">Confirm Action</h2>
-          <p id="customDialogDesc"></p>
+        <div>
+          <h2 id="customDialogTitle" style="font-size:1.12rem; font-weight:800;">Confirm Action</h2>
+          <p id="customDialogDesc" style="font-size:0.81rem; color:var(--text-muted);"></p>
         </div>
         <button id="closeCustomDialogBtn" class="modal-close-btn" type="button" aria-label="Close dialog">&#10005;</button>
       </div>
       <div id="customDialogInputWrap" class="field" style="display:none;">
         <textarea id="customDialogTextarea" rows="4"></textarea>
       </div>
-      <div class="btn-row" style="justify-content:flex-end; margin-top:12px;">
+      <div class="btn-row" style="justify-content:flex-end; margin-top:10px;">
         <button id="customDialogCancelBtn" class="btn-secondary btn-sm" type="button">Cancel</button>
         <button id="customDialogConfirmBtn" class="btn-primary btn-sm" type="button">Confirm</button>
       </div>
@@ -2181,14 +2306,15 @@
       const AUTO_BOOST_THRESHOLD_BYTES = 1024;
       const MAX_UPLOAD_BYTES = 100 * 1024 * 1024;
       const ONLINE_MS = 90 * 1000;
-      const SESSION_STORAGE_KEY = "gomution_device_session_v4";
-      const REMEMBER_PREF_KEY = "gomution_remember_pref_v4";
-      const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
+      const SESSION_STORAGE_KEY = "gomution_device_session_v5";
+      const REMEMBER_PREF_KEY = "gomution_remember_pref_v5";
+      const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
       const DEVELOPER_ACCESS_CODE = "GM-DEV-2026";
-      const DEVELOPER_PORTAL_URL = "https://godfreyanthony3245eng-lab.github.io/gomution/developer.html";
+      // Aligned with developer.html in the same repository root
+      const DEVELOPER_PORTAL_PATH = "./developer.html";
       const GITHUB_FALLBACK_FAVICON = "https://raw.githubusercontent.com/godfreyanthony3245eng-lab/gomution/main/167.png";
 
-      // Free Public Google STUN Servers for reliable WebRTC peer-to-peer NAT traversal
+      // Free Public Google STUN Servers for reliable WebRTC peer-to-peer calls
       const ICE_SERVERS_CONFIG = [
         { urls: "stun:stun.l.google.com:19302" },
         { urls: "stun:stun1.l.google.com:19302" },
@@ -2196,10 +2322,10 @@
       ];
 
       const VIEW_TITLES = {
-        viewIntro: "GOMUTION — Inventions, Builds & Community Hub",
-        viewWorkspace: "Community Build Stream — GOMUTION",
-        viewChatHub: "Chat, Calls & GoMotion AI — GOMUTION",
-        viewSettings: "Settings & Creator Studio — GOMUTION"
+        viewIntro: "GOMUTION — Inventions, Video Tube & Community Hub",
+        viewWorkspace: "Stream & Video Tube — GOMUTION",
+        viewChatHub: "Chats, Calls & GoMotion AI — GOMUTION",
+        viewSettings: "Creator Profile & Studio — GOMUTION"
       };
 
       const ALLOWED_MIME = {
@@ -2217,6 +2343,7 @@
       let pendingVerifyCode = "";
       let verifyCodeSent = false;
       let currentUser = null;
+      let streamTubeOnly = false;
 
       let users = {};
       let builds = [];
@@ -2251,7 +2378,7 @@
         {
           id: "ai_welcome_1",
           sender: "GoMotion AI",
-          text: "Welcome to GoMotion AI. Ask me questions, share a file, record a voice note, or enter your developer access key code to get the link to developer.html.",
+          text: "Welcome to GoMotion AI. Ask me anything, attach a file, record a voice note, or enter your developer access key code to open developer.html.",
           createdAt: Date.now()
         }
       ];
@@ -2259,6 +2386,10 @@
       const el = {
         liveAnnouncer: document.getElementById("liveAnnouncer"),
         brandLogo: document.getElementById("brandLogo"),
+        memberNavTabs: document.getElementById("memberNavTabs"),
+        navTabStream: document.getElementById("navTabStream"),
+        navTabChats: document.getElementById("navTabChats"),
+        navTabProfile: document.getElementById("navTabProfile"),
         visitorHeaderBtns: document.getElementById("visitorHeaderBtns"),
         headerSignInBtn: document.getElementById("headerSignInBtn"),
         headerGetStartedBtn: document.getElementById("headerGetStartedBtn"),
@@ -2314,7 +2445,7 @@
         customDialogCancelBtn: document.getElementById("customDialogCancelBtn"),
         customDialogConfirmBtn: document.getElementById("customDialogConfirmBtn"),
 
-        // Workspace
+        // Workspace / Stream & Video Tube
         wsHandle: document.getElementById("wsHandle"),
         wsEmail: document.getElementById("wsEmail"),
         wsPlanTag: document.getElementById("wsPlanTag"),
@@ -2323,8 +2454,9 @@
         wsQuotaText: document.getElementById("wsQuotaText"),
         autoBoostStatus: document.getElementById("autoBoostStatus"),
         boostMsg: document.getElementById("boostMsg"),
-        openChatFromWsBtn: document.getElementById("openChatFromWsBtn"),
-        openSettingsFromWsBtn: document.getElementById("openSettingsFromWsBtn"),
+        openPublishShortcutBtn: document.getElementById("openPublishShortcutBtn"),
+        streamModeAllBtn: document.getElementById("streamModeAllBtn"),
+        streamModeTubeBtn: document.getElementById("streamModeTubeBtn"),
         publishForm: document.getElementById("publishForm"),
         buildTitle: document.getElementById("buildTitle"),
         buildTrack: document.getElementById("buildTrack"),
@@ -2353,7 +2485,6 @@
         chatAv: document.getElementById("chatAv"),
         chatTitle: document.getElementById("chatTitle"),
         chatSub: document.getElementById("chatSub"),
-        chatModeBadge: document.getElementById("chatModeBadge"),
         startVoiceCallBtn: document.getElementById("startVoiceCallBtn"),
         startVideoCallBtn: document.getElementById("startVideoCallBtn"),
         toggleAiSpeakBtn: document.getElementById("toggleAiSpeakBtn"),
@@ -2380,9 +2511,10 @@
         chatInput: document.getElementById("chatInput"),
         chatSendBtn: document.getElementById("chatSendBtn"),
 
-        // Settings
+        // Hybrid Profile & Settings
         backToChatFromSettingsBtn: document.getElementById("backToChatFromSettingsBtn"),
         backToStreamFromSettingsBtn: document.getElementById("backToStreamFromSettingsBtn"),
+        quickPublishTabBtn: document.getElementById("quickPublishTabBtn"),
         settingsNavItems: document.querySelectorAll(".settings-nav-item[data-tab]"),
         secAccount: document.getElementById("secAccount"),
         secPublish: document.getElementById("secPublish"),
@@ -2390,7 +2522,13 @@
         secStorage: document.getElementById("secStorage"),
         setAvatar: document.getElementById("setAvatar"),
         setHandleDisplay: document.getElementById("setHandleDisplay"),
-        setEmailDisplay: document.getElementById("setEmailDisplay"),
+        setStatusBadge: document.getElementById("setStatusBadge"),
+        setBioDisplay: document.getElementById("setBioDisplay"),
+        profStatBuilds: document.getElementById("profStatBuilds"),
+        profStatSparks: document.getElementById("profStatSparks"),
+        profStatBuilders: document.getElementById("profStatBuilders"),
+        setStatusInput: document.getElementById("setStatusInput"),
+        setBioInput: document.getElementById("setBioInput"),
         setChangeEmail: document.getElementById("setChangeEmail"),
         setChangePass: document.getElementById("setChangePass"),
         saveAccountSettingsBtn: document.getElementById("saveAccountSettingsBtn"),
@@ -2428,9 +2566,7 @@
 
       function announce(text) {
         el.liveAnnouncer.textContent = "";
-        setTimeout(() => {
-          el.liveAnnouncer.textContent = text;
-        }, 40);
+        setTimeout(() => { el.liveAnnouncer.textContent = text; }, 40);
       }
 
       function showAlert(msg) {
@@ -2463,9 +2599,7 @@
           el.customDialogOverlay.classList.add("open");
           document.body.classList.add("modal-open");
 
-          if (withInput) {
-            setTimeout(() => el.customDialogTextarea.focus(), 50);
-          }
+          if (withInput) setTimeout(() => el.customDialogTextarea.focus(), 50);
 
           const cleanup = (result) => {
             el.customDialogOverlay.classList.remove("open");
@@ -2478,9 +2612,7 @@
             resolve(result);
           };
 
-          el.customDialogConfirmBtn.onclick = () => {
-            cleanup(withInput ? el.customDialogTextarea.value : true);
-          };
+          el.customDialogConfirmBtn.onclick = () => cleanup(withInput ? el.customDialogTextarea.value : true);
           el.customDialogCancelBtn.onclick = () => cleanup(withInput ? null : false);
           el.closeCustomDialogBtn.onclick = () => cleanup(withInput ? null : false);
         });
@@ -2528,11 +2660,7 @@
         if (!raw) return null;
         let obj = null;
         if (typeof raw === "string") {
-          try {
-            obj = JSON.parse(raw);
-          } catch (_e) {
-            return null;
-          }
+          try { obj = JSON.parse(raw); } catch (_e) { return null; }
         } else {
           obj = raw;
         }
@@ -2563,12 +2691,12 @@
       function presenceText(ts, show = true) {
         if (show === false || !ts) return "Offline";
         const diff = Date.now() - Number(ts);
-        if (diff <= ONLINE_MS) return "Online now";
+        if (diff <= ONLINE_MS) return "online";
         const m = Math.floor(diff / 60000);
-        if (m < 60) return `Active ${m}m ago`;
+        if (m < 60) return `last seen ${m}m ago`;
         const h = Math.floor(m / 60);
-        if (h < 24) return `Active ${h}h ago`;
-        return `Active ${new Date(ts).toLocaleDateString()}`;
+        if (h < 24) return `last seen ${h}h ago`;
+        return `last seen ${new Date(ts).toLocaleDateString()}`;
       }
 
       function checkPass(p) {
@@ -2589,7 +2717,7 @@
         el.rNum.classList.toggle("met", rules.num);
         el.rSym.classList.toggle("met", rules.sym);
         const widths = ["0%", "25%", "50%", "75%", "100%"];
-        const colors = ["#ef4444", "#ef4444", "#f59e0b", "#14b8a6", "#10b981"];
+        const colors = ["#ef4444", "#ef4444", "#f59e0b", "#00a884", "#25d366"];
         el.passBar.style.width = widths[score];
         el.passBar.style.background = colors[score];
       }
@@ -2599,12 +2727,12 @@
         pendingVerifyCode = "";
         verifyCodeSent = false;
         el.authVerifyCode.value = "";
-        el.verifyHint.textContent = "One-time sign-up unlocks your identity across GOMUTION, Chat, and AI.";
+        el.verifyHint.textContent = "Unlocks Build Stream, Video Tube, Chats & GoMotion AI.";
         clearStatus(el.authMsg);
 
         el.authModalHeading.textContent = register ? "Create Your GOMUTION Account" : "Welcome Back to GOMUTION";
         el.authModalSub.textContent = register
-          ? "Register once for Build Stream, WebRTC Calls & GoMotion AI"
+          ? "Register once for Video Tube, WhatsApp-Style Chat & WebRTC Calls"
           : "Sign in to access your builder workspace and chats";
 
         el.tabSignIn.classList.toggle("active", !register);
@@ -2635,19 +2763,12 @@
       }
 
       function saveRememberPreference(enabled) {
-        try {
-          localStorage.setItem(REMEMBER_PREF_KEY, enabled ? "1" : "0");
-        } catch (_e) {}
+        try { localStorage.setItem(REMEMBER_PREF_KEY, enabled ? "1" : "0"); } catch (_e) {}
       }
 
       function loadRememberPreference() {
         try {
-          const val = localStorage.getItem(REMEMBER_PREF_KEY);
-          if (val === "0") {
-            el.rememberDeviceCheck.checked = false;
-          } else {
-            el.rememberDeviceCheck.checked = true;
-          }
+          el.rememberDeviceCheck.checked = localStorage.getItem(REMEMBER_PREF_KEY) !== "0";
         } catch (_e) {}
       }
 
@@ -2659,23 +2780,19 @@
           savedAt: Date.now(),
           expiresAt: Date.now() + SESSION_TTL_MS
         });
-
         try {
           sessionStorage.setItem(SESSION_STORAGE_KEY, payload);
-          if (persistLongTerm) {
-            localStorage.setItem(SESSION_STORAGE_KEY, payload);
-          } else {
-            localStorage.removeItem(SESSION_STORAGE_KEY);
-          }
+          if (persistLongTerm) localStorage.setItem(SESSION_STORAGE_KEY, payload);
+          else localStorage.removeItem(SESSION_STORAGE_KEY);
         } catch (_e) {}
       }
 
       function readDeviceSession() {
         try {
           const raw = localStorage.getItem(SESSION_STORAGE_KEY) || sessionStorage.getItem(SESSION_STORAGE_KEY);
-          if (!raw || typeof raw !== "string") return null;
+          if (!raw) return null;
           const parsed = JSON.parse(raw);
-          if (!parsed || typeof parsed !== "object" || !parsed.handle || !parsed.sessionToken) {
+          if (!parsed || !parsed.handle || !parsed.sessionToken) {
             clearDeviceSession();
             return null;
           }
@@ -2683,13 +2800,7 @@
             clearDeviceSession();
             return null;
           }
-          return {
-            handle: cleanHandle(parsed.handle),
-            email: cleanEmail(parsed.email),
-            sessionToken: String(parsed.sessionToken),
-            savedAt: Number(parsed.savedAt || 0),
-            expiresAt: Number(parsed.expiresAt || 0)
-          };
+          return parsed;
         } catch (_e) {
           clearDeviceSession();
           return null;
@@ -2704,31 +2815,53 @@
       }
 
       function switchSettingsTab(tabId) {
-        el.settingsNavItems.forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.tab === tabId);
-        });
+        el.settingsNavItems.forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabId));
         ["secAccount", "secPublish", "secPlatform", "secStorage"].forEach((id) => {
           const sec = document.getElementById(id);
           if (sec) sec.style.display = id === tabId ? "block" : "none";
         });
-        if (tabId === "secAccount") {
-          renderMyUploads();
-        }
+        if (tabId === "secAccount") renderMyUploads();
+      }
+
+      function updateProfileCard() {
+        if (!currentUser) return;
+        const rec = users[currentUser.handle] || {};
+        const myBuilds = builds.filter((b) => b.author === currentUser.handle);
+        const totalSparks = myBuilds.reduce((sum, b) => {
+          const s = b.sparks && typeof b.sparks === "object" ? Object.keys(b.sparks).length : Number(b.sparksCount || 0);
+          return sum + s;
+        }, 0);
+
+        el.setAvatar.textContent = currentUser.handle.slice(0, 2).toUpperCase();
+        el.setHandleDisplay.textContent = "@" + currentUser.handle;
+        el.setStatusBadge.textContent = rec.statusLine || "Building the future on GOMUTION";
+        el.setBioDisplay.textContent = rec.bio || "Hardware & Software Inventor • Verified GOMUTION Creator";
+        el.setStatusInput.value = rec.statusLine || "";
+        el.setBioInput.value = rec.bio || "";
+        el.setChangeEmail.value = rec.email || currentUser.email || "";
+
+        el.profStatBuilds.textContent = myBuilds.length;
+        el.profStatSparks.textContent = totalSparks;
+        el.profStatBuilders.textContent = Object.keys(users).length;
       }
 
       function navigateTo(viewId) {
-        if (!currentUser && viewId !== "viewIntro") {
-          viewId = "viewIntro";
-        }
+        if (!currentUser && viewId !== "viewIntro") viewId = "viewIntro";
         el.views.forEach((v) => v.classList.toggle("active", v.id === viewId));
 
         if (currentUser) {
           el.visitorHeaderBtns.style.display = "none";
+          el.memberNavTabs.classList.add("visible");
           el.navUserPill.classList.add("visible");
           el.navUserAv.textContent = currentUser.handle.slice(0, 2).toUpperCase();
           el.navUserText.textContent = "@" + currentUser.handle;
+
+          el.navTabStream.classList.toggle("active", viewId === "viewWorkspace");
+          el.navTabChats.classList.toggle("active", viewId === "viewChatHub");
+          el.navTabProfile.classList.toggle("active", viewId === "viewSettings");
         } else {
           el.visitorHeaderBtns.style.display = "flex";
+          el.memberNavTabs.classList.remove("visible");
           el.navUserPill.classList.remove("visible");
         }
 
@@ -2751,10 +2884,7 @@
           el.prefCompact.checked = Boolean(rec.compactFeed);
           el.prefAiVoice.checked = rec.aiVoice !== false;
           aiSpeakEnabled = rec.aiVoice !== false;
-          el.setChangeEmail.value = rec.email || currentUser.email || "";
-          el.setEmailDisplay.textContent = rec.email || currentUser.email || "Verified GOMUTION Member";
-          el.setHandleDisplay.textContent = "@" + currentUser.handle;
-          el.setAvatar.textContent = currentUser.handle.slice(0, 2).toUpperCase();
+          updateProfileCard();
           updateStorageMeter();
           renderMyUploads();
         } else if (viewId === "viewWorkspace") {
@@ -2764,19 +2894,15 @@
 
       function userActivityBytes(handle) {
         const rec = users[handle] || {};
-        const postBytes = builds
-          .filter((b) => b.author === handle)
-          .reduce((sum, b) => sum + byteSize(b), 0);
-        const chatBytes = Number(rec.chatBytes || 0);
-        return postBytes + chatBytes;
+        const postBytes = builds.filter((b) => b.author === handle).reduce((sum, b) => sum + byteSize(b), 0);
+        return postBytes + Number(rec.chatBytes || 0);
       }
 
       async function evaluateAutomaticBoost() {
         if (!currentUser || !ready) return;
         const rec = users[currentUser.handle] || {};
         if (rec.storageBoost3MB) return;
-        const activity = userActivityBytes(currentUser.handle);
-        if (activity >= AUTO_BOOST_THRESHOLD_BYTES) {
+        if (userActivityBytes(currentUser.handle) >= AUTO_BOOST_THRESHOLD_BYTES) {
           try {
             await rtdb(`users/${currentUser.handle}/storageBoost3MB`, "PUT", true);
             if (users[currentUser.handle]) users[currentUser.handle].storageBoost3MB = true;
@@ -2836,9 +2962,7 @@
         s = s.replace(/^(?:const|let|var)\s+firebaseConfig\s*=\s*/i, "");
         s = s.replace(/^\/\/[^\n]*\n?/gm, "").trim();
         if (s.endsWith(";")) s = s.slice(0, -1).trim();
-        try {
-          return JSON.parse(s);
-        } catch (_e) {
+        try { return JSON.parse(s); } catch (_e) {
           return JSON.parse(s.replace(/([{,]\s*)([A-Za-z0-9_]+)\s*:/g, '$1"$2":'));
         }
       }
@@ -2863,11 +2987,7 @@
           body: body === null || method === "GET" ? undefined : typeof body === "string" ? body : serializePayload(body)
         });
         let data = null;
-        try {
-          data = await res.json();
-        } catch (_e) {
-          data = null;
-        }
+        try { data = await res.json(); } catch (_e) { data = null; }
         if (!res.ok) throw new Error(data && data.error ? data.error : `Request failed (${res.status})`);
         if (data && typeof data === "object" && typeof data.error === "string") throw new Error(data.error);
         return data;
@@ -2892,12 +3012,7 @@
         if (!saved || !saved.handle || !saved.sessionToken || !ready) return false;
         try {
           const rec = users[saved.handle] || (await rtdb(`users/${saved.handle}`, "GET"));
-          if (!rec || typeof rec !== "object") {
-            clearDeviceSession();
-            return false;
-          }
-          // Verify stored session token matches Firebase user record
-          if (!rec.sessionToken || rec.sessionToken !== saved.sessionToken) {
+          if (!rec || !rec.sessionToken || rec.sessionToken !== saved.sessionToken) {
             clearDeviceSession();
             return false;
           }
@@ -2910,7 +3025,6 @@
           currentUser = { handle: saved.handle, email: rec.email || saved.email || "" };
           aiSpeakEnabled = rec.aiVoice !== false;
           el.prefCompact.checked = Boolean(rec.compactFeed);
-          // Refresh sliding 30-day expiry window
           const isPersistent = Boolean(localStorage.getItem(SESSION_STORAGE_KEY));
           saveDeviceSession(saved.handle, currentUser.email, saved.sessionToken, isPersistent);
           syncUI();
@@ -2979,6 +3093,8 @@
               passHash,
               sessionToken,
               role: "member",
+              statusLine: "Available • Building on GOMUTION",
+              bio: "Hardware & Software Inventor • Verified GOMUTION Creator",
               showOnline: true,
               compactFeed: false,
               aiVoice: true,
@@ -3081,7 +3197,7 @@
       async function processAttachment(file, chosen, notes) {
         if (!file) return null;
         if (file.size > MAX_UPLOAD_BYTES) {
-          throw new Error(`File exceeds the maximum allowed limit of 100 MB (${formatBytes(file.size)} selected).`);
+          throw new Error(`File exceeds 100 MB limit (${formatBytes(file.size)} selected).`);
         }
         const mime = String(file.type || "").toLowerCase();
         const kind = detectMediaKind(file, chosen);
@@ -3149,7 +3265,7 @@
 
           const q = quotaSummary();
           if (q.used + byteSize(payload) > q.limit) {
-            setStatus(el.publishMsg, "Allocated account storage reached. Clear older items or unlock boost.", true);
+            setStatus(el.publishMsg, "Allocated storage reached. Remove older items or unlock boost.", true);
             return;
           }
 
@@ -3157,11 +3273,12 @@
           el.buildTitle.value = "";
           el.buildNotes.value = "";
           el.buildFile.value = "";
-          setStatus(el.publishMsg, "Build published successfully.");
+          setStatus(el.publishMsg, "Published successfully.");
           await refreshData();
           await evaluateAutomaticBoost();
           syncUI();
           renderMyUploads();
+          updateProfileCard();
         } catch (err) {
           setStatus(el.publishMsg, err.message, true);
         } finally {
@@ -3209,12 +3326,16 @@
         } else if (hasMedia && item.mediaType === "video" && isSafeMediaUrl(item.mediaDataUrl)) {
           const mediaContainer = document.createElement("div");
           mediaContainer.className = "media-container";
+          const badge = document.createElement("span");
+          badge.className = "tube-badge";
+          badge.textContent = "VIDEO TUBE";
           const vid = document.createElement("video");
           vid.className = "full-zoom-media";
-          if (compact) vid.style.maxHeight = "260px";
+          if (compact && !streamTubeOnly) vid.style.maxHeight = "260px";
           vid.src = item.mediaDataUrl;
           vid.controls = true;
           vid.playsInline = true;
+          mediaContainer.appendChild(badge);
           mediaContainer.appendChild(vid);
           pillar.appendChild(mediaContainer);
         } else if (hasMedia && item.mediaType === "audio" && isSafeMediaUrl(item.mediaDataUrl)) {
@@ -3342,26 +3463,6 @@
         }
 
         foot.appendChild(left);
-
-        if (allowOwnerActions && currentUser && currentUser.handle === author) {
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "btn-danger";
-          delBtn.textContent = "Delete";
-          delBtn.addEventListener("click", async () => {
-            const confirmed = await openCustomDialog({
-              title: "Delete Build",
-              desc: "Are you sure you want to permanently delete this build?",
-              confirmLabel: "Delete"
-            });
-            if (!confirmed) return;
-            await rtdb(`gomution/posts/${item.id}`, "DELETE");
-            await refreshData();
-            renderMyUploads();
-          });
-          foot.appendChild(delBtn);
-        }
-
         body.appendChild(foot);
         pillar.appendChild(body);
         return pillar;
@@ -3370,11 +3471,12 @@
       function renderBuilds() {
         const q = el.searchBuilds.value.trim().toLowerCase();
         const trk = el.filterTrack.value;
-        const fmt = el.filterFormat.value;
+        const fmt = streamTubeOnly ? "video" : el.filterFormat.value;
         const srt = el.filterSort.value;
 
+        el.buildsFeed.classList.toggle("tube-theater", streamTubeOnly);
+
         let list = builds.filter((b) => {
-          if (currentUser && b.author === currentUser.handle) return false;
           const matchTrack = trk === "ALL" || b.track === trk;
           const matchFmt = fmt === "ALL" || (b.mediaType || "text") === fmt;
           const blob = `${b.title || ""} ${b.author || ""} ${b.notes || ""} ${b.textContent || ""} ${b.track || ""}`.toLowerCase();
@@ -3391,7 +3493,9 @@
 
         el.buildsFeed.innerHTML = "";
         if (!list.length) {
-          el.buildsFeed.innerHTML = '<div class="empty-state">No community builds match your filter right now.</div>';
+          el.buildsFeed.innerHTML = streamTubeOnly
+            ? '<div class="empty-state">No videos uploaded to Video Tube yet. Publish a video from Profile &amp; Studio!</div>'
+            : '<div class="empty-state">No builds match your filter right now.</div>';
           return;
         }
         const frag = document.createDocumentFragment();
@@ -3407,7 +3511,7 @@
 
         el.myUploadsList.innerHTML = "";
         if (!mine.length) {
-          el.myUploadsList.innerHTML = '<div class="empty-state">You have not published any builds yet. Use "Publish Build" in Settings to upload one.</div>';
+          el.myUploadsList.innerHTML = '<div class="empty-state">You have not published any builds or videos yet.</div>';
           return;
         }
 
@@ -3419,11 +3523,11 @@
           const left = document.createElement("div");
           const t = document.createElement("strong");
           t.style.display = "block";
-          t.style.fontSize = "0.94rem";
+          t.style.fontSize = "0.93rem";
           t.textContent = item.title || "Untitled Build";
 
           const meta = document.createElement("span");
-          meta.style.fontSize = "0.78rem";
+          meta.style.fontSize = "0.77rem";
           meta.style.color = "var(--text-muted)";
           meta.textContent = `${item.track || "General"} • ${item.mediaType || "text"} • ${item.createdAt ? new Date(item.createdAt).toLocaleString() : ""}`;
 
@@ -3443,12 +3547,10 @@
               desc: `Update details for "${item.title || "Untitled Build"}"`,
               withInput: true,
               defaultValue: item.notes || "",
-              confirmLabel: "Save Notes"
+              confirmLabel: "Save"
             });
-            if (nextNotes === null) return;
-            const trimmed = nextNotes.trim();
-            if (!trimmed) return;
-            await rtdb(`gomution/posts/${item.id}/notes`, "PUT", trimmed);
+            if (nextNotes === null || !nextNotes.trim()) return;
+            await rtdb(`gomution/posts/${item.id}/notes`, "PUT", nextNotes.trim());
             await refreshData();
             renderMyUploads();
           });
@@ -3460,13 +3562,14 @@
           delBtn.addEventListener("click", async () => {
             const confirmed = await openCustomDialog({
               title: "Delete Build Permanently",
-              desc: `Delete "${item.title || "Untitled Build"}"? This cannot be undone.`,
+              desc: `Delete "${item.title || "Untitled Build"}"?`,
               confirmLabel: "Delete"
             });
             if (!confirmed) return;
             await rtdb(`gomution/posts/${item.id}`, "DELETE");
             await refreshData();
             renderMyUploads();
+            updateProfileCard();
             syncUI();
           });
 
@@ -3539,7 +3642,7 @@
             id: "global",
             initials: "#",
             title: "Global Lounge",
-            subtitle: "Community channel",
+            subtitle: "Community group chat",
             online: true,
             isActive: activeThread === "global",
             onClick: () => {
@@ -3557,7 +3660,7 @@
           id: "ai",
           initials: "AI",
           title: "GoMotion AI",
-          subtitle: "Assistant, voice & developer portal key",
+          subtitle: "Assistant & developer.html key access",
           online: true,
           isActive: activeThread === "ai",
           onClick: () => {
@@ -3582,7 +3685,7 @@
               id: dmId,
               initials: h.slice(0, 2).toUpperCase(),
               title: "@" + h,
-              subtitle: presenceText(u && u.lastSeen, u && u.showOnline),
+              subtitle: u && u.statusLine ? u.statusLine : presenceText(u && u.lastSeen, u && u.showOnline),
               online: on,
               isActive: activeThread === dmId,
               onClick: () => openDirectChat(h)
@@ -3607,9 +3710,7 @@
 
       function getMessageReceiptTicks(msg) {
         if (!currentUser || msg.sender !== currentUser.handle) return null;
-        if (activeThread === "ai") {
-          return { symbol: "✓✓", isRead: true, label: "Read" };
-        }
+        if (activeThread === "ai") return { symbol: "✓✓", isRead: true, label: "Read" };
         const peer = getPeerFromDmThread();
         if (peer && users[peer]) {
           const peerOnline = isOnline(users[peer]);
@@ -3624,7 +3725,7 @@
       function renderMessages() {
         el.chatStream.innerHTML = "";
         if (!threadMsgs.length) {
-          el.chatStream.innerHTML = '<div class="empty-state">No messages yet in this conversation.</div>';
+          el.chatStream.innerHTML = '<div class="empty-state">Messages are end-to-end synced in real time. Send a message below!</div>';
           return;
         }
         const frag = document.createDocumentFragment();
@@ -3634,10 +3735,12 @@
           const b = document.createElement("div");
           b.className = mine ? "msg-bubble mine" : "msg-bubble";
 
-          const snd = document.createElement("div");
-          snd.className = "msg-sender";
-          snd.textContent = mine ? "@" + m.sender : m.sender === "GoMotion AI" ? "GoMotion AI" : "@" + m.sender;
-          b.appendChild(snd);
+          if (!mine) {
+            const snd = document.createElement("div");
+            snd.className = "msg-sender";
+            snd.textContent = m.sender === "GoMotion AI" ? "GoMotion AI" : "@" + m.sender;
+            b.appendChild(snd);
+          }
 
           if (m.replyToText) {
             const q = document.createElement("div");
@@ -3652,19 +3755,32 @@
             b.appendChild(txt);
           }
 
+          if (m.devPortalUrl) {
+            const devLink = document.createElement("a");
+            devLink.href = m.devPortalUrl;
+            devLink.className = "btn-primary btn-sm";
+            devLink.style.display = "inline-block";
+            devLink.style.marginTop = "8px";
+            devLink.style.textDecoration = "none";
+            devLink.textContent = "Open Developer Command Portal →";
+            b.appendChild(devLink);
+          }
+
           if (m.mediaDataUrl && m.mediaType === "image" && isSafeMediaUrl(m.mediaDataUrl)) {
             const img = document.createElement("img");
             img.className = "media-frame";
-            img.style.marginTop = "8px";
+            img.style.marginTop = "6px";
             img.style.maxHeight = "220px";
+            img.style.borderRadius = "8px";
             img.src = m.mediaDataUrl;
             img.alt = m.fileName || "Shared image";
             b.appendChild(img);
           } else if (m.mediaDataUrl && m.mediaType === "video" && isSafeMediaUrl(m.mediaDataUrl)) {
             const vid = document.createElement("video");
             vid.className = "media-frame";
-            vid.style.marginTop = "8px";
+            vid.style.marginTop = "6px";
             vid.style.maxHeight = "220px";
+            vid.style.borderRadius = "8px";
             vid.src = m.mediaDataUrl;
             vid.controls = true;
             vid.playsInline = true;
@@ -3673,7 +3789,7 @@
             const aud = document.createElement("audio");
             aud.controls = true;
             aud.src = m.mediaDataUrl;
-            aud.style.marginTop = "8px";
+            aud.style.marginTop = "6px";
             aud.style.width = "100%";
             b.appendChild(aud);
           } else if (m.mediaDataUrl && m.mediaType === "pdf" && isSafeMediaUrl(m.mediaDataUrl)) {
@@ -3682,7 +3798,7 @@
             dl.download = m.fileName || "attachment.pdf";
             dl.className = "btn-secondary btn-sm";
             dl.style.display = "inline-block";
-            dl.style.marginTop = "8px";
+            dl.style.marginTop = "6px";
             dl.style.textDecoration = "none";
             dl.textContent = "PDF: " + (m.fileName || "document.pdf");
             b.appendChild(dl);
@@ -3755,11 +3871,10 @@
         const isAi = activeThread === "ai";
         el.chatAv.textContent = isAi ? "AI" : activeThread.startsWith("global") ? "#" : activeThreadTitle.replace(/^@/, "").slice(0, 2).toUpperCase();
         el.chatTitle.textContent = activeThreadTitle;
-        el.chatModeBadge.textContent = isAi ? "GoMotion AI" : activeThread.startsWith("global") ? "Global Lounge" : "Direct Chat";
         el.toggleAiSpeakBtn.style.display = isAi ? "inline-block" : "none";
 
         if (isAi) {
-          el.chatSub.textContent = "Smart assistant • Ask questions or enter developer key code";
+          el.chatSub.textContent = "online • GoMotion AI & Developer Portal Access";
           threadMsgs = [...aiHistory];
           renderMessages();
           return;
@@ -3768,7 +3883,7 @@
         const peer = getPeerFromDmThread();
         el.chatSub.textContent = peer && users[peer]
           ? presenceText(users[peer].lastSeen, users[peer].showOnline)
-          : "Real-time community conversation";
+          : "tap here for community group info";
 
         if (!ready) return;
         const raw = await rtdb(`gomution/chats/${activeThread}`, "GET");
@@ -3799,26 +3914,33 @@
         const clean = String(promptText || "").trim();
         const lower = clean.toLowerCase();
 
-        if (clean.includes(DEVELOPER_ACCESS_CODE) || lower.includes("developer portal") || lower.includes("developer.html")) {
-          if (clean.includes(DEVELOPER_ACCESS_CODE)) {
-            return `Access key verified. Here is your link to the developer portal file in your GitHub repository:\n${DEVELOPER_PORTAL_URL}`;
-          }
-          return `To open the developer portal (developer.html) from GoMotion AI, provide your valid developer access key code.`;
+        if (clean.includes(DEVELOPER_ACCESS_CODE)) {
+          return {
+            text: "Access key verified. Tap the button below to launch your Developer Command Portal (developer.html):",
+            devPortalUrl: DEVELOPER_PORTAL_PATH
+          };
         }
-
+        if (lower.includes("developer portal") || lower.includes("developer.html")) {
+          return {
+            text: "To launch developer.html, enter your valid developer access key code in this chat."
+          };
+        }
         if (att) {
-          return `Received your ${att.kind} attachment (${att.fileName || "file"}). Mention how you want to test, debug, or document it in GOMUTION.`;
+          return {
+            text: `Received your ${att.kind} attachment (${att.fileName || "file"}). Tell me how you want to analyze or publish it.`
+          };
         }
         if (!clean) {
-          return "Send a message, attach a file, or record a voice note and I will help right away.";
-        }
-        if (lower.includes("boost") || lower.includes("storage")) {
-          return "Your account starts with 500 KB and unlocks an automatic +3 MB boost once your activity reaches 1 KB.";
+          return { text: "Send a message, attach a file, or record a voice note and I will help right away." };
         }
         if (lower.includes("webrtc") || lower.includes("call") || lower.includes("stun")) {
-          return "GOMUTION uses direct peer-to-peer WebRTC powered by Google public STUN servers (stun.l.google.com:19302) with zero subscription fees.";
+          return {
+            text: "Direct peer-to-peer WebRTC voice & video calls are active using Google STUN (stun.l.google.com:19302). Open any direct chat and tap Voice or Video."
+          };
         }
-        return `GoMotion AI noted: "${clean}". You can share project details, ask for troubleshooting steps, or request your developer portal link with your access key.`;
+        return {
+          text: `GoMotion AI noted: "${clean}". You can ask project questions, test WebRTC calls, or enter your developer key code to access developer.html.`
+        };
       }
 
       async function handleChatSend(e) {
@@ -3843,7 +3965,7 @@
         };
 
         el.chatInput.value = "";
-        el.chatInput.placeholder = "Type a message, use @ai / prompt code, or ask GoMotion AI...";
+        el.chatInput.placeholder = "Message";
         pendingChatAttachment = null;
         el.chatFileInput.value = "";
         replyDraft = null;
@@ -3864,11 +3986,12 @@
             renderMessages();
           }
 
-          const replyText = generateGoMotionAiReply(aiPromptText, att);
+          const replyObj = generateGoMotionAiReply(aiPromptText, att);
           const aiMsg = {
             id: "ai_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
             sender: "GoMotion AI",
-            text: replyText,
+            text: replyObj.text,
+            devPortalUrl: replyObj.devPortalUrl || "",
             createdAt: Date.now()
           };
 
@@ -3880,7 +4003,7 @@
             await rtdb(`gomution/chats/${activeThread}/${aiMsg.id}`, "PUT", serializePayload(aiMsg));
             await loadActiveThread();
           }
-          speakAi(replyText);
+          speakAi(replyObj.text);
           return;
         }
 
@@ -3905,7 +4028,7 @@
           mediaRecorder.ondataavailable = (ev) => {
             if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
           };
-          mediaRecorder.onstop = async () => {
+          mediaRecorder.onstop = () => {
             stream.getTracks().forEach((t) => t.stop());
             const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
             if (blob.size <= MAX_UPLOAD_BYTES) {
@@ -3937,7 +4060,7 @@
                 transcript += event.results[i][0].transcript + " ";
               }
               liveTranscriptText = transcript.trim();
-              el.voiceLiveStatus.textContent = liveTranscriptText ? `"${liveTranscriptText}"` : "Listening & transcribing voice note...";
+              el.voiceLiveStatus.textContent = liveTranscriptText ? `"${liveTranscriptText}"` : "Recording voice note...";
               el.chatInput.value = liveTranscriptText;
             };
             speechRecognizer.start();
@@ -3946,7 +4069,7 @@
           isRecordingVoice = true;
           el.voiceNoteBtn.classList.add("recording");
           el.voiceLiveBar.classList.add("active");
-          el.voiceLiveStatus.textContent = "Listening & transcribing voice note...";
+          el.voiceLiveStatus.textContent = "Recording voice note...";
         } catch (err) {
           showAlert("Microphone access error: " + err.message);
         }
@@ -3957,15 +4080,11 @@
         isRecordingVoice = false;
         el.voiceNoteBtn.classList.remove("recording");
         el.voiceLiveBar.classList.remove("active");
-        try {
-          if (speechRecognizer) speechRecognizer.stop();
-        } catch (_e) {}
-        try {
-          if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
-        } catch (_e) {}
+        try { if (speechRecognizer) speechRecognizer.stop(); } catch (_e) {}
+        try { if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop(); } catch (_e) {}
       }
 
-      // WebRTC Peer-to-Peer Call Signaling with Google Public STUN Servers
+      // WebRTC Peer-to-Peer Call Signaling (stun.l.google.com:19302)
       function callRoomId(a, b) {
         return "call_" + [cleanHandle(a), cleanHandle(b)].sort().join("__");
       }
@@ -3975,14 +4094,12 @@
         el.toggleCamBtn.style.display = show && isVideo ? "inline-block" : "none";
         isMicMuted = false;
         isCamOff = false;
-        el.toggleMicBtn.textContent = "Mute Mic";
-        el.toggleCamBtn.textContent = "Camera Off";
+        el.toggleMicBtn.textContent = "Mute";
+        el.toggleCamBtn.textContent = "Cam Off";
       }
 
       async function createPeerConnection(roomId, wantVideo) {
-        const pc = new RTCPeerConnection({
-          iceServers: ICE_SERVERS_CONFIG
-        });
+        const pc = new RTCPeerConnection({ iceServers: ICE_SERVERS_CONFIG });
 
         localStream = await navigator.mediaDevices.getUserMedia({
           audio: true,
@@ -4002,9 +4119,9 @@
 
         pc.onconnectionstatechange = () => {
           if (pc.connectionState === "connected") {
-            el.callStatusText.textContent = `Live P2P Connected with @${activeCallPeer || "member"}`;
+            el.callStatusText.textContent = `Connected • @${activeCallPeer || "member"}`;
           } else if (pc.connectionState === "failed" || pc.connectionState === "disconnected") {
-            el.callStatusText.textContent = "Connection interrupted...";
+            el.callStatusText.textContent = "Reconnecting...";
           }
         };
 
@@ -4064,8 +4181,7 @@
 
           const wantVideo = parsed.callType === "video";
           peerConnection = await createPeerConnection(activeCallId, wantVideo);
-          const offerObj = JSON.parse(parsed.offer);
-          await peerConnection.setRemoteDescription(new RTCSessionDescription(offerObj));
+          await peerConnection.setRemoteDescription(new RTCSessionDescription(JSON.parse(parsed.offer)));
           appliedRemoteOffer = true;
 
           const answer = await peerConnection.createAnswer();
@@ -4074,7 +4190,7 @@
           await rtdb(`gomution/calls/${activeCallId}/status`, "PUT", "active");
 
           el.acceptCallBtn.style.display = "none";
-          el.callStatusText.textContent = `Connected with @${parsed.caller}`;
+          el.callStatusText.textContent = `Connected • @${parsed.caller}`;
           startCallPolling();
         } catch (err) {
           await hangupCall();
@@ -4088,9 +4204,7 @@
           callSignalTimer = null;
         }
         if (activeCallId && ready) {
-          try {
-            await rtdb(`gomution/calls/${activeCallId}`, "DELETE");
-          } catch (_e) {}
+          try { await rtdb(`gomution/calls/${activeCallId}`, "DELETE"); } catch (_e) {}
         }
         if (peerConnection) {
           try { peerConnection.close(); } catch (_e) {}
@@ -4129,7 +4243,7 @@
             if (parsed.answer && !appliedRemoteAnswer && peerConnection.signalingState === "have-local-offer") {
               await peerConnection.setRemoteDescription(new RTCSessionDescription(JSON.parse(parsed.answer)));
               appliedRemoteAnswer = true;
-              el.callStatusText.textContent = `Connected with @${activeCallPeer || parsed.callee}`;
+              el.callStatusText.textContent = `Connected • @${activeCallPeer || parsed.callee}`;
             }
 
             const remoteHandle = parsed.caller === currentUser.handle ? parsed.callee : parsed.caller;
@@ -4194,18 +4308,15 @@
           builds = nextBuilds;
 
           syncUI();
-          if (document.getElementById("viewWorkspace").classList.contains("active")) {
-            renderBuilds();
-          }
+          if (document.getElementById("viewWorkspace").classList.contains("active")) renderBuilds();
           if (document.getElementById("viewSettings").classList.contains("active")) {
+            updateProfileCard();
             renderMyUploads();
             updateStorageMeter();
           }
           if (document.getElementById("viewChatHub").classList.contains("active")) {
             renderContacts();
-            if (activeThread !== "ai") {
-              await loadActiveThread();
-            }
+            if (activeThread !== "ai") await loadActiveThread();
             await checkIncomingCalls();
           }
         } catch (err) {
@@ -4219,8 +4330,7 @@
         document.querySelectorAll("[data-eye]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const inp = document.getElementById(btn.dataset.eye);
-            if (!inp) return;
-            inp.type = inp.type === "password" ? "text" : "password";
+            if (inp) inp.type = inp.type === "password" ? "text" : "password";
           });
         });
 
@@ -4231,9 +4341,7 @@
         el.heroGetStartedBtn.addEventListener("click", () => openAuthModal("register"));
 
         document.querySelectorAll(".open-auth-trigger").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            openAuthModal(btn.dataset.mode || "register");
-          });
+          btn.addEventListener("click", () => openAuthModal(btn.dataset.mode || "register"));
         });
 
         el.closeAuthModalBtn.addEventListener("click", closeAuthModal);
@@ -4243,11 +4351,8 @@
 
         document.addEventListener("keydown", (ev) => {
           if (ev.key === "Escape") {
-            if (el.customDialogOverlay.classList.contains("open")) {
-              el.customDialogCancelBtn.click();
-            } else if (el.authModalOverlay.classList.contains("open")) {
-              closeAuthModal();
-            }
+            if (el.customDialogOverlay.classList.contains("open")) el.customDialogCancelBtn.click();
+            else if (el.authModalOverlay.classList.contains("open")) closeAuthModal();
           }
         });
 
@@ -4255,34 +4360,51 @@
           saveRememberPreference(el.rememberDeviceCheck.checked);
         });
 
-        el.brandLogo.addEventListener("click", () => {
-          navigateTo(currentUser ? "viewWorkspace" : "viewIntro");
+        // Top Navigation Tabs
+        el.brandLogo.addEventListener("click", () => navigateTo(currentUser ? "viewWorkspace" : "viewIntro"));
+        el.navTabStream.addEventListener("click", () => navigateTo("viewWorkspace"));
+        el.navTabChats.addEventListener("click", () => navigateTo("viewChatHub"));
+        el.navTabProfile.addEventListener("click", () => navigateTo("viewSettings"));
+        el.navUserPill.addEventListener("click", () => { if (currentUser) navigateTo("viewSettings"); });
+
+        el.openPublishShortcutBtn.addEventListener("click", () => {
+          navigateTo("viewSettings");
+          switchSettingsTab("secPublish");
         });
 
-        el.navUserPill.addEventListener("click", () => {
-          if (currentUser) navigateTo("viewSettings");
-        });
-
-        el.openChatFromWsBtn.addEventListener("click", () => navigateTo("viewChatHub"));
-        el.openSettingsFromWsBtn.addEventListener("click", () => navigateTo("viewSettings"));
+        el.quickPublishTabBtn.addEventListener("click", () => switchSettingsTab("secPublish"));
         el.toWorkspacesBtn.addEventListener("click", () => navigateTo("viewWorkspace"));
         el.chatMenuSettingsBtn.addEventListener("click", () => navigateTo("viewSettings"));
         el.backToChatFromSettingsBtn.addEventListener("click", () => navigateTo("viewChatHub"));
         el.backToStreamFromSettingsBtn.addEventListener("click", () => navigateTo("viewWorkspace"));
 
+        // Stream Mode Switcher (All Builds vs YouTube Video Tube)
+        el.streamModeAllBtn.addEventListener("click", () => {
+          streamTubeOnly = false;
+          el.streamModeAllBtn.classList.add("active");
+          el.streamModeTubeBtn.classList.remove("active");
+          el.filterFormat.disabled = false;
+          renderBuilds();
+        });
+
+        el.streamModeTubeBtn.addEventListener("click", () => {
+          streamTubeOnly = true;
+          el.streamModeTubeBtn.classList.add("active");
+          el.streamModeAllBtn.classList.remove("active");
+          el.filterFormat.value = "video";
+          el.filterFormat.disabled = true;
+          renderBuilds();
+        });
+
         el.tabChatAll.addEventListener("click", () => {
           el.tabChatAll.classList.add("active");
-          el.tabChatAll.setAttribute("aria-selected", "true");
           el.tabChatAi.classList.remove("active");
-          el.tabChatAi.setAttribute("aria-selected", "false");
           renderContacts();
         });
 
         el.tabChatAi.addEventListener("click", () => {
           el.tabChatAi.classList.add("active");
-          el.tabChatAi.setAttribute("aria-selected", "true");
           el.tabChatAll.classList.remove("active");
-          el.tabChatAll.setAttribute("aria-selected", "false");
           renderContacts();
         });
 
@@ -4300,9 +4422,7 @@
 
         el.tabSignIn.addEventListener("click", () => setAuthMode(false));
         el.tabRegister.addEventListener("click", () => setAuthMode(true));
-        el.authPass.addEventListener("input", () => {
-          if (isRegisterMode) updatePassMeter();
-        });
+        el.authPass.addEventListener("input", () => { if (isRegisterMode) updatePassMeter(); });
         el.sendVerifyCodeBtn.addEventListener("click", sendVerificationCode);
         el.authModalForm.addEventListener("submit", handleAuthSubmit);
 
@@ -4320,7 +4440,7 @@
           if (!f) return;
           try {
             pendingChatAttachment = await processAttachment(f, "auto", "");
-            el.chatInput.placeholder = `Attached (${pendingChatAttachment.fileName}) — add caption & send`;
+            el.chatInput.placeholder = `Attached (${pendingChatAttachment.fileName}) — add caption`;
           } catch (err) {
             showAlert("Attachment error: " + err.message);
             el.chatFileInput.value = "";
@@ -4340,7 +4460,7 @@
 
         el.toggleAiSpeakBtn.addEventListener("click", () => {
           aiSpeakEnabled = !aiSpeakEnabled;
-          el.toggleAiSpeakBtn.textContent = aiSpeakEnabled ? "Voice Reply: ON" : "Voice Reply: OFF";
+          el.toggleAiSpeakBtn.textContent = aiSpeakEnabled ? "Voice: ON" : "Voice: OFF";
         });
 
         el.startVoiceCallBtn.addEventListener("click", () => startCall(false));
@@ -4352,14 +4472,14 @@
           if (!localStream) return;
           isMicMuted = !isMicMuted;
           localStream.getAudioTracks().forEach((t) => { t.enabled = !isMicMuted; });
-          el.toggleMicBtn.textContent = isMicMuted ? "Unmute Mic" : "Mute Mic";
+          el.toggleMicBtn.textContent = isMicMuted ? "Unmute" : "Mute";
         });
 
         el.toggleCamBtn.addEventListener("click", () => {
           if (!localStream) return;
           isCamOff = !isCamOff;
           localStream.getVideoTracks().forEach((t) => { t.enabled = !isCamOff; });
-          el.toggleCamBtn.textContent = isCamOff ? "Camera On" : "Camera Off";
+          el.toggleCamBtn.textContent = isCamOff ? "Cam On" : "Cam Off";
         });
 
         el.settingsNavItems.forEach((btn) => {
@@ -4370,6 +4490,8 @@
           clearStatus(el.accountSettingsMsg);
           if (!currentUser || !ready) return;
           const newEmail = cleanEmail(el.setChangeEmail.value);
+          const newStatus = el.setStatusInput.value.trim() || "Available • Building on GOMUTION";
+          const newBio = el.setBioInput.value.trim() || "Hardware & Software Inventor • Verified GOMUTION Creator";
           const newPass = el.setChangePass.value;
 
           if (!isEmail(newEmail)) {
@@ -4383,9 +4505,15 @@
 
           try {
             await rtdb(`users/${currentUser.handle}/email`, "PUT", newEmail);
+            await rtdb(`users/${currentUser.handle}/statusLine`, "PUT", newStatus);
+            await rtdb(`users/${currentUser.handle}/bio`, "PUT", newBio);
+
             currentUser.email = newEmail;
-            if (users[currentUser.handle]) users[currentUser.handle].email = newEmail;
-            el.setEmailDisplay.textContent = newEmail;
+            if (users[currentUser.handle]) {
+              users[currentUser.handle].email = newEmail;
+              users[currentUser.handle].statusLine = newStatus;
+              users[currentUser.handle].bio = newBio;
+            }
 
             if (newPass) {
               const newHash = await sha256Hex(`${currentUser.handle}:${newPass}`);
@@ -4399,8 +4527,9 @@
               const isPersistent = Boolean(localStorage.getItem(SESSION_STORAGE_KEY));
               saveDeviceSession(currentUser.handle, newEmail, saved.sessionToken, isPersistent);
             }
+            updateProfileCard();
             syncUI();
-            setStatus(el.accountSettingsMsg, "Account profile saved.");
+            setStatus(el.accountSettingsMsg, "Creator profile & status updated.");
           } catch (err) {
             setStatus(el.accountSettingsMsg, err.message, true);
           }
@@ -4413,7 +4542,7 @@
           const compactFeed = el.prefCompact.checked;
           const aiVoice = el.prefAiVoice.checked;
           aiSpeakEnabled = aiVoice;
-          el.toggleAiSpeakBtn.textContent = aiVoice ? "Voice Reply: ON" : "Voice Reply: OFF";
+          el.toggleAiSpeakBtn.textContent = aiVoice ? "Voice: ON" : "Voice: OFF";
 
           try {
             await rtdb(`users/${currentUser.handle}/showOnline`, "PUT", showOnline);
@@ -4430,7 +4559,7 @@
               users[currentUser.handle].aiVoice = aiVoice;
             }
             renderBuilds();
-            setStatus(el.platformSettingsMsg, "Platform preferences saved.");
+            setStatus(el.platformSettingsMsg, "Preferences saved.");
           } catch (err) {
             setStatus(el.platformSettingsMsg, err.message, true);
           }
@@ -4450,7 +4579,7 @@
             await rtdb(`gomution/chats/${activeThread}/${m.id}`, "DELETE");
           }
           await loadActiveThread();
-          setStatus(el.storageMsg, "Removed your messages from this thread.");
+          setStatus(el.storageMsg, "Removed your messages from this chat thread.");
         });
 
         el.signoutDeviceBtn.addEventListener("click", signOut);
