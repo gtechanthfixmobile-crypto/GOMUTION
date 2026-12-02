@@ -2352,6 +2352,7 @@
       let dbUrl = null;
       let ready = false;
       let refreshInFlight = false;
+      let isHangingUp = false;
       let isRegisterMode = false;
       let pendingVerifyCode = "";
       let verifyCodeSent = false;
@@ -2379,7 +2380,6 @@
       let activeCallPeer = null;
       let activeCallType = "voice";
       let callSignalTimer = null;
-      let appliedRemoteOffer = false;
       let appliedRemoteAnswer = false;
       let isMicMuted = false;
       let isCamOff = false;
@@ -2665,20 +2665,24 @@
           /^https:\/\//i.test(trimmed);
       }
 
-      function serializePayload(obj) {
-        return JSON.stringify(obj);
-      }
-
       function parseRecord(raw, fallbackId) {
         if (!raw) return null;
         let obj = null;
         if (typeof raw === "string") {
           try { obj = JSON.parse(raw); } catch (_e) { return null; }
-        } else {
+        } else if (typeof raw === "object") {
           obj = raw;
         }
         if (!obj || typeof obj !== "object") return null;
         return { id: obj.id || fallbackId, ...obj };
+      }
+
+      function getSparkCount(item) {
+        if (!item) return 0;
+        if (item.sparks && typeof item.sparks === "object") {
+          return Object.keys(item.sparks).length;
+        }
+        return Number(item.sparksCount || 0);
       }
 
       function formatBytes(b) {
@@ -2834,16 +2838,14 @@
           if (sec) sec.style.display = id === tabId ? "block" : "none";
         });
         if (tabId === "secAccount") renderMyUploads();
+        if (tabId === "secStorage") updateStorageMeter();
       }
 
       function updateProfileCard() {
         if (!currentUser) return;
         const rec = users[currentUser.handle] || {};
         const myBuilds = builds.filter((b) => b.author === currentUser.handle);
-        const totalSparks = myBuilds.reduce((sum, b) => {
-          const s = b.sparks && typeof b.sparks === "object" ? Object.keys(b.sparks).length : Number(b.sparksCount || 0);
-          return sum + s;
-        }, 0);
+        const totalSparks = myBuilds.reduce((sum, b) => sum + getSparkCount(b), 0);
 
         el.setAvatar.textContent = currentUser.handle.slice(0, 2).toUpperCase();
         el.setHandleDisplay.textContent = "@" + currentUser.handle;
@@ -3011,10 +3013,15 @@
 
       async function rtdb(path, method = "GET", body = null) {
         if (!dbUrl) throw new Error("Database not initialized.");
+        const payloadBody = body === null || method === "GET"
+          ? undefined
+          : typeof body === "string"
+            ? body
+            : JSON.stringify(body);
         const res = await fetch(`${dbUrl}/${String(path).replace(/^\/+/, "")}.json`, {
           method,
           headers: { "Content-Type": "application/json" },
-          body: body === null || method === "GET" ? undefined : typeof body === "string" ? body : serializePayload(body)
+          body: payloadBody
         });
         let data = null;
         try { data = await res.json(); } catch (_e) { data = null; }
@@ -3133,7 +3140,7 @@
               createdAt: now,
               lastSeen: now
             };
-            await rtdb(`users/${handle}`, "PUT", serializePayload(record));
+            await rtdb(`users/${handle}`, "PUT", record);
             users[handle] = record;
             currentUser = { handle, email };
             aiSpeakEnabled = true;
@@ -3181,6 +3188,7 @@
       }
 
       async function signOut() {
+        stopVoiceNote();
         await hangupCall();
         if (currentUser && ready) {
           try {
@@ -3279,7 +3287,7 @@
             fileName = att.fileName;
           }
           const id = "build_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
-          const payload = serializePayload({
+          const payload = {
             id,
             author: currentUser.handle,
             title,
@@ -3291,7 +3299,7 @@
             fileName,
             sparksCount: 0,
             createdAt: Date.now()
-          });
+          };
 
           const q = quotaSummary();
           if (q.used + byteSize(payload) > q.limit) {
@@ -3307,6 +3315,7 @@
           await refreshData();
           await evaluateAutomaticBoost();
           syncUI();
+          updateStorageMeter();
           renderMyUploads();
           updateProfileCard();
         } catch (err) {
@@ -3326,7 +3335,8 @@
           await rtdb(`gomution/posts/${post.id}/sparks/${currentUser.handle}`, "PUT", true);
           map[currentUser.handle] = true;
         }
-        await rtdb(`gomution/posts/${post.id}/sparksCount`, "PUT", Object.keys(map).length);
+        const nextCount = Object.keys(map).length;
+        await rtdb(`gomution/posts/${post.id}/sparksCount`, "PUT", nextCount);
         await refreshData();
       }
 
@@ -3462,7 +3472,7 @@
         left.className = "btn-row";
 
         const sMap = item.sparks && typeof item.sparks === "object" ? item.sparks : {};
-        const count = Object.keys(sMap).length || Number(item.sparksCount || 0);
+        const count = getSparkCount(item);
         const spBtn = document.createElement("button");
         spBtn.type = "button";
         spBtn.className = currentUser && sMap[currentUser.handle] ? "spark-btn active" : "spark-btn";
@@ -3512,9 +3522,7 @@
         list.sort((a, b) => {
           if (srt === "OLDEST") return (a.createdAt || 0) - (b.createdAt || 0);
           if (srt === "NEWEST") return (b.createdAt || 0) - (a.createdAt || 0);
-          const sa = a.sparks ? Object.keys(a.sparks).length : Number(a.sparksCount || 0);
-          const sb = b.sparks ? Object.keys(b.sparks).length : Number(b.sparksCount || 0);
-          return sb - sa || (b.createdAt || 0) - (a.createdAt || 0);
+          return getSparkCount(b) - getSparkCount(a) || (b.createdAt || 0) - (a.createdAt || 0);
         });
 
         el.buildsFeed.innerHTML = "";
@@ -3596,6 +3604,7 @@
             await refreshData();
             renderMyUploads();
             updateProfileCard();
+            updateStorageMeter();
             syncUI();
           });
 
@@ -3727,7 +3736,7 @@
       }
 
       function updateCallButtonsForThread() {
-        const isDm = activeThread.startsWith("dm_") && currentUser;
+        const isDm = activeThread.startsWith("dm_") && Boolean(currentUser);
         el.startVoiceCallBtn.disabled = !isDm || !ready;
         el.startVideoCallBtn.disabled = !isDm || !ready;
       }
@@ -3940,7 +3949,6 @@
         } catch (_e) {}
       }
 
-      // Puter.js (puter.ai.chat) streaming assistant logic
       async function streamGoMotionAiReply(promptText, att, onStreamChunk) {
         const lower = String(promptText || "").toLowerCase();
         const wantsDevPortal =
@@ -3999,6 +4007,7 @@
         const att = pendingChatAttachment;
         if (!text && !att) return;
 
+        const targetThread = activeThread;
         const payload = {
           id: "msg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
           sender: currentUser.handle,
@@ -4024,15 +4033,19 @@
         const invokedMatch = text.match(invokerPattern);
         const aiPromptText = invokedMatch ? invokedMatch[1].trim() : text;
 
-        if (activeThread === "ai" || invokedMatch) {
-          if (activeThread !== "ai") {
-            await rtdb(`gomution/chats/${activeThread}/${payload.id}`, "PUT", serializePayload(payload));
-            threadMsgs.push(payload);
-            renderMessages();
+        if (targetThread === "ai" || invokedMatch) {
+          if (targetThread !== "ai") {
+            await rtdb(`gomution/chats/${targetThread}/${payload.id}`, "PUT", payload);
+            if (activeThread === targetThread) {
+              threadMsgs.push(payload);
+              renderMessages();
+            }
           } else {
             aiHistory.push(payload);
-            threadMsgs = [...aiHistory];
-            renderMessages();
+            if (activeThread === "ai") {
+              threadMsgs = [...aiHistory];
+              renderMessages();
+            }
           }
 
           const aiMsg = {
@@ -4043,15 +4056,17 @@
             createdAt: Date.now()
           };
 
-          if (activeThread === "ai") {
+          if (targetThread === "ai") {
             aiHistory.push(aiMsg);
-            threadMsgs = [...aiHistory];
-            renderMessages();
+            if (activeThread === "ai") {
+              threadMsgs = [...aiHistory];
+              renderMessages();
+            }
           }
 
           const replyObj = await streamGoMotionAiReply(aiPromptText, att, (partialText) => {
             aiMsg.text = partialText;
-            if (activeThread === "ai") {
+            if (targetThread === "ai" && activeThread === "ai") {
               threadMsgs = [...aiHistory];
               renderMessages();
             }
@@ -4060,25 +4075,30 @@
           aiMsg.text = replyObj.text;
           aiMsg.devPortalUrl = replyObj.devPortalUrl || "";
 
-          if (activeThread === "ai") {
-            threadMsgs = [...aiHistory];
-            renderMessages();
+          if (targetThread === "ai") {
+            if (activeThread === "ai") {
+              threadMsgs = [...aiHistory];
+              renderMessages();
+            }
           } else {
-            await rtdb(`gomution/chats/${activeThread}/${aiMsg.id}`, "PUT", serializePayload(aiMsg));
-            await loadActiveThread();
+            await rtdb(`gomution/chats/${targetThread}/${aiMsg.id}`, "PUT", aiMsg);
+            if (activeThread === targetThread) {
+              await loadActiveThread();
+            }
           }
           speakAi(replyObj.text);
           return;
         }
 
-        const serialized = serializePayload(payload);
-        await rtdb(`gomution/chats/${activeThread}/${payload.id}`, "PUT", serialized);
-        const nextBytes = Number((users[currentUser.handle] && users[currentUser.handle].chatBytes) || 0) + byteSize(serialized);
+        await rtdb(`gomution/chats/${targetThread}/${payload.id}`, "PUT", payload);
+        const nextBytes = Number((users[currentUser.handle] && users[currentUser.handle].chatBytes) || 0) + byteSize(payload);
         await rtdb(`users/${currentUser.handle}/chatBytes`, "PUT", nextBytes);
         if (users[currentUser.handle]) users[currentUser.handle].chatBytes = nextBytes;
         await evaluateAutomaticBoost();
         syncUI();
-        await loadActiveThread();
+        if (activeThread === targetThread) {
+          await loadActiveThread();
+        }
       }
 
       async function startVoiceNote() {
@@ -4094,7 +4114,7 @@
           mediaRecorder.onstop = () => {
             stream.getTracks().forEach((t) => t.stop());
             const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
-            if (blob.size <= MAX_UPLOAD_BYTES) {
+            if (blob.size > 0 && blob.size <= MAX_UPLOAD_BYTES) {
               const reader = new FileReader();
               reader.onload = () => {
                 pendingChatAttachment = {
@@ -4105,6 +4125,7 @@
                 if (liveTranscriptText && !el.chatInput.value.trim()) {
                   el.chatInput.value = liveTranscriptText;
                 }
+                el.chatInput.placeholder = "Attached (voice-note.webm) — add caption or send";
                 el.chatInput.focus();
               };
               reader.readAsDataURL(blob);
@@ -4126,6 +4147,7 @@
               el.voiceLiveStatus.textContent = liveTranscriptText ? `"${liveTranscriptText}"` : "Recording voice note...";
               el.chatInput.value = liveTranscriptText;
             };
+            speechRecognizer.onerror = () => {};
             speechRecognizer.start();
           }
 
@@ -4143,11 +4165,22 @@
         isRecordingVoice = false;
         el.voiceNoteBtn.classList.remove("recording");
         el.voiceLiveBar.classList.remove("active");
-        try { if (speechRecognizer) speechRecognizer.stop(); } catch (_e) {}
-        try { if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop(); } catch (_e) {}
+        try {
+          if (speechRecognizer) {
+            speechRecognizer.onresult = null;
+            speechRecognizer.onerror = null;
+            speechRecognizer.stop();
+          }
+        } catch (_e) {}
+        speechRecognizer = null;
+        try {
+          if (mediaRecorder && mediaRecorder.state !== "inactive") {
+            mediaRecorder.stop();
+          }
+        } catch (_e) {}
       }
 
-      // WebRTC Peer-to-Peer Call Signaling (stun:stun.l.google.com:19302)
+      // WebRTC Peer-to-Peer Call Signaling
       function callRoomId(a, b) {
         return "call_" + [cleanHandle(a), cleanHandle(b)].sort().join("__");
       }
@@ -4181,6 +4214,7 @@
         };
 
         pc.onconnectionstatechange = () => {
+          if (!peerConnection) return;
           if (pc.connectionState === "connected") {
             el.callStatusText.textContent = `Connected • @${activeCallPeer || "member"}`;
           } else if (pc.connectionState === "failed" || pc.connectionState === "disconnected") {
@@ -4189,9 +4223,11 @@
         };
 
         pc.onicecandidate = async (ev) => {
-          if (ev.candidate && currentUser) {
+          if (ev.candidate && currentUser && peerConnection) {
             const cid = "cand_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-            await rtdb(`gomution/calls/${roomId}/candidates/${currentUser.handle}/${cid}`, "PUT", serializePayload(ev.candidate.toJSON()));
+            try {
+              await rtdb(`gomution/calls/${roomId}/candidates/${currentUser.handle}/${cid}`, "PUT", ev.candidate.toJSON());
+            } catch (_e) {}
           }
         };
 
@@ -4207,7 +4243,6 @@
           activeCallType = wantVideo ? "video" : "voice";
           activeCallPeer = peer;
           activeCallId = callRoomId(currentUser.handle, peer);
-          appliedRemoteOffer = false;
           appliedRemoteAnswer = false;
           addedIceCandidates.clear();
 
@@ -4216,14 +4251,14 @@
           const offer = await peerConnection.createOffer();
           await peerConnection.setLocalDescription(offer);
 
-          await rtdb(`gomution/calls/${activeCallId}`, "PUT", serializePayload({
+          await rtdb(`gomution/calls/${activeCallId}`, "PUT", {
             caller: currentUser.handle,
             callee: peer,
             callType: activeCallType,
             status: "ringing",
             offer: JSON.stringify(offer),
             updatedAt: Date.now()
-          }));
+          });
 
           el.callBanner.classList.add("visible");
           el.acceptCallBtn.style.display = "none";
@@ -4243,9 +4278,9 @@
           if (!parsed || !parsed.offer) return;
 
           const wantVideo = parsed.callType === "video";
+          addedIceCandidates.clear();
           peerConnection = await createPeerConnection(activeCallId, wantVideo);
           await peerConnection.setRemoteDescription(new RTCSessionDescription(JSON.parse(parsed.offer)));
-          appliedRemoteOffer = true;
 
           const answer = await peerConnection.createAnswer();
           await peerConnection.setLocalDescription(answer);
@@ -4262,41 +4297,53 @@
       }
 
       async function hangupCall() {
-        if (callSignalTimer) {
-          clearInterval(callSignalTimer);
-          callSignalTimer = null;
+        if (isHangingUp) return;
+        isHangingUp = true;
+        try {
+          if (callSignalTimer) {
+            clearInterval(callSignalTimer);
+            callSignalTimer = null;
+          }
+          const callIdToClose = activeCallId;
+          activeCallId = null;
+          activeCallPeer = null;
+          appliedRemoteAnswer = false;
+          addedIceCandidates.clear();
+
+          if (callIdToClose && ready) {
+            try {
+              await rtdb(`gomution/calls/${callIdToClose}/status`, "PUT", "ended");
+              await rtdb(`gomution/calls/${callIdToClose}`, "DELETE");
+            } catch (_e) {}
+          }
+          if (peerConnection) {
+            try {
+              peerConnection.onicecandidate = null;
+              peerConnection.ontrack = null;
+              peerConnection.onconnectionstatechange = null;
+              peerConnection.close();
+            } catch (_e) {}
+            peerConnection = null;
+          }
+          if (localStream) {
+            localStream.getTracks().forEach((t) => t.stop());
+            localStream = null;
+          }
+          el.localCallVideo.srcObject = null;
+          el.remoteCallVideo.srcObject = null;
+          el.callMediaGrid.classList.remove("visible");
+          el.callBanner.classList.remove("visible");
+          el.acceptCallBtn.style.display = "none";
+          updateCallControlButtons(false, false);
+        } finally {
+          isHangingUp = false;
         }
-        if (activeCallId && ready) {
-          try {
-            await rtdb(`gomution/calls/${activeCallId}/status`, "PUT", "ended");
-            await rtdb(`gomution/calls/${activeCallId}`, "DELETE");
-          } catch (_e) {}
-        }
-        if (peerConnection) {
-          try { peerConnection.close(); } catch (_e) {}
-          peerConnection = null;
-        }
-        if (localStream) {
-          localStream.getTracks().forEach((t) => t.stop());
-          localStream = null;
-        }
-        el.localCallVideo.srcObject = null;
-        el.remoteCallVideo.srcObject = null;
-        el.callMediaGrid.classList.remove("visible");
-        el.callBanner.classList.remove("visible");
-        el.acceptCallBtn.style.display = "none";
-        updateCallControlButtons(false, false);
-        activeCallId = null;
-        activeCallPeer = null;
-        appliedRemoteOffer = false;
-        appliedRemoteAnswer = false;
-        addedIceCandidates.clear();
       }
 
       function startCallPolling() {
         if (callSignalTimer) clearInterval(callSignalTimer);
         callSignalTimer = setInterval(async () => {
-          if (!activeCallId || !peerConnection || !currentUser || !ready) return;
+          if (!activeCallId || !peerConnection || !currentUser || !ready || isHangingUp) return;
           try {
             const room = await rtdb(`gomution/calls/${activeCallId}`, "GET");
             if (!room) {
@@ -4317,11 +4364,11 @@
 
             const remoteHandle = parsed.caller === currentUser.handle ? parsed.callee : parsed.caller;
             const cands = parsed.candidates && parsed.candidates[remoteHandle];
-            if (cands && typeof cands === "object" && peerConnection.remoteDescription) {
+            if (cands && typeof cands === "object" && peerConnection.remoteDescription && peerConnection.signalingState !== "closed") {
               for (const k of Object.keys(cands)) {
                 if (addedIceCandidates.has(k)) continue;
                 const cand = parseRecord(cands[k], k);
-                if (cand) {
+                if (cand && cand.candidate) {
                   await peerConnection.addIceCandidate(new RTCIceCandidate(cand));
                   addedIceCandidates.add(k);
                 }
@@ -4332,21 +4379,23 @@
       }
 
       async function checkIncomingCalls() {
-        if (!currentUser || !ready || activeCallId) return;
+        if (!currentUser || !ready || activeCallId || isHangingUp) return;
         const peer = getPeerFromDmThread();
         if (!peer) return;
-        const rid = callRoomId(currentUser.handle, peer);
-        const room = await rtdb(`gomution/calls/${rid}`, "GET");
-        const parsed = parseRecord(room, rid);
-        if (parsed && parsed.callee === currentUser.handle && parsed.status === "ringing" && parsed.offer) {
-          activeCallId = rid;
-          activeCallPeer = parsed.caller;
-          activeCallType = parsed.callType || "voice";
-          el.callBanner.classList.add("visible");
-          el.acceptCallBtn.style.display = "inline-block";
-          el.callMediaGrid.classList.toggle("visible", activeCallType === "video");
-          el.callStatusText.textContent = `Incoming ${activeCallType} call from @${parsed.caller}`;
-        }
+        try {
+          const rid = callRoomId(currentUser.handle, peer);
+          const room = await rtdb(`gomution/calls/${rid}`, "GET");
+          const parsed = parseRecord(room, rid);
+          if (parsed && parsed.callee === currentUser.handle && parsed.status === "ringing" && parsed.offer) {
+            activeCallId = rid;
+            activeCallPeer = parsed.caller;
+            activeCallType = parsed.callType || "voice";
+            el.callBanner.classList.add("visible");
+            el.acceptCallBtn.style.display = "inline-block";
+            el.callMediaGrid.classList.toggle("visible", activeCallType === "video");
+            el.callStatusText.textContent = `Incoming ${activeCallType} call from @${parsed.caller}`;
+          }
+        } catch (_e) {}
       }
 
       async function refreshData() {
@@ -4635,6 +4684,7 @@
           if (!currentUser || !ready) return;
           if (activeThread === "ai") {
             aiHistory = aiHistory.slice(0, 1);
+            aiConversationContext.splice(1);
             renderMessages();
             setStatus(el.storageMsg, "Cleared local GoMotion AI conversation history.");
             return;
@@ -4651,13 +4701,15 @@
         el.sideSignOutBtn.addEventListener("click", signOut);
 
         setInterval(async () => {
-          if (currentUser && ready && users[currentUser.handle] && users[currentUser.handle].showOnline !== false) {
-            try {
-              const now = Date.now();
-              await rtdb(`users/${currentUser.handle}/lastSeen`, "PUT", now);
-              users[currentUser.handle].lastSeen = now;
-            } catch (_e) {}
-          }
+          if (!currentUser || !ready || !users[currentUser.handle] || users[currentUser.handle].showOnline === false) return;
+          try {
+            const now = Date.now();
+            await rtdb(`users/${currentUser.handle}/lastSeen`, "PUT", now);
+            users[currentUser.handle].lastSeen = now;
+          } catch (_e) {}
+        }, 25000);
+
+        setInterval(async () => {
           if (ready) await refreshData();
         }, 12000);
       }
