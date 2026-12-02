@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" type="image/png" href="/167.png" />
+  <title>Stream &amp; Video Tube — GOMUTION</title>
+  <link rel="stylesheet" href="./css/global.css" />
+  <style>
+    .stream-mode-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .stream-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .stream-pill-btn {
+      background: var(--bg-input); color: var(--text-secondary);
+      border: 1px solid var(--border); padding: 8px 16px; border-radius: 999px;
+    }
+    .stream-pill-btn.active {
+      background: var(--wa-accent); color: #03120d; border-color: var(--wa-accent);
+    }
+    .filter-grid {
+      display: grid; grid-template-columns: 1.4fr auto auto auto; gap: 10px; margin-bottom: 18px;
+    }
+    @media (max-width: 780px) { .filter-grid { grid-template-columns: 1fr; } }
+
+    /* Organized Masonry / Theater Grid */
+    .feed-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    .feed-pillars.tube-theater {
+      grid-template-columns: 1fr;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+    @media (max-width: 480px) { .feed-pillars { grid-template-columns: 1fr; } }
+
+    .build-pillar {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+      display: flex; flex-direction: column; box-shadow: var(--shadow-soft); min-width: 0;
+    }
+    .media-container {
+      width: 100%; background: #02050a; overflow: hidden;
+      display: grid; place-items: center; position: relative; aspect-ratio: 16 / 9;
+    }
+    .full-zoom-media {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .tube-theater .media-container {
+      aspect-ratio: 16 / 9;
+      max-height: 520px;
+    }
+    .tube-theater .full-zoom-media {
+      object-fit: contain; background: #000;
+    }
+    .tube-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(239, 68, 68, 0.92); color: #fff;
+      font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 6px;
+    }
+    .code-pillar-box {
+      background: var(--bg-input); padding: 15px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem; color: #e2e8f0; white-space: pre-wrap; overflow-wrap: anywhere;
+      max-height: 230px; overflow-y: auto; border-bottom: 1px solid var(--border);
+    }
+    .audio-pillar-card, .pdf-pillar-box {
+      background: var(--bg-input); padding: 14px; border-bottom: 1px solid var(--border);
+    }
+    .audio-pillar-card audio { width: 100%; margin-top: 8px; }
+    .pdf-pillar-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .build-pillar-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .pillar-meta-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .pillar-author { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .pillar-title { font-size: 1.06rem; font-weight: 800; line-height: 1.32; overflow-wrap: anywhere; }
+    .pillar-notes { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.88rem; color: var(--text-secondary); }
+    .pillar-foot-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .spark-btn {
+      background: var(--bg-input); color: var(--text-primary); border: 1px solid var(--border);
+      padding: 6px 13px; border-radius: 999px; font-size: 0.8rem;
+    }
+    .spark-btn.active {
+      background: rgba(0, 168, 132, 0.22); border-color: var(--brand-bright); color: var(--brand-bright);
+    }
+    .studio-drawer { display: none; margin-bottom: 20px; border-color: var(--border-strong); }
+    .studio-drawer.open { display: block; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-icon"><img src="/167.png" alt="GOMUTION" /></span>
+        <span class="brand-name">GOMUTION</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="nav-link active" href="./stream.html">Stream &amp; Tube</a>
+        <a class="nav-link" href="./chat.html">Chats &amp; Calls</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="nav-user-pill" id="navHandlePill">@member</span>
+        <button id="signOutBtn" class="btn-danger btn-sm" type="button">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div id="globalAlert" class="alert-box" role="alert"></div>
+
+    <!-- Creator Hub & Quota -->
+    <section class="card" style="margin-bottom:18px;">
+      <div class="card-head">
+        <div>
+          <h1 style="font-size:1.18rem; font-weight:800;">Creator Hub &amp; Video Tube</h1>
+          <p style="font-size:0.83rem; color:var(--text-muted);">Signed in as <strong id="wsHandle" style="color:var(--brand-bright);">@member</strong></p>
+        </div>
+        <div class="btn-row">
+          <span class="pill-tag" id="wsPlanTag">Standard Access</span>
+          <button id="togglePublishBtn" class="btn-primary btn-sm" type="button">+ Publish Build / Video</button>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:5px;">
+            <strong>Storage Capacity</strong>
+            <span id="wsQuotaPct">0%</span>
+          </div>
+          <div class="meter-track" style="margin-bottom:6px;">
+            <div id="wsQuotaBar" class="meter-fill"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted);">
+            <span id="wsQuotaText">0 KB / 500 KB</span>
+            <span id="autoBoostStatus" style="color:var(--brand-bright); font-weight:700;">Auto +3 MB Boost</span>
+          </div>
+        </div>
+        <div style="background:rgba(0,168,132,0.1); border:1px solid var(--border-strong); border-radius:var(--radius-md); padding:12px; font-size:0.83rem; color:var(--text-secondary);">
+          Switch between <strong>All Builds &amp; Files</strong> and <strong>Video Tube</strong> theater mode below, or click <strong>Chat</strong> on any build to message the creator directly.
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Publish Studio -->
+    <section id="publishStudio" class="card studio-drawer">
+      <div class="card-head">
+        <h2 style="font-size:1.1rem; font-weight:800;">Publish to Build Stream &amp; Video Tube</h2>
+        <button id="closeStudioBtn" class="btn-secondary btn-sm" type="button">Close</button>
+      </div>
+      <form id="publishForm">
+        <div class="two-col">
+          <div class="field">
+            <label for="buildTitle">Project / Video Title</label>
+            <input id="buildTitle" type="text" placeholder="e.g. Dual-Motor PVC RC Rover" required />
+          </div>
+          <div class="field">
+            <label for="buildTrack">Category</label>
+            <select id="buildTrack">
+              <option value="Robotics &amp; Mechanics">Robotics &amp; Mechanics</option>
+              <option value="Electronics &amp; Power">Electronics &amp; Power</option>
+              <option value="Software &amp; AI">Software &amp; AI</option>
+              <option value="Wireless &amp; RF">Wireless &amp; RF</option>
+              <option value="General Projects">General Projects</option>
+            </select>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="buildFormat">Format</label>
+            <select id="buildFormat">
+              <option value="auto">Auto-Detect File Type</option>
+              <option value="video">Video (Video Tube)</option>
+              <option value="image">Image</option>
+              <option value="audio">Audio</option>
+              <option value="pdf">PDF Document</option>
+              <option value="text">Code / Text Note</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="buildFile">Attachment (Optional, up to 100 MB)</label>
+            <input id="buildFile" type="file" accept="image/*,video/mp4,video/webm,video/quicktime,audio/*,application/pdf,.txt,.md,.json,.csv" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="buildNotes">Details, Schematics Notes, or Code</label>
+          <textarea id="buildNotes" placeholder="Describe how it works, components used, or paste code..." required></textarea>
+        </div>
+        <button id="publishSubmitBtn" class="btn-primary" type="submit">Publish Now</button>
+      </form>
+      <div id="publishMsg" class="status-msg" role="status"></div>
+    </section>
+
+    <!-- Main Feed -->
+    <section class="card">
+      <div class="stream-mode-bar">
+        <div class="stream-pills">
+          <button id="modeAllBtn" class="stream-pill-btn active" type="button">All Builds &amp; Files</button>
+          <button id="modeTubeBtn" class="stream-pill-btn" type="button">&#9654; Video Tube Theater</button>
+        </div>
+        <button id="refreshBtn" class="btn-secondary btn-sm" type="button">Refresh Feed</button>
+      </div>
+
+      <div class="filter-grid">
+        <input id="searchBuilds" type="search" placeholder="Search videos, schematics, code, or creators..." />
+        <select id="filterTrack">
+          <option value="ALL">All Categories</option>
+          <option value="Robotics &amp; Mechanics">Robotics &amp; Mechanics</option>
+          <option value="Electronics &amp; Power">Electronics &amp; Power</option>
+          <option value="Software &amp; AI">Software &amp; AI</option>
+          <option value="Wireless &amp; RF">Wireless &amp; RF</option>
+          <option value="General Projects">General Projects</option>
+        </select>
+        <select id="filterFormat">
+          <option value="ALL">All Formats</option>
+          <option value="video">Videos (Video Tube)</option>
+          <option value="image">Images</option>
+          <option value="audio">Audio</option>
+          <option value="pdf">PDFs</option>
+          <option value="text">Code &amp; Text</option>
+        </select>
+        <select id="filterSort">
+          <option value="NEWEST">Newest First</option>
+          <option value="TOP">Top Sparks</option>
+          <option value="OLDEST">Oldest First</option>
+        </select>
+      </div>
+
+      <div id="buildsFeed" class="feed-pillars">
+        <div class="empty-state">Loading community builds...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">&copy; 2026 GOMUTION. All rights reserved.</footer>
+
+  <script src="./js/core.js"></script>
+  <script>
+    (async function () {
+      const C = window.GomutionCore;
+      C.ensureBrandAssets();
+
+      const session = await C.requireSession("./auth.html");
+      if (!session) return;
+
+      C.startHeartbeat(session.handle);
+      document.getElementById("navHandlePill").textContent = "@" + session.handle;
+      document.getElementById("wsHandle").textContent = "@" + session.handle;
+
+      let users = {};
+      let builds = [];
+      let tubeOnly = false;
+
+      const el = {
+        alert: document.getElementById("globalAlert"),
+        studio: document.getElementById("publishStudio"),
+        feed: document.getElementById("buildsFeed"),
+        search: document.getElementById("searchBuilds"),
+        track: document.getElementById("filterTrack"),
+        format: document.getElementById("filterFormat"),
+        sort: document.getElementById("filterSort"),
+        pubMsg: document.getElementById("publishMsg")
+      };
+
+      function getSparkCount(item) {
+        if (item.sparks && typeof item.sparks === "object") return Object.keys(item.sparks).length;
+        return Number(item.sparksCount || 0);
+      }
+
+      function updateQuotaUI() {
+        const rec = users[session.handle] || {};
+        const boosted = Boolean(rec.storageBoost3MB);
+        const limit = C.BASE_QUOTA + (boosted ? C.BOOST_QUOTA : 0);
+        const postBytes = builds.filter((b) => b.author === session.handle).reduce((sum, b) => sum + C.byteSize(b), 0);
+        const used = postBytes + Number(rec.chatBytes || 0);
+        const pct = Math.min(100, Math.round((used / limit) * 100));
+
+        document.getElementById("wsPlanTag").textContent = boosted ? "Boosted (+3 MB)" : "Standard Access";
+        document.getElementById("wsQuotaPct").textContent = pct + "%";
+        document.getElementById("wsQuotaText").textContent = `${C.formatBytes(used)} / ${C.formatBytes(limit)}`;
+        document.getElementById("wsQuotaBar").style.width = pct + "%";
+        document.getElementById("autoBoostStatus").textContent = boosted
+          ? "Auto +3 MB Boost: Active"
+          : `Auto +3 MB Boost: ${C.formatBytes(Math.min(used, C.AUTO_BOOST_THRESHOLD_BYTES))} / 1.0 KB`;
+        return { used, limit };
+      }
+
+      function renderFeed() {
+        const q = el.search.value.trim().toLowerCase();
+        const trk = el.track.value;
+        const fmt = tubeOnly ? "video" : el.format.value;
+        const srt = el.sort.value;
+
+        el.feed.classList.toggle("tube-theater", tubeOnly);
+
+        const list = builds.filter((b) => {
+          const matchTrack = trk === "ALL" || b.track === trk;
+          const matchFmt = fmt === "ALL" || (b.mediaType || "text") === fmt;
+          const blob = `${b.title || ""} ${b.author || ""} ${b.notes || ""} ${b.track || ""}`.toLowerCase();
+          return matchTrack && matchFmt && (!q || blob.includes(q));
+        });
+
+        list.sort((a, b) => {
+          if (srt === "OLDEST") return (a.createdAt || 0) - (b.createdAt || 0);
+          if (srt === "NEWEST") return (b.createdAt || 0) - (a.createdAt || 0);
+          return getSparkCount(b) - getSparkCount(a) || (b.createdAt || 0) - (a.createdAt || 0);
+        });
+
+        el.feed.innerHTML = "";
+        if (!list.length) {
+          el.feed.innerHTML = tubeOnly
+            ? '<div class="empty-state">No videos in Video Tube yet. Click "+ Publish Build / Video" to upload one!</div>'
+            : '<div class="empty-state">No builds match your current filters.</div>';
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        list.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "build-pillar";
+
+          if (item.mediaType === "text" && item.textContent) {
+            const pre = document.createElement("pre");
+            pre.className = "code-pillar-box";
+            pre.textContent = item.textContent;
+            card.appendChild(pre);
+          } else if (item.mediaType === "image" && C.isSafeMediaUrl(item.mediaDataUrl)) {
+            const mc = document.createElement("div");
+            mc.className = "media-container";
+            const img = document.createElement("img");
+            img.className = "full-zoom-media";
+            img.src = item.mediaDataUrl;
+            img.alt = item.title || "Build image";
+            img.loading = "lazy";
+            mc.appendChild(img);
+            card.appendChild(mc);
+          } else if (item.mediaType === "video" && C.isSafeMediaUrl(item.mediaDataUrl)) {
+            const mc = document.createElement("div");
+            mc.className = "media-container";
+            const badge = document.createElement("span");
+            badge.className = "tube-badge";
+            badge.textContent = "VIDEO TUBE";
+            const vid = document.createElement("video");
+            vid.className = "full-zoom-media";
+            vid.src = item.mediaDataUrl;
+            vid.controls = true;
+            vid.playsInline = true;
+            mc.appendChild(badge);
+            mc.appendChild(vid);
+            card.appendChild(mc);
+          } else if (item.mediaType === "audio" && C.isSafeMediaUrl(item.mediaDataUrl)) {
+            const wrap = document.createElement("div");
+            wrap.className = "audio-pillar-card";
+            wrap.innerHTML = `<strong style="font-size:0.84rem;">Audio: ${item.fileName || "recording"}</strong>`;
+            const aud = document.createElement("audio");
+            aud.controls = true;
+            aud.src = item.mediaDataUrl;
+            wrap.appendChild(aud);
+            card.appendChild(wrap);
+          } else if (item.mediaType === "pdf" && C.isSafeMediaUrl(item.mediaDataUrl)) {
+            const row = document.createElement("div");
+            row.className = "pdf-pillar-box";
+            const nm = document.createElement("div");
+            nm.style.fontWeight = "700";
+            nm.textContent = item.fileName || "document.pdf";
+            const dl = document.createElement("a");
+            dl.href = item.mediaDataUrl;
+            dl.download = item.fileName || "gomution-build.pdf";
+            dl.className = "btn btn-secondary btn-sm";
+            dl.textContent = "Download PDF";
+            row.appendChild(nm);
+            row.appendChild(dl);
+            card.appendChild(row);
+          }
+
+          const body = document.createElement("div");
+          body.className = "build-pillar-body";
+
+          const author = item.author || "member";
+          const metaBar = document.createElement("div");
+          metaBar.className = "pillar-meta-bar";
+          metaBar.innerHTML = `
+            <div class="pillar-author">
+              <div class="av-circle">${author.slice(0, 2).toUpperCase()}<span class="${C.isOnline(users[author]) ? "live-dot on" : "live-dot"}"></span></div>
+              <div>
+                <strong style="display:block; font-size:0.9rem;">@${author}</strong>
+                <span style="font-size:0.74rem; color:var(--text-muted);">${item.createdAt ? new Date(item.createdAt).toLocaleString() : ""}</span>
+              </div>
+            </div>
+            <span class="pill-tag">${item.track || "General Projects"}</span>
+          `;
+
+          const title = document.createElement("h3");
+          title.className = "pillar-title";
+          title.textContent = item.title || "Untitled Build";
+
+          const notes = document.createElement("p");
+          notes.className = "pillar-notes";
+          notes.textContent = item.notes || "";
+
+          const foot = document.createElement("div");
+          foot.className = "pillar-foot-bar";
+          const left = document.createElement("div");
+          left.className = "btn-row";
+
+          const sMap = item.sparks && typeof item.sparks === "object" ? item.sparks : {};
+          const spBtn = document.createElement("button");
+          spBtn.type = "button";
+          spBtn.className = sMap[session.handle] ? "spark-btn active" : "spark-btn";
+          spBtn.innerHTML = `<span>&#9889;</span><span>${getSparkCount(item)}</span>`;
+          spBtn.addEventListener("click", async () => {
+            const nextMap = { ...sMap };
+            if (nextMap[session.handle]) {
+              await C.rtdb(`gomution/posts/${item.id}/sparks/${session.handle}`, "DELETE");
+              delete nextMap[session.handle];
+            } else {
+              await C.rtdb(`gomution/posts/${item.id}/sparks/${session.handle}`, "PUT", true);
+              nextMap[session.handle] = true;
+            }
+            await C.rtdb(`gomution/posts/${item.id}/sparksCount`, "PUT", Object.keys(nextMap).length);
+            await loadData();
+          });
+          left.appendChild(spBtn);
+
+          if (author !== session.handle) {
+            const dmLink = document.createElement("a");
+            dmLink.className = "btn btn-secondary btn-sm";
+            dmLink.href = `./chat.html?dm=${encodeURIComponent(author)}`;
+            dmLink.textContent = "Chat @" + author;
+            left.appendChild(dmLink);
+          } else {
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn-danger btn-sm";
+            delBtn.textContent = "Delete";
+            delBtn.addEventListener("click", async () => {
+              await C.rtdb(`gomution/posts/${item.id}`, "DELETE");
+              await loadData();
+            });
+            left.appendChild(delBtn);
+          }
+
+          foot.appendChild(left);
+          body.appendChild(metaBar);
+          body.appendChild(title);
+          body.appendChild(notes);
+          body.appendChild(foot);
+          card.appendChild(body);
+          frag.appendChild(card);
+        });
+        el.feed.appendChild(frag);
+      }
+
+      async function loadData() {
+        try {
+          const [rawUsers, rawPosts] = await Promise.all([
+            C.rtdb("users", "GET"),
+            C.rtdb("gomution/posts", "GET")
+          ]);
+          const nextUsers = {};
+          if (rawUsers && typeof rawUsers === "object") {
+            Object.keys(rawUsers).forEach((k) => {
+              const rec = C.parseRecord(rawUsers[k], k);
+              if (rec) nextUsers[C.cleanHandle(rec.handle || k)] = rec;
+            });
+          }
+          users = nextUsers;
+
+          const nextBuilds = [];
+          if (rawPosts && typeof rawPosts === "object") {
+            Object.keys(rawPosts).forEach((k) => {
+              const rec = C.parseRecord(rawPosts[k], k);
+              if (rec) nextBuilds.push(rec);
+            });
+          }
+          builds = nextBuilds;
+
+          updateQuotaUI();
+          renderFeed();
+        } catch (err) {
+          el.alert.textContent = "Sync error: " + err.message;
+          el.alert.classList.add("visible");
+        }
+      }
+
+      document.getElementById("togglePublishBtn").addEventListener("click", () => {
+        el.studio.classList.toggle("open");
+      });
+      document.getElementById("closeStudioBtn").addEventListener("click", () => {
+        el.studio.classList.remove("open");
+      });
+
+      document.getElementById("modeAllBtn").addEventListener("click", () => {
+        tubeOnly = false;
+        document.getElementById("modeAllBtn").classList.add("active");
+        document.getElementById("modeTubeBtn").classList.remove("active");
+        el.format.disabled = false;
+        renderFeed();
+      });
+
+      document.getElementById("modeTubeBtn").addEventListener("click", () => {
+        tubeOnly = true;
+        document.getElementById("modeTubeBtn").classList.add("active");
+        document.getElementById("modeAllBtn").classList.remove("active");
+        el.format.value = "video";
+        el.format.disabled = true;
+        renderFeed();
+      });
+
+      document.getElementById("publishForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        el.pubMsg.className = "status-msg";
+        const title = document.getElementById("buildTitle").value.trim();
+        const track = document.getElementById("buildTrack").value;
+        const chosen = document.getElementById("buildFormat").value;
+        const notes = document.getElementById("buildNotes").value.trim();
+        const fileInput = document.getElementById("buildFile");
+        const file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+
+        if (!title || !notes) return;
+        const btn = document.getElementById("publishSubmitBtn");
+        btn.disabled = true;
+
+        try {
+          let mediaType = chosen === "text" ? "text" : "";
+          let mediaDataUrl = "";
+          let textContent = chosen === "text" ? notes : "";
+          let fileName = "";
+
+          if (file) {
+            const att = await C.processAttachment(file, chosen, notes);
+            mediaType = att.kind;
+            mediaDataUrl = att.dataUrl;
+            textContent = att.textContent;
+            fileName = att.fileName;
+          }
+
+          const id = "build_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+          const payload = {
+            id,
+            author: session.handle,
+            title,
+            track,
+            notes,
+            mediaType,
+            mediaDataUrl,
+            textContent,
+            fileName,
+            sparksCount: 0,
+            createdAt: Date.now()
+          };
+
+          const q = updateQuotaUI();
+          if (q.used + C.byteSize(payload) > q.limit) {
+            el.pubMsg.textContent = "Storage limit reached. Delete older items to free space.";
+            el.pubMsg.className = "status-msg visible err";
+            return;
+          }
+
+          await C.rtdb(`gomution/posts/${id}`, "PUT", payload);
+          if (q.used + C.byteSize(payload) >= C.AUTO_BOOST_THRESHOLD_BYTES && !(users[session.handle] && users[session.handle].storageBoost3MB)) {
+            await C.rtdb(`users/${session.handle}/storageBoost3MB`, "PUT", true);
+          }
+
+          document.getElementById("buildTitle").value = "";
+          document.getElementById("buildNotes").value = "";
+          fileInput.value = "";
+          el.pubMsg.textContent = "Published successfully!";
+          el.pubMsg.className = "status-msg visible";
+          await loadData();
+        } catch (err) {
+          el.pubMsg.textContent = err.message;
+          el.pubMsg.className = "status-msg visible err";
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      el.search.addEventListener("input", renderFeed);
+      el.track.addEventListener("change", renderFeed);
+      el.format.addEventListener("change", renderFeed);
+      el.sort.addEventListener("change", renderFeed);
+      document.getElementById("refreshBtn").addEventListener("click", loadData);
+
+      document.getElementById("signOutBtn").addEventListener("click", async () => {
+        try {
+          await C.rtdb(`users/${session.handle}/lastSeen`, "PUT", 0);
+          await C.rtdb(`users/${session.handle}/sessionToken`, "PUT", "");
+        } catch (_e) {}
+        C.clearDeviceSession();
+        window.location.href = "./index.html";
+      });
+
+      await loadData();
+      setInterval(loadData, 15000);
+    })();
+  </script>
+</body>
+</html>
