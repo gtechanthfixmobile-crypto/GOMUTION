@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" type="image/png" href="/167.png" />
+  <title>Chats, Calls &amp; GoMotion AI — GOMUTION</title>
+  <script src="https://js.puter.com/v2/"></script>
+  <link rel="stylesheet" href="./css/global.css" />
+  <style>
+    /* Full-height locked WhatsApp Web architecture (zero screen cutoff) */
+    .chat-app-frame {
+      flex: 1;
+      width: 100%;
+      height: calc(100dvh - 59px);
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      background: var(--wa-wallpaper);
+      overflow: hidden;
+    }
+
+    .mobile-back-btn { display: none; }
+
+    @media (max-width: 820px) {
+      .chat-app-frame { grid-template-columns: minmax(0, 1fr); }
+      .mobile-back-btn { display: inline-flex; }
+      .chat-sidebar {
+        display: none;
+        width: 100%;
+        height: 100%;
+        border-right: none;
+      }
+      .chat-sidebar.mobile-open { display: flex; }
+      .chat-stage.mobile-hidden { display: none; }
+    }
+
+    .chat-sidebar {
+      background: var(--wa-sidebar);
+      border-right: 1px solid rgba(134, 150, 160, 0.16);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .chat-side-head {
+      padding: 12px 14px;
+      background: var(--wa-header);
+      border-bottom: 1px solid rgba(134, 150, 160, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .wa-search-box {
+      background: var(--wa-sidebar);
+      border: 1px solid rgba(134, 150, 160, 0.18);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      color: #e9edef;
+    }
+
+    .chat-contacts {
+      flex: 1;
+      overflow-y: auto;
+      min-height: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      border-bottom: 1px solid rgba(134, 150, 160, 0.1);
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border-radius: 0;
+      justify-content: flex-start;
+    }
+
+    .contact-item:hover { background: #202c33; }
+    .contact-item.active { background: #2a3942; }
+
+    .contact-info { flex: 1; min-width: 0; }
+    .contact-title {
+      font-size: 0.94rem; font-weight: 700; color: #e9edef;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .contact-preview {
+      font-size: 0.8rem; color: var(--text-muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .contact-preview.online { color: var(--brand-bright); }
+
+    .chat-stage {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+      min-width: 0;
+      background-color: var(--wa-wallpaper);
+      background-image: radial-gradient(rgba(134, 150, 160, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+      overflow: hidden;
+    }
+
+    .chat-top {
+      padding: 10px 14px;
+      background: var(--wa-header);
+      border-bottom: 1px solid rgba(134, 150, 160, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .chat-peer-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .wa-call-btn {
+      background: rgba(0, 168, 132, 0.16);
+      color: var(--brand-bright);
+      border: 1px solid rgba(0, 168, 132, 0.35);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    .call-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      background: linear-gradient(90deg, #005c4b, #0b3d35);
+      border-bottom: 1px solid var(--brand-bright);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .call-banner.visible { display: flex; }
+
+    .call-media-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      padding: 10px 16px;
+      background: #070d11;
+      border-bottom: 1px solid rgba(134, 150, 160, 0.2);
+      flex-shrink: 0;
+    }
+    .call-media-grid.visible { display: grid; }
+    .call-media-grid video {
+      width: 100%; max-height: 180px; border-radius: 12px;
+      background: #000; border: 1px solid rgba(0, 168, 132, 0.4);
+    }
+
+    .chat-stream {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .msg-bubble {
+      max-width: min(82%, 560px);
+      padding: 9px 12px 7px;
+      border-radius: 12px;
+      border-top-left-radius: 2px;
+      background: var(--wa-incoming);
+      color: #e9edef;
+      align-self: flex-start;
+      font-size: 0.91rem;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    .msg-bubble.mine {
+      background: var(--wa-outgoing);
+      border-top-left-radius: 12px;
+      border-top-right-radius: 2px;
+      align-self: flex-end;
+    }
+
+    .msg-sender { font-size: 0.75rem; font-weight: 700; color: var(--brand-cyan); margin-bottom: 3px; }
+    .msg-quote {
+      background: rgba(0, 0, 0, 0.28); border-left: 3px solid var(--brand-bright);
+      padding: 5px 9px; border-radius: 6px; font-size: 0.78rem; color: #d1d7db; margin-bottom: 6px;
+    }
+    .msg-meta {
+      display: flex; justify-content: flex-end; align-items: center;
+      gap: 5px; margin-top: 4px; font-size: 0.69rem; color: rgba(233, 237, 239, 0.68);
+    }
+    .tick-marks { font-weight: 800; letter-spacing: -2px; }
+    .tick-marks.read { color: var(--wa-tick-read); }
+
+    .msg-actions {
+      display: flex; gap: 8px; margin-top: 4px; padding-top: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .tiny-link {
+      background: transparent; border: none; color: rgba(233, 237, 239, 0.72);
+      font-size: 0.73rem; padding: 2px 5px;
+    }
+
+    .reply-strip {
+      display: none; align-items: center; justify-content: space-between;
+      padding: 8px 14px; background: var(--wa-header);
+      border-top: 1px solid rgba(134, 150, 160, 0.16);
+      font-size: 0.82rem; color: #d1d7db; flex-shrink: 0;
+    }
+    .reply-strip.visible { display: flex; }
+
+    .chat-composer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: var(--wa-header);
+      border-top: 1px solid rgba(134, 150, 160, 0.14);
+      flex-shrink: 0;
+      width: 100%;
+    }
+
+    .wa-input-pill {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: #2a3942;
+      border: 1px solid rgba(134, 150, 160, 0.16);
+      border-radius: 22px;
+      padding: 10px 15px;
+      color: #e9edef;
+      font-size: 0.92rem;
+    }
+
+    .wa-circle-btn {
+      width: 40px; height: 40px; border-radius: 50%; padding: 0;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="chat-page">
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-icon"><img src="/167.png" alt="GOMUTION" /></span>
+        <span class="brand-name">GOMUTION</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="nav-link" href="./stream.html">Stream &amp; Tube</a>
+        <a class="nav-link active" href="./chat.html">Chats &amp; Calls</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="nav-user-pill" id="navHandlePill">@member</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="chat-app-frame">
+    <!-- Left WhatsApp Contacts Sidebar -->
+    <aside id="chatSidebar" class="chat-sidebar">
+      <div class="chat-side-head">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <strong style="font-size:1.1rem; color:#e9edef;">Chats</strong>
+          <a class="btn btn-secondary btn-sm" href="./stream.html">Stream</a>
+        </div>
+        <input id="searchContacts" class="wa-search-box" type="search" placeholder="Search or start new chat..." />
+      </div>
+      <div id="contactsList" class="chat-contacts"></div>
+    </aside>
+
+    <!-- Right WhatsApp Conversation Stage -->
+    <section id="chatStage" class="chat-stage">
+      <div class="chat-top">
+        <div class="chat-peer-box">
+          <button id="mobileContactsBtn" class="btn-secondary btn-sm mobile-back-btn" type="button">&larr; Chats</button>
+          <div class="av-circle" id="chatAv">AI</div>
+          <div style="min-width:0;">
+            <div id="chatTitle" style="font-size:0.95rem; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">GoMotion AI</div>
+            <div id="chatSub" style="font-size:0.75rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">online &bull; Puter AI Assistant</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="voiceCallBtn" class="wa-call-btn" type="button" disabled>&#128222; Voice</button>
+          <button id="videoCallBtn" class="wa-call-btn" type="button" disabled>&#128249; Video</button>
+        </div>
+      </div>
+
+      <div id="callBanner" class="call-banner">
+        <span id="callStatusText">Connecting WebRTC call...</span>
+        <div class="btn-row">
+          <button id="acceptCallBtn" class="btn-primary btn-sm" type="button" style="display:none;">Answer</button>
+          <button id="hangupCallBtn" class="btn-danger btn-sm" type="button">End</button>
+        </div>
+      </div>
+
+      <div id="callMediaGrid" class="call-media-grid">
+        <video id="localCallVideo" autoplay muted playsinline></video>
+        <video id="remoteCallVideo" autoplay playsinline></video>
+      </div>
+
+      <div id="chatStream" class="chat-stream" role="log" aria-live="polite"></div>
+
+      <div id="replyStrip" class="reply-strip">
+        <span id="replyText" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Replying...</span>
+        <button id="cancelReplyBtn" class="tiny-link" type="button">&#10005;</button>
+      </div>
+
+      <form id="chatComposer" class="chat-composer">
+        <input id="chatFileInput" type="file" accept="image/*,video/mp4,video/webm,audio/*,application/pdf,.txt,.md,.json,.csv" style="display:none;" />
+        <button id="chatAttachBtn" class="btn-secondary wa-circle-btn" type="button" title="Attach file">&#128206;</button>
+        <input id="chatInput" class="wa-input-pill" type="text" placeholder="Type a message..." autocomplete="off" />
+        <button id="chatSendBtn" class="btn-primary wa-circle-btn" type="submit" title="Send">&#10148;</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="./js/core.js"></script>
+  <script>
+    (async function () {
+      const C = window.GomutionCore;
+      C.ensureBrandAssets();
+
+      const session = await C.requireSession("./auth.html");
+      if (!session) return;
+
+      C.startHeartbeat(session.handle);
+      document.getElementById("navHandlePill").textContent = "@" + session.handle;
+
+      const ICE_SERVERS = [
+        { urls: "stun:stun.l.google.com:19302" },
+        { urls: "stun:stun1.l.google.com:19302" }
+      ];
+
+      let users = {};
+      let activeThread = "ai";
+      let activeTitle = "GoMotion AI";
+      let threadMsgs = [];
+      let replyDraft = null;
+      let pendingAttachment = null;
+
+      let pc = null;
+      let localStream = null;
+      let activeCallId = null;
+      let callTimer = null;
+      let appliedAnswer = false;
+      const addedCandidates = new Set();
+
+      const aiContext = [
+        { role: "system", content: "You are GoMotion AI inside GOMUTION. Assist with electronics, robotics, and coding clearly." }
+      ];
+      const aiHistory = [
+        {
+          id: "ai_welcome",
+          sender: "GoMotion AI",
+          text: "Welcome to GoMotion AI (powered by Puter). Ask anything about electronics, robotics, or type 'open developer portal' to launch your developer console.",
+          createdAt: Date.now()
+        }
+      ];
+
+      const el = {
+        sidebar: document.getElementById("chatSidebar"),
+        stage: document.getElementById("chatStage"),
+        contacts: document.getElementById("contactsList"),
+        search: document.getElementById("searchContacts"),
+        av: document.getElementById("chatAv"),
+        title: document.getElementById("chatTitle"),
+        sub: document.getElementById("chatSub"),
+        stream: document.getElementById("chatStream"),
+        input: document.getElementById("chatInput"),
+        fileInput: document.getElementById("chatFileInput"),
+        replyStrip: document.getElementById("replyStrip"),
+        replyText: document.getElementById("replyText"),
+        voiceBtn: document.getElementById("voiceCallBtn"),
+        videoBtn: document.getElementById("videoCallBtn"),
+        callBanner: document.getElementById("callBanner"),
+        callStatus: document.getElementById("callStatusText"),
+        acceptBtn: document.getElementById("acceptCallBtn"),
+        callGrid: document.getElementById("callMediaGrid"),
+        localVid: document.getElementById("localCallVideo"),
+        remoteVid: document.getElementById("remoteCallVideo")
+      };
+
+      function showMobileContacts() {
+        el.sidebar.classList.add("mobile-open");
+        el.stage.classList.add("mobile-hidden");
+      }
+
+      function showMobileStage() {
+        el.sidebar.classList.remove("mobile-open");
+        el.stage.classList.remove("mobile-hidden");
+        setTimeout(() => { el.stream.scrollTop = el.stream.scrollHeight; }, 30);
+      }
+
+      function getPeerFromDm() {
+        if (!activeThread.startsWith("dm_")) return null;
+        return activeThread.slice(3).split("__").find((h) => h && h !== session.handle) || null;
+      }
+
+      function renderContacts() {
+        const q = el.search.value.trim().toLowerCase();
+        el.contacts.innerHTML = "";
+        const frag = document.createDocumentFragment();
+
+        const makeRow = (id, initials, title, subtitle, online, onClick) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = activeThread === id ? "contact-item active" : "contact-item";
+          btn.innerHTML = `
+            <div class="av-circle">${initials}${typeof online === "boolean" ? `<span class="${online ? "live-dot on" : "live-dot"}"></span>` : ""}</div>
+            <div class="contact-info">
+              <div class="contact-title">${title}</div>
+              <div class="${online ? "contact-preview online" : "contact-preview"}">${subtitle}</div>
+            </div>
+          `;
+          btn.addEventListener("click", onClick);
+          return btn;
+        };
+
+        frag.appendChild(makeRow("ai", "AI", "GoMotion AI", "Puter AI assistant & dev portal", true, () => selectThread("ai", "GoMotion AI")));
+        frag.appendChild(makeRow("global", "#", "Global Lounge", "Community group chat", true, () => selectThread("global", "Global Lounge")));
+
+        Object.keys(users).forEach((h) => {
+          if (h === session.handle) return;
+          if (q && !h.includes(q)) return;
+          const u = users[h];
+          const dmId = "dm_" + [session.handle, h].sort().join("__");
+          const sub = u && u.statusLine ? u.statusLine : C.presenceText(u && u.lastSeen, u && u.showOnline);
+          frag.appendChild(makeRow(dmId, h.slice(0, 2).toUpperCase(), "@" + h, sub, C.isOnline(u), () => selectThread(dmId, "@" + h)));
+        });
+
+        el.contacts.appendChild(frag);
+      }
+
+      function renderMessages() {
+        el.stream.innerHTML = "";
+        if (!threadMsgs.length) {
+          el.stream.innerHTML = '<div class="empty-state">No messages yet. Say hello below!</div>';
+          return;
+        }
+        const frag = document.createDocumentFragment();
+        const peer = getPeerFromDm();
+
+        threadMsgs.forEach((m) => {
+          const mine = m.sender === session.handle;
+          const b = document.createElement("div");
+          b.className = mine ? "msg-bubble mine" : "msg-bubble";
+
+          if (!mine) {
+            const snd = document.createElement("div");
+            snd.className = "msg-sender";
+            snd.textContent = m.sender === "GoMotion AI" ? "GoMotion AI" : "@" + m.sender;
+            b.appendChild(snd);
+          }
+
+          if (m.replyToText) {
+            const q = document.createElement("div");
+            q.className = "msg-quote";
+            q.textContent = `↩ ${m.replyToSender || "member"}: ${m.replyToText}`;
+            b.appendChild(q);
+          }
+
+          if (m.text) {
+            const txt = document.createElement("div");
+            txt.textContent = m.text;
+            b.appendChild(txt);
+          }
+
+          if (m.devPortalUrl) {
+            const link = document.createElement("a");
+            link.href = m.devPortalUrl;
+            link.className = "btn btn-primary btn-sm";
+            link.style.marginTop = "8px";
+            link.textContent = "Open Developer Portal →";
+            b.appendChild(link);
+          }
+
+          if (m.mediaDataUrl && m.mediaType === "image" && C.isSafeMediaUrl(m.mediaDataUrl)) {
+            const img = document.createElement("img");
+            img.src = m.mediaDataUrl;
+            img.style.cssText = "width:100%; max-height:220px; border-radius:8px; margin-top:6px; object-fit:cover;";
+            b.appendChild(img);
+          } else if (m.mediaDataUrl && m.mediaType === "video" && C.isSafeMediaUrl(m.mediaDataUrl)) {
+            const vid = document.createElement("video");
+            vid.src = m.mediaDataUrl;
+            vid.controls = true;
+            vid.playsInline = true;
+            vid.style.cssText = "width:100%; max-height:220px; border-radius:8px; margin-top:6px;";
+            b.appendChild(vid);
+          } else if (m.mediaDataUrl && m.mediaType === "audio" && C.isSafeMediaUrl(m.mediaDataUrl)) {
+            const aud = document.createElement("audio");
+            aud.src = m.mediaDataUrl;
+            aud.controls = true;
+            aud.style.cssText = "width:100%; margin-top:6px;";
+            b.appendChild(aud);
+          } else if (m.mediaDataUrl && m.mediaType === "pdf" && C.isSafeMediaUrl(m.mediaDataUrl)) {
+            const dl = document.createElement("a");
+            dl.href = m.mediaDataUrl;
+            dl.download = m.fileName || "document.pdf";
+            dl.className = "btn btn-secondary btn-sm";
+            dl.style.marginTop = "6px";
+            dl.textContent = "PDF: " + (m.fileName || "document.pdf");
+            b.appendChild(dl);
+          }
+
+          const meta = document.createElement("div");
+          meta.className = "msg-meta";
+          const timeStr = m.createdAt ? new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+          let tickHtml = "";
+          if (mine) {
+            const seen = activeThread === "ai" || Boolean(peer && m.readBy && m.readBy[peer]);
+            const delivered = seen || Boolean(peer && users[peer] && C.isOnline(users[peer]));
+            tickHtml = `<span class="${seen ? "tick-marks read" : "tick-marks"}">${delivered ? "✓✓" : "✓"}</span>`;
+          }
+          meta.innerHTML = `<span>${timeStr}</span>${tickHtml}`;
+          b.appendChild(meta);
+
+          const acts = document.createElement("div");
+          acts.className = "msg-actions";
+          const rep = document.createElement("button");
+          rep.type = "button";
+          rep.className = "tiny-link";
+          rep.textContent = "Reply";
+          rep.addEventListener("click", () => {
+           
