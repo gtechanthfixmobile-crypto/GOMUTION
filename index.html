@@ -3,155 +3,525 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="google-site-verification" content="UzNTMQta3PAeV2L-dZrBz4-cL1YJtvW6VFN64GGxvvY" />
-  <meta name="description" content="GOMUTION — Discover inventions, watch creator builds, connect in WhatsApp-style chat & WebRTC calls, and collaborate with GoMotion AI." />
-  <link rel="canonical" href="https://gomution.pages.dev/" />
-  <link rel="icon" type="image/png" href="/167.png" />
-  <title>GOMUTION — Inventions, Video Tube &amp; Community Hub</title>
+  <meta name="theme-color" content="#070b14" />
+  <title>GOMUTION — Builder Hub, Stream &amp; WhatsApp-Style Chat</title>
+  <meta
+    name="description"
+    content="GOMUTION — Builder Hub, Stream & WhatsApp-Style Chat for electronics, software, and inventor projects."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GOMUTION" />
+  <meta property="og:title" content="GOMUTION — Builder Hub, Stream & WhatsApp-Style Chat" />
+  <meta
+    property="og:description"
+    content="Build, share electronics and software projects, watch creator builds in Stream & Tube, and chat in real time."
+  />
+  <meta property="og:url" content="https://gomution.pages.dev/" />
+  <meta property="og:image" content="https://gomution.pages.dev/167.png" />
+  <link rel="icon" type="image/png" href="./167.png" />
   <link rel="stylesheet" href="./css/global.css" />
+  <script src="./js/core.js"></script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "GOMUTION",
+          "url": "https://gomution.pages.dev/",
+          "logo": "https://gomution.pages.dev/167.png"
+        },
+        {
+          "@type": "WebSite",
+          "name": "GOMUTION",
+          "alternateName": "Go Motion",
+          "url": "https://gomution.pages.dev/"
+        }
+      ]
+    }
+  </script>
+
   <style>
-    .intro-stack { display: grid; gap: 20px; }
-    .intro-hero {
-      background:
-        linear-gradient(155deg, rgba(6, 10, 16, 0.86), rgba(13, 20, 31, 0.94)),
-        url("/671.png") center/cover no-repeat;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-xl);
-      padding: clamp(22px, 4vw, 40px);
-      box-shadow: var(--shadow-soft), var(--shadow-glow);
+    :root {
+      --idx-bg: #070b14;
+      --idx-surface: #0e1526;
+      --idx-surface-2: #141e35;
+      --idx-border: rgba(148, 163, 184, 0.18);
+      --idx-text: #f1f5f9;
+      --idx-muted: #94a3b8;
+      --idx-accent: #22c55e;
+      --idx-accent-2: #38bdf8;
+      --idx-danger: #ef4444;
+      --idx-radius: 16px;
+      --idx-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
-    .hero-top-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 14px;
+
+    * {
+      box-sizing: border-box;
     }
-    .eyebrow {
-      font-size: 0.77rem; font-weight: 800; color: var(--brand-bright);
-      background: rgba(0, 168, 132, 0.18); border: 1px solid var(--border-strong);
-      padding: 5px 12px; border-radius: 999px;
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--idx-bg);
+      color: var(--idx-text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
     }
-    .hero-live-stats {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: rgba(9, 14, 23, 0.9); border: 1px solid var(--border);
-      padding: 6px 14px; border-radius: 999px; font-size: 0.81rem; color: var(--text-secondary);
+
+    /* Top Navigation Bar */
+    .idx-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--idx-border);
     }
-    .intro-hero h1 {
-      font-size: clamp(1.55rem, 3.2vw, 2.35rem);
-      line-height: 1.2; font-weight: 900; margin-bottom: 12px; max-width: 820px;
+
+    .idx-nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .intro-hero p {
-      font-size: 0.96rem; color: var(--text-secondary); margin-bottom: 16px; max-width: 820px;
+
+    .idx-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--idx-text);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 1.1rem;
     }
-    .bento-tiles {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px; margin-top: 22px;
+
+    .idx-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--idx-border);
     }
-    .bento-tile {
-      background: rgba(9, 14, 23, 0.92); border: 1px solid var(--border);
-      border-radius: var(--radius-lg); padding: 18px; font-size: 0.86rem;
-      color: var(--text-secondary); display: flex; flex-direction: column;
-      justify-content: space-between; gap: 12px;
+
+    .idx-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .bento-tile strong { display: block; color: var(--brand-bright); margin-bottom: 5px; font-size: 0.96rem; }
+
+    .idx-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--idx-border);
+      background: var(--idx-surface);
+      color: var(--idx-text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .idx-pill:hover {
+      border-color: var(--idx-accent-2);
+      background: var(--idx-surface-2);
+      transform: translateY(-1px);
+    }
+
+    .idx-pill.primary {
+      background: var(--idx-accent);
+      border-color: var(--idx-accent);
+      color: #041309;
+      font-weight: 700;
+    }
+
+    .idx-pill.primary:hover {
+      background: #16a34a;
+      border-color: #16a34a;
+    }
+
+    .idx-user-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .idx-user-chip.is-guest {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--idx-muted);
+      border-color: var(--idx-border);
+    }
+
+    /* Main Content */
+    .idx-main {
+      flex: 1 0 auto;
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 18px 44px;
+    }
+
+    .idx-hero {
+      background: linear-gradient(135deg, rgba(20, 30, 53, 0.95), rgba(11, 18, 34, 0.98));
+      border: 1px solid var(--idx-border);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: var(--idx-shadow);
+      margin-bottom: 24px;
+    }
+
+    .idx-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .idx-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .idx-hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.65rem, 4vw, 2.5rem);
+      line-height: 1.18;
+      font-weight: 850;
+    }
+
+    .idx-hero p {
+      margin: 0 0 22px;
+      color: var(--idx-muted);
+      max-width: 72ch;
+      font-size: 1rem;
+    }
+
+    .idx-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .idx-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--idx-border);
+      background: var(--idx-surface-2);
+      color: var(--idx-text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .idx-btn:hover {
+      transform: translateY(-1px);
+      background: #1c2947;
+    }
+
+    .idx-btn.accent {
+      background: var(--idx-accent);
+      border-color: var(--idx-accent);
+      color: #05160b;
+    }
+
+    .idx-btn.accent:hover {
+      background: #16a34a;
+    }
+
+    /* Stats Strip */
+    .idx-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .idx-stat-card {
+      background: var(--idx-surface);
+      border: 1px solid var(--idx-border);
+      border-radius: var(--idx-radius);
+      padding: 16px;
+    }
+
+    .idx-stat-label {
+      font-size: 0.8rem;
+      color: var(--idx-muted);
+      margin-bottom: 4px;
+    }
+
+    .idx-stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--idx-text);
+    }
+
+    /* Feature Grid */
+    .idx-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .idx-card {
+      background: var(--idx-surface);
+      border: 1px solid var(--idx-border);
+      border-radius: var(--idx-radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--idx-shadow);
+    }
+
+    .idx-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .idx-card p {
+      margin: 0;
+      color: var(--idx-muted);
+      font-size: 0.92rem;
+    }
+
+    .idx-card-link {
+      align-self: flex-start;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .idx-card-link:hover {
+      background: rgba(56, 189, 248, 0.24);
+    }
+
+    /* High-Contrast Footer (Fixes dark/low-contrast footer issue) */
+    .idx-footer {
+      flex-shrink: 0;
+      background-color: #050811;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      color: #e2e8f0;
+      padding: 20px 18px;
+      margin-top: auto;
+    }
+
+    .idx-footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+
+    .idx-footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .idx-footer-links a {
+      color: #93c5fd;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .idx-footer-links a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
-  <header class="header">
-    <div class="header-inner">
-      <a class="brand" href="./index.html">
-        <span class="brand-icon"><img src="/167.png" alt="GOMUTION" /></span>
-        <span class="brand-name">GOMUTION</span>
+  <header class="idx-header">
+    <div class="idx-nav-inner">
+      <a class="idx-brand" href="./index.html">
+        <img src="./167.png" alt="GOMUTION Logo" onerror="this.style.display='none'" />
+        <span>GOMUTION</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a class="nav-link active" href="./index.html">Home</a>
-        <a class="nav-link" href="./stream.html">Stream &amp; Tube</a>
-        <a class="nav-link" href="./chat.html">Chats &amp; Calls</a>
+      <nav class="idx-nav-links" aria-label="Primary Navigation">
+        <a class="idx-pill" href="./index.html">Home</a>
+        <a class="idx-pill" href="./stream.html" data-nav="stream.html">Stream &amp; Tube</a>
+        <a class="idx-pill" href="./chat.html" data-nav="chat.html">WhatsApp Chat</a>
+        <span class="idx-user-chip is-guest" data-gomution-user>Guest</span>
+        <a class="idx-pill primary" href="./auth.html" data-guest-only>Sign In / Join</a>
+        <button type="button" class="idx-pill" id="idxLogoutBtn" data-auth-only>Sign Out</button>
       </nav>
-
-      <div class="header-actions" id="headerAuthArea">
-        <a class="btn btn-secondary btn-sm" href="./auth.html?mode=signin">Sign In</a>
-        <a class="btn btn-primary btn-sm" href="./auth.html?mode=register">Get Started</a>
-      </div>
     </div>
   </header>
 
-  <main class="main-wrap">
-    <div class="intro-stack">
-      <section class="intro-hero">
-        <div class="hero-top-bar">
-          <span class="eyebrow">About GOMUTION &amp; Our Future</span>
-          <div class="hero-live-stats">
-            <span><strong id="registeredCount" style="color:var(--brand-bright);">0</strong> Registered Builders</span>
-            <span>&bull;</span>
-            <span id="activeCount" style="color:var(--success); font-weight:700;">1 Active Now</span>
-          </div>
-        </div>
+  <main class="idx-main">
+    <section class="idx-hero">
+      <div class="idx-badge-row">
+        <span class="idx-tag">Router &amp; Session Protected</span>
+        <span class="idx-tag" id="idxStatusTag">System Ready</span>
+      </div>
+      <h1>Where Inventions, Video Builds &amp; Real-Time Chat Connect</h1>
+      <p>
+        Build, share electronics &amp; software projects, watch creator builds in Stream &amp; Tube,
+        and collaborate inside a WhatsApp-style workspace backed by route &amp; session guards.
+      </p>
+      <div class="idx-actions">
+        <button type="button" class="idx-btn accent" id="idxOpenChatBtn">Open WhatsApp Chat</button>
+        <button type="button" class="idx-btn" id="idxOpenStreamBtn">Explore Stream &amp; Tube</button>
+        <a class="idx-btn" href="./auth.html" data-guest-only>Create Builder Account</a>
+      </div>
+    </section>
 
-        <h1>Where Inventions, Video Builds, and Global Creators Connect</h1>
-        <p>
-          GOMUTION brings hands-on makers, engineers, and students together to watch project videos in Video Tube, share multi-format schematics and code, chat in a WhatsApp-style messaging hub, and place free peer-to-peer WebRTC voice and video calls.
-        </p>
+    <section class="idx-stats" aria-label="Platform Overview">
+      <div class="idx-stat-card">
+        <div class="idx-stat-label">Active Guard</div>
+        <div class="idx-stat-value" id="idxGuardState">Enforced</div>
+      </div>
+      <div class="idx-stat-card">
+        <div class="idx-stat-label">Session Status</div>
+        <div class="idx-stat-value" id="idxSessionState">Checking...</div>
+      </div>
+      <div class="idx-stat-card">
+        <div class="idx-stat-label">Core Modules</div>
+        <div class="idx-stat-value">3 Active</div>
+      </div>
+    </section>
 
-        <div class="btn-row" id="heroCtaRow">
-          <a class="btn btn-primary" style="padding:12px 24px; font-size:0.94rem;" href="./auth.html?mode=register">Get Started &mdash; Create Account</a>
-          <a class="btn btn-secondary" style="padding:12px 20px; font-size:0.94rem;" href="./auth.html?mode=signin">Member Sign In</a>
+    <section class="idx-grid" aria-label="Core Features">
+      <article class="idx-card">
+        <div>
+          <h2>WhatsApp-Style Chat Hub</h2>
+          <p>
+            Fast contact search, read ticks, voice notes, quick code snippets, and a clean split
+            conversation view built for makers and teams.
+          </p>
         </div>
+        <button type="button" class="idx-card-link" id="idxCardChatBtn">Launch Chat &rarr;</button>
+      </article>
 
-        <div class="bento-tiles">
-          <div class="bento-tile">
-            <div>
-              <strong>Video Tube &amp; Multi-Format Builds</strong>
-              Scroll creator videos YouTube-style or inspect shared images, audio, PDFs, and code files.
-            </div>
-            <a class="btn btn-secondary btn-sm" href="./stream.html">Explore Stream &rarr;</a>
-          </div>
-          <div class="bento-tile">
-            <div>
-              <strong>WhatsApp-Style Chat &amp; WebRTC Calls</strong>
-              Instant contact search, read ticks, voice notes, direct WebRTC calls, and GoMotion AI powered by Puter.
-            </div>
-            <a class="btn btn-secondary btn-sm" href="./chat.html">Open Chats &rarr;</a>
-          </div>
-          <div class="bento-tile">
-            <div>
-              <strong>Hybrid Creator Profile &amp; +3 MB Boost</strong>
-              Showcase your bio, status, sparks, and builds while automatically unlocking +3 MB storage.
-            </div>
-            <a class="btn btn-secondary btn-sm" href="./auth.html?mode=register">Create Pass &rarr;</a>
-          </div>
+      <article class="idx-card">
+        <div>
+          <h2>Stream &amp; Video Tube</h2>
+          <p>
+            Browse community builds, filter formats and categories, and jump straight into creator
+            demonstrations.
+          </p>
         </div>
-      </section>
-    </div>
+        <button type="button" class="idx-card-link" id="idxCardStreamBtn">Open Stream &rarr;</button>
+      </article>
+
+      <article class="idx-card">
+        <div>
+          <h2>Protected Route Access</h2>
+          <p>
+            Direct URL visits to protected pages are checked by <code>js/core.js</code> so your
+            session stays consistent and safe.
+          </p>
+        </div>
+        <a class="idx-card-link" href="./auth.html">Manage Account &rarr;</a>
+      </article>
+    </section>
   </main>
 
-  <footer class="footer">&copy; 2026 GOMUTION. All rights reserved.</footer>
+  <footer class="idx-footer">
+    <div class="idx-footer-inner">
+      <div>&copy; <span id="idxYear">2026</span> GOMUTION. All rights reserved.</div>
+      <div class="idx-footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./stream.html">Stream</a>
+        <a href="./chat.html">Chat</a>
+        <a href="./auth.html">Auth</a>
+      </div>
+    </div>
+  </footer>
 
-  <script src="./js/core.js"></script>
   <script>
-    (async function () {
-      const C = window.GomutionCore;
-      C.ensureBrandAssets();
-
-      const saved = C.readDeviceSession();
-      if (saved && saved.handle) {
-        document.getElementById("headerAuthArea").innerHTML = `
-          <a class="nav-user-pill" href="./stream.html">@${saved.handle}</a>
-        `;
-        document.getElementById("heroCtaRow").innerHTML = `
-          <a class="btn btn-primary" style="padding:12px 24px;" href="./stream.html">Open Stream &amp; Tube</a>
-          <a class="btn btn-secondary" style="padding:12px 20px;" href="./chat.html">Open WhatsApp Chats</a>
-        `;
+    (function () {
+      const router = window.GomutionRouter;
+      const yearEl = document.getElementById('idxYear');
+      if (yearEl) {
+        yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
       }
 
-      try {
-        const rawUsers = await C.rtdb("users", "GET");
-        if (rawUsers && typeof rawUsers === "object") {
-          const list = Object.values(rawUsers).map((u, i) => C.parseRecord(u, String(i))).filter(Boolean);
-          document.getElementById("registeredCount").textContent = list.length;
-          const active = Math.max(1, list.filter((u) => C.isOnline(u)).length);
-          document.getElementById("activeCount").textContent = `${active} Active Now`;
+      function refreshIndexStatus() {
+        const session = router ? router.readSession() : null;
+        const sessionStateEl = document.getElementById('idxSessionState');
+        const statusTagEl = document.getElementById('idxStatusTag');
+
+        if (sessionStateEl) {
+          sessionStateEl.textContent = session ? `Signed in (@${session.handle})` : 'Guest Mode';
         }
-      } catch (_e) {}
+        if (statusTagEl) {
+          statusTagEl.textContent = session ? `Active: @${session.handle}` : 'Sign-In Required for Chat/Stream';
+        }
+        if (router) {
+          router.syncSessionUI();
+        }
+      }
+
+      document.getElementById('idxOpenChatBtn')?.addEventListener('click', () => {
+        if (router) router.navigateTo('chat.html');
+        else window.location.href = './chat.html';
+      });
+
+      document.getElementById('idxCardChatBtn')?.addEventListener('click', () => {
+        if (router) router.navigateTo('chat.html');
+        else window.location.href = './chat.html';
+      });
+
+      document.getElementById('idxOpenStreamBtn')?.addEventListener('click', () => {
+        if (router) router.navigateTo('stream.html');
+        else window.location.href = './stream.html';
+      });
+
+      document.getElementById('idxCardStreamBtn')?.addEventListener('click', () => {
+        if (router) router.navigateTo('stream.html');
+        else window.location.href = './stream.html';
+      });
+
+      document.getElementById('idxLogoutBtn')?.addEventListener('click', () => {
+        if (router) router.clearSession();
+        refreshIndexStatus();
+      });
+
+      refreshIndexStatus();
     })();
   </script>
 </body>
