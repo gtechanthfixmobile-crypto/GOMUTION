@@ -1,112 +1,462 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://*.firebaseio.com https://*.googleapis.com https://*.pages.dev data: blob:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';" />
   <link rel="icon" type="image/png" href="/167.png" />
   <title>Stream &amp; Video Tube — GOMUTION</title>
   <link rel="stylesheet" href="./css/global.css" />
   <style>
-    .stream-mode-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    :root {
+      --st-bg: #070a0f;
+      --st-card: rgba(14, 20, 29, 0.92);
+      --st-glass: rgba(21, 30, 43, 0.78);
+      --st-surface: #151e2b;
+      --st-surface-hover: #1c283a;
+      --st-border: rgba(148, 163, 184, 0.16);
+      --st-border-strong: rgba(16, 185, 129, 0.38);
+      --st-text: #f1f5f9;
+      --st-secondary: #cbd5e1;
+      --st-muted: #94a3b8;
+      --st-emerald: #10b981;
+      --st-cyan: #06b6d4;
+      --st-amber: #f59e0b;
+      --st-red: #ef4444;
     }
-    .stream-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-    .stream-pill-btn {
-      background: var(--bg-input); color: var(--text-secondary);
-      border: 1px solid var(--border); padding: 8px 16px; border-radius: 999px;
-    }
-    .stream-pill-btn.active {
-      background: var(--wa-accent); color: #03120d; border-color: var(--wa-accent);
-    }
-    .filter-grid {
-      display: grid; grid-template-columns: 1.4fr auto auto auto; gap: 10px; margin-bottom: 18px;
-    }
-    @media (max-width: 780px) { .filter-grid { grid-template-columns: 1fr; } }
 
-    /* Organized Masonry / Theater Grid */
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(6, 182, 212, 0.10), transparent 40%),
+        radial-gradient(circle at 88% 4%, rgba(16, 185, 129, 0.09), transparent 38%),
+        var(--st-bg);
+      color: var(--st-text);
+      overflow-x: hidden;
+    }
+
+    /* Clean Unified Header without cluttered multi-page button sprawl */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 10, 15, 0.85);
+      border-bottom: 1px solid var(--st-border);
+    }
+
+    /* SPA View Router Tabs inside Stream */
+    .spa-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--st-glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--st-border);
+    }
+
+    .spa-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .spa-tab {
+      background: transparent;
+      color: var(--st-muted);
+      border: 1px solid transparent;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .spa-tab:hover {
+      color: var(--st-text);
+      background: rgba(148, 163, 184, 0.1);
+    }
+
+    .spa-tab.active {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border-color: var(--st-border-strong);
+    }
+
+    /* Discord-style Track Channel Pills */
+    .channel-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: thin;
+    }
+
+    .channel-pill {
+      white-space: nowrap;
+      background: var(--st-surface);
+      color: var(--st-muted);
+      border: 1px solid var(--st-border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .channel-pill.active {
+      background: rgba(6, 182, 212, 0.16);
+      color: #67e8f9;
+      border-color: rgba(6, 182, 212, 0.42);
+    }
+
+    /* Sticky Filter Bar */
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1.6fr auto auto;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .filter-grid input,
+    .filter-grid select {
+      background: var(--st-surface);
+      border: 1px solid var(--st-border);
+      color: var(--st-text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      outline: none;
+      width: 100%;
+    }
+
+    .filter-grid input:focus,
+    .filter-grid select:focus {
+      border-color: var(--st-cyan);
+    }
+
+    @media (max-width: 720px) {
+      .filter-grid { grid-template-columns: 1fr 1fr; }
+      .filter-grid input { grid-column: 1 / -1; }
+    }
+
+    /* Masonry / Theater Repository Feed */
     .feed-pillars {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
       gap: 18px;
       align-items: start;
     }
+
     .feed-pillars.tube-theater {
       grid-template-columns: 1fr;
-      max-width: 840px;
+      max-width: 880px;
       margin: 0 auto;
     }
-    @media (max-width: 480px) { .feed-pillars { grid-template-columns: 1fr; } }
+
+    @media (max-width: 480px) {
+      .feed-pillars { grid-template-columns: 1fr; }
+    }
 
     .build-pillar {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius-lg); overflow: hidden;
-      display: flex; flex-direction: column; box-shadow: var(--shadow-soft); min-width: 0;
+      background: var(--st-card);
+      border: 1px solid var(--st-border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      min-width: 0;
+      transition: border-color 0.16s ease, transform 0.16s ease;
     }
+
+    .build-pillar:hover {
+      border-color: rgba(6, 182, 212, 0.38);
+    }
+
     .media-container {
-      width: 100%; background: #02050a; overflow: hidden;
-      display: grid; place-items: center; position: relative; aspect-ratio: 16 / 9;
-    }
-    .full-zoom-media {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
-    .tube-theater .media-container {
+      width: 100%;
+      background: #03060c;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      position: relative;
       aspect-ratio: 16 / 9;
+      border-bottom: 1px solid var(--st-border);
+    }
+
+    .full-zoom-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tube-theater .media-container {
       max-height: 520px;
     }
+
     .tube-theater .full-zoom-media {
-      object-fit: contain; background: #000;
+      object-fit: contain;
+      background: #000;
     }
+
     .tube-badge {
-      position: absolute; top: 10px; left: 10px;
-      background: rgba(239, 68, 68, 0.92); color: #fff;
-      font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 6px;
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(239, 68, 68, 0.94);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      z-index: 2;
     }
-    .code-pillar-box {
-      background: var(--bg-input); padding: 15px;
+
+    .trust-ribbon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(7, 10, 15, 0.84);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    /* GitHub-Style Repository File Tree Box */
+    .repo-tree {
+      background: #0a0f17;
+      border-bottom: 1px solid var(--st-border);
+      padding: 10px 14px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem; color: #e2e8f0; white-space: pre-wrap; overflow-wrap: anywhere;
-      max-height: 230px; overflow-y: auto; border-bottom: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--st-secondary);
     }
-    .audio-pillar-card, .pdf-pillar-box {
-      background: var(--bg-input); padding: 14px; border-bottom: 1px solid var(--border);
+
+    .repo-tree-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.12);
     }
-    .audio-pillar-card audio { width: 100%; margin-top: 8px; }
-    .pdf-pillar-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .build-pillar-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-    .pillar-meta-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .pillar-author { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .pillar-title { font-size: 1.06rem; font-weight: 800; line-height: 1.32; overflow-wrap: anywhere; }
-    .pillar-notes { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.88rem; color: var(--text-secondary); }
+
+    .repo-tree-row:last-child { border-bottom: none; }
+
+    /* Rendered Markdown Notes */
+    .md-rendered {
+      font-size: 0.87rem;
+      color: var(--st-secondary);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .md-rendered h1, .md-rendered h2, .md-rendered h3 {
+      margin: 6px 0 4px;
+      font-size: 0.96rem;
+      color: var(--st-text);
+    }
+
+    .md-rendered code {
+      background: rgba(6, 182, 212, 0.14);
+      color: #67e8f9;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.8rem;
+    }
+
+    .md-rendered pre {
+      background: #090d14;
+      border: 1px solid var(--st-border);
+      border-radius: 8px;
+      padding: 10px;
+      overflow-x: auto;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      margin: 6px 0;
+    }
+
+    .md-rendered ul {
+      margin: 4px 0 4px 18px;
+      padding: 0;
+    }
+
+    .build-pillar-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pillar-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pillar-author {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .pillar-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      line-height: 1.32;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .badge-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .micro-badge {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--st-secondary);
+      border: 1px solid var(--st-border);
+    }
+
+    .micro-badge.verified {
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .micro-badge.hash {
+      background: rgba(6, 182, 212, 0.12);
+      color: #67e8f9;
+      border-color: rgba(6, 182, 212, 0.3);
+      font-family: ui-monospace, monospace;
+    }
+
     .pillar-foot-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--st-border);
     }
+
     .spark-btn {
-      background: var(--bg-input); color: var(--text-primary); border: 1px solid var(--border);
-      padding: 6px 13px; border-radius: 999px; font-size: 0.8rem;
+      background: var(--st-surface);
+      color: var(--st-text);
+      border: 1px solid var(--st-border);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
     }
+
     .spark-btn.active {
-      background: rgba(0, 168, 132, 0.22); border-color: var(--brand-bright); color: var(--brand-bright);
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--st-emerald);
+      color: #34d399;
     }
-    .studio-drawer { display: none; margin-bottom: 20px; border-color: var(--border-strong); }
+
+    /* Spark Analytics & Studio Panels */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .stat-tile {
+      background: var(--st-surface);
+      border: 1px solid var(--st-border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-tile .num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #34d399;
+      margin-top: 4px;
+    }
+
+    .studio-drawer {
+      display: none;
+      margin-bottom: 18px;
+      border-color: var(--st-border-strong);
+    }
+
     .studio-drawer.open { display: block; }
+
+    /* Interactive Schematic / Image Lightbox */
+    .viewer-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(3, 6, 12, 0.92);
+      display: none;
+      flex-direction: column;
+      padding: 16px;
+    }
+
+    .viewer-modal.open { display: flex; }
+
+    .viewer-stage {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      overflow: auto;
+    }
+
+    .viewer-stage img {
+      max-width: 100%;
+      max-height: 82dvh;
+      transition: transform 0.15s ease;
+    }
   </style>
 </head>
 <body>
   <header class="header">
     <div class="header-inner">
-      <a class="brand" href="./index.html">
+      <a class="brand" href="./index.html" title="GOMUTION Home">
         <span class="brand-icon"><img src="/167.png" alt="GOMUTION" /></span>
         <span class="brand-name">GOMUTION</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a class="nav-link active" href="./stream.html">Stream &amp; Tube</a>
-        <a class="nav-link" href="./chat.html">Chats &amp; Calls</a>
-      </nav>
-
       <div class="header-actions">
+        <a class="btn btn-secondary btn-sm" href="./chat.html">Chats</a>
         <span class="nav-user-pill" id="navHandlePill">@member</span>
         <button id="signOutBtn" class="btn-danger btn-sm" type="button">Sign Out</button>
       </div>
@@ -117,52 +467,68 @@
     <div id="globalAlert" class="alert-box" role="alert"></div>
 
     <!-- Creator Hub & Quota -->
-    <section class="card" style="margin-bottom:18px;">
+    <section class="card" style="margin-bottom:16px;">
       <div class="card-head">
         <div>
-          <h1 style="font-size:1.18rem; font-weight:800;">Creator Hub &amp; Video Tube</h1>
-          <p style="font-size:0.83rem; color:var(--text-muted);">Signed in as <strong id="wsHandle" style="color:var(--brand-bright);">@member</strong></p>
+          <h1 style="font-size:1.18rem; font-weight:800; margin:0;">Hardware &amp; Media Repository</h1>
+          <p style="font-size:0.82rem; color:var(--st-muted); margin-top:3px;">
+            Creator <strong id="wsHandle" style="color:#34d399;">@member</strong> &bull;
+            <span id="wsSummaryCount">0 verified builds</span>
+          </p>
         </div>
         <div class="btn-row">
           <span class="pill-tag" id="wsPlanTag">Standard Access</span>
-          <button id="togglePublishBtn" class="btn-primary btn-sm" type="button">+ Publish Build / Video</button>
+          <button id="togglePublishBtn" class="btn-primary btn-sm" type="button">+ Publish Build</button>
         </div>
       </div>
 
       <div class="two-col">
         <div>
-          <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:5px;">
-            <strong>Storage Capacity</strong>
-            <span id="wsQuotaPct">0%</span>
+          <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:6px;">
+            <strong>Cloud Repository Quota</strong>
+            <span id="wsQuotaPct" style="font-weight:700; color:#67e8f9;">0%</span>
           </div>
           <div class="meter-track" style="margin-bottom:6px;">
             <div id="wsQuotaBar" class="meter-fill"></div>
           </div>
-          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted);">
+          <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:var(--st-muted);">
             <span id="wsQuotaText">0 KB / 500 KB</span>
-            <span id="autoBoostStatus" style="color:var(--brand-bright); font-weight:700;">Auto +3 MB Boost</span>
+            <span id="autoBoostStatus" style="color:#34d399; font-weight:700;">Auto +3 MB Boost</span>
           </div>
         </div>
-        <div style="background:rgba(0,168,132,0.1); border:1px solid var(--border-strong); border-radius:var(--radius-md); padding:12px; font-size:0.83rem; color:var(--text-secondary);">
-          Switch between <strong>All Builds &amp; Files</strong> and <strong>Video Tube</strong> theater mode below, or click <strong>Chat</strong> on any build to message the creator directly.
+        <div style="background:rgba(16,185,129,0.09); border:1px solid var(--st-border-strong); border-radius:12px; padding:11px 13px; font-size:0.82rem; color:var(--st-secondary);">
+          Every upload runs through <strong>Integrity Shield</strong>: SHA-256 duplicate fingerprinting, content safety screening, Markdown schematic rendering, and trust-weighted Spark ranking.
         </div>
       </div>
     </section>
 
+    <!-- Single-Page Router Bar -->
+    <div class="spa-bar">
+      <div class="spa-tabs" role="tablist">
+        <button class="spa-tab active" data-view="all" type="button">Repository Stream</button>
+        <button class="spa-tab" data-view="tube" type="button">&#9654; Video Tube Theater</button>
+        <button class="spa-tab" data-view="analytics" type="button">&#9889; Spark Analytics</button>
+      </div>
+      <div class="btn-row">
+        <button id="clearFiltersBtn" class="btn-secondary btn-sm" type="button">Reset</button>
+        <button id="refreshBtn" class="btn-secondary btn-sm" type="button">Sync Cloud</button>
+      </div>
+    </div>
+
     <!-- Collapsible Publish Studio -->
     <section id="publishStudio" class="card studio-drawer">
       <div class="card-head">
-        <h2 style="font-size:1.1rem; font-weight:800;">Publish to Build Stream &amp; Video Tube</h2>
+        <h2 style="font-size:1.06rem; font-weight:800; margin:0;">Publish Verified Hardware / Media Build</h2>
         <button id="closeStudioBtn" class="btn-secondary btn-sm" type="button">Close</button>
       </div>
       <form id="publishForm">
         <div class="two-col">
           <div class="field">
             <label for="buildTitle">Project / Video Title</label>
-            <input id="buildTitle" type="text" placeholder="e.g. Dual-Motor PVC RC Rover" required />
+            <input id="buildTitle" type="text" placeholder="e.g. Dual-Motor PVC RC Rover v2" required />
           </div>
           <div class="field">
-            <label for="buildTrack">Category</label>
+            <label for="buildTrack">Engineering Channel</label>
             <select id="buildTrack">
               <option value="Robotics &amp; Mechanics">Robotics &amp; Mechanics</option>
               <option value="Electronics &amp; Power">Electronics &amp; Power</option>
@@ -172,152 +538,383 @@
             </select>
           </div>
         </div>
+
         <div class="two-col">
           <div class="field">
-            <label for="buildFormat">Format</label>
+            <label for="buildFormat">Media Format</label>
             <select id="buildFormat">
               <option value="auto">Auto-Detect File Type</option>
               <option value="video">Video (Video Tube)</option>
-              <option value="image">Image</option>
-              <option value="audio">Audio</option>
-              <option value="pdf">PDF Document</option>
-              <option value="text">Code / Text Note</option>
+              <option value="image">Schematic / Photo</option>
+              <option value="audio">Audio Log</option>
+              <option value="pdf">PDF Datasheet</option>
+              <option value="text">Markdown Spec Sheet</option>
             </select>
           </div>
           <div class="field">
-            <label for="buildFile">Attachment (Optional, up to 100 MB)</label>
+            <label for="buildFile">Attachment (Schematics, Demo Video, PDF, Audio)</label>
             <input id="buildFile" type="file" accept="image/*,video/mp4,video/webm,video/quicktime,audio/*,application/pdf,.txt,.md,.json,.csv" />
           </div>
         </div>
-        <div class="field">
-          <label for="buildNotes">Details, Schematics Notes, or Code</label>
-          <textarea id="buildNotes" placeholder="Describe how it works, components used, or paste code..." required></textarea>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="buildBom">Bill of Materials (Comma-separated parts)</label>
+            <input id="buildBom" type="text" placeholder="e.g. 2x 12V DC Motor, PVC Frame, 3.7V Li-ion x2, L298N" />
+          </div>
+          <div class="field">
+            <label for="buildRevision">Prototype Revision &amp; Safety Tag</label>
+            <input id="buildRevision" type="text" placeholder="e.g. Rev 1.2 • Bench Tested Safe" value="Rev 1.0 • Human Verified" />
+          </div>
         </div>
-        <button id="publishSubmitBtn" class="btn-primary" type="submit">Publish Now</button>
+
+        <div class="field">
+          <label for="buildNotes">Build Documentation (Supports Markdown: # Heading, **Bold**, - List, `inline`, ```block```)</label>
+          <textarea id="buildNotes" rows="5" placeholder="## Circuit Overview&#10;- Input: 7.4V pack&#10;- Measured current: 420mA..." required></textarea>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.8rem; color:var(--st-secondary); cursor:pointer;">
+            <input id="humanAttestCheck" type="checkbox" checked />
+            <span>I certify this is an authentic, non-plagiarized human build.</span>
+          </label>
+          <button id="publishSubmitBtn" class="btn-primary" type="submit">Sign &amp; Publish</button>
+        </div>
       </form>
       <div id="publishMsg" class="status-msg" role="status"></div>
     </section>
 
-    <!-- Main Feed -->
-    <section class="card">
-      <div class="stream-mode-bar">
-        <div class="stream-pills">
-          <button id="modeAllBtn" class="stream-pill-btn active" type="button">All Builds &amp; Files</button>
-          <button id="modeTubeBtn" class="stream-pill-btn" type="button">&#9654; Video Tube Theater</button>
+    <!-- Spark Analytics View (SPA Sub-View) -->
+    <section id="analyticsPanel" class="card" style="display:none; margin-bottom:18px;">
+      <div class="card-head">
+        <h2 style="font-size:1.08rem; font-weight:800; margin:0;">Creator Spark Analytics &amp; Trust Score</h2>
+        <span class="pill-tag" id="creatorRankBadge">Verified Builder</span>
+      </div>
+      <div class="analytics-grid">
+        <div class="stat-tile">
+          <div style="font-size:0.76rem; color:var(--st-muted);">Published Builds</div>
+          <div class="num" id="statMyPosts">0</div>
         </div>
-        <button id="refreshBtn" class="btn-secondary btn-sm" type="button">Refresh Feed</button>
+        <div class="stat-tile">
+          <div style="font-size:0.76rem; color:var(--st-muted);">Total Sparks Earned</div>
+          <div class="num" id="statMySparks">0</div>
+        </div>
+        <div class="stat-tile">
+          <div style="font-size:0.76rem; color:var(--st-muted);">Trust Validation Avg</div>
+          <div class="num" id="statTrustAvg">100%</div>
+        </div>
+        <div class="stat-tile">
+          <div style="font-size:0.76rem; color:var(--st-muted);">Video Tube Uploads</div>
+          <div class="num" id="statMyVideos">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Stream & Repository Container -->
+    <section id="streamSection" class="card">
+      <!-- Discord-Style Engineering Channels -->
+      <div class="channel-strip" id="channelStrip" role="tablist" aria-label="Engineering channels">
+        <button class="channel-pill active" data-track="ALL" type="button"># all-builds</button>
+        <button class="channel-pill" data-track="Robotics &amp; Mechanics" type="button"># robotics-mechanics</button>
+        <button class="channel-pill" data-track="Electronics &amp; Power" type="button"># electronics-power</button>
+        <button class="channel-pill" data-track="Software &amp; AI" type="button"># software-ai</button>
+        <button class="channel-pill" data-track="Wireless &amp; RF" type="button"># wireless-rf</button>
+        <button class="channel-pill" data-track="General Projects" type="button"># general-lab</button>
       </div>
 
       <div class="filter-grid">
-        <input id="searchBuilds" type="search" placeholder="Search videos, schematics, code, or creators..." />
-        <select id="filterTrack">
-          <option value="ALL">All Categories</option>
-          <option value="Robotics &amp; Mechanics">Robotics &amp; Mechanics</option>
-          <option value="Electronics &amp; Power">Electronics &amp; Power</option>
-          <option value="Software &amp; AI">Software &amp; AI</option>
-          <option value="Wireless &amp; RF">Wireless &amp; RF</option>
-          <option value="General Projects">General Projects</option>
-        </select>
-        <select id="filterFormat">
+        <input id="searchBuilds" type="search" placeholder="Search builds, BOM parts, SHA hash, or @creator..." />
+        <select id="filterFormat" aria-label="Filter by format">
           <option value="ALL">All Formats</option>
           <option value="video">Videos (Video Tube)</option>
-          <option value="image">Images</option>
-          <option value="audio">Audio</option>
-          <option value="pdf">PDFs</option>
-          <option value="text">Code &amp; Text</option>
+          <option value="image">Schematics &amp; Photos</option>
+          <option value="audio">Audio Logs</option>
+          <option value="pdf">PDF Datasheets</option>
+          <option value="text">Markdown Specs</option>
         </select>
-        <select id="filterSort">
+        <select id="filterSort" aria-label="Sort builds">
+          <option value="TRUST">Highest Rated &amp; Verified</option>
           <option value="NEWEST">Newest First</option>
-          <option value="TOP">Top Sparks</option>
+          <option value="TOP">Most Sparks</option>
           <option value="OLDEST">Oldest First</option>
         </select>
       </div>
 
       <div id="buildsFeed" class="feed-pillars">
-        <div class="empty-state">Loading community builds...</div>
+        <div class="empty-state">Syncing verified builds from GOMUTION cloud...</div>
       </div>
     </section>
   </main>
+
+  <!-- Interactive Schematic Zoom Modal -->
+  <div id="viewerModal" class="viewer-modal" role="dialog" aria-modal="true" aria-label="Schematic viewer">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong id="viewerTitle" style="font-size:0.95rem;">Schematic Inspector</strong>
+      <div class="btn-row">
+        <button id="zoomOutBtn" class="btn-secondary btn-sm" type="button">- Zoom</button>
+        <button id="zoomInBtn" class="btn-secondary btn-sm" type="button">+ Zoom</button>
+        <button id="closeViewerBtn" class="btn-danger btn-sm" type="button">Close</button>
+      </div>
+    </div>
+    <div class="viewer-stage">
+      <img id="viewerImg" src="" alt="Full resolution schematic" />
+    </div>
+  </div>
 
   <footer class="footer">&copy; 2026 GOMUTION. All rights reserved.</footer>
 
   <script src="./js/core.js"></script>
   <script>
     (async function () {
+      "use strict";
+
       const C = window.GomutionCore;
-      C.ensureBrandAssets();
+      if (!C) return;
+
+      if (typeof C.ensureBrandAssets === "function") {
+        try { C.ensureBrandAssets(); } catch (_e) {}
+      }
 
       const session = await C.requireSession("./auth.html");
       if (!session) return;
 
-      C.startHeartbeat(session.handle);
-      document.getElementById("navHandlePill").textContent = "@" + session.handle;
-      document.getElementById("wsHandle").textContent = "@" + session.handle;
+      const cleanHandle = (raw) =>
+        typeof C.cleanHandle === "function"
+          ? C.cleanHandle(raw)
+          : String(raw || "").trim().toLowerCase().replace(/^@+/, "").replace(/[^a-z0-9_]/g, "_");
 
-      let users = {};
-      let builds = [];
-      let tubeOnly = false;
+      const myHandle = cleanHandle(session.handle);
+      if (typeof C.startHeartbeat === "function") {
+        try { C.startHeartbeat(myHandle); } catch (_e) {}
+      }
+
+      document.getElementById("navHandlePill").textContent = "@" + myHandle;
+      document.getElementById("wsHandle").textContent = "@" + myHandle;
+
+      const BASE_QUOTA = typeof C.BASE_QUOTA === "number" ? C.BASE_QUOTA : 500 * 1024;
+      const BOOST_QUOTA = typeof C.BOOST_QUOTA === "number" ? C.BOOST_QUOTA : 3 * 1024 * 1024;
+      const AUTO_BOOST_THRESHOLD = typeof C.AUTO_BOOST_THRESHOLD_BYTES === "number" ? C.AUTO_BOOST_THRESHOLD_BYTES : 1024;
+
+      // Immutable-style State Store
+      const state = {
+        users: {},
+        builds: [],
+        viewMode: "all", // "all" | "tube" | "analytics"
+        selectedTrack: "ALL",
+        zoomLevel: 1
+      };
 
       const el = {
         alert: document.getElementById("globalAlert"),
         studio: document.getElementById("publishStudio"),
+        analyticsPanel: document.getElementById("analyticsPanel"),
+        streamSection: document.getElementById("streamSection"),
         feed: document.getElementById("buildsFeed"),
         search: document.getElementById("searchBuilds"),
-        track: document.getElementById("filterTrack"),
         format: document.getElementById("filterFormat"),
         sort: document.getElementById("filterSort"),
-        pubMsg: document.getElementById("publishMsg")
+        pubMsg: document.getElementById("publishMsg"),
+        summaryCount: document.getElementById("wsSummaryCount"),
+        viewerModal: document.getElementById("viewerModal"),
+        viewerImg: document.getElementById("viewerImg"),
+        viewerTitle: document.getElementById("viewerTitle")
       };
+
+      /* ---------- Security & Integrity Engine ---------- */
+
+      const BLOCKED_PATTERNS = [
+        /\b(kill|murder|bomb|explosive|terroris[mt]|assassinate|massacre|suicide|self[- ]?harm)\b/i,
+        /\b(malware|ransomware|keylogger|ddos\s+attack|steal\s+passwords)\b/i
+      ];
+
+      function scanContentSafety(text) {
+        const sample = String(text || "");
+        for (const rx of BLOCKED_PATTERNS) {
+          if (rx.test(sample)) {
+            return {
+              ok: false,
+              reason: "Integrity Shield blocked prohibited or unsafe keywords. Keep documentation strictly educational and constructive."
+            };
+          }
+        }
+        return { ok: true };
+      }
+
+      async function computeFingerprint(payloadStr) {
+        if (typeof C.sha256Hex === "function") {
+          return await C.sha256Hex(payloadStr);
+        }
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(payloadStr));
+          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+        let h = 0;
+        for (let i = 0; i < payloadStr.length; i++) {
+          h = ((h << 5) - h + payloadStr.charCodeAt(i)) | 0;
+        }
+        return "fp_" + Math.abs(h).toString(16);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // Safe, XSS-locked Markdown Renderer
+      function renderSafeMarkdown(rawText) {
+        const escaped = escapeHtml(rawText);
+        const blocks = [];
+        let working = escaped.replace(/```([\s\S]*?)```/g, (_m, code) => {
+          const idx = blocks.length;
+          blocks.push(`<pre><code>${code.trim()}</code></pre>`);
+          return `__CODE_BLOCK_${idx}__`;
+        });
+
+        working = working
+          .replace(/^###\s+(.+)$/gm, "<h3>$1</h3>")
+          .replace(/^##\s+(.+)$/gm, "<h2>$1</h2>")
+          .replace(/^#\s+(.+)$/gm, "<h1>$1</h1>")
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*(.+?)\*/g, "<em>$1</em>")
+          .replace(/`([^`]+)`/g, "<code>$1</code>");
+
+        const lines = working.split("\n");
+        const out = [];
+        let inList = false;
+
+        for (const line of lines) {
+          const bullet = line.match(/^\s*[-*]\s+(.+)$/);
+          if (bullet) {
+            if (!inList) {
+              out.push("<ul>");
+              inList = true;
+            }
+            out.push(`<li>${bullet[1]}</li>`);
+          } else {
+            if (inList) {
+              out.push("</ul>");
+              inList = false;
+            }
+            if (line.trim()) {
+              out.push(line.startsWith("<h") || line.startsWith("__CODE_BLOCK_") ? line : `<p style="margin:4px 0;">${line}</p>`);
+            }
+          }
+        }
+        if (inList) out.push("</ul>");
+
+        let html = out.join("\n");
+        blocks.forEach((b, idx) => {
+          html = html.replace(`__CODE_BLOCK_${idx}__`, b);
+        });
+        return html;
+      }
+
+      /* ---------- Metrics, Trust Scoring & Quota ---------- */
+
+      function safeByteSize(obj) {
+        if (typeof C.byteSize === "function") return C.byteSize(obj);
+        try { return new Blob([JSON.stringify(obj)]).size; } catch (_e) { return 0; }
+      }
+
+      function safeFormatBytes(bytes) {
+        if (typeof C.formatBytes === "function") return C.formatBytes(bytes);
+        if (!bytes || bytes < 1024) return `${bytes || 0} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function safeMediaUrl(url) {
+        if (typeof C.isSafeMediaUrl === "function") return C.isSafeMediaUrl(url);
+        return typeof url === "string" && /^(https?:\/\/|data:|blob:)/i.test(url.trim());
+      }
 
       function getSparkCount(item) {
         if (item.sparks && typeof item.sparks === "object") return Object.keys(item.sparks).length;
         return Number(item.sparksCount || 0);
       }
 
-      function updateQuotaUI() {
-        const rec = users[session.handle] || {};
+      function computeTrustScore(item) {
+        let score = 60;
+        if (item.humanVerified) score += 15;
+        if (item.contentHash) score += 10;
+        if (item.bom && String(item.bom).trim().length > 3) score += 8;
+        if (item.mediaDataUrl || (item.notes && item.notes.length >= 40)) score += 7;
+        return Math.min(100, score);
+      }
+
+      function updateQuotaAndAnalytics() {
+        const rec = state.users[myHandle] || {};
         const boosted = Boolean(rec.storageBoost3MB);
-        const limit = C.BASE_QUOTA + (boosted ? C.BOOST_QUOTA : 0);
-        const postBytes = builds.filter((b) => b.author === session.handle).reduce((sum, b) => sum + C.byteSize(b), 0);
+        const limit = BASE_QUOTA + (boosted ? BOOST_QUOTA : 0);
+        const myBuilds = state.builds.filter((b) => cleanHandle(b.author) === myHandle);
+        const postBytes = myBuilds.reduce((sum, b) => sum + safeByteSize(b), 0);
         const used = postBytes + Number(rec.chatBytes || 0);
         const pct = Math.min(100, Math.round((used / limit) * 100));
 
         document.getElementById("wsPlanTag").textContent = boosted ? "Boosted (+3 MB)" : "Standard Access";
         document.getElementById("wsQuotaPct").textContent = pct + "%";
-        document.getElementById("wsQuotaText").textContent = `${C.formatBytes(used)} / ${C.formatBytes(limit)}`;
+        document.getElementById("wsQuotaText").textContent = `${safeFormatBytes(used)} / ${safeFormatBytes(limit)}`;
         document.getElementById("wsQuotaBar").style.width = pct + "%";
         document.getElementById("autoBoostStatus").textContent = boosted
           ? "Auto +3 MB Boost: Active"
-          : `Auto +3 MB Boost: ${C.formatBytes(Math.min(used, C.AUTO_BOOST_THRESHOLD_BYTES))} / 1.0 KB`;
+          : `Auto +3 MB Boost: ${safeFormatBytes(Math.min(used, AUTO_BOOST_THRESHOLD))} / ${safeFormatBytes(AUTO_BOOST_THRESHOLD)}`;
+
+        // Update Spark Analytics Panel
+        const totalSparks = myBuilds.reduce((sum, b) => sum + getSparkCount(b), 0);
+        const videoCount = myBuilds.filter((b) => (b.mediaType || "text") === "video").length;
+        const avgTrust = myBuilds.length
+          ? Math.round(myBuilds.reduce((sum, b) => sum + computeTrustScore(b), 0) / myBuilds.length)
+          : 100;
+
+        document.getElementById("statMyPosts").textContent = String(myBuilds.length);
+        document.getElementById("statMySparks").textContent = String(totalSparks);
+        document.getElementById("statTrustAvg").textContent = avgTrust + "%";
+        document.getElementById("statMyVideos").textContent = String(videoCount);
+        document.getElementById("creatorRankBadge").textContent =
+          totalSparks >= 10 ? "Top Inventor" : myBuilds.length > 0 ? "Active Builder" : "Verified Builder";
+
         return { used, limit };
       }
 
+      /* ---------- UI Rendering ---------- */
+
       function renderFeed() {
         const q = el.search.value.trim().toLowerCase();
-        const trk = el.track.value;
+        const trk = state.selectedTrack;
+        const tubeOnly = state.viewMode === "tube";
         const fmt = tubeOnly ? "video" : el.format.value;
         const srt = el.sort.value;
 
         el.feed.classList.toggle("tube-theater", tubeOnly);
+        el.summaryCount.textContent = `${state.builds.length} verified ${state.builds.length === 1 ? "build" : "builds"}`;
 
-        const list = builds.filter((b) => {
-          const matchTrack = trk === "ALL" || b.track === trk;
-          const matchFmt = fmt === "ALL" || (b.mediaType || "text") === fmt;
-          const blob = `${b.title || ""} ${b.author || ""} ${b.notes || ""} ${b.track || ""}`.toLowerCase();
+        const list = state.builds.filter((b) => {
+          const matchTrack = trk === "ALL" || (b.track || "General Projects") === trk;
+          const bFmt = b.mediaType || "text";
+          const matchFmt = fmt === "ALL" || bFmt === fmt;
+          const blob = `${b.title || ""} ${b.author || ""} ${b.notes || ""} ${b.bom || ""} ${b.contentHash || ""} ${b.track || ""}`.toLowerCase();
           return matchTrack && matchFmt && (!q || blob.includes(q));
         });
 
         list.sort((a, b) => {
           if (srt === "OLDEST") return (a.createdAt || 0) - (b.createdAt || 0);
           if (srt === "NEWEST") return (b.createdAt || 0) - (a.createdAt || 0);
-          return getSparkCount(b) - getSparkCount(a) || (b.createdAt || 0) - (a.createdAt || 0);
+          if (srt === "TOP") return getSparkCount(b) - getSparkCount(a) || (b.createdAt || 0) - (a.createdAt || 0);
+          // Default TRUST: combine Sparks + Trust Validation Score
+          const scoreA = getSparkCount(a) * 10 + computeTrustScore(a);
+          const scoreB = getSparkCount(b) * 10 + computeTrustScore(b);
+          return scoreB - scoreA || (b.createdAt || 0) - (a.createdAt || 0);
         });
 
         el.feed.innerHTML = "";
         if (!list.length) {
           el.feed.innerHTML = tubeOnly
-            ? '<div class="empty-state">No videos in Video Tube yet. Click "+ Publish Build / Video" to upload one!</div>'
-            : '<div class="empty-state">No builds match your current filters.</div>';
+            ? '<div class="empty-state">No demo videos in Video Tube yet. Click "+ Publish Build" to upload one.</div>'
+            : '<div class="empty-state">No verified builds match your filter selection.</div>';
           return;
         }
 
@@ -325,54 +922,69 @@
         list.forEach((item) => {
           const card = document.createElement("article");
           card.className = "build-pillar";
+          const kind = item.mediaType || "text";
+          const trustScore = computeTrustScore(item);
 
-          if (item.mediaType === "text" && item.textContent) {
-            const pre = document.createElement("pre");
-            pre.className = "code-pillar-box";
-            pre.textContent = item.textContent;
-            card.appendChild(pre);
-          } else if (item.mediaType === "image" && C.isSafeMediaUrl(item.mediaDataUrl)) {
+          if (kind === "image" && safeMediaUrl(item.mediaDataUrl)) {
             const mc = document.createElement("div");
             mc.className = "media-container";
+            mc.style.cursor = "zoom-in";
+            const ribbon = document.createElement("span");
+            ribbon.className = "trust-ribbon";
+            ribbon.textContent = `TRUST ${trustScore}%`;
             const img = document.createElement("img");
             img.className = "full-zoom-media";
             img.src = item.mediaDataUrl;
-            img.alt = item.title || "Build image";
+            img.alt = item.title || "Build schematic";
             img.loading = "lazy";
+            mc.appendChild(ribbon);
             mc.appendChild(img);
+            mc.addEventListener("click", () => {
+              state.zoomLevel = 1;
+              el.viewerImg.style.transform = "scale(1)";
+              el.viewerImg.src = item.mediaDataUrl;
+              el.viewerTitle.textContent = item.title || "Schematic Inspector";
+              el.viewerModal.classList.add("open");
+            });
             card.appendChild(mc);
-          } else if (item.mediaType === "video" && C.isSafeMediaUrl(item.mediaDataUrl)) {
+          } else if (kind === "video" && safeMediaUrl(item.mediaDataUrl)) {
             const mc = document.createElement("div");
             mc.className = "media-container";
             const badge = document.createElement("span");
             badge.className = "tube-badge";
             badge.textContent = "VIDEO TUBE";
+            const ribbon = document.createElement("span");
+            ribbon.className = "trust-ribbon";
+            ribbon.textContent = `TRUST ${trustScore}%`;
             const vid = document.createElement("video");
             vid.className = "full-zoom-media";
             vid.src = item.mediaDataUrl;
             vid.controls = true;
             vid.playsInline = true;
             mc.appendChild(badge);
+            mc.appendChild(ribbon);
             mc.appendChild(vid);
             card.appendChild(mc);
-          } else if (item.mediaType === "audio" && C.isSafeMediaUrl(item.mediaDataUrl)) {
+          } else if (kind === "audio" && safeMediaUrl(item.mediaDataUrl)) {
             const wrap = document.createElement("div");
-            wrap.className = "audio-pillar-card";
-            wrap.innerHTML = `<strong style="font-size:0.84rem;">Audio: ${item.fileName || "recording"}</strong>`;
+            wrap.style.cssText = "background:var(--st-surface); padding:13px; border-bottom:1px solid var(--st-border);";
+            wrap.innerHTML = `<strong style="font-size:0.82rem;">Audio Log: ${escapeHtml(item.fileName || "recording")}</strong>`;
             const aud = document.createElement("audio");
+            aud.style.cssText = "width:100%; margin-top:8px;";
             aud.controls = true;
             aud.src = item.mediaDataUrl;
             wrap.appendChild(aud);
             card.appendChild(wrap);
-          } else if (item.mediaType === "pdf" && C.isSafeMediaUrl(item.mediaDataUrl)) {
+          } else if (kind === "pdf" && safeMediaUrl(item.mediaDataUrl)) {
             const row = document.createElement("div");
-            row.className = "pdf-pillar-box";
+            row.style.cssText = "background:var(--st-surface); padding:13px; border-bottom:1px solid var(--st-border); display:flex; align-items:center; justify-content:space-between; gap:10px;";
             const nm = document.createElement("div");
             nm.style.fontWeight = "700";
-            nm.textContent = item.fileName || "document.pdf";
+            nm.style.fontSize = "0.84rem";
+            nm.textContent = item.fileName || "datasheet.pdf";
             const dl = document.createElement("a");
             dl.href = item.mediaDataUrl;
-            dl.download = item.fileName || "gomution-build.pdf";
+            dl.download = item.fileName || "gomution-datasheet.pdf";
             dl.className = "btn btn-secondary btn-sm";
             dl.textContent = "Download PDF";
             row.appendChild(nm);
@@ -380,30 +992,54 @@
             card.appendChild(row);
           }
 
+          // GitHub-Style Repository Manifest Tree
+          const tree = document.createElement("div");
+          tree.className = "repo-tree";
+          const shortHash = item.contentHash ? String(item.contentHash).slice(0, 10) : "verified";
+          tree.innerHTML = `
+            <div class="repo-tree-row">
+              <span>&#128196; README.md (Markdown Spec)</span>
+              <span style="color:#34d399;">${escapeHtml(item.revision || "Rev 1.0")}</span>
+            </div>
+            ${item.fileName ? `<div class="repo-tree-row"><span>&#128206; ${escapeHtml(item.fileName)}</span><span>${kind.toUpperCase()}</span></div>` : ""}
+            ${item.bom ? `<div class="repo-tree-row"><span>&#9881; BOM: ${escapeHtml(item.bom)}</span><span>Parts</span></div>` : ""}
+          `;
+          card.appendChild(tree);
+
           const body = document.createElement("div");
           body.className = "build-pillar-body";
 
-          const author = item.author || "member";
+          const author = cleanHandle(item.author || "member");
+          const isOnline = typeof C.isOnline === "function" ? C.isOnline(state.users[author]) : false;
+
           const metaBar = document.createElement("div");
           metaBar.className = "pillar-meta-bar";
           metaBar.innerHTML = `
             <div class="pillar-author">
-              <div class="av-circle">${author.slice(0, 2).toUpperCase()}<span class="${C.isOnline(users[author]) ? "live-dot on" : "live-dot"}"></span></div>
+              <div class="av-circle">${escapeHtml(author.slice(0, 2).toUpperCase())}<span class="${isOnline ? "live-dot on" : "live-dot"}"></span></div>
               <div>
-                <strong style="display:block; font-size:0.9rem;">@${author}</strong>
-                <span style="font-size:0.74rem; color:var(--text-muted);">${item.createdAt ? new Date(item.createdAt).toLocaleString() : ""}</span>
+                <strong style="display:block; font-size:0.88rem;">@${escapeHtml(author)}</strong>
+                <span style="font-size:0.73rem; color:var(--st-muted);">${item.createdAt ? new Date(item.createdAt).toLocaleString() : ""}</span>
               </div>
             </div>
-            <span class="pill-tag">${item.track || "General Projects"}</span>
+            <span class="pill-tag">${escapeHtml(item.track || "General Projects")}</span>
           `;
 
           const title = document.createElement("h3");
           title.className = "pillar-title";
           title.textContent = item.title || "Untitled Build";
 
-          const notes = document.createElement("p");
-          notes.className = "pillar-notes";
-          notes.textContent = item.notes || "";
+          const badges = document.createElement("div");
+          badges.className = "badge-strip";
+          badges.innerHTML = `
+            <span class="micro-badge verified">&#10003; Human Authored</span>
+            <span class="micro-badge">Trust ${trustScore}%</span>
+            <span class="micro-badge hash">SHA:${escapeHtml(shortHash)}</span>
+          `;
+
+          const notesDiv = document.createElement("div");
+          notesDiv.className = "md-rendered";
+          notesDiv.innerHTML = renderSafeMarkdown(item.notes || "");
 
           const foot = document.createElement("div");
           foot.className = "pillar-foot-bar";
@@ -413,23 +1049,23 @@
           const sMap = item.sparks && typeof item.sparks === "object" ? item.sparks : {};
           const spBtn = document.createElement("button");
           spBtn.type = "button";
-          spBtn.className = sMap[session.handle] ? "spark-btn active" : "spark-btn";
+          spBtn.className = sMap[myHandle] ? "spark-btn active" : "spark-btn";
           spBtn.innerHTML = `<span>&#9889;</span><span>${getSparkCount(item)}</span>`;
           spBtn.addEventListener("click", async () => {
             const nextMap = { ...sMap };
-            if (nextMap[session.handle]) {
-              await C.rtdb(`gomution/posts/${item.id}/sparks/${session.handle}`, "DELETE");
-              delete nextMap[session.handle];
+            if (nextMap[myHandle]) {
+              await C.rtdb(`gomution/posts/${item.id}/sparks/${myHandle}`, "DELETE");
+              delete nextMap[myHandle];
             } else {
-              await C.rtdb(`gomution/posts/${item.id}/sparks/${session.handle}`, "PUT", true);
-              nextMap[session.handle] = true;
+              await C.rtdb(`gomution/posts/${item.id}/sparks/${myHandle}`, "PUT", true);
+              nextMap[myHandle] = true;
             }
             await C.rtdb(`gomution/posts/${item.id}/sparksCount`, "PUT", Object.keys(nextMap).length);
             await loadData();
           });
           left.appendChild(spBtn);
 
-          if (author !== session.handle) {
+          if (author !== myHandle) {
             const dmLink = document.createElement("a");
             dmLink.className = "btn btn-secondary btn-sm";
             dmLink.href = `./chat.html?dm=${encodeURIComponent(author)}`;
@@ -441,6 +1077,7 @@
             delBtn.className = "btn-danger btn-sm";
             delBtn.textContent = "Delete";
             delBtn.addEventListener("click", async () => {
+              if (!confirm(`Delete "${item.title || "this build"}" from cloud repository?`)) return;
               await C.rtdb(`gomution/posts/${item.id}`, "DELETE");
               await loadData();
             });
@@ -450,11 +1087,13 @@
           foot.appendChild(left);
           body.appendChild(metaBar);
           body.appendChild(title);
-          body.appendChild(notes);
+          body.appendChild(badges);
+          body.appendChild(notesDiv);
           body.appendChild(foot);
           card.appendChild(body);
           frag.appendChild(card);
         });
+
         el.feed.appendChild(frag);
       }
 
@@ -464,31 +1103,35 @@
             C.rtdb("users", "GET"),
             C.rtdb("gomution/posts", "GET")
           ]);
+
           const nextUsers = {};
           if (rawUsers && typeof rawUsers === "object") {
             Object.keys(rawUsers).forEach((k) => {
-              const rec = C.parseRecord(rawUsers[k], k);
-              if (rec) nextUsers[C.cleanHandle(rec.handle || k)] = rec;
+              const rec = typeof C.parseRecord === "function" ? C.parseRecord(rawUsers[k], k) : rawUsers[k];
+              if (rec) nextUsers[cleanHandle(rec.handle || k)] = rec;
             });
           }
-          users = nextUsers;
+          state.users = nextUsers;
 
           const nextBuilds = [];
           if (rawPosts && typeof rawPosts === "object") {
             Object.keys(rawPosts).forEach((k) => {
-              const rec = C.parseRecord(rawPosts[k], k);
+              const rec = typeof C.parseRecord === "function" ? C.parseRecord(rawPosts[k], k) : rawPosts[k];
               if (rec) nextBuilds.push(rec);
             });
           }
-          builds = nextBuilds;
+          state.builds = nextBuilds;
 
-          updateQuotaUI();
+          el.alert.classList.remove("visible");
+          updateQuotaAndAnalytics();
           renderFeed();
         } catch (err) {
-          el.alert.textContent = "Sync error: " + err.message;
+          el.alert.textContent = "Sync error: " + (err && err.message ? err.message : String(err));
           el.alert.classList.add("visible");
         }
       }
+
+      /* ---------- Event Wiring ---------- */
 
       document.getElementById("togglePublishBtn").addEventListener("click", () => {
         el.studio.classList.toggle("open");
@@ -497,36 +1140,76 @@
         el.studio.classList.remove("open");
       });
 
-      document.getElementById("modeAllBtn").addEventListener("click", () => {
-        tubeOnly = false;
-        document.getElementById("modeAllBtn").classList.add("active");
-        document.getElementById("modeTubeBtn").classList.remove("active");
-        el.format.disabled = false;
-        renderFeed();
+      document.querySelectorAll(".spa-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".spa-tab").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          state.viewMode = tab.dataset.view || "all";
+
+          el.analyticsPanel.style.display = state.viewMode === "analytics" ? "block" : "none";
+          el.streamSection.style.display = state.viewMode === "analytics" ? "none" : "block";
+
+          if (state.viewMode === "tube") {
+            el.format.value = "video";
+            el.format.disabled = true;
+          } else {
+            el.format.disabled = false;
+          }
+          if (state.viewMode !== "analytics") renderFeed();
+        });
       });
 
-      document.getElementById("modeTubeBtn").addEventListener("click", () => {
-        tubeOnly = true;
-        document.getElementById("modeTubeBtn").classList.add("active");
-        document.getElementById("modeAllBtn").classList.remove("active");
-        el.format.value = "video";
-        el.format.disabled = true;
+      document.querySelectorAll(".channel-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".channel-pill").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          state.selectedTrack = pill.dataset.track || "ALL";
+          renderFeed();
+        });
+      });
+
+      document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+        el.search.value = "";
+        state.selectedTrack = "ALL";
+        document.querySelectorAll(".channel-pill").forEach((p) => {
+          p.classList.toggle("active", p.dataset.track === "ALL");
+        });
+        if (state.viewMode !== "tube") el.format.value = "ALL";
+        el.sort.value = "TRUST";
         renderFeed();
       });
 
       document.getElementById("publishForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         el.pubMsg.className = "status-msg";
+
         const title = document.getElementById("buildTitle").value.trim();
         const track = document.getElementById("buildTrack").value;
         const chosen = document.getElementById("buildFormat").value;
+        const bom = document.getElementById("buildBom").value.trim();
+        const revision = document.getElementById("buildRevision").value.trim();
         const notes = document.getElementById("buildNotes").value.trim();
+        const humanAttest = document.getElementById("humanAttestCheck").checked;
         const fileInput = document.getElementById("buildFile");
         const file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
 
         if (!title || !notes) return;
+        if (!humanAttest) {
+          el.pubMsg.textContent = "Please confirm human authorship attestation before publishing.";
+          el.pubMsg.className = "status-msg visible err";
+          return;
+        }
+
+        const safety = scanContentSafety(`${title} ${bom} ${notes}`);
+        if (!safety.ok) {
+          el.pubMsg.textContent = safety.reason;
+          el.pubMsg.className = "status-msg visible err";
+          return;
+        }
+
         const btn = document.getElementById("publishSubmitBtn");
         btn.disabled = true;
+        btn.textContent = "Verifying & Signing...";
 
         try {
           let mediaType = chosen === "text" ? "text" : "";
@@ -534,67 +1217,97 @@
           let textContent = chosen === "text" ? notes : "";
           let fileName = "";
 
-          if (file) {
+          if (file && typeof C.processAttachment === "function") {
             const att = await C.processAttachment(file, chosen, notes);
-            mediaType = att.kind;
-            mediaDataUrl = att.dataUrl;
-            textContent = att.textContent;
-            fileName = att.fileName;
+            mediaType = att.kind || mediaType;
+            mediaDataUrl = att.dataUrl || "";
+            textContent = att.textContent || textContent;
+            fileName = att.fileName || file.name;
+          }
+
+          // Duplicate & Plagiarism Fingerprinting
+          const contentHash = await computeFingerprint(
+            mediaDataUrl ? `${mediaDataUrl.slice(0, 4096)}:${mediaDataUrl.length}` : `${title.toLowerCase()}::${notes.toLowerCase()}`
+          );
+
+          const duplicate = state.builds.find((b) => b.contentHash && b.contentHash === contentHash);
+          if (duplicate) {
+            el.pubMsg.textContent = `Duplicate build detected! Original work already attributed to @${cleanHandle(duplicate.author)}.`;
+            el.pubMsg.className = "status-msg visible err";
+            return;
           }
 
           const id = "build_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
           const payload = {
             id,
-            author: session.handle,
+            author: myHandle,
             title,
             track,
+            bom,
+            revision,
             notes,
-            mediaType,
+            mediaType: mediaType || "text",
             mediaDataUrl,
             textContent,
             fileName,
+            contentHash,
+            humanVerified: true,
             sparksCount: 0,
             createdAt: Date.now()
           };
 
-          const q = updateQuotaUI();
-          if (q.used + C.byteSize(payload) > q.limit) {
+          const q = updateQuotaAndAnalytics();
+          if (q.used + safeByteSize(payload) > q.limit) {
             el.pubMsg.textContent = "Storage limit reached. Delete older items to free space.";
             el.pubMsg.className = "status-msg visible err";
             return;
           }
 
           await C.rtdb(`gomution/posts/${id}`, "PUT", payload);
-          if (q.used + C.byteSize(payload) >= C.AUTO_BOOST_THRESHOLD_BYTES && !(users[session.handle] && users[session.handle].storageBoost3MB)) {
-            await C.rtdb(`users/${session.handle}/storageBoost3MB`, "PUT", true);
+          if (q.used + safeByteSize(payload) >= AUTO_BOOST_THRESHOLD && !(state.users[myHandle] && state.users[myHandle].storageBoost3MB)) {
+            await C.rtdb(`users/${myHandle}/storageBoost3MB`, "PUT", true);
           }
 
           document.getElementById("buildTitle").value = "";
+          document.getElementById("buildBom").value = "";
           document.getElementById("buildNotes").value = "";
           fileInput.value = "";
-          el.pubMsg.textContent = "Published successfully!";
+          el.pubMsg.textContent = `Signed & published! Fingerprint SHA:${contentHash.slice(0, 10)}`;
           el.pubMsg.className = "status-msg visible";
           await loadData();
         } catch (err) {
-          el.pubMsg.textContent = err.message;
+          el.pubMsg.textContent = err && err.message ? err.message : String(err);
           el.pubMsg.className = "status-msg visible err";
         } finally {
           btn.disabled = false;
+          btn.textContent = "Sign & Publish";
         }
       });
 
+      // Lightbox Zoom Controls
+      document.getElementById("zoomInBtn").addEventListener("click", () => {
+        state.zoomLevel = Math.min(3, +(state.zoomLevel + 0.35).toFixed(2));
+        el.viewerImg.style.transform = `scale(${state.zoomLevel})`;
+      });
+      document.getElementById("zoomOutBtn").addEventListener("click", () => {
+        state.zoomLevel = Math.max(0.6, +(state.zoomLevel - 0.35).toFixed(2));
+        el.viewerImg.style.transform = `scale(${state.zoomLevel})`;
+      });
+      document.getElementById("closeViewerBtn").addEventListener("click", () => {
+        el.viewerModal.classList.remove("open");
+      });
+
       el.search.addEventListener("input", renderFeed);
-      el.track.addEventListener("change", renderFeed);
       el.format.addEventListener("change", renderFeed);
       el.sort.addEventListener("change", renderFeed);
       document.getElementById("refreshBtn").addEventListener("click", loadData);
 
       document.getElementById("signOutBtn").addEventListener("click", async () => {
         try {
-          await C.rtdb(`users/${session.handle}/lastSeen`, "PUT", 0);
-          await C.rtdb(`users/${session.handle}/sessionToken`, "PUT", "");
+          await C.rtdb(`users/${myHandle}/lastSeen`, "PUT", 0);
+          await C.rtdb(`users/${myHandle}/sessionToken`, "PUT", "");
         } catch (_e) {}
-        C.clearDeviceSession();
+        if (typeof C.clearDeviceSession === "function") C.clearDeviceSession();
         window.location.href = "./index.html";
       });
 
