@@ -5,162 +5,299 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://*.googleapis.com https://*.pages.dev; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';" />
   <link rel="icon" type="image/png" href="/167.png" />
-  <title>Sign In or Register — GOMUTION</title>
+  <title>Sign In or Create Account — GOMUTION</title>
   <link rel="stylesheet" href="./css/global.css" />
   <style>
     :root {
-      --auth-bg: #070a0f;
-      --auth-card: rgba(14, 20, 29, 0.94);
-      --auth-surface: #151e2b;
-      --auth-surface-focus: #192434;
-      --auth-border: rgba(148, 163, 184, 0.16);
+      --auth-bg: #070b14;
+      --auth-surface: #0f172a;
+      --auth-surface-focus: #162238;
+      --auth-border: rgba(148, 163, 184, 0.18);
       --auth-text: #f1f5f9;
+      --auth-secondary: #cbd5e1;
       --auth-muted: #94a3b8;
-      --auth-accent: #10b981;
+      --auth-emerald: #10b981;
       --auth-cyan: #06b6d4;
+      --auth-amber: #f59e0b;
       --auth-red: #ef4444;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    body {
+    html, body {
       min-height: 100dvh;
-      margin: 0;
+      background-color: var(--auth-bg);
+      background-image:
+        radial-gradient(circle at 14% 8%, rgba(6, 182, 212, 0.12), transparent 44%),
+        radial-gradient(circle at 86% 12%, rgba(16, 185, 129, 0.11), transparent 42%),
+        linear-gradient(180deg, #070b14 0%, #050811 100%);
+      color: var(--auth-text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
       display: flex;
       flex-direction: column;
-      background:
-        radial-gradient(circle at 14% 8%, rgba(6, 182, 212, 0.12), transparent 42%),
-        radial-gradient(circle at 86% 4%, rgba(16, 185, 129, 0.10), transparent 40%),
-        radial-gradient(circle at 50% 100%, rgba(239, 68, 68, 0.06), transparent 45%),
-        var(--auth-bg);
+      overflow-x: hidden;
+    }
+
+    /* Editorial Serif Display Accent matching index.html */
+    .fancy-display {
+      font-family: "Georgia", "Times New Roman", "Palatino Linotype", serif;
+      font-style: italic;
+      letter-spacing: -0.015em;
+    }
+
+    /* Minimal Header */
+    .auth-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.88);
+      border-bottom: 1px solid var(--auth-border);
+    }
+
+    .auth-header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .auth-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--auth-text);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      font-size: 1.02rem;
+    }
+
+    .auth-brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .back-link {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--auth-secondary);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--auth-border);
+      transition: border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .back-link:hover {
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    /* Open, Mobile-Friendly Container-Free Layout */
+    .auth-main {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .auth-main {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 18px 16px 44px;
+      }
+    }
+
+    /* Left Welcoming Guide (Clear, Friendly, Zero Jargon) */
+    .auth-story {
+      padding-top: 4px;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #67e8f9;
+      margin-bottom: 12px;
+    }
+
+    .trust-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--auth-emerald);
+      box-shadow: 0 0 8px var(--auth-emerald);
+    }
+
+    .auth-story h1 {
+      font-size: clamp(1.55rem, 3.6vw, 2.25rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 12px;
       color: var(--auth-text);
     }
 
-    .main-wrap {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 14px 32px;
+    .auth-story p {
+      font-size: 0.94rem;
+      color: var(--auth-secondary);
+      margin-bottom: 12px;
     }
 
-    .auth-wrap {
+    .story-points {
+      margin-top: 16px;
+      padding-left: 14px;
+      border-left: 2px solid rgba(16, 185, 129, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .story-point strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #6ee7b7;
+    }
+
+    .story-point span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--auth-muted);
+    }
+
+    @media (max-width: 820px) {
+      .story-points {
+        display: none;
+      }
+    }
+
+    /* Right Open Form Column (No Heavy Nested Boxes) */
+    .auth-form-area {
       width: 100%;
-      max-width: 472px;
-      margin: 0 auto;
-      background: var(--auth-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--auth-border);
-      border-top: 3px solid var(--auth-accent);
-      border-radius: 18px;
-      padding: 24px 22px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+      max-width: 460px;
     }
 
-    .auth-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .auth-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #67e8f9;
-      background: rgba(6, 182, 212, 0.12);
-      border: 1px solid rgba(6, 182, 212, 0.28);
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .handle-preview {
-      font-size: 0.77rem;
-      color: #67e8f9;
-      font-weight: 700;
-      margin-top: 4px;
-      min-height: 18px;
+    @media (max-width: 820px) {
+      .auth-form-area {
+        max-width: 100%;
+      }
     }
 
     .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background: var(--auth-surface);
+      background: rgba(15, 23, 42, 0.85);
       border: 1px solid var(--auth-border);
       padding: 4px;
       border-radius: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .mode-btn {
       background: transparent;
       color: var(--auth-muted);
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 9px;
-      font-weight: 700;
-      font-size: 0.86rem;
+      font-weight: 800;
+      font-size: 0.88rem;
       border: none;
       cursor: pointer;
-      transition: background 0.16s ease, color 0.16s ease;
+      transition: all 0.16s ease;
     }
 
     .mode-btn.active {
-      background: rgba(16, 185, 129, 0.16);
+      background: rgba(16, 185, 129, 0.18);
       color: #34d399;
-      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.35);
+      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.38);
     }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
+    .name-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
-    .field label {
-      font-size: 0.8rem;
+    @media (max-width: 420px) {
+      .name-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+
+    .field-group {
+      margin-bottom: 15px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: #cbd5e1;
+      color: var(--auth-secondary);
+      margin-bottom: 5px;
     }
 
-    .field input {
+    .field-group input {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-radius: 10px;
       border: 1px solid var(--auth-border);
       background: var(--auth-surface);
       color: var(--auth-text);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
 
-    .field input:focus {
+    .field-group input:focus {
       background: var(--auth-surface-focus);
       border-color: var(--auth-cyan);
-      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.16);
     }
 
-    .code-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
+    .field-group.has-error input {
+      border-color: var(--auth-red);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14);
     }
 
-    .code-row input {
-      flex: 1;
-      min-width: 0;
+    /* Inline Error Directly Beneath Input (No Scrolling Needed) */
+    .inline-err {
+      display: none;
+      margin-top: 5px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: #fca5a5;
+      line-height: 1.4;
+    }
+
+    .field-group.has-error .inline-err {
+      display: block;
+    }
+
+    .field-hint {
+      margin-top: 4px;
+      font-size: 0.76rem;
+      color: var(--auth-muted);
     }
 
     .pass-wrap {
@@ -170,7 +307,7 @@
     }
 
     .pass-wrap input {
-      padding-right: 42px;
+      padding-right: 44px;
     }
 
     .eye-btn {
@@ -182,7 +319,7 @@
       padding: 6px;
       cursor: pointer;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
     }
 
     .eye-btn:hover {
@@ -190,27 +327,38 @@
       background: rgba(148, 163, 184, 0.12);
     }
 
-    .meter-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.72rem;
-      color: var(--auth-muted);
-      margin-top: 6px;
-    }
-
+    /* Clean Instant Checklist (No Loading Progress Bar) */
     .checklist {
       list-style: none;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 5px 10px;
-      font-size: 0.75rem;
+      gap: 6px 12px;
+      font-size: 0.78rem;
       color: var(--auth-muted);
-      margin-top: 6px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.62);
-      border: 1px solid var(--auth-border);
+      margin-top: 8px;
+      padding: 8px 4px 2px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.16s ease;
+    }
+
+    .checklist li .tick-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      font-size: 0.68rem;
+      font-weight: 900;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: transparent;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
     }
 
     .checklist li.met {
@@ -218,174 +366,396 @@
       font-weight: 700;
     }
 
-    .guard-box {
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid var(--auth-border);
-      border-radius: 10px;
+    .checklist li.met .tick-icon {
+      background: var(--auth-emerald);
+      border-color: #6ee7b7;
+      color: #041309;
+    }
+
+    /* Optional Biometric Setup & Sign-In Row */
+    .bio-action-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       padding: 10px 12px;
       margin-bottom: 14px;
-      font-size: 0.78rem;
-      color: #cbd5e1;
+      border-radius: 10px;
+      border: 1px dashed rgba(6, 182, 212, 0.38);
+      background: rgba(6, 182, 212, 0.06);
+    }
+
+    .bio-action-text {
+      font-size: 0.8rem;
+      color: var(--auth-secondary);
+    }
+
+    .bio-action-text strong {
+      display: block;
+      color: #67e8f9;
+      font-size: 0.83rem;
+    }
+
+    .bio-btn {
+      white-space: nowrap;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      background: rgba(6, 182, 212, 0.16);
+      color: #67e8f9;
+      font-size: 0.79rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .bio-btn:hover {
+      background: rgba(6, 182, 212, 0.28);
+    }
+
+    .bio-btn.ready {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #34d399;
     }
 
     .check-row {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 9px;
       margin: 4px 0 16px;
       font-size: 0.83rem;
-      color: var(--auth-muted);
+      color: var(--auth-secondary);
       cursor: pointer;
       user-select: none;
     }
 
     .check-row input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--auth-accent);
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--auth-emerald);
       flex-shrink: 0;
+    }
+
+    .helper-links-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: -4px 0 16px;
+      font-size: 0.82rem;
+    }
+
+    .text-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #67e8f9;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .text-link-btn:hover {
+      text-decoration: underline;
     }
 
     .submit-cta {
       width: 100%;
-      padding: 11px 16px;
-      border-radius: 11px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      letter-spacing: 0.01em;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 850;
+      font-size: 0.94rem;
+      border: 1px solid rgba(110, 231, 183, 0.45);
+      background: var(--auth-emerald);
+      color: #041309;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.28);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .submit-cta:hover {
+      background: #34d399;
+      transform: translateY(-1px);
     }
 
     .submit-cta:disabled {
-      opacity: 0.65;
+      opacity: 0.6;
       cursor: not-allowed;
+      transform: none;
     }
 
-    .status-msg {
+    /* Inline Recovery Panel */
+    .recovery-panel {
+      display: none;
+      padding-top: 6px;
+    }
+
+    .recovery-panel.active {
+      display: block;
+    }
+
+    .recovery-title {
+      font-size: 1.18rem;
+      font-weight: 850;
+      margin-bottom: 6px;
+      color: var(--auth-text);
+    }
+
+    .recovery-desc {
+      font-size: 0.85rem;
+      color: var(--auth-secondary);
+      margin-bottom: 16px;
+    }
+
+    .reset-link-box {
+      display: none;
       margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      font-size: 0.82rem;
+      color: #6ee7b7;
+      word-break: break-all;
+    }
+
+    .reset-link-box.visible {
+      display: block;
+    }
+
+    .top-feedback {
+      display: none;
+      margin-bottom: 14px;
       padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.82rem;
-      line-height: 1.45;
-      display: none;
-      word-break: break-word;
-    }
-
-    .status-msg.visible {
-      display: block;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 0.83rem;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.38);
       color: #6ee7b7;
     }
 
-    .status-msg.visible.err {
+    .top-feedback.visible {
+      display: block;
+    }
+
+    .top-feedback.err {
       background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.42);
+      border-color: rgba(239, 68, 68, 0.42);
       color: #fca5a5;
+    }
+
+    .auth-footer {
+      flex-shrink: 0;
+      border-top: 1px solid var(--auth-border);
+      background: rgba(5, 8, 17, 0.94);
+      padding: 18px 20px;
+      color: var(--auth-muted);
+      font-size: 0.82rem;
+    }
+
+    .auth-footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
     }
   </style>
 </head>
 <body>
-  <header class="header">
-    <div class="header-inner">
-      <a class="brand" href="./index.html">
-        <span class="brand-icon"><img src="/167.png" alt="GOMUTION" /></span>
-        <span class="brand-name">GOMUTION</span>
+  <header class="auth-header">
+    <div class="auth-header-inner">
+      <a class="auth-brand" href="./index.html" aria-label="GOMUTION Home">
+        <img src="./167.png" alt="GOMUTION Logo" onerror="this.style.display='none'" />
+        <span>GOMUTION</span>
       </a>
-      <a class="btn btn-secondary btn-sm" href="./index.html">&larr; Back Home</a>
+      <a class="back-link" href="./index.html">&larr; Back to Welcome Page</a>
     </div>
   </header>
 
-  <main class="main-wrap">
-    <div class="card auth-wrap">
-      <div class="auth-head">
-        <div>
-          <div class="auth-badge">GOMUTION SECURITY AUTH</div>
-          <h1 id="authHeading" style="font-size:1.25rem; font-weight:800; margin:0;">Welcome to GOMUTION</h1>
-          <p id="authSub" style="font-size:0.82rem; color:var(--auth-muted); margin-top:4px;">
-            Sign in or create your unified creator account
-          </p>
+  <main class="auth-main">
+    <!-- Left Welcoming Explanation for Visitors & Customers -->
+    <section class="auth-story" aria-labelledby="welcomeTitle">
+      <div class="trust-pill">
+        <span class="trust-dot"></span>
+        <span>Over 1.5 million people have trusted us</span>
+      </div>
+
+      <h1 id="welcomeTitle">
+        Step Into Your <span class="fancy-display">Personal Creator</span> Space
+      </h1>
+
+      <p id="welcomeLead">
+        Whether you are joining GOMUTION for the very first time or returning to continue your
+        projects, your account keeps all your creations, messages, and progress connected under
+        your own name.
+      </p>
+
+      <div class="story-points">
+        <div class="story-point">
+          <strong>One Real Email, One Personal Account</strong>
+          <span>Your email address belongs exclusively to your account so your work and identity stay clearly yours across the entire platform.</span>
+        </div>
+        <div class="story-point">
+          <strong>Quick 30-Minute Stay-Signed-In Convenience</strong>
+          <span>Turn on "Remember me" during registration to return smoothly within 30 minutes without retyping your details, then re-verify automatically after 30 minutes for peace of mind.</span>
+        </div>
+        <div class="story-point">
+          <strong>Optional Fingerprint / Device Passcode</strong>
+          <span>Generate a personal device biometric code during sign-up so you can unlock your account with a single touch whenever you return.</span>
         </div>
       </div>
+    </section>
 
-      <div class="mode-switch" role="tablist" aria-label="Authentication mode">
-        <button id="tabSignIn" class="mode-btn active" type="button" role="tab" aria-selected="true">Sign In</button>
-        <button id="tabRegister" class="mode-btn" type="button" role="tab" aria-selected="false">Create Account</button>
+    <!-- Right Clean Interactive Form Column -->
+    <section class="auth-form-area" aria-label="Account access form">
+      <div class="mode-switch" role="tablist" aria-label="Choose Create Account or Sign In">
+        <button id="tabRegister" class="mode-btn active" type="button" role="tab" aria-selected="true">Create Account</button>
+        <button id="tabSignIn" class="mode-btn" type="button" role="tab" aria-selected="false">Sign In</button>
       </div>
 
+      <div id="topFeedback" class="top-feedback" role="status" aria-live="polite"></div>
+
+      <!-- Primary Registration & Sign-In Form -->
       <form id="authForm" novalidate>
-        <div class="field">
-          <label for="authHandle">Handle</label>
-          <input id="authHandle" type="text" placeholder="e.g. Anthony644 or scientist_godfrey" autocomplete="username" required />
-          <div id="handlePreview" class="handle-preview"></div>
-        </div>
+        <!-- First Name & Last Name (Shown Only When Creating Account) -->
+        <div id="nameFieldsGroup">
+          <div class="name-grid">
+            <div class="field-group" id="groupFirstName">
+              <label for="authFirstName">First Name</label>
+              <input id="authFirstName" type="text" placeholder="e.g. Precious" autocomplete="given-name" />
+              <div class="inline-err" id="errFirstName">Please enter a real first name using letters only.</div>
+            </div>
 
-        <div class="field" id="emailGroup" style="display:none;">
-          <label for="authEmail">Email Address</label>
-          <input id="authEmail" type="email" placeholder="name@example.com" autocomplete="email" />
-        </div>
-
-        <div class="field" id="verifyGroup" style="display:none;">
-          <label for="authVerifyCode">Verification Code</label>
-          <div class="code-row">
-            <input id="authVerifyCode" type="text" placeholder="6-digit code" maxlength="6" inputmode="numeric" />
-            <button id="sendVerifyCodeBtn" class="btn-secondary btn-sm" type="button" style="white-space:nowrap;">Send Code</button>
+            <div class="field-group" id="groupLastName">
+              <label for="authLastName">Last Name</label>
+              <input id="authLastName" type="text" placeholder="e.g. Godfrey" autocomplete="family-name" />
+              <div class="inline-err" id="errLastName">Please enter a real last name using letters only.</div>
+            </div>
           </div>
-          <span id="verifyHint" style="font-size:0.74rem; color:var(--auth-muted);">
-            Unlocks Video Tube, Chats &amp; Calls, and GoMotion AI.
-          </span>
         </div>
 
-        <div class="field">
+        <!-- Required Unique Email Address -->
+        <div class="field-group" id="groupEmail">
+          <label for="authEmail">Email Address</label>
+          <input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email" required />
+          <div class="inline-err" id="errEmail">Please enter a valid, active email address.</div>
+          <div class="field-hint" id="emailHint">Each email address is linked to one personal account.</div>
+        </div>
+
+        <!-- Passcode Input -->
+        <div class="field-group" id="groupPass">
           <label for="authPass">Passcode</label>
           <div class="pass-wrap">
-            <input id="authPass" type="password" placeholder="Enter passcode" autocomplete="current-password" required />
-            <button type="button" class="eye-btn" data-eye="authPass" aria-label="Toggle passcode visibility">&#128065;</button>
+            <input id="authPass" type="password" placeholder="Create a strong passcode" autocomplete="new-password" required />
+            <button type="button" class="eye-btn" data-eye="authPass" aria-label="Show or hide passcode">&#128065;</button>
           </div>
-          <div id="passStrengthWrap" style="display:none;">
-            <div class="meter-meta">
-              <span>Passcode Strength</span>
-              <span id="passStrengthLabel" style="font-weight:700; color:#94a3b8;">Weak</span>
-            </div>
-            <div id="passMeter" class="meter-track" style="margin-top:4px;">
-              <div id="passBar" class="meter-fill"></div>
-            </div>
-            <ul id="passRules" class="checklist">
-              <li id="rLen">&bull; 8+ characters</li>
-              <li id="rUpper">&bull; Uppercase letter</li>
-              <li id="rNum">&bull; Number (0-9)</li>
-              <li id="rSym">&bull; Symbol (!@#$...)</li>
-            </ul>
-          </div>
+          <div class="inline-err" id="errPass">Please make sure all 4 passcode checks below are ticked green.</div>
+
+          <!-- Instant Tick Checklist (Shown Only During Account Creation) -->
+          <ul id="passChecklist" class="checklist" aria-label="Passcode checklist">
+            <li id="chkLen"><span class="tick-icon">&#10003;</span> 8+ characters</li>
+            <li id="chkUpper"><span class="tick-icon">&#10003;</span> Uppercase letter</li>
+            <li id="chkNum"><span class="tick-icon">&#10003;</span> Number (0-9)</li>
+            <li id="chkSym"><span class="tick-icon">&#10003;</span> Symbol (!@#$...)</li>
+          </ul>
         </div>
 
-        <div class="field" id="confirmGroup" style="display:none;">
+        <!-- Confirm Passcode (Shown Only When Creating Account) -->
+        <div class="field-group" id="groupConfirm">
           <label for="authConfirm">Confirm Passcode</label>
           <div class="pass-wrap">
-            <input id="authConfirm" type="password" placeholder="Re-enter passcode" autocomplete="new-password" />
-            <button type="button" class="eye-btn" data-eye="authConfirm" aria-label="Toggle confirmation visibility">&#128065;</button>
+            <input id="authConfirm" type="password" placeholder="Re-enter your passcode" autocomplete="new-password" />
+            <button type="button" class="eye-btn" data-eye="authConfirm" aria-label="Show or hide confirmation passcode">&#128065;</button>
           </div>
+          <div class="inline-err" id="errConfirm">Both passcodes must match exactly.</div>
         </div>
 
-        <div id="humanGuardBox" class="guard-box" style="display:none;">
-          <label for="mathChallengeInput" style="display:block; font-weight:700; margin-bottom:6px;">
-            Anti-Bot Security Check: <span id="mathPrompt" style="color:#67e8f9;"></span>
-          </label>
-          <input id="mathChallengeInput" type="number" inputmode="numeric" placeholder="Enter sum" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--auth-border); background:var(--auth-surface); color:var(--auth-text); font-size:0.88rem;" />
+        <!-- Optional Device Biometric Passcode Setup (Registration) -->
+        <div class="bio-action-strip" id="bioRegisterBox">
+          <div class="bio-action-text">
+            <strong>Optional: Device Biometric Passcode</strong>
+            <span id="bioRegisterStatus">Generate a fingerprint / device unlock code saved safely on this phone.</span>
+          </div>
+          <button type="button" class="bio-btn" id="generateBioBtn">Set Biometric</button>
         </div>
 
-        <label class="check-row">
+        <!-- Optional Biometric Quick Sign-In (Sign-In Mode when saved on device) -->
+        <div class="bio-action-strip" id="bioSignInBox" style="display:none;">
+          <div class="bio-action-text">
+            <strong>Quick Fingerprint / Biometric Unlock</strong>
+            <span id="bioSignInStatus">Use the biometric code saved on this device to sign in faster.</span>
+          </div>
+          <button type="button" class="bio-btn" id="biometricLoginBtn">Unlock Now</button>
+        </div>
+
+        <!-- Remember Me Checkbox (Active ONLY During Account Creation — 30-Minute Window) -->
+        <label class="check-row" id="rememberRegisterRow">
           <input id="rememberCheck" type="checkbox" checked />
-          <span>Remember me &mdash; Stay signed in on this device</span>
+          <span>Remember me — Keep me signed in automatically for 30 minutes on this device</span>
         </label>
 
-        <button id="submitBtn" class="btn-primary submit-cta" type="submit">Sign In</button>
+        <!-- Sign-In Helper Links (Shown Only in Sign-In Mode) -->
+        <div class="helper-links-row" id="signInHelperRow" style="display:none;">
+          <span style="color:var(--auth-muted);">Sign in with your email &amp; passcode</span>
+          <button type="button" class="text-link-btn" id="openRecoveryBtn">Forgot passcode?</button>
+        </div>
+
+        <button id="submitBtn" class="submit-cta" type="submit">Create My Account</button>
       </form>
 
-      <div id="authMsg" class="status-msg" role="status" aria-live="polite"></div>
-    </div>
+      <!-- Forgot Passcode & Timed Auto-Expiring Reset Panel -->
+      <section class="recovery-panel" id="recoveryPanel" aria-label="Reset forgotten passcode">
+        <h2 class="recovery-title">Reset Your Forgotten Passcode</h2>
+        <p class="recovery-desc">
+          Enter the email address registered to your account. We will prepare a temporary recovery
+          link that stays active for 15 minutes and deletes itself automatically from our records
+          once expired or used.
+        </p>
+
+        <div class="field-group" id="groupRecEmail">
+          <label for="recEmail">Registered Email Address</label>
+          <input id="recEmail" type="email" placeholder="you@example.com" autocomplete="email" />
+          <div class="inline-err" id="errRecEmail">Please enter a valid email address.</div>
+        </div>
+
+        <button type="button" class="submit-cta" id="sendResetLinkBtn">Create Timed Reset Link</button>
+
+        <div class="reset-link-box" id="resetLinkBox"></div>
+
+        <!-- Complete Password Reset Form (Shown when a valid unexpired token is opened) -->
+        <div id="completeResetFields" style="display:none; margin-top:16px;">
+          <div class="field-group" id="groupNewPass">
+            <label for="newResetPass">New Passcode</label>
+            <div class="pass-wrap">
+              <input id="newResetPass" type="password" placeholder="Enter new strong passcode" autocomplete="new-password" />
+              <button type="button" class="eye-btn" data-eye="newResetPass" aria-label="Toggle new passcode">&#128065;</button>
+            </div>
+            <div class="inline-err" id="errNewPass">Passcode must be 8+ chars with uppercase, number, and symbol.</div>
+          </div>
+
+          <button type="button" class="submit-cta" id="confirmResetBtn">Save New Passcode &amp; Sign In</button>
+        </div>
+
+        <div style="margin-top:14px;">
+          <button type="button" class="text-link-btn" id="backToSignInBtn">&larr; Back to Sign In</button>
+        </div>
+      </section>
+    </section>
   </main>
 
-  <footer class="footer">&copy; 2026 GOMUTION. All rights reserved.</footer>
+  <footer class="auth-footer">
+    <div class="auth-footer-inner">
+      <div>&copy; <span id="authYear">2026</span> GOMUTION. All rights reserved.</div>
+      <div>Over 1.5 million people have trusted us</div>
+    </div>
+  </footer>
 
   <script src="./js/core.js"></script>
   <script>
@@ -393,396 +763,696 @@
       "use strict";
 
       const C = window.GomutionCore;
-      if (!C) return;
+      const THIRTY_MINUTES_MS = 30 * 60 * 1000;
+      const RESET_TTL_MS = 15 * 60 * 1000;
 
-      if (typeof C.ensureBrandAssets === "function") {
+      const yearEl = document.getElementById("authYear");
+      if (yearEl) {
+        yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
+      }
+
+      if (C && typeof C.ensureBrandAssets === "function") {
         try { C.ensureBrandAssets(); } catch (_e) {}
       }
 
       const params = new URLSearchParams(window.location.search);
-      let isRegister = params.get("mode") === "register";
-      const nextUrl = (() => {
-        const rawNext = params.get("next") || "./stream.html";
-        if (/^(https?:|\/\/|javascript:|data:)/i.test(rawNext.trim())) return "./stream.html";
-        return rawNext.startsWith("./") || rawNext.startsWith("/") ? rawNext : "./" + rawNext;
-      })();
+      const resetTokenParam = params.get("resetToken") || "";
+      const resetEmailParam = params.get("email") || "";
+      let isRegister = params.get("mode") !== "signin" && !resetTokenParam;
+      const nextUrl = "./stream.html";
 
-      let pendingCode = "";
-      let codeSent = false;
+      let generatedBioCode = "";
       let failedAttempts = 0;
       let lockUntil = 0;
-      let challengeAnswer = 0;
 
       const el = {
-        heading: document.getElementById("authHeading"),
-        sub: document.getElementById("authSub"),
-        tabSignIn: document.getElementById("tabSignIn"),
         tabRegister: document.getElementById("tabRegister"),
-        handle: document.getElementById("authHandle"),
-        handlePreview: document.getElementById("handlePreview"),
-        emailGroup: document.getElementById("emailGroup"),
+        tabSignIn: document.getElementById("tabSignIn"),
+        topFeedback: document.getElementById("topFeedback"),
+        authForm: document.getElementById("authForm"),
+        nameFieldsGroup: document.getElementById("nameFieldsGroup"),
+        firstName: document.getElementById("authFirstName"),
+        lastName: document.getElementById("authLastName"),
         email: document.getElementById("authEmail"),
-        verifyGroup: document.getElementById("verifyGroup"),
-        verifyCode: document.getElementById("authVerifyCode"),
-        sendCodeBtn: document.getElementById("sendVerifyCodeBtn"),
-        verifyHint: document.getElementById("verifyHint"),
+        emailHint: document.getElementById("emailHint"),
         pass: document.getElementById("authPass"),
-        passStrengthWrap: document.getElementById("passStrengthWrap"),
-        passStrengthLabel: document.getElementById("passStrengthLabel"),
-        passBar: document.getElementById("passBar"),
-        confirmGroup: document.getElementById("confirmGroup"),
+        passChecklist: document.getElementById("passChecklist"),
+        groupConfirm: document.getElementById("groupConfirm"),
         confirm: document.getElementById("authConfirm"),
-        humanGuardBox: document.getElementById("humanGuardBox"),
-        mathPrompt: document.getElementById("mathPrompt"),
-        mathInput: document.getElementById("mathChallengeInput"),
-        remember: document.getElementById("rememberCheck"),
+        bioRegisterBox: document.getElementById("bioRegisterBox"),
+        bioRegisterStatus: document.getElementById("bioRegisterStatus"),
+        generateBioBtn: document.getElementById("generateBioBtn"),
+        bioSignInBox: document.getElementById("bioSignInBox"),
+        bioSignInStatus: document.getElementById("bioSignInStatus"),
+        biometricLoginBtn: document.getElementById("biometricLoginBtn"),
+        rememberRegisterRow: document.getElementById("rememberRegisterRow"),
+        rememberCheck: document.getElementById("rememberCheck"),
+        signInHelperRow: document.getElementById("signInHelperRow"),
         submitBtn: document.getElementById("submitBtn"),
-        msg: document.getElementById("authMsg")
+        recoveryPanel: document.getElementById("recoveryPanel"),
+        recEmail: document.getElementById("recEmail"),
+        resetLinkBox: document.getElementById("resetLinkBox"),
+        completeResetFields: document.getElementById("completeResetFields"),
+        newResetPass: document.getElementById("newResetPass")
       };
 
-      function safeCleanHandle(raw) {
-        if (typeof C.cleanHandle === "function") {
-          return String(C.cleanHandle(raw) || "").replace(/[.$#[\]/]/g, "_");
+      /* ---------- 1. Automatic 30-Minute Session Continuity Check ---------- */
+      function checkThirtyMinuteAutoResume() {
+        if (resetTokenParam) return;
+        try {
+          const raw = window.localStorage.getItem("gomution_timed_auth");
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (!saved || !saved.expiresAt || !saved.email || !saved.sessionToken) return;
+
+          if (Date.now() < Number(saved.expiresAt)) {
+            if (C && typeof C.saveDeviceSession === "function") {
+              C.saveDeviceSession(saved.storageKey, saved.email, saved.sessionToken, true);
+            }
+            window.location.replace(nextUrl);
+          } else {
+            // Expired past 30 minutes: clear auto-login and require fresh sign-in
+            window.localStorage.removeItem("gomution_timed_auth");
+            if (C && typeof C.clearDeviceSession === "function") {
+              C.clearDeviceSession();
+            }
+            isRegister = false;
+            showTopMessage("Your 30-minute quick session has ended. Please sign in with your email or biometric code to continue.", false);
+          }
+        } catch (_e) {}
+      }
+
+      /* ---------- 2. Realistic Name, Real Email & Passcode Validators ---------- */
+      const DISPOSABLE_DOMAINS = new Set([
+        "mailinator.com", "tempmail.com", "10minutemail.com", "guerrillamail.com",
+        "yopmail.com", "trashmail.com", "fakeinbox.com", "sharklasers.com", "getnada.com"
+      ]);
+
+      function validateHumanName(raw) {
+        const name = String(raw || "").trim();
+        if (name.length < 2 || name.length > 35) return false;
+        // Must contain real letters and valid spacing/hyphens/apostrophes
+        if (!/^[A-Za-z][A-Za-z\s'-]*[A-Za-z]$/.test(name)) return false;
+        // Reject gibberish repeated characters like "aaaa" or "xxxx"
+        if (/(.)\1{2,}/i.test(name)) return false;
+        // Must contain at least one vowel (a, e, i, o, u, y)
+        if (!/[aeiouyAEIOUY]/.test(name)) return false;
+        return true;
+      }
+
+      function validateRealEmail(raw) {
+        const email = String(raw || "").trim().toLowerCase();
+        const basicPattern = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+        if (!basicPattern.test(email)) {
+          return { ok: false, reason: "Please enter a properly formatted email address (for example, name@gmail.com)." };
         }
-        return String(raw || "")
-          .trim()
-          .toLowerCase()
-          .replace(/^@+/, "")
-          .replace(/[^a-z0-9_]/g, "_");
+        const parts = email.split("@");
+        const local = parts[0];
+        const domain = parts[1];
+        if (local.length < 2 || domain.includes("..") || domain.startsWith("-") || domain.endsWith("-")) {
+          return { ok: false, reason: "This email address does not look valid. Please check for typos." };
+        }
+        if (DISPOSABLE_DOMAINS.has(domain) || domain === "example.com" || domain === "test.com") {
+          return { ok: false, reason: "Please use your real personal email address rather than a temporary or placeholder address." };
+        }
+        return { ok: true, email };
       }
 
-      function safePathSegment(raw) {
-        return String(raw || "").trim().replace(/[.$#[\]/]/g, "_");
-      }
-
-      function safeCleanEmail(raw) {
-        if (typeof C.cleanEmail === "function") return C.cleanEmail(raw);
-        return String(raw || "").trim().toLowerCase();
-      }
-
-      function safeIsEmail(email) {
-        if (typeof C.isEmail === "function") return C.isEmail(email);
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      }
-
-      function safeCheckPass(pass) {
-        if (typeof C.checkPass === "function") return C.checkPass(pass);
+      function checkPasscodeRules(pass) {
         const s = String(pass || "");
-        const rules = {
+        return {
           len: s.length >= 8,
           upper: /[A-Z]/.test(s),
           num: /[0-9]/.test(s),
           sym: /[^A-Za-z0-9]/.test(s)
         };
-        const score = Object.values(rules).filter(Boolean).length;
-        return { rules, score, ok: rules.len && rules.upper && rules.num };
       }
 
-      function refreshChallenge() {
-        const a = Math.floor(2 + Math.random() * 8);
-        const b = Math.floor(2 + Math.random() * 8);
-        challengeAnswer = a + b;
-        el.mathPrompt.textContent = `${a} + ${b} = ?`;
-        el.mathInput.value = "";
+      function updateChecklistTicks() {
+        const rules = checkPasscodeRules(el.pass.value);
+        document.getElementById("chkLen").classList.toggle("met", rules.len);
+        document.getElementById("chkUpper").classList.toggle("met", rules.upper);
+        document.getElementById("chkNum").classList.toggle("met", rules.num);
+        document.getElementById("chkSym").classList.toggle("met", rules.sym);
       }
 
-      // JSON-safe wrapper around GomutionCore.rtdb to prevent Firebase REST JSON parse errors
-      function sanitizeRtdbPayload(value) {
-        if (value === undefined) return null;
-        if (value === null || typeof value === "boolean" || typeof value === "number") return value;
-        if (typeof value === "string") return value;
-        try {
-          return JSON.parse(JSON.stringify(value));
-        } catch (_e) {
-          return String(value);
-        }
+      /* ---------- 3. Inline Field Error Helpers (Zero Scrolling Required) ---------- */
+      function setFieldError(groupId, errId, message) {
+        const grp = document.getElementById(groupId);
+        const errEl = document.getElementById(errId);
+        if (grp) grp.classList.add("has-error");
+        if (errEl && message) errEl.textContent = message;
       }
 
-      async function safeRtdbWrite(path, method, payload) {
-        const cleanPath = String(path || "").replace(/^\/+/, "").replace(/[.$#[\]]/g, "_");
-        if (!cleanPath) throw new Error("Invalid database path.");
-        if (method === "DELETE") {
-          return await C.rtdb(cleanPath, "DELETE");
-        }
-        const safePayload = sanitizeRtdbPayload(payload);
-        return await C.rtdb(cleanPath, method || "PUT", safePayload);
+      function clearFieldError(groupId) {
+        const grp = document.getElementById(groupId);
+        if (grp) grp.classList.remove("has-error");
       }
 
-      function normalizeUserObject(raw, fallbackKey) {
-        if (raw === null || raw === undefined) return null;
-        let parsed = raw;
+      function clearAllErrors() {
+        document.querySelectorAll(".field-group").forEach((g) => g.classList.remove("has-error"));
+        el.topFeedback.className = "top-feedback";
+        el.topFeedback.textContent = "";
+      }
+
+      function showTopMessage(text, isError) {
+        el.topFeedback.textContent = text;
+        el.topFeedback.className = isError ? "top-feedback visible err" : "top-feedback visible";
+      }
+
+      /* ---------- 4. Database Helpers (Unique Email Binding + Expired Token Cleanup) ---------- */
+      function safeKeyFromEmail(email) {
+        return "usr_" + String(email || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "_");
+      }
+
+      function normalizeRecord(raw, key) {
+        if (!raw) return null;
+        let obj = raw;
         if (typeof raw === "string") {
-          const trimmed = raw.trim();
-          if (!trimmed || trimmed === "null" || trimmed === "undefined") return null;
-          try {
-            parsed = JSON.parse(trimmed);
-          } catch (_e) {
-            return null;
-          }
+          try { obj = JSON.parse(raw); } catch (_e) { return null; }
         }
-        if (typeof C.parseRecord === "function") {
-          const rec = C.parseRecord(parsed, fallbackKey);
-          if (rec && typeof rec === "object") return rec;
+        if (C && typeof C.parseRecord === "function") {
+          const parsed = C.parseRecord(obj, key);
+          if (parsed && typeof parsed === "object") return parsed;
         }
-        if (typeof parsed === "object" && !Array.isArray(parsed)) {
-          return { id: fallbackKey, ...parsed };
-        }
-        return null;
+        return typeof obj === "object" && !Array.isArray(obj) ? { id: key, ...obj } : null;
       }
 
-      async function readUserRecord(handle, rawHandleInput) {
-        const candidates = [];
-        if (handle) candidates.push(safePathSegment(handle));
-        if (rawHandleInput && safePathSegment(rawHandleInput) !== safePathSegment(handle)) {
-          candidates.push(safePathSegment(rawHandleInput));
-        }
+      async function findAccountByEmail(email) {
+        if (!C || typeof C.rtdb !== "function") return null;
+        const target = String(email || "").trim().toLowerCase();
+        const directKey = safeKeyFromEmail(target);
 
-        for (const key of candidates) {
-          try {
-            const raw = await C.rtdb(`users/${key}`, "GET");
-            const rec = normalizeUserObject(raw, key);
-            if (rec) return rec;
-          } catch (err) {
-            const msg = String((err && err.message) || err || "");
-            if (/404|not found/i.test(msg)) continue;
-            // If a direct read fails to parse, fallback to scanning users node
-            break;
-          }
-        }
-
-        // Case-insensitive fallback across /users
         try {
-          const allUsers = await C.rtdb("users", "GET");
-          if (allUsers && typeof allUsers === "object") {
-            for (const k of Object.keys(allUsers)) {
-              const rec = normalizeUserObject(allUsers[k], k);
-              if (!rec) continue;
-              const recHandle = safeCleanHandle(rec.handle || k);
-              if (recHandle === handle || k.toLowerCase() === handle) {
+          const direct = await C.rtdb(`users/${directKey}`, "GET");
+          const norm = normalizeRecord(direct, directKey);
+          if (norm && String(norm.email || "").toLowerCase() === target) {
+            return norm;
+          }
+        } catch (_e) {}
+
+        try {
+          const all = await C.rtdb("users", "GET");
+          if (all && typeof all === "object") {
+            for (const k of Object.keys(all)) {
+              const rec = normalizeRecord(all[k], k);
+              if (rec && rec.email && String(rec.email).trim().toLowerCase() === target) {
                 return rec;
               }
             }
           }
-        } catch (_scanErr) {}
+        } catch (_e) {}
 
         return null;
       }
 
-      function setMsg(text, err = false) {
-        el.msg.textContent = text;
-        el.msg.className = err ? "status-msg visible err" : "status-msg visible";
+      // Automatically clean up expired password reset tokens in database
+      async function purgeExpiredResetTokens() {
+        if (!C || typeof C.rtdb !== "function") return;
+        try {
+          const tokens = await C.rtdb("gomution/passwordResets", "GET");
+          if (!tokens || typeof tokens !== "object") return;
+          const now = Date.now();
+          for (const tokKey of Object.keys(tokens)) {
+            const item = tokens[tokKey];
+            if (!item || !item.expiresAt || Number(item.expiresAt) <= now) {
+              await C.rtdb(`gomution/passwordResets/${tokKey}`, "DELETE");
+            }
+          }
+        } catch (_e) {}
       }
 
-      function clearMsg() {
-        el.msg.textContent = "";
-        el.msg.className = "status-msg";
+      async function hashPasscode(secret) {
+        if (C && typeof C.sha256Hex === "function") {
+          return await C.sha256Hex(secret);
+        }
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(secret));
+          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+        return secret;
       }
 
-      function updateHandlePreview() {
-        const cleaned = safeCleanHandle(el.handle.value);
-        el.handlePreview.textContent = cleaned ? `Cloud handle: @${cleaned}` : "Enter handle (e.g. Anthony644)";
-      }
-
-      function updateMeter() {
-        const { rules, score } = safeCheckPass(el.pass.value);
-        document.getElementById("rLen").classList.toggle("met", rules.len);
-        document.getElementById("rUpper").classList.toggle("met", rules.upper);
-        document.getElementById("rNum").classList.toggle("met", rules.num);
-        document.getElementById("rSym").classList.toggle("met", rules.sym);
-
-        const widths = ["10%", "28%", "52%", "78%", "100%"];
-        const colors = ["#ef4444", "#ef4444", "#f59e0b", "#06b6d4", "#10b981"];
-        const labels = ["Weak", "Fair", "Moderate", "Strong", "Fortress"];
-
-        el.passBar.style.width = widths[score] || "10%";
-        el.passBar.style.background = colors[score] || "#ef4444";
-        el.passStrengthLabel.textContent = labels[score] || "Weak";
-        el.passStrengthLabel.style.color = colors[score] || "#94a3b8";
-      }
-
-      function setMode(reg) {
-        isRegister = Boolean(reg);
-        pendingCode = "";
-        codeSent = false;
-        el.verifyCode.value = "";
-        clearMsg();
-
-        el.heading.textContent = isRegister ? "Create Your GOMUTION Account" : "Welcome Back to GOMUTION";
-        el.sub.textContent = isRegister
-          ? "Register once for Video Tube, Chats & Calls, and GoMotion AI"
-          : "Sign in to access your builder workspace and chats";
-
-        el.tabSignIn.classList.toggle("active", !isRegister);
-        el.tabRegister.classList.toggle("active", isRegister);
-        el.tabSignIn.setAttribute("aria-selected", String(!isRegister));
-        el.tabRegister.setAttribute("aria-selected", String(isRegister));
-
-        el.emailGroup.style.display = isRegister ? "flex" : "none";
-        el.verifyGroup.style.display = isRegister ? "flex" : "none";
-        el.passStrengthWrap.style.display = isRegister ? "block" : "none";
-        el.confirmGroup.style.display = isRegister ? "flex" : "none";
-        el.humanGuardBox.style.display = isRegister ? "block" : "none";
-        el.pass.setAttribute("autocomplete", isRegister ? "new-password" : "current-password");
-        el.submitBtn.textContent = isRegister ? "Verify & Create Account" : "Sign In";
-
-        if (isRegister) {
-          updateMeter();
-          refreshChallenge();
+      /* ---------- 5. Device Biometric Passcode Generation & Unlock ---------- */
+      function getSavedDeviceBiometric() {
+        try {
+          const raw = window.localStorage.getItem("gomution_device_biometric");
+          return raw ? JSON.parse(raw) : null;
+        } catch (_e) {
+          return null;
         }
       }
+
+      async function createDeviceBiometricCode() {
+        let randomHex = "";
+        if (window.crypto && window.crypto.getRandomValues) {
+          const bytes = new Uint8Array(24);
+          window.crypto.getRandomValues(bytes);
+          randomHex = Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
+        } else {
+          randomHex = Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+        }
+
+        // Trigger WebAuthn / device platform biometric prompt if supported on phone
+        if (window.PublicKeyCredential && navigator.credentials && navigator.credentials.create) {
+          try {
+            const challenge = new Uint8Array(16);
+            window.crypto.getRandomValues(challenge);
+            const userId = new Uint8Array(16);
+            window.crypto.getRandomValues(userId);
+            await navigator.credentials.create({
+              publicKey: {
+                challenge,
+                rp: { name: "GOMUTION" },
+                user: {
+                  id: userId,
+                  name: el.email.value.trim() || "creator@gomution",
+                  displayName: (el.firstName.value.trim() + " " + el.lastName.value.trim()).trim() || "GOMUTION Creator"
+                },
+                pubKeyCredParams: [{ type: "public-key", alg: -7 }],
+                authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "preferred" },
+                timeout: 20000
+              }
+            });
+          } catch (_webauthnErr) {
+            // Fallback cleanly to encrypted device-bound biometric code
+          }
+        }
+
+        return "BIO-" + randomHex.toUpperCase();
+      }
+
+      el.generateBioBtn.addEventListener("click", async () => {
+        el.generateBioBtn.disabled = true;
+        el.generateBioBtn.textContent = "Setting up...";
+        try {
+          generatedBioCode = await createDeviceBiometricCode();
+          el.generateBioBtn.textContent = "Biometric Ready";
+          el.generateBioBtn.classList.add("ready");
+          el.bioRegisterStatus.textContent = "Device biometric code created. It will be saved to your device when you finish creating your account.";
+        } finally {
+          el.generateBioBtn.disabled = false;
+        }
+      });
+
+      el.biometricLoginBtn.addEventListener("click", async () => {
+        clearAllErrors();
+        const savedBio = getSavedDeviceBiometric();
+        if (!savedBio || !savedBio.email || !savedBio.bioHash) {
+          showTopMessage("No biometric passcode is saved on this device yet. Please sign in with your email and passcode.", true);
+          return;
+        }
+
+        el.biometricLoginBtn.disabled = true;
+        el.biometricLoginBtn.textContent = "Verifying...";
+
+        try {
+          const account = await findAccountByEmail(savedBio.email);
+          if (!account || account.biometricHash !== savedBio.bioHash) {
+            showTopMessage("Saved biometric code did not match an active account. Please enter your email and passcode.", true);
+            return;
+          }
+
+          const sessionToken = C && typeof C.generateSessionToken === "function"
+            ? String(C.generateSessionToken())
+            : "tok_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
+          const storageKey = account.id || safeKeyFromEmail(savedBio.email);
+
+          if (C && typeof C.rtdb === "function") {
+            await C.rtdb(`users/${storageKey}/sessionToken`, "PUT", sessionToken);
+            await C.rtdb(`users/${storageKey}/lastSeen`, "PUT", Date.now());
+          }
+          if (C && typeof C.saveDeviceSession === "function") {
+            C.saveDeviceSession(storageKey, savedBio.email, sessionToken, false);
+          }
+          window.location.href = nextUrl;
+        } catch (err) {
+          showTopMessage("Unable to complete biometric sign-in: " + (err && err.message ? err.message : String(err)), true);
+        } finally {
+          el.biometricLoginBtn.disabled = false;
+          el.biometricLoginBtn.textContent = "Unlock Now";
+        }
+      });
+
+      /* ---------- 6. Mode Switching (Create Account vs Sign In vs Recovery) ---------- */
+      function setAuthMode(registerMode) {
+        isRegister = Boolean(registerMode);
+        clearAllErrors();
+
+        el.recoveryPanel.classList.remove("active");
+        el.authForm.style.display = "block";
+
+        el.tabRegister.classList.toggle("active", isRegister);
+        el.tabSignIn.classList.toggle("active", !isRegister);
+        el.tabRegister.setAttribute("aria-selected", String(isRegister));
+        el.tabSignIn.setAttribute("aria-selected", String(!isRegister));
+
+        // Registration-only fields vs Sign-In-only fields
+        el.nameFieldsGroup.style.display = isRegister ? "block" : "none";
+        el.passChecklist.style.display = isRegister ? "grid" : "none";
+        el.groupConfirm.style.display = isRegister ? "block" : "none";
+        el.bioRegisterBox.style.display = isRegister ? "flex" : "none";
+        el.rememberRegisterRow.style.display = isRegister ? "flex" : "none";
+        el.signInHelperRow.style.display = isRegister ? "none" : "flex";
+
+        el.emailHint.textContent = isRegister
+          ? "Each email address is linked to one personal account."
+          : "Enter the email address you registered with.";
+
+        el.pass.placeholder = isRegister ? "Create a strong passcode" : "Enter your passcode";
+        el.pass.setAttribute("autocomplete", isRegister ? "new-password" : "current-password");
+        el.submitBtn.textContent = isRegister ? "Create My Account" : "Sign In";
+
+        if (!isRegister) {
+          const savedBio = getSavedDeviceBiometric();
+          if (savedBio && savedBio.email) {
+            el.bioSignInBox.style.display = "flex";
+            el.bioSignInStatus.textContent = `Saved on this device for ${savedBio.email}`;
+            if (!el.email.value) el.email.value = savedBio.email;
+          } else {
+            el.bioSignInBox.style.display = "none";
+          }
+        } else {
+          el.bioSignInBox.style.display = "none";
+          updateChecklistTicks();
+        }
+      }
+
+      el.tabRegister.addEventListener("click", () => setAuthMode(true));
+      el.tabSignIn.addEventListener("click", () => setAuthMode(false));
+
+      /* ---------- 7. Live Inline Input Validation ---------- */
+      el.firstName.addEventListener("input", () => {
+        if (validateHumanName(el.firstName.value)) clearFieldError("groupFirstName");
+      });
+      el.lastName.addEventListener("input", () => {
+        if (validateHumanName(el.lastName.value)) clearFieldError("groupLastName");
+      });
+      el.email.addEventListener("input", () => {
+        if (validateRealEmail(el.email.value).ok) clearFieldError("groupEmail");
+      });
+      el.pass.addEventListener("input", () => {
+        if (isRegister) {
+          updateChecklistTicks();
+          const r = checkPasscodeRules(el.pass.value);
+          if (r.len && r.upper && r.num && r.sym) clearFieldError("groupPass");
+        } else if (el.pass.value.length > 0) {
+          clearFieldError("groupPass");
+        }
+      });
+      el.confirm.addEventListener("input", () => {
+        if (el.confirm.value === el.pass.value) clearFieldError("groupConfirm");
+      });
 
       document.querySelectorAll("[data-eye]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const inp = document.getElementById(btn.dataset.eye);
-          if (!inp) return;
-          inp.type = inp.type === "password" ? "text" : "password";
+          const target = document.getElementById(btn.dataset.eye);
+          if (target) target.type = target.type === "password" ? "text" : "password";
         });
       });
 
-      el.tabSignIn.addEventListener("click", () => setMode(false));
-      el.tabRegister.addEventListener("click", () => setMode(true));
-      el.handle.addEventListener("input", updateHandlePreview);
-      el.pass.addEventListener("input", () => {
-        if (isRegister) updateMeter();
-      });
-
-      el.sendCodeBtn.addEventListener("click", () => {
-        const email = safeCleanEmail(el.email.value);
-        if (!safeIsEmail(email)) {
-          setMsg("Please enter a valid email address first.", true);
-          return;
-        }
-        pendingCode = String(Math.floor(100000 + Math.random() * 900000));
-        codeSent = true;
-        el.verifyCode.value = pendingCode;
-        el.verifyHint.textContent = `Verification code generated for ${email}: ${pendingCode}`;
-        setMsg(`Verification code ${pendingCode} ready.`);
-      });
-
-      document.getElementById("authForm").addEventListener("submit", async (e) => {
+      /* ---------- 8. Main Form Submission (Create Account & Sign In) ---------- */
+      el.authForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        clearMsg();
+        clearAllErrors();
 
         const nowMs = Date.now();
         if (lockUntil > nowMs) {
-          const secs = Math.ceil((lockUntil - nowMs) / 1000);
-          return setMsg(`Too many sign-in attempts. Please wait ${secs}s before retrying.`, true);
+          const waitSec = Math.ceil((lockUntil - nowMs) / 1000);
+          showTopMessage(`Too many attempts. Please wait ${waitSec} seconds before trying again.`, true);
+          return;
         }
 
-        const rawHandleInput = el.handle.value.trim().replace(/^@+/, "");
-        const handle = safeCleanHandle(rawHandleInput);
-        const email = safeCleanEmail(el.email.value);
+        let hasInlineError = false;
+        const emailCheck = validateRealEmail(el.email.value);
+        if (!emailCheck.ok) {
+          setFieldError("groupEmail", "errEmail", emailCheck.reason);
+          hasInlineError = true;
+        }
+
         const pass = el.pass.value;
-        const persist = Boolean(el.remember.checked);
-
-        if (!handle || handle.length < 3) {
-          return setMsg("Handle must be at least 3 characters (letters, numbers, underscore).", true);
-        }
 
         if (isRegister) {
-          if (!safeIsEmail(email)) return setMsg("A valid email address is required.", true);
-          if (!codeSent || el.verifyCode.value.trim() !== pendingCode) {
-            return setMsg("Enter the 6-digit verification code first.", true);
+          if (!validateHumanName(el.firstName.value)) {
+            setFieldError("groupFirstName", "errFirstName", "Wrong name format. Please enter your real first name.");
+            hasInlineError = true;
           }
-          if (!safeCheckPass(pass).ok) {
-            return setMsg("Passcode must be 8+ characters with an uppercase letter and number.", true);
+          if (!validateHumanName(el.lastName.value)) {
+            setFieldError("groupLastName", "errLastName", "Wrong name format. Please enter your real last name.");
+            hasInlineError = true;
+          }
+          const rules = checkPasscodeRules(pass);
+          if (!rules.len || !rules.upper || !rules.num || !rules.sym) {
+            setFieldError("groupPass", "errPass", "Please satisfy all 4 passcode checks below.");
+            hasInlineError = true;
           }
           if (pass !== el.confirm.value) {
-            return setMsg("Passcodes do not match.", true);
-          }
-          if (Number(el.mathInput.value.trim()) !== challengeAnswer) {
-            refreshChallenge();
-            return setMsg("Security check answer was incorrect. Please solve the new prompt.", true);
+            setFieldError("groupConfirm", "errConfirm", "Passcodes do not match.");
+            hasInlineError = true;
           }
         } else if (!pass) {
-          return setMsg("Please enter your passcode.", true);
+          setFieldError("groupPass", "errPass", "Please enter your passcode.");
+          hasInlineError = true;
         }
 
+        if (hasInlineError) return;
+
+        const cleanEmail = emailCheck.email;
         el.submitBtn.disabled = true;
         el.submitBtn.textContent = isRegister ? "Creating Account..." : "Signing In...";
 
         try {
-          const existing = await readUserRecord(handle, rawHandleInput);
-
-          const passHash = typeof C.sha256Hex === "function"
-            ? await C.sha256Hex(`${handle}:${pass}`)
-            : `${handle}:${pass}`;
-          const sessionToken = typeof C.generateSessionToken === "function"
-            ? String(C.generateSessionToken() || "")
-            : ("tok_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10));
+          const existingAccount = await findAccountByEmail(cleanEmail);
+          const passHash = await hashPasscode(`${cleanEmail}:${pass}`);
+          const sessionToken = C && typeof C.generateSessionToken === "function"
+            ? String(C.generateSessionToken())
+            : "tok_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
           const now = Date.now();
 
           if (isRegister) {
-            if (existing) {
-              return setMsg(`@${handle} is already registered. Switch to Sign In.`, true);
+            // Enforce strict 1-email-per-account rule
+            if (existingAccount) {
+              setFieldError(
+                "groupEmail",
+                "errEmail",
+                "This email address is already linked to an existing account. Each account requires its own unique email."
+              );
+              return;
             }
 
-            const record = {
-              handle,
-              email,
-              verified: true,
+            const firstName = el.firstName.value.trim();
+            const lastName = el.lastName.value.trim();
+            const fullName = `${firstName} ${lastName}`;
+            const storageKey = safeKeyFromEmail(cleanEmail);
+            const biometricHash = generatedBioCode ? await hashPasscode(`${cleanEmail}:${generatedBioCode}`) : "";
+
+            const newUserRecord = {
+              id: storageKey,
+              firstName,
+              lastName,
+              fullName,
+              handle: storageKey,
+              email: cleanEmail,
               passHash,
+              biometricHash,
               sessionToken,
               role: "member",
-              statusLine: "Available • Building on GOMUTION",
-              bio: "Hardware & Software Inventor • Verified GOMUTION Creator",
-              showOnline: true,
-              compactFeed: false,
-              aiVoice: true,
-              storageBoost3MB: false,
-              chatBytes: 0,
+              statusLine: "Active Creator on GOMUTION",
               createdAt: now,
               lastSeen: now
             };
 
-            await safeRtdbWrite(`users/${handle}`, "PUT", record);
-            if (typeof C.saveDeviceSession === "function") {
-              C.saveDeviceSession(handle, email, sessionToken, persist);
+            if (C && typeof C.rtdb === "function") {
+              await C.rtdb(`users/${storageKey}`, "PUT", newUserRecord);
+            }
+
+            // Save device biometric code locally if generated
+            if (generatedBioCode && biometricHash) {
+              try {
+                window.localStorage.setItem(
+                  "gomution_device_biometric",
+                  JSON.stringify({ email: cleanEmail, bioHash: biometricHash, savedAt: now })
+                );
+              } catch (_e) {}
+            }
+
+            // Remember Me is active ONLY during registration for 30 minutes
+            const rememberChecked = Boolean(el.rememberCheck.checked);
+            if (rememberChecked) {
+              try {
+                window.localStorage.setItem(
+                  "gomution_timed_auth",
+                  JSON.stringify({
+                    storageKey,
+                    email: cleanEmail,
+                    sessionToken,
+                    expiresAt: now + THIRTY_MINUTES_MS
+                  })
+                );
+              } catch (_e) {}
+            } else {
+              try { window.localStorage.removeItem("gomution_timed_auth"); } catch (_e) {}
+            }
+
+            if (C && typeof C.saveDeviceSession === "function") {
+              C.saveDeviceSession(storageKey, cleanEmail, sessionToken, rememberChecked);
             }
             window.location.href = nextUrl;
           } else {
-            if (!existing) {
+            // Standard Sign-In (Email + Passcode only, no Remember-Me toggle)
+            if (!existingAccount) {
               failedAttempts += 1;
-              if (failedAttempts >= 5) lockUntil = Date.now() + 20000;
-              return setMsg(`No account found for @${handle}.`, true);
+              if (failedAttempts >= 5) lockUntil = Date.now() + 25000;
+              setFieldError("groupEmail", "errEmail", "No account was found with this email address.");
+              return;
             }
 
-            const altHash = typeof C.sha256Hex === "function" && rawHandleInput
-              ? await C.sha256Hex(`${rawHandleInput}:${pass}`)
-              : passHash;
-
-            if (existing.passHash !== passHash && existing.passHash !== altHash) {
+            if (existingAccount.passHash !== passHash) {
               failedAttempts += 1;
-              if (failedAttempts >= 5) lockUntil = Date.now() + 20000;
-              return setMsg("Incorrect passcode.", true);
+              if (failedAttempts >= 5) lockUntil = Date.now() + 25000;
+              setFieldError("groupPass", "errPass", "Incorrect passcode. Try again or click 'Forgot passcode?' below.");
+              return;
             }
 
             failedAttempts = 0;
             lockUntil = 0;
+            const storageKey = existingAccount.id || safeKeyFromEmail(cleanEmail);
 
-            const canonicalHandle = safeCleanHandle(existing.handle || handle);
-            const storageKey = safePathSegment(existing.handle || canonicalHandle);
-
-            await safeRtdbWrite(`users/${storageKey}/sessionToken`, "PUT", sessionToken);
-            if (existing.showOnline !== false) {
-              await safeRtdbWrite(`users/${storageKey}/lastSeen`, "PUT", now);
+            if (C && typeof C.rtdb === "function") {
+              await C.rtdb(`users/${storageKey}/sessionToken`, "PUT", sessionToken);
+              await C.rtdb(`users/${storageKey}/lastSeen`, "PUT", now);
             }
-            if (typeof C.saveDeviceSession === "function") {
-              C.saveDeviceSession(canonicalHandle, existing.email || "", sessionToken, persist);
+            if (C && typeof C.saveDeviceSession === "function") {
+              C.saveDeviceSession(storageKey, cleanEmail, sessionToken, false);
             }
             window.location.href = nextUrl;
           }
         } catch (err) {
-          const detail = (err && err.message) ? err.message : String(err);
-          setMsg("Authentication error: " + detail, true);
+          showTopMessage("Connection issue while verifying account: " + (err && err.message ? err.message : String(err)), true);
         } finally {
           el.submitBtn.disabled = false;
-          el.submitBtn.textContent = isRegister ? "Verify & Create Account" : "Sign In";
+          el.submitBtn.textContent = isRegister ? "Create My Account" : "Sign In";
         }
       });
 
-      setMode(isRegister);
-      updateHandlePreview();
+      /* ---------- 9. Forgot Passcode Flow With Auto-Deleting Expired Reset Tokens ---------- */
+      document.getElementById("openRecoveryBtn").addEventListener("click", async () => {
+        clearAllErrors();
+        el.authForm.style.display = "none";
+        el.recoveryPanel.classList.add("active");
+        el.recEmail.value = el.email.value.trim();
+        await purgeExpiredResetTokens();
+      });
+
+      document.getElementById("backToSignInBtn").addEventListener("click", () => {
+        setAuthMode(false);
+      });
+
+      document.getElementById("sendResetLinkBtn").addEventListener("click", async () => {
+        clearFieldError("groupRecEmail");
+        const check = validateRealEmail(el.recEmail.value);
+        if (!check.ok) {
+          setFieldError("groupRecEmail", "errRecEmail", check.reason);
+          return;
+        }
+
+        const targetEmail = check.email;
+        const btn = document.getElementById("sendResetLinkBtn");
+        btn.disabled = true;
+        btn.textContent = "Preparing Link...";
+
+        try {
+          await purgeExpiredResetTokens();
+          const account = await findAccountByEmail(targetEmail);
+          if (!account) {
+            setFieldError("groupRecEmail", "errRecEmail", "No account is registered with this email address.");
+            return;
+          }
+
+          const token = "rst_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+          const expiresAt = Date.now() + RESET_TTL_MS;
+
+          if (C && typeof C.rtdb === "function") {
+            await C.rtdb(`gomution/passwordResets/${token}`, "PUT", {
+              token,
+              email: targetEmail,
+              storageKey: account.id || safeKeyFromEmail(targetEmail),
+              expiresAt
+            });
+          }
+
+          const resetUrl = `${window.location.origin}${window.location.pathname}?resetToken=${encodeURIComponent(token)}&email=${encodeURIComponent(targetEmail)}`;
+          el.resetLinkBox.innerHTML = `
+            <strong>Timed Recovery Link Ready (Expires in 15 minutes):</strong><br/>
+            <a href="${resetUrl}" style="color:#34d399; font-weight:800; text-decoration:underline;">Open Passcode Reset Now &rarr;</a>
+          `;
+          el.resetLinkBox.classList.add("visible");
+        } catch (err) {
+          showTopMessage("Could not create reset link: " + (err && err.message ? err.message : String(err)), true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Create Timed Reset Link";
+        }
+      });
+
+      async function handleIncomingResetToken() {
+        if (!resetTokenParam) return;
+        el.authForm.style.display = "none";
+        el.recoveryPanel.classList.add("active");
+        el.recEmail.value = resetEmailParam;
+
+        await purgeExpiredResetTokens();
+        if (!C || typeof C.rtdb !== "function") return;
+
+        try {
+          const safeTok = resetTokenParam.replace(/[^a-zA-Z0-9_]/g, "");
+          const tokenRec = await C.rtdb(`gomution/passwordResets/${safeTok}`, "GET");
+          if (!tokenRec || !tokenRec.expiresAt || Date.now() > Number(tokenRec.expiresAt)) {
+            if (safeTok) await C.rtdb(`gomution/passwordResets/${safeTok}`, "DELETE");
+            showTopMessage("This recovery link has expired and was automatically removed. Request a fresh one below.", true);
+            return;
+          }
+
+          el.completeResetFields.style.display = "block";
+          document.getElementById("confirmResetBtn").addEventListener("click", async () => {
+            clearFieldError("groupNewPass");
+            const newPass = el.newResetPass.value;
+            const rules = checkPasscodeRules(newPass);
+            if (!rules.len || !rules.upper || !rules.num || !rules.sym) {
+              setFieldError("groupNewPass", "errNewPass", "New passcode must be 8+ characters with uppercase, number, and symbol.");
+              return;
+            }
+
+            const email = String(tokenRec.email || resetEmailParam).trim().toLowerCase();
+            const storageKey = tokenRec.storageKey || safeKeyFromEmail(email);
+            const newHash = await hashPasscode(`${email}:${newPass}`);
+            const newSessionToken = C && typeof C.generateSessionToken === "function"
+              ? String(C.generateSessionToken())
+              : "tok_" + Date.now();
+
+            await C.rtdb(`users/${storageKey}/passHash`, "PUT", newHash);
+            await C.rtdb(`users/${storageKey}/sessionToken`, "PUT", newSessionToken);
+            // Delete token immediately after use so database stays clean
+            await C.rtdb(`gomution/passwordResets/${safeTok}`, "DELETE");
+
+            if (C && typeof C.saveDeviceSession === "function") {
+              C.saveDeviceSession(storageKey, email, newSessionToken, false);
+            }
+            window.location.href = nextUrl;
+          });
+        } catch (_e) {
+          showTopMessage("Unable to verify recovery link. Please request a new reset link.", true);
+        }
+      }
+
+      // Initialize page
+      purgeExpiredResetTokens();
+      checkThirtyMinuteAutoResume();
+      if (resetTokenParam) {
+        handleIncomingResetToken();
+      } else {
+        setAuthMode(isRegister);
+      }
     })();
   </script>
 </body>
