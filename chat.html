@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <link rel="icon" type="image/png" href="/167.png" />
-  <title>Chats, Calls &amp; GoMotion AI — GOMUTION</title>
+  <title>Chats, Calls &amp; GOMUTION AI — GOMUTION</title>
   <script src="https://js.puter.com/v2/"></script>
   <link rel="stylesheet" href="./css/global.css" />
   <style>
@@ -17,7 +17,7 @@
       --bg-msg-in: #141c2b;
       --bg-msg-out: #0d2e28;
       --border-subtle: rgba(148, 163, 184, 0.14);
-      --glass-bg: rgba(18, 24, 36, 0.85);
+      --glass-bg: rgba(18, 24, 36, 0.88);
       --text-primary: #f1f5f9;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
@@ -41,7 +41,7 @@
       --bg-msg-in: #ffffff;
       --bg-msg-out: #dcfce7;
       --border-subtle: rgba(15, 23, 42, 0.12);
-      --glass-bg: rgba(255, 255, 255, 0.88);
+      --glass-bg: rgba(255, 255, 255, 0.9);
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
@@ -92,7 +92,7 @@
     }
 
     .sidebar {
-      width: 375px;
+      width: 380px;
       max-width: 100vw;
       height: 100%;
       background: var(--bg-sidebar);
@@ -136,12 +136,19 @@
       flex-shrink: 0;
       user-select: none;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
     }
 
     .avatar.sm {
       width: 36px;
       height: 36px;
       font-size: 0.82rem;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .online-dot {
@@ -223,9 +230,15 @@
       color: var(--accent-cyan);
     }
 
-    .search-box-wrap { padding: 10px 12px 6px; }
+    .search-box-wrap {
+      padding: 10px 12px 6px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
 
     .search-input-box {
+      flex: 1;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -266,6 +279,53 @@
       background: var(--accent-red-soft);
       color: var(--accent-red);
       border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .status-strip {
+      display: flex;
+      gap: 10px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      overflow-x: auto;
+      background: var(--bg-app);
+    }
+
+    .status-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 58px;
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+    }
+
+    .status-ring {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald));
+      display: grid;
+      place-items: center;
+    }
+
+    .status-ring.add-ring {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-subtle);
+      color: var(--accent-cyan);
+      font-weight: 800;
+    }
+
+    .status-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
     }
 
     .chat-list {
@@ -324,6 +384,7 @@
     }
 
     .chat-item-preview.online { color: var(--accent-emerald); }
+    .chat-item-preview.draft { color: var(--accent-amber); font-weight: 600; }
 
     .region-badge {
       font-size: 0.66rem;
@@ -366,6 +427,7 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      cursor: pointer;
     }
 
     .back-mobile-btn {
@@ -426,10 +488,22 @@
       backdrop-filter: blur(12px);
       border: 1px solid rgba(6, 182, 212, 0.35);
       box-shadow: var(--shadow-soft);
-      z-index: 12;
+      z-index: 25;
     }
 
     .call-hud.active { display: block; }
+
+    .call-hud.fullscreen-mode {
+      position: fixed;
+      inset: 0;
+      margin: 0;
+      border-radius: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: rgba(7, 9, 13, 0.97);
+    }
 
     .call-hud-top {
       display: flex;
@@ -445,6 +519,7 @@
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 8px;
       margin-bottom: 10px;
+      flex: 1;
     }
 
     .call-tile {
@@ -457,6 +532,13 @@
       flex-direction: column;
       justify-content: space-between;
       font-size: 0.76rem;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .call-tile.swapped-main {
+      border-color: var(--accent-emerald);
+      box-shadow: 0 0 0 1px var(--accent-emerald);
     }
 
     .call-tile video {
@@ -466,6 +548,11 @@
       background: #000;
       margin-top: 6px;
       object-fit: cover;
+    }
+
+    .call-hud.fullscreen-mode .call-tile video {
+      max-height: 55dvh;
+      flex: 1;
     }
 
     .call-controls {
@@ -510,13 +597,16 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-soft);
-      z-index: 11;
+      z-index: 15;
+      max-height: 55dvh;
+      overflow-y: auto;
     }
 
     .workspace-drawer.open { display: block; }
 
     .workspace-drawer textarea,
-    .workspace-drawer input {
+    .workspace-drawer input,
+    .workspace-drawer select {
       width: 100%;
       background: var(--bg-app);
       border: 1px solid var(--border-subtle);
@@ -553,7 +643,7 @@
     .msg-row {
       display: flex;
       flex-direction: column;
-      max-width: 78%;
+      max-width: 80%;
       animation: msgPop 0.15s ease-out;
     }
 
@@ -582,6 +672,7 @@
       font-size: 0.89rem;
       border: 1px solid var(--border-subtle);
       white-space: pre-line;
+      cursor: pointer;
     }
 
     .msg-row.incoming .msg-bubble {
@@ -609,6 +700,62 @@
       margin-bottom: 6px;
       font-size: 0.75rem;
       color: var(--text-secondary);
+    }
+
+    .msg-link {
+      color: var(--accent-cyan);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .msg-phone {
+      color: var(--accent-emerald);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .read-more-link {
+      color: var(--accent-cyan);
+      font-weight: 700;
+      font-size: 0.78rem;
+      margin-left: 4px;
+      text-decoration: underline;
+    }
+
+    .msg-warning {
+      margin-top: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.14);
+      border-left: 3px solid var(--accent-amber);
+      font-size: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .msg-code-wrap {
+      margin-top: 8px;
+      background: #05070a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .msg-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.76rem;
+    }
+
+    .msg-table th, .msg-table td {
+      border: 1px solid var(--border-subtle);
+      padding: 5px 7px;
+      text-align: left;
     }
 
     .msg-image {
@@ -650,7 +797,7 @@
       gap: 4px;
       flex-wrap: wrap;
       margin-top: 3px;
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
     .msg-mini-btn {
@@ -771,8 +918,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.68);
-      backdrop-filter: blur(3px);
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -784,7 +931,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       background: var(--bg-sidebar);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
@@ -792,7 +939,7 @@
       box-shadow: var(--shadow-soft);
       max-height: 88dvh;
       overflow-y: auto;
-      text-align: center;
+      text-align: left;
     }
 
     .modal-title {
@@ -802,6 +949,38 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+    }
+
+    .setting-row {
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+    }
+
+    .setting-row label {
+      display: block;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .setting-row input,
+    .setting-row select {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+    }
+
+    .setting-check {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.83rem;
     }
 
     @media (max-width: 780px) {
@@ -834,24 +1013,23 @@
           <div class="me-info">
             <div class="brand-tag">
               <span>GOMUTION</span>
-              <span class="mode-pill" id="cloudSyncPill">CLOUD RTDB</span>
+              <span class="mode-pill">LIVE</span>
             </div>
             <div class="me-name" id="myDisplayName">@member</div>
-            <div class="me-sub" id="myStatusText">Connected to GOMUTION Cloud</div>
+            <div class="me-sub" id="myStatusText">Active now</div>
           </div>
         </div>
 
         <div class="header-actions">
-          <a class="icon-btn" href="./stream.html" title="Stream &amp; Tube">📡</a>
-          <button class="icon-btn" id="syncNowBtn" title="Sync Cloud Now" type="button">🔄</button>
-          <button class="icon-btn" id="themeBtn" title="Dark / Light Theme" type="button">🌓</button>
+          <button class="icon-btn" id="openGlobalSearchBtn" title="Find user by @handle, email, or phone" type="button">🔍</button>
+          <button class="icon-btn" id="openSettingsBtn" title="Settings" type="button">⚙️</button>
         </div>
       </div>
 
       <div class="search-box-wrap">
         <div class="search-input-box">
-          <span>🔍</span>
-          <input type="search" id="sidebarSearch" placeholder="Search AI, rooms, or @handles..." />
+          <span>💬</span>
+          <input type="search" id="sidebarSearch" placeholder="Filter active chats..." />
         </div>
       </div>
 
@@ -862,24 +1040,27 @@
         <button class="filter-tab" data-filter="direct" type="button">Direct</button>
       </div>
 
+      <div class="status-strip" id="statusStrip"></div>
+
       <div class="chat-list" id="chatList"></div>
     </aside>
 
     <main class="chat-main" id="chatMain">
       <div class="chat-header">
-        <div class="chat-header-left">
+        <div class="chat-header-left" id="chatHeaderProfileTrigger" title="Chat settings &amp; wallpaper">
           <button class="back-mobile-btn" id="backToListBtn" title="Back to chats" type="button">←</button>
           <div class="avatar sm" id="activeAvatar" style="background: linear-gradient(135deg, #06b6d4, #10b981);">AI</div>
           <div class="chat-header-meta">
-            <div class="chat-header-title" id="activeChatTitle">GoMotion AI</div>
-            <div class="chat-header-sub" id="activeChatSub">online • Puter AI Assistant</div>
+            <div class="chat-header-title" id="activeChatTitle">GOMUTION AI</div>
+            <div class="chat-header-sub" id="activeChatSub">online • GOMUTION Assistant</div>
           </div>
         </div>
 
         <div class="header-actions">
+          <button class="icon-btn" id="liveAiBtn" title="Go Live with GOMUTION AI" type="button">🎙️</button>
           <button class="icon-btn" id="voiceCallBtn" title="Voice Call" type="button" disabled>📞</button>
           <button class="icon-btn" id="videoCallBtn" title="Video Call" type="button" disabled>🎥</button>
-          <button class="icon-btn" id="workspaceDrawerBtn" title="Room Scratchpad &amp; Expense Split" type="button">🧩</button>
+          <button class="icon-btn" id="workspaceDrawerBtn" title="Room Scratchpad, Split &amp; Game" type="button">🧩</button>
           <button class="icon-btn" id="toggleSearchBtn" title="Search in chat" type="button">🔎</button>
         </div>
       </div>
@@ -892,18 +1073,21 @@
       <div class="call-hud" id="callHud">
         <div class="call-hud-top">
           <div>
-            <strong id="callHudTitle" style="color:var(--accent-cyan);">GOMUTION Call HUD</strong>
+            <strong id="callHudTitle" style="color:var(--accent-cyan);">GOMUTION Live &amp; Call HUD</strong>
             <span id="callTimer" style="margin-left:8px; font-size:0.78rem; color:var(--accent-emerald); font-weight:700;">00:00</span>
           </div>
-          <span id="callSignalingBadge" style="font-size:0.72rem; color:var(--text-muted);">RTDB WebRTC Signaling</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span id="callSignalingBadge" style="font-size:0.72rem; color:var(--text-muted);">Ready</span>
+            <button class="call-pill-btn" id="toggleFullscreenHudBtn" type="button">⛶ Full</button>
+          </div>
         </div>
-        <div class="call-stage">
-          <div class="call-tile">
-            <strong>You</strong>
+        <div class="call-stage" id="callStage">
+          <div class="call-tile" id="localTile">
+            <strong>You (Tap to Swap)</strong>
             <video id="localCallVideo" autoplay muted playsinline></video>
           </div>
-          <div class="call-tile">
-            <strong id="remotePeerLabel">Peer</strong>
+          <div class="call-tile" id="remoteTile">
+            <strong id="remotePeerLabel">Peer / GOMUTION AI</strong>
             <video id="remoteCallVideo" autoplay playsinline></video>
           </div>
         </div>
@@ -911,16 +1095,17 @@
           <button class="call-pill-btn accept" id="acceptCallBtn" type="button" style="display:none;">Answer Call</button>
           <button class="call-pill-btn active" id="toggleMicBtn" type="button">🎙️ Mic On</button>
           <button class="call-pill-btn" id="toggleCamBtn" type="button">📷 Cam Off</button>
-          <button class="call-pill-btn end" id="hangupCallBtn" type="button">End Call</button>
+          <button class="call-pill-btn" id="shareScreenBtn" type="button">🖥️ Share Screen</button>
+          <button class="call-pill-btn end" id="hangupCallBtn" type="button">End</button>
         </div>
       </div>
 
       <div class="workspace-drawer" id="workspaceDrawer">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:0.86rem; color:var(--accent-cyan);">🧩 Room Scratchpad &amp; Expense Split</strong>
+          <strong style="font-size:0.86rem; color:var(--accent-cyan);">🧩 Scratchpad, Expense Split &amp; Split-Game</strong>
           <button class="icon-btn" id="closeDrawerBtn" type="button">✕</button>
         </div>
-        <textarea id="sharedNotesInput" rows="2" placeholder="Session notes for this thread (cloud-synced per thread)..."></textarea>
+        <textarea id="sharedNotesInput" rows="2" placeholder="Session notes for this thread..."></textarea>
         <div style="display:flex; gap:8px; margin-top:8px; align-items:center; flex-wrap:wrap;">
           <input type="number" id="splitAmountInput" placeholder="Total amount (e.g. 5000)" style="flex:1; min-width:120px; margin-top:0;" />
           <input type="number" id="splitPeopleInput" placeholder="People (e.g. 4)" min="1" style="width:110px; margin-top:0;" />
@@ -928,6 +1113,19 @@
           <button class="btn-primary" id="postSplitBtn" type="button">Send Split</button>
         </div>
         <div id="splitResultText" style="font-size:0.78rem; color:var(--accent-emerald); margin-top:6px;"></div>
+
+        <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border-subtle);">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.84rem; color:var(--accent-emerald);">🎮 Split Challenge Game</strong>
+            <button class="btn-secondary" id="newGameRoundBtn" type="button">New Challenge</button>
+          </div>
+          <div id="gameQuestionBox" style="font-size:0.82rem; margin-top:6px; color:var(--text-primary);"></div>
+          <div style="display:flex; gap:6px; margin-top:6px;">
+            <input type="text" id="gameAnswerInput" placeholder="Type answer..." style="margin-top:0; flex:1;" />
+            <button class="btn-primary" id="submitGameAnsBtn" type="button">Submit</button>
+          </div>
+          <div id="gameScoreBox" style="font-size:0.76rem; color:var(--accent-cyan); margin-top:5px;">Score: 0</div>
+        </div>
       </div>
 
       <div class="messages-area" id="messagesArea" role="log" aria-live="polite"></div>
@@ -945,18 +1143,18 @@
       <div class="composer-banner" id="attachBanner">
         <div class="composer-banner-text">
           <div style="font-weight:700; color:var(--accent-cyan); font-size:0.73rem;" id="attachBannerName">Attachment</div>
-          <div style="color:var(--text-secondary); font-size:0.76rem;" id="attachBannerMeta">Ready to send to cloud</div>
+          <div style="color:var(--text-secondary); font-size:0.76rem;" id="attachBannerMeta">Ready to scan &amp; send</div>
         </div>
         <button class="icon-btn" id="cancelAttachBtn" type="button">✕</button>
       </div>
 
       <form class="composer-wrap" id="chatComposer">
-        <button class="icon-btn" id="emojiToggleBtn" title="Emojis" type="button">😊</button>
-        <button class="icon-btn" id="attachFileBtn" title="Attach file" type="button">📎</button>
+        <button class="icon-btn" id="emojiToggleBtn" title="Smart Emojis" type="button">😊</button>
+        <button class="icon-btn" id="attachFileBtn" title="Attach &amp; scan file" type="button">📎</button>
         <input id="chatFileInput" type="file" accept="image/*,video/mp4,video/webm,audio/*,application/pdf,.txt,.md,.json,.csv" hidden />
 
         <div class="composer-box">
-          <textarea id="msgInput" rows="1" placeholder="Type a message..." autocomplete="off"></textarea>
+          <textarea id="msgInput" rows="1" placeholder="Type a message (@gomution or @gomution ai to summon AI)..." autocomplete="off"></textarea>
         </div>
 
         <button class="send-btn" id="chatSendBtn" title="Send" type="submit">➤</button>
@@ -964,8 +1162,126 @@
     </main>
   </div>
 
-  <div class="modal-backdrop" id="lightboxModal">
+  <!-- Global User Search Modal -->
+  <div class="modal-backdrop" id="globalSearchModal">
     <div class="modal-card">
+      <div class="modal-title">
+        <span>Find Registered User</span>
+        <button class="icon-btn" id="closeGlobalSearchBtn" type="button">✕</button>
+      </div>
+      <div class="setting-row">
+        <label for="globalUserQuery">Search by username (@handle), email, or phone number</label>
+        <input type="text" id="globalUserQuery" placeholder="e.g. @precious, name@domain.com, +234..." />
+      </div>
+      <div id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- Settings & Chat Customization Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span>GOMUTION Settings</span>
+        <button class="icon-btn" id="closeSettingsBtn" type="button">✕</button>
+      </div>
+
+      <div class="setting-row">
+        <label for="settingUsername">Your Username (@handle)</label>
+        <input type="text" id="settingUsername" placeholder="Enter your username" />
+      </div>
+
+      <div class="setting-row">
+        <label for="settingThemeSelect">App Theme</label>
+        <select id="settingThemeSelect">
+          <option value="dark">Dark Mode</option>
+          <option value="light">Light Mode</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <label for="settingChatBg">Current Chat Wallpaper Color</label>
+        <input type="color" id="settingChatBg" value="#090d14" style="height:38px; padding:3px;" />
+      </div>
+
+      <div class="setting-row">
+        <label for="settingDisappearSec">Disappearing Messages Timer</label>
+        <select id="settingDisappearSec">
+          <option value="0">Off</option>
+          <option value="30">30 Seconds</option>
+          <option value="300">5 Minutes</option>
+          <option value="3600">1 Hour</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <label for="settingStatusText">Your Status Update</label>
+        <input type="text" id="settingStatusText" placeholder="Share a quick status update..." />
+      </div>
+
+      <div class="setting-check">
+        <span>Enable App Lock (Security Question)</span>
+        <input type="checkbox" id="settingLockEnabled" />
+      </div>
+
+      <div class="setting-row" style="margin-top:8px;">
+        <label for="settingSecQuestion">Security Question</label>
+        <input type="text" id="settingSecQuestion" placeholder="e.g. What is my favorite engineering project?" />
+      </div>
+
+      <div class="setting-row">
+        <label for="settingSecAnswer">Security Answer</label>
+        <input type="text" id="settingSecAnswer" placeholder="Secret answer for recovery" />
+      </div>
+
+      <div class="setting-check">
+        <span>Voice Lock (Respond primarily to your voice in Live AI)</span>
+        <input type="checkbox" id="settingVoiceLock" />
+      </div>
+
+      <div class="setting-check">
+        <span>Enable Split-Challenge Game in Drawer</span>
+        <input type="checkbox" id="settingGameEnabled" checked />
+      </div>
+
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
+        <button class="btn-secondary" id="resetSettingsBtn" type="button">Reset</button>
+        <button class="btn-primary" id="saveSettingsBtn" type="button">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Lock Unlock Modal -->
+  <div class="modal-backdrop" id="unlockModal">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span>🔒 GOMUTION App Locked</span>
+      </div>
+      <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:10px;">
+        Enter your security answer to unlock <strong id="lockedHandleLabel">@member</strong>.
+      </p>
+      <div class="setting-row">
+        <label id="unlockQuestionPrompt">Security Question</label>
+        <input type="password" id="unlockAnswerInput" placeholder="Enter your answer..." />
+      </div>
+      <div id="unlockErrorMsg" style="font-size:0.76rem; color:var(--accent-red); margin-bottom:8px;"></div>
+      <button class="btn-primary" id="confirmUnlockBtn" type="button" style="width:100%;">Unlock GOMUTION</button>
+    </div>
+  </div>
+
+  <!-- Status View Modal -->
+  <div class="modal-backdrop" id="statusModal">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span id="statusModalTitle">Status Update</span>
+        <button class="icon-btn" id="closeStatusModalBtn" type="button">✕</button>
+      </div>
+      <div id="statusModalBody" style="font-size:0.92rem; padding:12px; border-radius:12px; background:var(--bg-surface);"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal">
+    <div class="modal-card" style="text-align:center;">
       <div class="modal-title">
         <span>Image Preview</span>
         <button class="icon-btn" id="closeLightboxBtn" type="button">✕</button>
@@ -984,44 +1300,86 @@
       const session = await C.requireSession("./auth.html");
       if (!session) return;
 
-      C.startHeartbeat(session.handle);
-
-      const QUICK_EMOJIS = ["👍", "❤️", "😂", "🔥", "⚡", "🌍", "🚀", "🛠️", "✅", "🙏", "🎉", "💡"];
+      const AI_NAME = "GOMUTION AI";
+      const BASE_EMOJIS = ["👍", "❤️", "😂", "🔥", "⚡", "🚀", "🛠️", "✅", "💡", "🎯"];
       const ICE_SERVERS = [
         { urls: "stun:stun.l.google.com:19302" },
         { urls: "stun:stun1.l.google.com:19302" }
       ];
 
-      let theme = "dark";
-      let filter = "all";
+      const KEYWORD_MAP = {
+        "hello": ["👋", "😊", "✨"],
+        "hi": ["👋", "😄"],
+        "love": ["❤️", "💖", "😍"],
+        "fire": ["🔥", "💥", "⚡"],
+        "code": ["💻", "👨‍💻", "⚙️", "🧠"],
+        "robot": ["🤖", "⚙️", "🔋", "🚀"],
+        "motor": ["⚡", "🔧", "🌀"],
+        "battery": ["🔋", "⚡", "🔌"],
+        "money": ["💰", "📈", "💵"],
+        "good": ["👍", "✅", "👏"],
+        "thanks": ["🙏", "🙌", "💚"],
+        "laugh": ["😂", "🤣", "😆"],
+        "idea": ["💡", "🧠", "🚀"]
+      };
+
+      const MEDICAL_KEYWORDS = ["medicine", "medication", "dosage", "symptom", "pain", "diagnosis", "doctor", "disease", "infection", "blood pressure", "tablet", "drug", "fever", "injury"];
+      const SENSITIVE_KEYWORDS = ["explicit", "nsfw", "violence", "weapon", "self-harm", "hate speech", "illegal"];
+
       let users = {};
       let activeThread = "ai";
-      let activeTitle = "GoMotion AI";
+      let activeTitle = AI_NAME;
       let threadMsgs = [];
       let replyDraft = null;
       let pendingAttachment = null;
       let inchatQuery = "";
+      let learnedEmojis = [];
+      const expandedMsgIds = new Set();
+      const threadWallpapers = {};
       const threadNotes = {};
+      const draftsByThread = {};
+      const statusesByUser = {};
+      const seenCallIds = new Set();
+
+      let settings = {
+        username: C.cleanHandle(session.handle) || "member",
+        theme: "dark",
+        disappearSec: 0,
+        statusText: "Building with GOMUTION",
+        lockEnabled: false,
+        secQuestion: "",
+        secAnswer: "",
+        voiceLock: false,
+        gameEnabled: true
+      };
 
       let pc = null;
       let localStream = null;
       let activeCallId = null;
+      let isLiveAiSession = false;
       let callPollTimer = null;
       let callClockTimer = null;
       let callSeconds = 0;
       let micOn = true;
       let camOn = false;
+      let swappedMain = false;
       let appliedAnswer = false;
+      let audioCtx = null;
+      let speechRec = null;
       const addedCandidates = new Set();
 
       const aiContext = [
-        { role: "system", content: "You are GoMotion AI inside GOMUTION. Assist with electronics, robotics, and coding clearly." }
+        {
+          role: "system",
+          content: "You are GOMUTION AI inside GOMUTION. Be clear, intelligent, and helpful with electronics, robotics, software engineering, and general problem solving. When asked for code, provide clean code blocks. When asked for structured comparisons or lists, include markdown tables where helpful."
+        }
       ];
+
       const aiHistory = [
         {
           id: "ai_welcome",
-          sender: "GoMotion AI",
-          text: "Welcome to GoMotion AI (powered by Puter). Ask anything about electronics, robotics, or type 'open developer portal' to launch your developer console.",
+          sender: AI_NAME,
+          text: "Welcome to GOMUTION AI. Ask technical questions, attach files or images for inspection, type @gomution in any chat to summon me, or tap the mic to go Live.",
           createdAt: Date.now()
         }
       ];
@@ -1031,11 +1389,14 @@
         list: document.getElementById("chatList"),
         search: document.getElementById("sidebarSearch"),
         filterTabs: document.getElementById("filterTabs"),
+        statusStrip: document.getElementById("statusStrip"),
         myName: document.getElementById("myDisplayName"),
         myInitials: document.getElementById("myAvatarInitials"),
+        myStatus: document.getElementById("myStatusText"),
         activeAv: document.getElementById("activeAvatar"),
         activeTitle: document.getElementById("activeChatTitle"),
         activeSub: document.getElementById("activeChatSub"),
+        chatMain: document.getElementById("chatMain"),
         stream: document.getElementById("messagesArea"),
         input: document.getElementById("msgInput"),
         fileInput: document.getElementById("chatFileInput"),
@@ -1045,6 +1406,7 @@
         attachBanner: document.getElementById("attachBanner"),
         attachName: document.getElementById("attachBannerName"),
         attachMeta: document.getElementById("attachBannerMeta"),
+        liveAiBtn: document.getElementById("liveAiBtn"),
         voiceBtn: document.getElementById("voiceCallBtn"),
         videoBtn: document.getElementById("videoCallBtn"),
         callHud: document.getElementById("callHud"),
@@ -1052,6 +1414,8 @@
         callTimer: document.getElementById("callTimer"),
         callBadge: document.getElementById("callSignalingBadge"),
         acceptBtn: document.getElementById("acceptCallBtn"),
+        localTile: document.getElementById("localTile"),
+        remoteTile: document.getElementById("remoteTile"),
         localVid: document.getElementById("localCallVideo"),
         remoteVid: document.getElementById("remoteCallVideo"),
         remotePeerLabel: document.getElementById("remotePeerLabel"),
@@ -1059,38 +1423,302 @@
         notesInput: document.getElementById("sharedNotesInput"),
         inchatBar: document.getElementById("inchatSearchBar"),
         inchatInput: document.getElementById("inchatSearchInput"),
+        globalModal: document.getElementById("globalSearchModal"),
+        globalQuery: document.getElementById("globalUserQuery"),
+        globalResults: document.getElementById("globalSearchResults"),
+        settingsModal: document.getElementById("settingsModal"),
+        unlockModal: document.getElementById("unlockModal"),
+        statusModal: document.getElementById("statusModal"),
         lightbox: document.getElementById("lightboxModal"),
         lightboxImg: document.getElementById("lightboxImg")
       };
 
+      function currentHandle() {
+        return C.cleanHandle(settings.username || session.handle) || "member";
+      }
+
+      async function loadPersistedState() {
+        const h = currentHandle();
+        try {
+          const savedSettings = await C.rtdb(`gomution/userSettings/${h}`, "GET");
+          if (savedSettings && typeof savedSettings === "object") {
+            settings = { ...settings, ...savedSettings };
+          }
+        } catch (_e) {}
+
+        try {
+          const savedDrafts = await C.rtdb(`gomution/drafts/${h}`, "GET");
+          if (savedDrafts && typeof savedDrafts === "object") {
+            Object.assign(draftsByThread, savedDrafts);
+          }
+        } catch (_e) {}
+
+        try {
+          const savedStatuses = await C.rtdb("gomution/statuses", "GET");
+          if (savedStatuses && typeof savedStatuses === "object") {
+            Object.assign(statusesByUser, savedStatuses);
+          }
+        } catch (_e) {}
+      }
+
+      async function saveSettings() {
+        settings.username = C.cleanHandle(document.getElementById("settingUsername").value) || currentHandle();
+        settings.theme = document.getElementById("settingThemeSelect").value || "dark";
+        settings.disappearSec = parseInt(document.getElementById("settingDisappearSec").value, 10) || 0;
+        settings.statusText = document.getElementById("settingStatusText").value.trim() || "Active on GOMUTION";
+        settings.lockEnabled = document.getElementById("settingLockEnabled").checked;
+        settings.secQuestion = document.getElementById("settingSecQuestion").value.trim();
+        settings.secAnswer = document.getElementById("settingSecAnswer").value.trim();
+        settings.voiceLock = document.getElementById("settingVoiceLock").checked;
+        settings.gameEnabled = document.getElementById("settingGameEnabled").checked;
+
+        threadWallpapers[activeThread] = document.getElementById("settingChatBg").value;
+
+        applyTheme();
+        applyChatWallpaper();
+        renderMe();
+        renderGamePanel();
+
+        const h = currentHandle();
+        try {
+          await C.rtdb(`gomution/userSettings/${h}`, "PUT", settings);
+          await C.rtdb(`gomution/statuses/${h}`, "PUT", {
+            handle: h,
+            text: settings.statusText,
+            updatedAt: Date.now()
+          });
+          statusesByUser[h] = { handle: h, text: settings.statusText, updatedAt: Date.now() };
+          renderStatusStrip();
+        } catch (_e) {}
+
+        el.settingsModal.classList.remove("open");
+      }
+
       function applyTheme() {
-        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.setAttribute("data-theme", settings.theme === "light" ? "light" : "dark");
+      }
+
+      function applyChatWallpaper() {
+        const customBg = threadWallpapers[activeThread];
+        if (customBg) {
+          el.chatMain.style.backgroundColor = customBg;
+        } else {
+          el.chatMain.style.backgroundColor = "";
+        }
       }
 
       function renderMe() {
-        const h = C.cleanHandle(session.handle) || "member";
+        const h = currentHandle();
         el.myName.textContent = "@" + h;
         el.myInitials.textContent = h.slice(0, 2).toUpperCase();
+        el.myStatus.textContent = settings.statusText || "Online";
+      }
+
+      function enforceAppLockIfNeeded() {
+        if (!settings.lockEnabled || !settings.secAnswer) return;
+        document.getElementById("lockedHandleLabel").textContent = "@" + currentHandle();
+        document.getElementById("unlockQuestionPrompt").textContent = settings.secQuestion || "Security Question";
+        document.getElementById("unlockAnswerInput").value = "";
+        document.getElementById("unlockErrorMsg").textContent = "";
+        el.unlockModal.classList.add("open");
+      }
+
+      // Prevent accidental pull-to-refresh or reload inside active chat view
+      let touchStartY = 0;
+      el.stream.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches.length) touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      el.stream.addEventListener("touchmove", (e) => {
+        if (!e.touches || !e.touches.length) return;
+        const dy = e.touches[0].clientY - touchStartY;
+        if (el.stream.scrollTop <= 0 && dy > 0) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      window.addEventListener("keydown", (e) => {
+        if ((e.key === "F5") || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "r")) {
+          if (el.shell.classList.contains("chat-open")) {
+            e.preventDefault();
+          }
+        }
+      });
+
+      // Custom FM-modulated JavaScript sound synthesizer
+      function playFmLiveTone(mode = "start") {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const carrier = audioCtx.createOscillator();
+          const modulator = audioCtx.createOscillator();
+          const modGain = audioCtx.createGain();
+          const mainGain = audioCtx.createGain();
+
+          carrier.type = "sine";
+          modulator.type = "triangle";
+
+          if (mode === "start") {
+            carrier.frequency.setValueAtTime(523.25, now);
+            carrier.frequency.exponentialRampToValueAtTime(880, now + 0.28);
+            modulator.frequency.setValueAtTime(14, now);
+            modGain.gain.setValueAtTime(85, now);
+            mainGain.gain.setValueAtTime(0.001, now);
+            mainGain.gain.linearRampToValueAtTime(0.14, now + 0.04);
+            mainGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.36);
+
+            modulator.connect(modGain);
+            modGain.connect(carrier.frequency);
+            carrier.connect(mainGain);
+            mainGain.connect(audioCtx.destination);
+
+            carrier.start(now);
+            modulator.start(now);
+            carrier.stop(now + 0.38);
+            modulator.stop(now + 0.38);
+          } else {
+            carrier.frequency.setValueAtTime(660, now);
+            carrier.frequency.exponentialRampToValueAtTime(330, now + 0.22);
+            modulator.frequency.setValueAtTime(9, now);
+            modGain.gain.setValueAtTime(45, now);
+            mainGain.gain.setValueAtTime(0.12, now);
+            mainGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.25);
+
+            modulator.connect(modGain);
+            modGain.connect(carrier.frequency);
+            carrier.connect(mainGain);
+            mainGain.connect(audioCtx.destination);
+
+            carrier.start(now);
+            modulator.start(now);
+            carrier.stop(now + 0.26);
+            modulator.stop(now + 0.26);
+          }
+        } catch (_e) {}
+      }
+
+      // Dynamic emoji learning based on conversation words
+      function harvestEmojisFromText(text) {
+        if (!text) return;
+        const words = text.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
+        words.forEach((w) => {
+          const matches = KEYWORD_MAP[w];
+          if (matches) {
+            matches.forEach((em) => {
+              if (!learnedEmojis.includes(em)) {
+                learnedEmojis.unshift(em);
+              }
+            });
+          }
+        });
+        learnedEmojis = learnedEmojis.slice(0, 12);
+        renderEmojiStrip();
+      }
+
+      function renderEmojiStrip() {
+        const combined = [...new Set([...learnedEmojis, ...BASE_EMOJIS])];
+        el.emojiStrip.innerHTML = combined
+          .map((em) => `<button class="emoji-chip" type="button">${em}</button>`)
+          .join("");
+        el.emojiStrip.querySelectorAll(".emoji-chip").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            el.input.value += chip.textContent;
+            saveDraftForThread(activeThread, el.input.value);
+            el.input.focus();
+          });
+        });
       }
 
       function getPeerFromDm() {
         if (!activeThread.startsWith("dm_")) return null;
-        return activeThread.slice(3).split("__").find((x) => x && x !== session.handle) || null;
+        return activeThread.slice(3).split("__").find((x) => x && x !== currentHandle()) || null;
       }
 
+      function hasConversatedWith(handle) {
+        const dmId = "dm_" + [currentHandle(), handle].sort().join("__");
+        return Boolean(draftsByThread[dmId] || localStorage.getItem("gomution_seen_" + dmId));
+      }
+
+      function markConversated(threadId) {
+        try { localStorage.setItem("gomution_seen_" + threadId, "1"); } catch (_e) {}
+      }
+
+      async function saveDraftForThread(threadId, text) {
+        const h = currentHandle();
+        if (text && text.trim()) {
+          draftsByThread[threadId] = text;
+        } else {
+          delete draftsByThread[threadId];
+        }
+        renderThreadList();
+        try {
+          if (text && text.trim()) {
+            await C.rtdb(`gomution/drafts/${h}/${threadId}`, "PUT", text);
+          } else {
+            await C.rtdb(`gomution/drafts/${h}/${threadId}`, "DELETE");
+          }
+        } catch (_e) {}
+      }
+
+      function renderStatusStrip() {
+        const meH = currentHandle();
+        let html = `
+          <button class="status-chip" id="addStatusChip" type="button">
+            <div class="status-ring add-ring">+</div>
+            <span>My Status</span>
+          </button>
+        `;
+        Object.keys(statusesByUser).forEach((uHandle) => {
+          const st = statusesByUser[uHandle];
+          if (!st || !st.text) return;
+          const label = uHandle === meH ? "You" : "@" + uHandle;
+          html += `
+            <button class="status-chip view-status-chip" data-handle="${uHandle}" type="button">
+              <div class="status-ring">
+                <div class="status-inner">${uHandle.slice(0, 2).toUpperCase()}</div>
+              </div>
+              <span>${label}</span>
+            </button>
+          `;
+        });
+        el.statusStrip.innerHTML = html;
+
+        document.getElementById("addStatusChip").addEventListener("click", () => {
+          document.getElementById("settingStatusText").value = settings.statusText || "";
+          el.settingsModal.classList.add("open");
+        });
+
+        el.statusStrip.querySelectorAll(".view-status-chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const h = btn.getAttribute("data-handle");
+            const st = statusesByUser[h];
+            document.getElementById("statusModalTitle").textContent = "@" + h + " Status";
+            document.getElementById("statusModalBody").textContent = st ? st.text : "";
+            el.statusModal.classList.add("open");
+          });
+        });
+      }
+
+      // WhatsApp-style active conversations list (plus AI & Global room)
       function renderThreadList() {
         const q = el.search.value.trim().toLowerCase();
+        const me = currentHandle();
         const entries = [];
 
         entries.push({
           id: "ai",
-          title: "GoMotion AI",
+          title: AI_NAME,
           type: "ai",
-          initials: "AI",
+          initials: "GM",
           color: "linear-gradient(135deg, #06b6d4, #10b981)",
-          sub: "online • Puter AI Assistant",
+          sub: draftsByThread["ai"] ? "Draft: " + draftsByThread["ai"] : "online • GOMUTION Assistant",
           badge: "AI",
-          online: true
+          online: true,
+          isDraft: Boolean(draftsByThread["ai"])
         });
 
         entries.push({
@@ -1099,18 +1727,25 @@
           type: "group",
           initials: "#",
           color: "linear-gradient(135deg, #ef4444, #f59e0b)",
-          sub: "Community group room",
+          sub: draftsByThread["global"] ? "Draft: " + draftsByThread["global"] : "Community group room",
           badge: "Room",
-          online: true
+          online: true,
+          isDraft: Boolean(draftsByThread["global"])
         });
 
         Object.keys(users).forEach((rawHandle) => {
           const h = C.cleanHandle(rawHandle);
-          if (!h || h === session.handle) return;
+          if (!h || h === me) return;
+          const dmId = "dm_" + [me, h].sort().join("__");
+          if (!hasConversatedWith(h) && activeThread !== dmId) return;
+
           const u = users[rawHandle];
-          const dmId = "dm_" + [session.handle, h].sort().join("__");
           const isOnline = C.isOnline(u);
-          const sub = u && u.statusLine ? u.statusLine : C.presenceText(u && u.lastSeen, u && u.showOnline);
+          const draft = draftsByThread[dmId];
+          const sub = draft
+            ? "Draft: " + draft
+            : (u && u.statusLine ? u.statusLine : C.presenceText(u && u.lastSeen, u && u.showOnline));
+
           entries.push({
             id: dmId,
             title: "@" + h,
@@ -1119,7 +1754,8 @@
             color: "linear-gradient(135deg, #06b6d4, #2563eb)",
             sub,
             badge: isOnline ? "Online" : "DM",
-            online: isOnline
+            online: isOnline,
+            isDraft: Boolean(draft)
           });
         });
 
@@ -1130,12 +1766,13 @@
         });
 
         if (!visible.length) {
-          el.list.innerHTML = '<div class="system-banner">No matching threads in cloud.</div>';
+          el.list.innerHTML = '<div class="system-banner">No active conversations yet. Tap 🔍 to search users by handle, email, or phone.</div>';
           return;
         }
 
         el.list.innerHTML = visible.map((item) => {
           const isAct = activeThread === item.id;
+          const subClass = item.isDraft ? "draft" : (item.online ? "online" : "");
           return `
             <div class="chat-item ${isAct ? "active" : ""}" data-id="${item.id}" data-title="${item.title}">
               <div class="avatar" style="background:${item.color}">
@@ -1147,7 +1784,7 @@
                   <span class="chat-item-name">${item.title}</span>
                 </div>
                 <div class="chat-item-bottom">
-                  <span class="chat-item-preview ${item.online ? "online" : ""}">${item.sub}</span>
+                  <span class="chat-item-preview ${subClass}">${escapeHtml(item.sub)}</span>
                   <span class="region-badge">${item.badge}</span>
                 </div>
               </div>
@@ -1162,37 +1799,242 @@
         });
       }
 
-      function renderMessages() {
-        const q = inchatQuery.trim().toLowerCase();
-        const list = q
-          ? threadMsgs.filter((m) =>
-              (m.text && m.text.toLowerCase().includes(q)) ||
-              (m.sender && m.sender.toLowerCase().includes(q)) ||
-              (m.fileName && m.fileName.toLowerCase().includes(q))
-            )
-          : threadMsgs;
+      // Global user search by username, email, or phone
+      function renderGlobalUserResults() {
+        const q = el.globalQuery.value.trim().toLowerCase().replace(/^@/, "");
+        const me = currentHandle();
+        const matches = Object.keys(users)
+          .map((k) => {
+            const rec = users[k] || {};
+            const h = C.cleanHandle(rec.handle || k);
+            return {
+              handle: h,
+              email: String(rec.email || "").toLowerCase(),
+              phone: String(rec.phone || rec.phoneNumber || "").toLowerCase(),
+              statusLine: rec.statusLine || "GOMUTION Member"
+            };
+          })
+          .filter((u) => {
+            if (!u.handle || u.handle === me) return false;
+            if (!q) return true;
+            return u.handle.toLowerCase().includes(q) || u.email.includes(q) || u.phone.includes(q);
+          });
 
-        if (!list.length) {
-          el.stream.innerHTML = `<div class="system-banner">${q ? "No matching messages in this thread." : "No messages yet. Say hello below!"}</div>`;
+        if (!matches.length) {
+          el.globalResults.innerHTML = '<div class="system-banner">No matching registered user found.</div>';
           return;
         }
 
+        el.globalResults.innerHTML = matches.map((u) => `
+          <div class="chat-item" data-handle="${u.handle}">
+            <div class="avatar sm" style="background:linear-gradient(135deg,#06b6d4,#10b981);">${u.handle.slice(0, 2).toUpperCase()}</div>
+            <div class="chat-item-body">
+              <div class="chat-item-name">@${u.handle}</div>
+              <div class="chat-item-preview">${escapeHtml(u.statusLine)}${u.phone ? " • " + escapeHtml(u.phone) : ""}</div>
+            </div>
+            <span class="btn-secondary">Chat</span>
+          </div>
+        `).join("");
+
+        el.globalResults.querySelectorAll(".chat-item").forEach((row) => {
+          row.addEventListener("click", async () => {
+            const targetH = row.getAttribute("data-handle");
+            const dmId = "dm_" + [currentHandle(), targetH].sort().join("__");
+            markConversated(dmId);
+            el.globalModal.classList.remove("open");
+            await selectThread(dmId, "@" + targetH);
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Rich WhatsApp-style formatting: links, phone numbers, and >10 char Read More / collapse
+      function buildFormattedTextNode(rawText, msgId) {
+        const container = document.createElement("div");
+        const str = String(rawText || "");
+        const isLong = str.length > 10;
+        const isExpanded = expandedMsgIds.has(msgId);
+        const shownText = (isLong && !isExpanded) ? str.slice(0, 10) : str;
+
+        const tokenRegex = /(https?:\/\/[^\s]+|\+?\d[\d\s\-()]{6,}\d)/g;
+        let lastIndex = 0;
+        let match;
+
+        while ((match = tokenRegex.exec(shownText)) !== null) {
+          if (match.index > lastIndex) {
+            container.appendChild(document.createTextNode(shownText.slice(lastIndex, match.index)));
+          }
+          const part = match[0];
+          if (/^https?:\/\//i.test(part)) {
+            const a = document.createElement("a");
+            a.href = part;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.className = "msg-link";
+            a.textContent = part;
+            a.addEventListener("click", (ev) => ev.stopPropagation());
+            container.appendChild(a);
+          } else {
+            const span = document.createElement("span");
+            span.className = "msg-phone";
+            span.textContent = part;
+            container.appendChild(span);
+          }
+          lastIndex = match.index + part.length;
+        }
+
+        if (lastIndex < shownText.length) {
+          container.appendChild(document.createTextNode(shownText.slice(lastIndex)));
+        }
+
+        if (isLong && !isExpanded) {
+          container.appendChild(document.createTextNode("... "));
+          const moreBtn = document.createElement("button");
+          moreBtn.type = "button";
+          moreBtn.className = "read-more-link";
+          moreBtn.textContent = "Read more";
+          moreBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            expandedMsgIds.add(msgId);
+            renderMessages();
+          });
+          container.appendChild(moreBtn);
+        }
+
+        return container;
+      }
+
+      function renderMarkdownTableIfPresent(text, parentBubble) {
+        const lines = String(text || "").split("\n").map((l) => l.trim()).filter(Boolean);
+        const tableLines = lines.filter((l) => l.startsWith("|") && l.endsWith("|"));
+        if (tableLines.length < 2) return;
+
+        const rows = tableLines
+          .filter((l) => !/^\|[\s\-:|]+\|$/.test(l))
+          .map((l) => l.slice(1, -1).split("|").map((c) => c.trim()));
+
+        if (rows.length < 2) return;
+
+        const table = document.createElement("table");
+        table.className = "msg-table";
+
+        const thead = document.createElement("thead");
+        const trHead = document.createElement("tr");
+        rows[0].forEach((cell) => {
+          const th = document.createElement("th");
+          th.textContent = cell;
+          trHead.appendChild(th);
+        });
+        thead.appendChild(trHead);
+        table.appendChild(thead);
+
+        const tbody = document.createElement("tbody");
+        rows.slice(1).forEach((r) => {
+          const tr = document.createElement("tr");
+          r.forEach((cell) => {
+            const td = document.createElement("td");
+            td.textContent = cell;
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        parentBubble.appendChild(table);
+      }
+
+      function downloadPdfFromText(title, bodyText) {
+        const safeTitle = String(title || "GOMUTION-Report").replace(/[^a-zA-Z0-9-_]/g, "_");
+        const cleanBody = String(bodyText || "").replace(/[^\x20-\x7E\n]/g, " ");
+        const lines = cleanBody.split("\n").slice(0, 45);
+        let textOps = "BT /F1 11 Tf 50 750 Td 14 TL\n";
+        lines.forEach((line) => {
+          const esc = line.slice(0, 88).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+          textOps += `(${esc}) Tj T*\n`;
+        });
+        textOps += "ET";
+
+        const pdfContent = `%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length ${textOps.length} >> stream
+${textOps}
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000340 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+410
+%%EOF`;
+
+        const blob = new Blob([pdfContent], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = safeTitle + ".pdf";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      function renderMessages() {
+        const q = inchatQuery.trim().toLowerCase();
+        const now = Date.now();
+        const list = threadMsgs.filter((m) => {
+          if (m.expiresAt && now > m.expiresAt) return false;
+          if (!q) return true;
+          return (
+            (m.text && m.text.toLowerCase().includes(q)) ||
+            (m.sender && m.sender.toLowerCase().includes(q)) ||
+            (m.fileName && m.fileName.toLowerCase().includes(q))
+          );
+        });
+
+        if (!list.length) {
+          el.stream.innerHTML = `<div class="system-banner">${q ? "No matching messages in this thread." : "No messages yet. Start the conversation below!"}</div>`;
+          return;
+        }
+
+        const me = currentHandle();
         const peer = getPeerFromDm();
         el.stream.innerHTML = "";
         const frag = document.createDocumentFragment();
 
         list.forEach((m) => {
-          const mine = m.sender === session.handle;
+          const mine = m.sender === me;
           const row = document.createElement("div");
           row.className = mine ? "msg-row outgoing" : "msg-row incoming";
 
           const bubble = document.createElement("div");
           bubble.className = "msg-bubble";
+          bubble.addEventListener("click", () => {
+            if (String(m.text || "").length > 10) {
+              if (expandedMsgIds.has(m.id)) {
+                expandedMsgIds.delete(m.id);
+              } else {
+                expandedMsgIds.add(m.id);
+              }
+              renderMessages();
+            }
+          });
 
           if (!mine) {
             const snd = document.createElement("div");
             snd.className = "msg-sender-label";
-            snd.textContent = m.sender === "GoMotion AI" ? "GoMotion AI" : "@" + m.sender;
+            snd.textContent = m.sender === AI_NAME ? AI_NAME : "@" + m.sender;
             bubble.appendChild(snd);
           }
 
@@ -1204,18 +2046,28 @@
           }
 
           if (m.text) {
-            const txt = document.createElement("div");
-            txt.textContent = m.text;
-            bubble.appendChild(txt);
+            bubble.appendChild(buildFormattedTextNode(m.text, m.id));
+            renderMarkdownTableIfPresent(m.text, bubble);
           }
 
-          if (m.devPortalUrl) {
-            const link = document.createElement("a");
-            link.href = m.devPortalUrl;
-            link.className = "btn-primary";
-            link.style.marginTop = "8px";
-            link.textContent = "Open Developer Portal →";
-            bubble.appendChild(link);
+          if (m.codeBlock) {
+            const pre = document.createElement("div");
+            pre.className = "msg-code-wrap";
+            pre.textContent = m.codeBlock;
+            bubble.appendChild(pre);
+          }
+
+          if (m.generatedImageUrl && C.isSafeMediaUrl(m.generatedImageUrl)) {
+            const genImg = document.createElement("img");
+            genImg.className = "msg-image";
+            genImg.src = m.generatedImageUrl;
+            genImg.alt = "Generated visual";
+            genImg.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              el.lightboxImg.src = m.generatedImageUrl;
+              el.lightbox.classList.add("open");
+            });
+            bubble.appendChild(genImg);
           }
 
           if (m.mediaDataUrl && C.isSafeMediaUrl(m.mediaDataUrl)) {
@@ -1224,7 +2076,8 @@
               img.className = "msg-image";
               img.src = m.mediaDataUrl;
               img.alt = m.fileName || "Image";
-              img.addEventListener("click", () => {
+              img.addEventListener("click", (ev) => {
+                ev.stopPropagation();
                 el.lightboxImg.src = m.mediaDataUrl;
                 el.lightbox.classList.add("open");
               });
@@ -1253,6 +2106,13 @@
             }
           }
 
+          if (m.warningNote) {
+            const warn = document.createElement("div");
+            warn.className = "msg-warning";
+            warn.textContent = m.warningNote;
+            bubble.appendChild(warn);
+          }
+
           const meta = document.createElement("div");
           meta.className = "msg-meta";
           const timeStr = m.createdAt ? new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
@@ -1267,6 +2127,7 @@
 
           const acts = document.createElement("div");
           acts.className = "msg-actions";
+
           const repBtn = document.createElement("button");
           repBtn.type = "button";
           repBtn.className = "msg-mini-btn";
@@ -1279,6 +2140,27 @@
             el.input.focus();
           });
           acts.appendChild(repBtn);
+
+          if (m.codeBlock) {
+            const copyCodeBtn = document.createElement("button");
+            copyCodeBtn.type = "button";
+            copyCodeBtn.className = "msg-mini-btn";
+            copyCodeBtn.textContent = "Copy Code";
+            copyCodeBtn.addEventListener("click", async () => {
+              try { await navigator.clipboard.writeText(m.codeBlock); } catch (_e) {}
+              copyCodeBtn.textContent = "Copied";
+            });
+            acts.appendChild(copyCodeBtn);
+          }
+
+          if (m.sender === AI_NAME && m.text) {
+            const pdfBtn = document.createElement("button");
+            pdfBtn.type = "button";
+            pdfBtn.className = "msg-mini-btn";
+            pdfBtn.textContent = "Download PDF";
+            pdfBtn.addEventListener("click", () => downloadPdfFromText("GOMUTION-AI-Response", m.text));
+            acts.appendChild(pdfBtn);
+          }
 
           row.appendChild(bubble);
           row.appendChild(acts);
@@ -1296,12 +2178,14 @@
         el.voiceBtn.style.opacity = isDm ? "1" : "0.45";
         el.videoBtn.style.opacity = isDm ? "1" : "0.45";
 
-        el.activeAv.textContent = activeThread === "ai" ? "AI" : activeThread === "global" ? "#" : activeTitle.replace(/^@/, "").slice(0, 2).toUpperCase();
+        el.activeAv.textContent = activeThread === "ai" ? "GM" : activeThread === "global" ? "#" : activeTitle.replace(/^@/, "").slice(0, 2).toUpperCase();
         el.activeTitle.textContent = activeTitle;
         el.notesInput.value = threadNotes[activeThread] || "";
+        el.input.value = draftsByThread[activeThread] || "";
+        applyChatWallpaper();
 
         if (activeThread === "ai") {
-          el.activeSub.textContent = "online • Puter AI Assistant";
+          el.activeSub.textContent = "online • GOMUTION Assistant";
           threadMsgs = [...aiHistory];
           renderMessages();
           return;
@@ -1314,6 +2198,7 @@
 
         const raw = await C.rtdb(`gomution/chats/${activeThread}`, "GET");
         const arr = [];
+        const me = currentHandle();
         if (raw && typeof raw === "object") {
           Object.keys(raw).forEach((k) => {
             const rec = C.parseRecord(raw[k], k);
@@ -1324,10 +2209,10 @@
         threadMsgs = arr;
 
         for (const m of threadMsgs) {
-          if (m.sender !== session.handle && (!m.readBy || !m.readBy[session.handle])) {
+          if (m.sender !== me && (!m.readBy || !m.readBy[me])) {
             try {
-              await C.rtdb(`gomution/chats/${activeThread}/${m.id}/readBy/${session.handle}`, "PUT", true);
-              m.readBy = { ...(m.readBy || {}), [session.handle]: true };
+              await C.rtdb(`gomution/chats/${activeThread}/${m.id}/readBy/${me}`, "PUT", true);
+              m.readBy = { ...(m.readBy || {}), [me]: true };
             } catch (_e) {}
           }
         }
@@ -1337,6 +2222,7 @@
       async function selectThread(id, title) {
         activeThread = id;
         activeTitle = title;
+        markConversated(id);
         replyDraft = null;
         el.replyBanner.classList.remove("active");
         renderThreadList();
@@ -1345,16 +2231,150 @@
         await checkIncomingCall();
       }
 
-      async function askPuterAi(promptText, att, onChunk) {
-        const lower = (promptText || "").toLowerCase();
-        const wantsDev = lower.includes("developer portal") || lower.includes("developer.html");
-        if (!window.puter || !window.puter.ai) {
-          return { text: "Puter AI is still loading. Please try again.", devPortalUrl: wantsDev ? "./developer.html" : "" };
+      // Inspect attached image/file metadata & content for AI analysis
+      async function inspectAttachmentForAi(att) {
+        if (!att || !att.dataUrl) return "";
+        const infoParts = [`Attached file name: "${att.fileName || "file"}", type: ${att.kind || "binary"}`];
+        if (att.kind === "image") {
+          try {
+            const img = new Image();
+            await new Promise((res, rej) => {
+              img.onload = res;
+              img.onerror = rej;
+              img.src = att.dataUrl;
+            });
+            const canvas = document.createElement("canvas");
+            canvas.width = 48;
+            canvas.height = 48;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, 48, 48);
+            const data = ctx.getImageData(0, 0, 48, 48).data;
+            let rSum = 0, gSum = 0, bSum = 0;
+            const pxCount = data.length / 4;
+            for (let i = 0; i < data.length; i += 4) {
+              rSum += data[i];
+              gSum += data[i + 1];
+              bSum += data[i + 2];
+            }
+            infoParts.push(
+              `Image dimensions: ${img.naturalWidth}x${img.naturalHeight}px, average RGB: (${Math.round(rSum / pxCount)}, ${Math.round(gSum / pxCount)}, ${Math.round(bSum / pxCount)})`
+            );
+          } catch (_e) {}
         }
-        const content = att ? `${promptText || "Analyze attachment"} [File: ${att.fileName}]` : promptText;
-        aiContext.push({ role: "user", content });
+        return infoParts.join(" | ");
+      }
+
+      function generateLocalCanvasImage(promptText) {
+        const canvas = document.createElement("canvas");
+        canvas.width = 512;
+        canvas.height = 320;
+        const ctx = canvas.getContext("2d");
+        const grad = ctx.createLinearGradient(0, 0, 512, 320);
+        grad.addColorStop(0, "#090d14");
+        grad.addColorStop(0.5, "#0d2e28");
+        grad.addColorStop(1, "#06b6d4");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 320);
+
+        ctx.strokeStyle = "rgba(255,255,255,0.22)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(18, 18, 476, 284);
+
+        ctx.fillStyle = "#f1f5f9";
+        ctx.font = "bold 20px sans-serif";
+        ctx.fillText("GOMUTION AI Visual Render", 34, 62);
+
+        ctx.fillStyle = "#a5f3fc";
+        ctx.font = "15px monospace";
+        const words = String(promptText || "Concept").split(" ");
+        let line = "";
+        let y = 110;
+        for (const w of words) {
+          const test = line + w + " ";
+          if (test.length > 44) {
+            ctx.fillText(line.trim(), 34, y);
+            line = w + " ";
+            y += 24;
+          } else {
+            line = test;
+          }
+        }
+        if (line.trim()) ctx.fillText(line.trim(), 34, y);
+
+        return canvas.toDataURL("image/png");
+      }
+
+      async function askGomutionAi(promptText, att, onChunk) {
+        const cleanPrompt = String(promptText || "").trim();
+        const lower = cleanPrompt.toLowerCase();
+
+        const isSensitive = SENSITIVE_KEYWORDS.some((k) => lower.includes(k));
+        if (isSensitive) {
+          return {
+            text: "I am not designed to respond to explicit, violent, or harmful requests. Please ask another question.",
+            warningNote: ""
+          };
+        }
+
+        const isMedical = MEDICAL_KEYWORDS.some((k) => lower.includes(k));
+        const medicalWarning = isMedical
+          ? "Medical Notice: This information is for general educational reference only and is not a substitute for professional medical diagnosis or treatment."
+          : "";
+
+        const wantsImage = /\b(draw|generate image|create image|picture of|illustration)\b/i.test(lower);
+        const generatedImageUrl = wantsImage ? generateLocalCanvasImage(cleanPrompt) : "";
+
+        const wantsVideoLookup = /\b(video|watch|tutorial|stream|clip)\b/i.test(lower);
+        let streamContext = "";
+        if (wantsVideoLookup) {
+          try {
+            const streams = await C.rtdb("gomution/streams", "GET");
+            if (streams && typeof streams === "object") {
+              const titles = Object.keys(streams)
+                .map((k) => C.parseRecord(streams[k], k))
+                .filter(Boolean)
+                .map((s) => s.title || s.name || k)
+                .slice(0, 4);
+              if (titles.length) {
+                streamContext = ` Available streams on GOMUTION: ${titles.join(", ")}. See ./stream.html.`;
+              }
+            }
+          } catch (_e) {}
+        }
+
+        // Offline quick reasoning fallback for simple queries when offline
+        if (!navigator.onLine) {
+          let offlineReply = "Offline mode active: ";
+          const mathMatch = cleanPrompt.match(/^([\d\s+\-*/().]+)$/);
+          if (mathMatch) {
+            try {
+              const val = Function('"use strict";return (' + mathMatch[1] + ")")();
+              offlineReply += `${mathMatch[1].trim()} = ${val}`;
+            } catch (_e) {
+              offlineReply += "Unable to evaluate expression offline.";
+            }
+          } else if (att) {
+            offlineReply += `Scanned local file "${att.fileName}" (${att.kind || "file"}). Connect to the internet for deeper cloud analysis.`;
+          } else {
+            offlineReply += `Saved your query "${cleanPrompt}". Simple calculations and local notes work offline; reconnect for full GOMUTION AI reasoning.`;
+          }
+          return { text: offlineReply + streamContext, warningNote: medicalWarning, generatedImageUrl };
+        }
+
+        const scanMeta = att ? await inspectAttachmentForAi(att) : "";
+        const combinedInput = [cleanPrompt, scanMeta, streamContext].filter(Boolean).join("\n");
+
+        if (!window.puter || !window.puter.ai) {
+          return {
+            text: "GOMUTION AI engine is initializing. Please try again in a moment." + streamContext,
+            warningNote: medicalWarning,
+            generatedImageUrl
+          };
+        }
+
+        aiContext.push({ role: "user", content: combinedInput });
         try {
-          const stream = await window.puter.ai.chat(aiContext.slice(-10), { model: "gpt-5-nano", stream: true });
+          const stream = await window.puter.ai.chat(aiContext.slice(-12), { model: "gpt-5-nano", stream: true });
           let full = "";
           for await (const part of stream) {
             const delta = part?.text || part?.delta || "";
@@ -1363,11 +2383,82 @@
               onChunk(full);
             }
           }
-          const final = full.trim() || "Done.";
-          aiContext.push({ role: "assistant", content: final });
-          return { text: final, devPortalUrl: wantsDev ? "./developer.html" : "" };
+          let finalText = full.trim() || "Response completed.";
+          if (wantsVideoLookup && !finalText.includes("stream.html")) {
+            finalText += "\nCheck ./stream.html for live & recorded video streams.";
+          }
+
+          let codeBlock = "";
+          const codeMatch = finalText.match(/```(?:\w+)?\n([\s\S]*?)```/);
+          if (codeMatch) {
+            codeBlock = codeMatch[1].trim();
+          }
+
+          aiContext.push({ role: "assistant", content: finalText });
+          return {
+            text: finalText,
+            codeBlock,
+            warningNote: medicalWarning,
+            generatedImageUrl
+          };
         } catch (err) {
-          return { text: "Puter AI error: " + err.message, devPortalUrl: wantsDev ? "./developer.html" : "" };
+          return {
+            text: "GOMUTION AI response error: " + err.message,
+            warningNote: medicalWarning,
+            generatedImageUrl
+          };
+        }
+      }
+
+      async function triggerAiReplyInThread(targetThread, userPrompt, att) {
+        const aiMsg = {
+          id: "ai_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+          sender: AI_NAME,
+          text: "Thinking...",
+          createdAt: Date.now()
+        };
+
+        if (targetThread === "ai") {
+          aiHistory.push(aiMsg);
+          if (activeThread === "ai") {
+            threadMsgs = [...aiHistory];
+            renderMessages();
+          }
+        } else {
+          if (activeThread === targetThread) {
+            threadMsgs.push(aiMsg);
+            renderMessages();
+          }
+        }
+
+        const res = await askGomutionAi(userPrompt, att, (partial) => {
+          aiMsg.text = partial;
+          if (targetThread === "ai") {
+            if (activeThread === "ai") {
+              threadMsgs = [...aiHistory];
+              renderMessages();
+            }
+          } else if (activeThread === targetThread) {
+            renderMessages();
+          }
+        });
+
+        aiMsg.text = res.text;
+        aiMsg.codeBlock = res.codeBlock || "";
+        aiMsg.warningNote = res.warningNote || "";
+        aiMsg.generatedImageUrl = res.generatedImageUrl || "";
+
+        if (targetThread !== "ai") {
+          try {
+            await C.rtdb(`gomution/chats/${targetThread}/${aiMsg.id}`, "PUT", aiMsg);
+          } catch (_e) {}
+        }
+
+        if (activeThread === targetThread) {
+          if (targetThread === "ai") {
+            threadMsgs = [...aiHistory];
+          }
+          renderMessages();
         }
       }
 
@@ -1377,9 +2468,15 @@
         if (!text && !att) return;
 
         const targetThread = activeThread;
+        const me = currentHandle();
+        const now = Date.now();
+        const expiresAt = settings.disappearSec > 0 ? now + settings.disappearSec * 1000 : 0;
+
+        harvestEmojisFromText(text);
+
         const msg = {
-          id: "msg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-          sender: session.handle,
+          id: "msg_" + now + "_" + Math.random().toString(36).slice(2, 6),
+          sender: me,
           text,
           mediaType: att ? att.kind : "",
           mediaDataUrl: att ? att.dataUrl : "",
@@ -1387,12 +2484,14 @@
           replyToSender: replyDraft ? replyDraft.sender : "",
           replyToText: replyDraft ? replyDraft.text : "",
           readBy: {},
-          createdAt: Date.now()
+          createdAt: now,
+          expiresAt
         };
 
         if (overrideText === null) {
           el.input.value = "";
           el.input.style.height = "auto";
+          await saveDraftForThread(targetThread, "");
         }
         pendingAttachment = null;
         el.fileInput.value = "";
@@ -1400,34 +2499,22 @@
         replyDraft = null;
         el.replyBanner.classList.remove("active");
 
+        const mentionsAi = /@(gomution(\s*ai)?|gm\s*ai)\b/i.test(text);
+
         if (targetThread === "ai") {
           aiHistory.push(msg);
           threadMsgs = [...aiHistory];
           renderMessages();
-
-          const aiMsg = { id: "ai_" + Date.now(), sender: "GoMotion AI", text: "Thinking...", createdAt: Date.now() };
-          aiHistory.push(aiMsg);
-          threadMsgs = [...aiHistory];
-          renderMessages();
-
-          const res = await askPuterAi(text, att, (partial) => {
-            aiMsg.text = partial;
-            if (activeThread === "ai") {
-              threadMsgs = [...aiHistory];
-              renderMessages();
-            }
-          });
-          aiMsg.text = res.text;
-          aiMsg.devPortalUrl = res.devPortalUrl;
-          if (activeThread === "ai") {
-            threadMsgs = [...aiHistory];
-            renderMessages();
-          }
+          await triggerAiReplyInThread("ai", text, att);
           return;
         }
 
         await C.rtdb(`gomution/chats/${targetThread}/${msg.id}`, "PUT", msg);
         await loadThread();
+
+        if (mentionsAi) {
+          await triggerAiReplyInThread(targetThread, text, att);
+        }
       }
 
       document.getElementById("chatComposer").addEventListener("submit", async (e) => {
@@ -1445,9 +2532,10 @@
       el.input.addEventListener("input", () => {
         el.input.style.height = "auto";
         el.input.style.height = Math.min(el.input.scrollHeight, 110) + "px";
+        saveDraftForThread(activeThread, el.input.value);
       });
 
-      // WebRTC Calls synced through RTDB
+      // WebRTC Calls & Offline Call Notifications
       function roomFor(a, b) {
         return "call_" + [a, b].sort().join("__");
       }
@@ -1464,19 +2552,118 @@
         }, 1000);
       }
 
+      function stopSpeechListener() {
+        if (speechRec) {
+          try { speechRec.stop(); } catch (_e) {}
+          speechRec = null;
+        }
+      }
+
+      function startLiveAiVoiceLoop() {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) return;
+        stopSpeechListener();
+        speechRec = new SR();
+        speechRec.continuous = true;
+        speechRec.interimResults = false;
+        speechRec.lang = "en-US";
+        speechRec.onresult = async (ev) => {
+          if (!isLiveAiSession) return;
+          const last = ev.results[ev.results.length - 1];
+          if (!last || !last[0]) return;
+          const spoken = String(last[0].transcript || "").trim();
+          if (!spoken) return;
+          el.callBadge.textContent = `Heard: "${spoken.slice(0, 32)}"`;
+          const res = await askGomutionAi(spoken, null, () => {});
+          if (res.text && "speechSynthesis" in window) {
+            const utter = new SpeechSynthesisUtterance(res.text.slice(0, 420));
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utter);
+          }
+          if (activeThread === "ai") {
+            aiHistory.push({
+              id: "live_u_" + Date.now(),
+              sender: currentHandle(),
+              text: spoken,
+              createdAt: Date.now()
+            });
+            aiHistory.push({
+              id: "live_a_" + Date.now(),
+              sender: AI_NAME,
+              text: res.text,
+              createdAt: Date.now()
+            });
+            threadMsgs = [...aiHistory];
+            renderMessages();
+          }
+        };
+        speechRec.onerror = () => {};
+        speechRec.onend = () => {
+          if (isLiveAiSession) {
+            try { speechRec.start(); } catch (_e) {}
+          }
+        };
+        try { speechRec.start(); } catch (_e) {}
+      }
+
+      async function goLiveWithAi() {
+        await endCall();
+        isLiveAiSession = true;
+        playFmLiveTone("start");
+        el.remotePeerLabel.textContent = AI_NAME + " (Live)";
+        el.callHudTitle.textContent = "GOMUTION AI Live Session";
+        el.callBadge.textContent = settings.voiceLock ? "Voice Lock Active • Listening" : "Live AI Active • Listening";
+        el.callHud.classList.add("active", "fullscreen-mode");
+
+        try {
+          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
+            camOn = true;
+            micOn = true;
+            el.localVid.srcObject = localStream;
+          }
+        } catch (_e) {}
+
+        startCallClock();
+        startLiveAiVoiceLoop();
+      }
+
       async function endCall() {
+        const hadLive = isLiveAiSession;
+        isLiveAiSession = false;
+        stopSpeechListener();
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (_e) {}
+        }
         if (callPollTimer) { clearInterval(callPollTimer); callPollTimer = null; }
         if (callClockTimer) { clearInterval(callClockTimer); callClockTimer = null; }
+
         if (activeCallId) {
-          try { await C.rtdb(`gomution/calls/${activeCallId}`, "DELETE"); } catch (_e) {}
+          try {
+            const room = C.parseRecord(await C.rtdb(`gomution/calls/${activeCallId}`, "GET"), activeCallId);
+            if (room && room.status === "ringing" && room.callee) {
+              const missedMsg = {
+                id: "missed_" + Date.now(),
+                sender: currentHandle(),
+                text: `Missed ${room.callType || "voice"} call at ${new Date().toLocaleString()}`,
+                createdAt: Date.now()
+              };
+              const dmId = roomFor(room.caller, room.callee).replace(/^call_/, "dm_");
+              await C.rtdb(`gomution/chats/${dmId}/${missedMsg.id}`, "PUT", missedMsg);
+            }
+            await C.rtdb(`gomution/calls/${activeCallId}`, "DELETE");
+          } catch (_e) {}
           activeCallId = null;
         }
+
+        if (hadLive) playFmLiveTone("end");
         if (pc) { try { pc.close(); } catch (_e) {} pc = null; }
         if (localStream) { localStream.getTracks().forEach((t) => t.stop()); localStream = null; }
         el.localVid.srcObject = null;
         el.remoteVid.srcObject = null;
-        el.callHud.classList.remove("active");
+        el.callHud.classList.remove("active", "fullscreen-mode");
         el.acceptBtn.style.display = "none";
+        swappedMain = false;
         appliedAnswer = false;
         addedCandidates.clear();
       }
@@ -1500,7 +2687,7 @@
         conn.onicecandidate = async (ev) => {
           if (ev.candidate) {
             const cid = "c_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-            await C.rtdb(`gomution/calls/${roomId}/candidates/${session.handle}/${cid}`, "PUT", ev.candidate.toJSON());
+            await C.rtdb(`gomution/calls/${roomId}/candidates/${currentHandle()}/${cid}`, "PUT", ev.candidate.toJSON());
           }
         };
         return conn;
@@ -1510,18 +2697,31 @@
         const peer = getPeerFromDm();
         if (!peer) return;
         await endCall();
-        activeCallId = roomFor(session.handle, peer);
+        const me = currentHandle();
+        activeCallId = roomFor(me, peer);
         el.remotePeerLabel.textContent = "@" + peer;
         el.callHudTitle.textContent = `${wantVideo ? "Video" : "Voice"} Call • @${peer}`;
         el.callBadge.textContent = `Calling @${peer}...`;
-        el.callHud.classList.add("active");
+        el.callHud.classList.add("active", "fullscreen-mode");
+
+        const peerUser = users[peer];
+        if (!peerUser || !C.isOnline(peerUser)) {
+          const notifMsg = {
+            id: "call_notif_" + Date.now(),
+            sender: me,
+            text: `Called @${peer} at ${new Date().toLocaleString()} (user was offline)`,
+            createdAt: Date.now()
+          };
+          await C.rtdb(`gomution/chats/${activeThread}/${notifMsg.id}`, "PUT", notifMsg);
+          await loadThread();
+        }
 
         pc = await setupPc(activeCallId, wantVideo);
         const offer = await pc.createOffer();
         await pc.setLocalDescription(offer);
 
         await C.rtdb(`gomution/calls/${activeCallId}`, "PUT", {
-          caller: session.handle,
+          caller: me,
           callee: peer,
           callType: wantVideo ? "video" : "voice",
           status: "ringing",
@@ -1563,7 +2763,7 @@
             appliedAnswer = true;
             el.callBadge.textContent = `Connected • @${room.callee}`;
           }
-          const remote = room.caller === session.handle ? room.callee : room.caller;
+          const remote = room.caller === currentHandle() ? room.callee : room.caller;
           const cands = room.candidates && room.candidates[remote];
           if (cands && pc.remoteDescription) {
             for (const k of Object.keys(cands)) {
@@ -1577,22 +2777,95 @@
       }
 
       async function checkIncomingCall() {
-        if (activeCallId) return;
+        if (activeCallId || isLiveAiSession) return;
         const peer = getPeerFromDm();
         if (!peer) return;
-        const rid = roomFor(session.handle, peer);
+        const rid = roomFor(currentHandle(), peer);
         const room = C.parseRecord(await C.rtdb(`gomution/calls/${rid}`, "GET"), rid);
-        if (room && room.callee === session.handle && room.status === "ringing" && room.offer) {
+        if (room && room.callee === currentHandle() && room.status === "ringing" && room.offer && !seenCallIds.has(rid)) {
+          seenCallIds.add(rid);
           activeCallId = rid;
           el.remotePeerLabel.textContent = "@" + room.caller;
           el.callHudTitle.textContent = `Incoming ${room.callType} call`;
           el.callBadge.textContent = `From @${room.caller}`;
           el.acceptBtn.style.display = "inline-block";
-          el.callHud.classList.add("active");
+          el.callHud.classList.add("active", "fullscreen-mode");
         }
       }
 
-      // Workspace drawer (scratchpad + expense split)
+      function swapCallTiles() {
+        swappedMain = !swappedMain;
+        if (swappedMain) {
+          el.callStage.appendChild(el.localTile);
+          el.localTile.classList.add("swapped-main");
+          el.remoteTile.classList.remove("swapped-main");
+        } else {
+          el.callStage.appendChild(el.remoteTile);
+          el.remoteTile.classList.add("swapped-main");
+          el.localTile.classList.remove("swapped-main");
+        }
+      }
+
+      el.localTile.addEventListener("click", swapCallTiles);
+      el.remoteTile.addEventListener("click", swapCallTiles);
+
+      document.getElementById("toggleFullscreenHudBtn").addEventListener("click", () => {
+        el.callHud.classList.toggle("fullscreen-mode");
+      });
+
+      document.getElementById("shareScreenBtn").addEventListener("click", async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) return;
+        try {
+          const dispStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+          const track = dispStream.getVideoTracks()[0];
+          if (track) {
+            el.localVid.srcObject = dispStream;
+            if (pc) {
+              const sender = pc.getSenders().find((s) => s.track && s.track.kind === "video");
+              if (sender) await sender.replaceTrack(track);
+            }
+          }
+        } catch (_e) {}
+      });
+
+      // Workspace drawer (scratchpad + expense split + split game)
+      const GAME_PROMPTS = [
+        { q: "What is the voltage drop across a 1kΩ resistor with 5mA current (in V)?", a: "5" },
+        { q: "Which component stores energy in a magnetic field: capacitor or inductor?", a: "inductor" },
+        { q: "What does HTML stand for?", a: "hypertext markup language" },
+        { q: "If a 12V battery powers a 6Ω load, how many amps flow?", a: "2" }
+      ];
+      let currentGameIdx = 0;
+      let gameScore = 0;
+
+      function renderGamePanel() {
+        const gameBlock = document.getElementById("gameQuestionBox").parentElement;
+        gameBlock.style.display = settings.gameEnabled ? "block" : "none";
+        const item = GAME_PROMPTS[currentGameIdx % GAME_PROMPTS.length];
+        document.getElementById("gameQuestionBox").textContent = item.q;
+        document.getElementById("gameScoreBox").textContent = `Score: ${gameScore}`;
+      }
+
+      document.getElementById("newGameRoundBtn").addEventListener("click", () => {
+        currentGameIdx += 1;
+        document.getElementById("gameAnswerInput").value = "";
+        renderGamePanel();
+      });
+
+      document.getElementById("submitGameAnsBtn").addEventListener("click", () => {
+        const guess = document.getElementById("gameAnswerInput").value.trim().toLowerCase();
+        const item = GAME_PROMPTS[currentGameIdx % GAME_PROMPTS.length];
+        if (guess && guess === item.a) {
+          gameScore += 10;
+          currentGameIdx += 1;
+          document.getElementById("gameAnswerInput").value = "";
+          document.getElementById("gameQuestionBox").textContent = "Correct! +10 pts — Next: " + GAME_PROMPTS[currentGameIdx % GAME_PROMPTS.length].q;
+        } else {
+          document.getElementById("gameQuestionBox").textContent = "Try again! Hint: check units/terms — " + item.q;
+        }
+        document.getElementById("gameScoreBox").textContent = `Score: ${gameScore}`;
+      });
+
       document.getElementById("workspaceDrawerBtn").addEventListener("click", () => {
         el.drawer.classList.toggle("open");
       });
@@ -1621,15 +2894,84 @@
         if (lastSplitText) await sendMessage(lastSplitText);
       });
 
-      // UI controls
+      // Modals & settings wiring
+      document.getElementById("openGlobalSearchBtn").addEventListener("click", () => {
+        el.globalQuery.value = "";
+        renderGlobalUserResults();
+        el.globalModal.classList.add("open");
+        el.globalQuery.focus();
+      });
+
+      document.getElementById("closeGlobalSearchBtn").addEventListener("click", () => {
+        el.globalModal.classList.remove("open");
+      });
+
+      el.globalQuery.addEventListener("input", renderGlobalUserResults);
+
+      function openSettingsModal() {
+        document.getElementById("settingUsername").value = currentHandle();
+        document.getElementById("settingThemeSelect").value = settings.theme || "dark";
+        document.getElementById("settingChatBg").value = threadWallpapers[activeThread] || (settings.theme === "light" ? "#eef3f8" : "#090d14");
+        document.getElementById("settingDisappearSec").value = String(settings.disappearSec || 0);
+        document.getElementById("settingStatusText").value = settings.statusText || "";
+        document.getElementById("settingLockEnabled").checked = Boolean(settings.lockEnabled);
+        document.getElementById("settingSecQuestion").value = settings.secQuestion || "";
+        document.getElementById("settingSecAnswer").value = settings.secAnswer || "";
+        document.getElementById("settingVoiceLock").checked = Boolean(settings.voiceLock);
+        document.getElementById("settingGameEnabled").checked = settings.gameEnabled !== false;
+        el.settingsModal.classList.add("open");
+      }
+
+      document.getElementById("openSettingsBtn").addEventListener("click", openSettingsModal);
+      document.getElementById("chatHeaderProfileTrigger").addEventListener("click", (e) => {
+        if (e.target.closest("#backToListBtn")) return;
+        openSettingsModal();
+      });
+
+      document.getElementById("closeSettingsBtn").addEventListener("click", () => {
+        el.settingsModal.classList.remove("open");
+      });
+
+      document.getElementById("resetSettingsBtn").addEventListener("click", () => {
+        delete threadWallpapers[activeThread];
+        settings.theme = "dark";
+        settings.disappearSec = 0;
+        settings.lockEnabled = false;
+        settings.voiceLock = false;
+        settings.gameEnabled = true;
+        openSettingsModal();
+      });
+
+      document.getElementById("saveSettingsBtn").addEventListener("click", saveSettings);
+
+      document.getElementById("confirmUnlockBtn").addEventListener("click", () => {
+        const ans = document.getElementById("unlockAnswerInput").value.trim().toLowerCase();
+        if (ans && ans === String(settings.secAnswer || "").trim().toLowerCase()) {
+          el.unlockModal.classList.remove("open");
+        } else {
+          document.getElementById("unlockErrorMsg").textContent = "Incorrect security answer. Try again.";
+        }
+      });
+
+      document.getElementById("closeStatusModalBtn").addEventListener("click", () => {
+        el.statusModal.classList.remove("open");
+      });
+
+      // Attachment & composer controls
       document.getElementById("attachFileBtn").addEventListener("click", () => el.fileInput.click());
       el.fileInput.addEventListener("change", async () => {
         const f = el.fileInput.files && el.fileInput.files[0];
         if (!f) return;
         pendingAttachment = await C.processAttachment(f, "auto", "");
         el.attachName.textContent = `Attached: ${pendingAttachment.fileName}`;
-        el.attachMeta.textContent = `${pendingAttachment.kind || "file"} • Ready for cloud`;
+        el.attachMeta.textContent = `${pendingAttachment.kind || "file"} • Scanned & ready`;
         el.attachBanner.classList.add("active");
+      });
+
+      document.getElementById("cancelAttachBtn").addEventListener("click", () => {
+        pendingAttachment = null;
+        el.fileInput.value = "";
+        el.attachBanner.classList.remove("active");
       });
 
       document.getElementById("cancelReplyBtn").addEventListener("click", () => {
@@ -1652,20 +2994,7 @@
         });
       });
 
-      document.getElementById("themeBtn").addEventListener("click", () => {
-        theme = theme === "dark" ? "light" : "dark";
-        applyTheme();
-      });
-
-      const emojiStrip = document.getElementById("emojiStrip");
-      emojiStrip.innerHTML = QUICK_EMOJIS.map((em) => `<button class="emoji-chip" type="button">${em}</button>`).join("");
-      emojiStrip.querySelectorAll(".emoji-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          el.input.value += chip.textContent;
-          el.input.focus();
-        });
-      });
-      document.getElementById("emojiToggleBtn").addEventListener("click", () => emojiStrip.classList.toggle("open"));
+      document.getElementById("emojiToggleBtn").addEventListener("click", () => el.emojiStrip.classList.toggle("open"));
 
       document.getElementById("toggleSearchBtn").addEventListener("click", () => {
         el.inchatBar.classList.toggle("open");
@@ -1725,10 +3054,13 @@
         if (e.target === el.lightbox) el.lightbox.classList.remove("open");
       });
 
+      el.liveAiBtn.addEventListener("click", goLiveWithAi);
       el.voiceBtn.addEventListener("click", () => startCall(false));
       el.videoBtn.addEventListener("click", () => startCall(true));
       el.acceptBtn.addEventListener("click", answerCall);
       document.getElementById("hangupCallBtn").addEventListener("click", endCall);
+
+      let filter = "all";
 
       async function syncContactsAndThread() {
         const rawUsers = await C.rtdb("users", "GET");
@@ -1740,20 +3072,36 @@
           });
         }
         users = next;
+
+        try {
+          const stRaw = await C.rtdb("gomution/statuses", "GET");
+          if (stRaw && typeof stRaw === "object") {
+            Object.keys(stRaw).forEach((k) => {
+              const rec = C.parseRecord(stRaw[k], k);
+              if (rec) statusesByUser[C.cleanHandle(rec.handle || k)] = rec;
+            });
+          }
+        } catch (_e) {}
+
+        renderStatusStrip();
         renderThreadList();
         if (activeThread !== "ai") await loadThread();
         await checkIncomingCall();
       }
 
-      document.getElementById("syncNowBtn").addEventListener("click", syncContactsAndThread);
-
+      await loadPersistedState();
+      C.startHeartbeat(currentHandle());
       applyTheme();
       renderMe();
+      renderEmojiStrip();
+      renderGamePanel();
+      enforceAppLockIfNeeded();
       await syncContactsAndThread();
 
       const dmParam = C.cleanHandle(new URLSearchParams(window.location.search).get("dm"));
-      if (dmParam && dmParam !== session.handle) {
-        const dmId = "dm_" + [session.handle, dmParam].sort().join("__");
+      if (dmParam && dmParam !== currentHandle()) {
+        const dmId = "dm_" + [currentHandle(), dmParam].sort().join("__");
+        markConversated(dmId);
         await selectThread(dmId, "@" + dmParam);
       } else {
         await loadThread();
