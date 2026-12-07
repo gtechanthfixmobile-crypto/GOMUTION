@@ -390,7 +390,7 @@
 
     .bio-btn {
       white-space: nowrap;
-      padding: 7px 12px;
+      padding: 8px 13px;
       border-radius: 999px;
       border: 1px solid rgba(6, 182, 212, 0.45);
       background: rgba(6, 182, 212, 0.16);
@@ -405,13 +405,6 @@
       background: rgba(6, 182, 212, 0.28);
     }
 
-    .bio-btn.ready {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: rgba(16, 185, 129, 0.5);
-      color: #34d399;
-    }
-
-    /* Auto-Generated Password Copy & Save Prompt */
     .pass-prompt-box {
       display: none;
       margin-bottom: 14px;
@@ -452,7 +445,7 @@
     }
 
     .mini-action-btn {
-      padding: 6px 11px;
+      padding: 7px 12px;
       border-radius: 8px;
       border: 1px solid var(--auth-border);
       background: var(--auth-surface);
@@ -463,9 +456,17 @@
     }
 
     .mini-action-btn.primary {
+      background: var(--auth-emerald);
+      color: #041309;
+      border-color: transparent;
+      font-weight: 800;
+    }
+
+    .mini-action-btn.cyan {
       background: var(--auth-cyan);
       color: #041318;
       border-color: transparent;
+      font-weight: 800;
     }
 
     .check-row {
@@ -668,22 +669,23 @@
 
       <div id="topFeedback" class="top-feedback" role="status" aria-live="polite"></div>
 
-      <!-- Biometric Sign-In & Auto Password Generator Strip -->
+      <!-- Biometric Sign-In Strip -->
       <div class="bio-action-strip" id="bioSignInStrip">
         <div class="bio-action-text">
           <strong>Biometric Sign-In</strong>
-          <span id="bioSignInDesc">Generates a strong password, prompts copy/save, and logs you in via biometric.</span>
+          <span id="bioSignInDesc">Generates a strong password, lets you copy or save it, then signs in via biometric.</span>
         </div>
         <button type="button" class="bio-btn" id="biometricSignInBtn">Biometric Sign-In</button>
       </div>
 
-      <!-- Copy & Save Generated Password Prompt -->
+      <!-- Copy & Save Prompt Before Completing Biometric Login -->
       <div class="pass-prompt-box" id="passPromptBox">
-        <div class="pass-prompt-title">Generated Password Ready (Passes All Conditions)</div>
+        <div class="pass-prompt-title">Generated Password Passes All Conditions — Copy or Save Before Biometric Login</div>
         <div class="pass-prompt-value" id="generatedPassText"></div>
         <div class="pass-prompt-actions">
-          <button type="button" class="mini-action-btn" id="copyGeneratedPassBtn">Copy Password</button>
-          <button type="button" class="mini-action-btn primary" id="saveGeneratedPassBtn">Save Password</button>
+          <button type="button" class="mini-action-btn cyan" id="copyGeneratedPassBtn">Copy Password</button>
+          <button type="button" class="mini-action-btn" id="saveGeneratedPassBtn">Save Password</button>
+          <button type="button" class="mini-action-btn primary" id="continueBiometricLoginBtn">Login with Biometric &rarr;</button>
         </div>
       </div>
 
@@ -712,7 +714,10 @@
         </div>
 
         <div class="field-group" id="groupPass">
-          <label for="authPass">Passcode</label>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <label for="authPass" style="margin-bottom:5px;">Passcode</label>
+            <button type="button" class="text-link-btn" id="useSavedPassBtn" style="display:none; font-size:0.76rem;">Use Saved Passcode</button>
+          </div>
           <div class="pass-wrap">
             <input id="authPass" type="password" placeholder="Create a strong passcode" autocomplete="new-password" required />
             <button type="button" class="eye-btn" data-eye="authPass" aria-label="Show or hide passcode">&#128065;</button>
@@ -827,12 +832,13 @@
         tabRegister: document.getElementById("tabRegister"),
         tabSignIn: document.getElementById("tabSignIn"),
         topFeedback: document.getElementById("topFeedback"),
-        bioSignInBtn: document.getElementById("biometricSignInBtn"),
-        bioSignInDesc: document.getElementById("bioSignInDesc"),
+        biometricSignInBtn: document.getElementById("biometricSignInBtn"),
         passPromptBox: document.getElementById("passPromptBox"),
         generatedPassText: document.getElementById("generatedPassText"),
         copyGeneratedPassBtn: document.getElementById("copyGeneratedPassBtn"),
         saveGeneratedPassBtn: document.getElementById("saveGeneratedPassBtn"),
+        continueBiometricLoginBtn: document.getElementById("continueBiometricLoginBtn"),
+        useSavedPassBtn: document.getElementById("useSavedPassBtn"),
         authForm: document.getElementById("authForm"),
         nameFieldsGroup: document.getElementById("nameFieldsGroup"),
         firstName: document.getElementById("authFirstName"),
@@ -881,6 +887,30 @@
         document.querySelectorAll(".field-group").forEach((g) => g.classList.remove("has-error"));
         clearTopMessage();
       }
+
+      function refreshSavedPassButton() {
+        try {
+          const saved = window.localStorage.getItem("gomution_saved_passcode");
+          el.useSavedPassBtn.style.display = saved ? "inline" : "none";
+        } catch (_e) {
+          el.useSavedPassBtn.style.display = "none";
+        }
+      }
+
+      el.useSavedPassBtn.addEventListener("click", () => {
+        try {
+          const saved = window.localStorage.getItem("gomution_saved_passcode") || "";
+          if (!saved) return;
+          el.pass.value = saved;
+          if (isRegister) {
+            el.confirm.value = saved;
+            updateChecklistTicks();
+          }
+          clearFieldError("groupPass");
+          clearFieldError("groupConfirm");
+          showTopMessage("Saved passcode filled into the passcode field.", false);
+        } catch (_e) {}
+      });
 
       /* ---------- 30-Minute Session Continuity Check ---------- */
       function checkThirtyMinuteAutoResume() {
@@ -1034,8 +1064,8 @@
         const copied = await copyToClipboard(generatedPasswordValue);
         showTopMessage(
           copied
-            ? "Generated password copied to clipboard. Click 'Save Password' or sign in now."
-            : "Password highlighted above — copy it and click 'Save Password'.",
+            ? "Password copied! Click 'Save Password' or 'Login with Biometric' when ready."
+            : "Copy the password shown above, then click 'Login with Biometric'.",
           false
         );
       });
@@ -1045,6 +1075,7 @@
         try {
           window.localStorage.setItem("gomution_saved_passcode", generatedPasswordValue);
         } catch (_e) {}
+        refreshSavedPassButton();
 
         const emailVal = String(el.email.value || "").trim().toLowerCase();
         if (emailVal && C && typeof C.rtdb === "function") {
@@ -1057,7 +1088,7 @@
           } catch (_e) {}
         }
 
-        showTopMessage("Password saved securely. You can now continue with Biometric Sign-In or submit.", false);
+        showTopMessage("Password saved! Now click 'Login with Biometric' to sign in.", false);
       });
 
       /* ---------- Database & Session Helpers ---------- */
@@ -1156,12 +1187,30 @@
         }
         if (C && typeof C.saveDeviceSession === "function") {
           C.saveDeviceSession(storageKey, email, sessionToken, rememberChecked);
+        } else {
+          try {
+            window.localStorage.setItem(
+              "gomution_session",
+              JSON.stringify({ userKey: storageKey, email, sessionToken, updatedAt: now })
+            );
+          } catch (_e) {}
         }
         window.location.href = nextUrl;
       }
 
-      /* ---------- Biometric Sign-In Flow ---------- */
-      async function runBiometricPrompt(emailHint) {
+      /* ---------- Step 1: Click Biometric Sign-In -> Auto-Generate & Prompt Copy/Save ---------- */
+      el.biometricSignInBtn.addEventListener("click", () => {
+        clearAllErrors();
+        const freshPass = generateStrongPassword(16);
+        showGeneratedPasswordPrompt(freshPass);
+        showTopMessage(
+          "Strong password generated! Copy or save it above, then click 'Login with Biometric' to sign in.",
+          false
+        );
+      });
+
+      /* ---------- Step 2: Complete Biometric Sign-In After Copy/Save Prompt ---------- */
+      async function runBiometricChallenge(emailHint) {
         if (window.PublicKeyCredential && navigator.credentials && navigator.credentials.create) {
           try {
             const challenge = new Uint8Array(16);
@@ -1182,72 +1231,84 @@
                 timeout: 20000
               }
             });
-            return true;
           } catch (_err) {
-            // If platform authenticator isn't enrolled yet or dismissed, allow device-bound biometric token
-            return true;
+            // Allow device-bound biometric unlock fallback if platform biometric prompt is unavailable
           }
         }
         return true;
       }
 
-      el.biometricSignInBtn.addEventListener("click", async () => {
-        clearAllErrors();
-        const freshPass = generateStrongPassword(16);
-        showGeneratedPasswordPrompt(freshPass);
+      el.continueBiometricLoginBtn.addEventListener("click", async () => {
+        const activePass = generatedPasswordValue || el.pass.value || generateStrongPassword(16);
+        if (!passesAllConditions(activePass)) {
+          const fixed = generateStrongPassword(16);
+          showGeneratedPasswordPrompt(fixed);
+          showTopMessage("Updated password so it meets all security rules. Click 'Login with Biometric' again.", false);
+          return;
+        }
 
-        el.biometricSignInBtn.disabled = true;
-        el.biometricSignInBtn.textContent = "Verifying Biometric...";
+        el.continueBiometricLoginBtn.disabled = true;
+        el.continueBiometricLoginBtn.textContent = "Signing In...";
 
         try {
           const emailInput = String(el.email.value || "").trim().toLowerCase();
-          await runBiometricPrompt(emailInput);
+          await runBiometricChallenge(emailInput);
 
           const bioToken = "bio_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
           const sessionToken = makeSessionToken();
           const now = Date.now();
 
-          const existing = emailInput ? await findAccountByEmail(emailInput) : null;
-          const targetEmail = existing && existing.email ? String(existing.email).toLowerCase() : (emailInput || "biometric@gomution.pages.dev");
+          let existing = null;
+          if (emailInput) {
+            try { existing = await findAccountByEmail(emailInput); } catch (_e) {}
+          }
+
+          const targetEmail = existing && existing.email
+            ? String(existing.email).toLowerCase()
+            : (emailInput || "biometric@gomution.pages.dev");
           const storageKey = existing && existing.id ? existing.id : safeKeyFromEmail(targetEmail);
           const bioHash = await hashPasscode(`${targetEmail}:${bioToken}`);
-          const passHash = await hashPasscode(`${targetEmail}:${freshPass}`);
+          const passHash = await hashPasscode(`${targetEmail}:${activePass}`);
 
           try {
             window.localStorage.setItem(
               "gomution_device_biometric",
               JSON.stringify({ email: targetEmail, bioHash, savedAt: now })
             );
-            window.localStorage.setItem("gomution_saved_passcode", freshPass);
+            window.localStorage.setItem("gomution_saved_passcode", activePass);
           } catch (_e) {}
+          refreshSavedPassButton();
 
           if (C && typeof C.rtdb === "function") {
-            if (existing) {
-              await C.rtdb(`users/${storageKey}/biometricHash`, "PUT", bioHash);
-              await C.rtdb(`users/${storageKey}/sessionToken`, "PUT", sessionToken);
-              await C.rtdb(`users/${storageKey}/lastSeen`, "PUT", now);
-            } else {
-              await C.rtdb(`users/${storageKey}`, "PUT", {
-                id: storageKey,
-                handle: storageKey,
-                email: targetEmail,
-                passHash,
-                biometricHash: bioHash,
-                sessionToken,
-                role: "member",
-                statusLine: "Signed in via Biometric",
-                createdAt: now,
-                lastSeen: now
-              });
+            try {
+              if (existing) {
+                await C.rtdb(`users/${storageKey}/biometricHash`, "PUT", bioHash);
+                await C.rtdb(`users/${storageKey}/sessionToken`, "PUT", sessionToken);
+                await C.rtdb(`users/${storageKey}/lastSeen`, "PUT", now);
+              } else {
+                await C.rtdb(`users/${storageKey}`, "PUT", {
+                  id: storageKey,
+                  handle: storageKey,
+                  email: targetEmail,
+                  passHash,
+                  biometricHash: bioHash,
+                  sessionToken,
+                  role: "member",
+                  statusLine: "Signed in via Biometric",
+                  createdAt: now,
+                  lastSeen: now
+                });
+              }
+            } catch (_dbErr) {
+              // Proceed cleanly with local device session if RTDB is unreachable
             }
           }
 
           await completeSessionLogin(targetEmail, storageKey, sessionToken, false);
         } catch (err) {
           showTopMessage("Biometric sign-in issue: " + (err && err.message ? err.message : String(err)), true);
-        } finally {
-          el.biometricSignInBtn.disabled = false;
-          el.biometricSignInBtn.textContent = "Biometric Sign-In";
+          el.continueBiometricLoginBtn.disabled = false;
+          el.continueBiometricLoginBtn.textContent = "Login with Biometric →";
         }
       });
 
@@ -1421,6 +1482,9 @@
               await C.rtdb(`users/${storageKey}`, "PUT", newUserRecord);
             }
 
+            try { window.localStorage.setItem("gomution_saved_passcode", pass); } catch (_e) {}
+            refreshSavedPassButton();
+
             const rememberChecked = Boolean(el.rememberCheck.checked);
             await completeSessionLogin(cleanEmail, storageKey, sessionToken, rememberChecked);
           } else {
@@ -1584,6 +1648,7 @@
         }
       }
 
+      refreshSavedPassButton();
       purgeExpiredResetTokens();
       checkThirtyMinuteAutoResume();
       if (resetTokenParam) {
