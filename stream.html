@@ -37,8 +37,8 @@
   <style>
     :root {
       --st-bg: #050912;
-      --st-surface: rgba(13, 20, 36, 0.86);
-      --st-surface-elevated: rgba(20, 30, 52, 0.95);
+      --st-surface: rgba(13, 20, 36, 0.88);
+      --st-surface-elevated: rgba(20, 30, 52, 0.96);
       --st-border: rgba(148, 163, 184, 0.16);
       --st-text: #f8fafc;
       --st-secondary: #cbd5e1;
@@ -94,7 +94,7 @@
       background:
         radial-gradient(circle at 14% 10%, rgba(6, 182, 212, 0.14), transparent 44%),
         radial-gradient(circle at 86% 14%, rgba(16, 185, 129, 0.12), transparent 42%),
-        linear-gradient(180deg, rgba(5, 9, 18, 0.64) 0%, rgba(5, 9, 18, 0.96) 100%);
+        linear-gradient(180deg, rgba(5, 9, 18, 0.62) 0%, rgba(5, 9, 18, 0.96) 100%);
     }
 
     /* Minimal Top Header: Strictly Back & Settings Buttons Only */
@@ -157,6 +157,26 @@
       border: 1px solid rgba(16, 185, 129, 0.45);
     }
 
+    /* Offline / Sync Status Pill */
+    .sync-health-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .sync-health-pill.offline {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
     /* Main Workspace */
     .st-main {
       position: relative;
@@ -199,7 +219,7 @@
       margin-right: 8px;
     }
 
-    /* Unified 3-Mode Pill Switcher + Search Bar (Community Discovery Only) */
+    /* Unified Mode Switcher & Search Bar */
     .stream-controls-bar {
       display: flex;
       align-items: center;
@@ -222,12 +242,12 @@
     }
 
     .view-pill-btn {
-      padding: 8px 16px;
+      padding: 8px 15px;
       border-radius: 999px;
       border: none;
       background: transparent;
       color: var(--st-muted);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
@@ -272,7 +292,6 @@
       transform: translateY(-1px);
     }
 
-    /* Panels */
     .workspace-panel {
       display: none;
       animation: panelFade 0.2s ease;
@@ -307,7 +326,7 @@
       margin: 0 auto;
     }
 
-    /* VIDEO TUBE: Community Invention Videos Only (Excludes Current User's Own Uploads) */
+    /* VIDEO TUBE */
     .video-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
@@ -345,7 +364,7 @@
       display: block;
     }
 
-    /* Long-Press 2x Fast-Forward Pill Badge (YouTube Hold-to-Speed Style) */
+    /* Long-Press 2x Fast-Forward Pill Badge */
     .fast-forward-badge {
       position: absolute;
       top: 12px;
@@ -353,8 +372,8 @@
       transform: translateX(-50%);
       padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(5, 9, 18, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(5, 9, 18, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       color: #ffffff;
       font-size: 0.78rem;
       font-weight: 850;
@@ -368,6 +387,21 @@
 
     .fast-forward-badge.active {
       display: inline-flex;
+    }
+
+    /* Resume Timestamp Pill */
+    .resume-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.9);
+      color: #041309;
+      font-size: 0.72rem;
+      font-weight: 900;
+      z-index: 5;
+      pointer-events: none;
     }
 
     /* Custom Controls & Red Scrubber Line Over White Track */
@@ -491,7 +525,7 @@
       color: #34d399;
     }
 
-    /* DEDICATED FULL-VIEW VIDEO WATCH PAGE (YouTube Watch Page Style + Direct Handoff to chat.html AI) */
+    /* DEDICATED FULL-SCREEN SUBPAGES (Watch View, Publish View, Settings View) */
     .dedicated-subpage {
       display: none;
       position: fixed;
@@ -532,6 +566,37 @@
       .watch-layout-grid {
         grid-template-columns: 1fr;
       }
+    }
+
+    /* Bill of Materials / Parts Checklist Card inside Watch View */
+    .bom-parts-card {
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: rgba(13, 20, 36, 0.88);
+      border: 1px solid var(--st-border);
+      margin-top: 14px;
+    }
+
+    .bom-parts-card h4 {
+      font-size: 0.9rem;
+      font-weight: 850;
+      color: #6ee7b7;
+      margin-bottom: 8px;
+    }
+
+    .bom-check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--st-secondary);
+    }
+
+    .bom-check-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .ai-handoff-card {
@@ -637,7 +702,7 @@
       white-space: pre;
     }
 
-    /* SETTINGS WORKSPACE: Structured Profile, Stylized Upload Dropzones, TikTok Hub, Own Projects, Watch History, 500 MB Storage & Sign Out */
+    /* SETTINGS WORKSPACE */
     .settings-hero-card {
       position: relative;
       border-radius: 18px;
@@ -648,7 +713,7 @@
     }
 
     .settings-cover-banner {
-      height: 150px;
+      height: 155px;
       width: 100%;
       background: linear-gradient(125deg, rgba(16, 185, 129, 0.28), rgba(6, 182, 212, 0.25));
       position: relative;
@@ -762,7 +827,61 @@
       margin-bottom: 14px;
     }
 
-    /* Custom Stylized Upload Dropzones (Replaces Plain File Inputs) */
+    /* Visual Watch History Card with Real Video Thumbnail / Captured Frame */
+    .history-video-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--st-border);
+      flex-wrap: wrap;
+    }
+
+    .history-video-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      flex: 1;
+      min-width: 240px;
+      cursor: pointer;
+    }
+
+    .history-thumb-wrap {
+      position: relative;
+      width: 132px;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #070c17;
+      border: 1px solid var(--st-border);
+      flex-shrink: 0;
+    }
+
+    .history-thumb-wrap img,
+    .history-thumb-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .history-progress-mini {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .history-progress-mini span {
+      display: block;
+      height: 100%;
+      background: var(--st-yt-red);
+    }
+
+    /* Stylized Upload Dropzones */
     .stylized-upload-zone {
       border: 2px dashed rgba(6, 182, 212, 0.42);
       border-radius: 14px;
@@ -986,7 +1105,7 @@
       <div class="gm-spinner-core">GM</div>
     </div>
     <div id="syncOverlayText" style="font-size:0.96rem; font-weight:800; color:var(--st-text);">
-      GOMUTION is syncing your project...
+      GOMUTION is syncing your workspace...
     </div>
   </div>
 
@@ -1000,6 +1119,7 @@
       <div class="brand-center">
         <img src="./167.png" alt="GOMUTION" onerror="this.style.display='none'" />
         <span>GOMUTION</span>
+        <span id="syncHealthPill" class="sync-health-pill" title="Cloud connection status">Synced</span>
       </div>
 
       <button type="button" class="nav-action-btn" id="openSettingsBtn" aria-label="Open settings">
@@ -1018,7 +1138,7 @@
       <a id="noticeLink" href="./chat.html" style="color:#67e8f9; font-size:0.82rem; font-weight:800; text-decoration:none;">Open Chat &rarr;</a>
     </section>
 
-    <!-- Unified View Switcher & Search (Shows Community Creators' Work Only) -->
+    <!-- Unified 4-Mode Pill Switcher & Search Bar (Shows Community Creators' Work Only) -->
     <section class="stream-controls-bar" aria-label="Explore community inventions">
       <div class="view-pills" role="tablist">
         <button type="button" class="view-pill-btn active" data-panel="videoTube" role="tab" aria-selected="true">
@@ -1029,6 +1149,9 @@
         </button>
         <button type="button" class="view-pill-btn" data-panel="recommendedFeed" role="tab" aria-selected="false">
           Recommended Builds
+        </button>
+        <button type="button" class="view-pill-btn" data-panel="followingFeed" role="tab" aria-selected="false">
+          Following Creators
         </button>
       </div>
 
@@ -1060,7 +1183,8 @@
               <strong id="repoActiveFilename" style="font-size:1rem;"></strong>
               <div id="repoActiveMeta" style="font-size:0.79rem; color:var(--st-muted);"></div>
             </div>
-            <div style="display:flex; gap:8px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="pill-chip-btn" id="askAiAboutRepoBtn">Ask GOMUTION AI</button>
               <button type="button" class="pill-chip-btn" id="chatRepoAuthorBtn">Message Creator</button>
               <button type="button" class="pill-chip-btn" id="copyRepoCodeBtn">Copy Content</button>
             </div>
@@ -1075,12 +1199,21 @@
       </div>
     </section>
 
-    <!-- PANEL 3: RECOMMENDED BUILDS (Matched to User's Search & Watch Interests) -->
+    <!-- PANEL 3: RECOMMENDED BUILDS -->
     <section id="panel-recommendedFeed" class="workspace-panel" aria-label="Recommended Builds">
       <div id="recommendedList" class="video-grid"></div>
       <div id="recommendedEmpty" class="empty-stream-state" style="display:none;">
         <h3>No Recommendations Yet</h3>
         <p>Search or watch a few invention videos in Video Tube to tailor your recommended builds feed.</p>
+      </div>
+    </section>
+
+    <!-- PANEL 4: FOLLOWING CREATORS -->
+    <section id="panel-followingFeed" class="workspace-panel" aria-label="Following Creators">
+      <div id="followingList" class="video-grid"></div>
+      <div id="followingEmpty" class="empty-stream-state">
+        <h3>You Aren't Following Any Creators Yet</h3>
+        <p>Tap "Follow Creator" on any video card in Video Tube to gather all builds from your favorite inventors here.</p>
       </div>
     </section>
   </main>
@@ -1090,7 +1223,10 @@
     <div class="subpage-inner">
       <div class="subpage-header">
         <button type="button" class="nav-action-btn" id="closeWatchPageBtn">&larr; Back to Video Tube</button>
-        <button type="button" class="pill-chip-btn" id="watchCreatorChatBtn">Chat With Creator</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="pill-chip-btn" id="watchFollowCreatorBtn">+ Follow Creator</button>
+          <button type="button" class="pill-chip-btn" id="watchCreatorChatBtn">Chat With Creator</button>
+        </div>
       </div>
 
       <div class="watch-layout-grid">
@@ -1100,15 +1236,22 @@
           <div id="watchPageCreator" style="font-size:0.84rem; color:#6ee7b7; font-weight:750; margin-top:4px;"></div>
           <p id="watchPageSummary" style="font-size:0.88rem; color:var(--st-secondary); margin-top:8px;"></p>
 
+          <!-- Bill of Materials / Components Checklist (Displayed When Creator Includes Parts) -->
+          <div id="watchBomCard" class="bom-parts-card" style="display:none;">
+            <h4>Components &amp; Parts Checklist</h4>
+            <ul id="watchBomList" class="bom-check-list"></ul>
+          </div>
+
           <!-- Ask GOMUTION AI About This Video -> Direct Seamless Handoff to chat.html -->
           <div class="ai-handoff-card">
             <h4>Ask GOMUTION AI About This Video</h4>
             <p style="font-size:0.81rem; color:var(--st-muted);">
-              Type your question below or tap a quick prompt to open GOMUTION AI in Creator Chat with this video's details pre-loaded.
+              Type your question below or pick a quick prompt to jump straight into GOMUTION AI in Creator Chat with this video's details already attached.
             </p>
             <div style="display:flex; gap:7px; flex-wrap:wrap; margin-top:8px;">
               <button type="button" class="pill-chip-btn" data-quick-ai="How does this invention work step by step?">How does this work?</button>
               <button type="button" class="pill-chip-btn" data-quick-ai="What components or tools do I need to build this?">Components needed</button>
+              <button type="button" class="pill-chip-btn" data-quick-ai="What safety checks should I run before powering this on?">Safety checks</button>
             </div>
             <form id="handoffToChatAiForm" class="ai-handoff-row">
               <input id="handoffAiQuestionInput" type="text" placeholder="Ask GOMUTION AI anything about this build..." required />
@@ -1135,7 +1278,7 @@
       </div>
 
       <p style="font-size:0.86rem; color:var(--st-secondary); margin-bottom:18px;">
-        Import any file directly from your device or paste a YouTube video link to automatically fetch its details and sync it to GOMUTION.
+        Import any file directly from your device (with automatic thumbnail snapshot capture for videos) or paste a YouTube video link to fetch its details automatically.
       </p>
 
       <form id="publishInventionForm">
@@ -1144,7 +1287,7 @@
           <div class="stylized-upload-zone" id="fileDropZone">
             <input type="file" id="inventionFileInput" style="display:none;" />
             <div class="upload-zone-title">Tap to select a video, code file, schematic, or document</div>
-            <div class="upload-zone-sub">Automatic format detection for MP4, WebM, JS, HTML, Python, C++, INO, PDF, TXT, and schematics</div>
+            <div class="upload-zone-sub">Automatic format detection &amp; frame preview capture for MP4, WebM, JS, HTML, Python, C++, INO, PDF, TXT</div>
             <div id="detectedFormatPill" class="upload-badge-selected" style="display:none;"></div>
           </div>
         </div>
@@ -1169,6 +1312,11 @@
         </div>
 
         <div class="form-field">
+          <label for="pubProjectBom">Components &amp; Parts Used (Optional, comma-separated)</label>
+          <input id="pubProjectBom" type="text" placeholder="e.g. 12V DC Motor, 18650 Battery, NPN Transistor, 10k Resistor" />
+        </div>
+
+        <div class="form-field">
           <label for="pubProjectSummary">Description</label>
           <textarea id="pubProjectSummary" rows="4" placeholder="Explain how your project works..." required></textarea>
         </div>
@@ -1180,7 +1328,7 @@
     </div>
   </section>
 
-  <!-- STRUCTURED SETTINGS SUBPAGE: Profile, Cover Photo, TikTok Hub, Own Projects, Watch History, 500 MB Storage & Sign Out -->
+  <!-- STRUCTURED SETTINGS SUBPAGE -->
   <section id="settingsSubpage" class="dedicated-subpage" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
     <div class="subpage-inner" style="max-width:940px;">
       <div class="subpage-header">
@@ -1222,7 +1370,6 @@
 
       <!-- TAB 1: Profile & Appearance + Official TikTok Community -->
       <div id="stab-profileTab" class="settings-subpanel active">
-        <!-- Official TikTok Community Card (Avatar Synced Weekly from developer.html) -->
         <div class="tiktok-settings-card">
           <div style="display:flex; align-items:center; gap:12px;">
             <img id="tiktokWeeklyAvatar" class="tiktok-avatar-badge" src="./167.png" alt="TikTok Creator Avatar" />
@@ -1280,7 +1427,7 @@
         </div>
       </div>
 
-      <!-- TAB 2: My Published Inventions (Only Current User's Projects Appear Here) -->
+      <!-- TAB 2: My Published Inventions -->
       <div id="stab-myBuildsTab" class="settings-subpanel">
         <div class="settings-section-card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
@@ -1294,13 +1441,13 @@
         </div>
       </div>
 
-      <!-- TAB 3: Watch History (Searchable & Clearable) -->
+      <!-- TAB 3: Visual Watch History (Shows Video Preview + Title + Resume Progress) -->
       <div id="stab-watchHistoryTab" class="settings-subpanel">
         <div class="settings-section-card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
             <div>
               <h3>Your Video Watch History</h3>
-              <p style="margin-bottom:0;">Videos you have watched are saved here so you can revisit any build anytime.</p>
+              <p style="margin-bottom:0;">Tap any video preview to resume watching right where you left off.</p>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <input id="historySearchInput" class="stream-search" style="min-width:190px;" type="search" placeholder="Search watch history..." />
@@ -1384,7 +1531,7 @@
       /* ---------- 1. Cryptographic Integrity Helpers ---------- */
       async function computeIntegritySignature(payloadText) {
         const encoder = new TextEncoder();
-        const data = encoder.encode("GOMUTION_STREAM_V3::" + payloadText);
+        const data = encoder.encode("GOMUTION_STREAM_V4::" + payloadText);
         if (window.crypto && window.crypto.subtle) {
           const digest = await window.crypto.subtle.digest("SHA-256", data);
           return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -1408,7 +1555,26 @@
         if (overlay) overlay.classList.toggle("active", Boolean(visible));
       }
 
-      /* ---------- 2. Authenticated User Resolution (No Default/Guest Account Allowed) ---------- */
+      /* ---------- 2. Offline / Online Sync Resilience ---------- */
+      function updateNetworkPill() {
+        const pill = document.getElementById("syncHealthPill");
+        if (!pill) return;
+        if (navigator.onLine) {
+          pill.textContent = "Synced";
+          pill.classList.remove("offline");
+        } else {
+          pill.textContent = "Offline Queue";
+          pill.classList.add("offline");
+        }
+      }
+      window.addEventListener("online", () => {
+        updateNetworkPill();
+        flushOfflineQueue();
+      });
+      window.addEventListener("offline", updateNetworkPill);
+      updateNetworkPill();
+
+      /* ---------- 3. Authenticated User Resolution (Zero Default/Guest Accounts) ---------- */
       let userState = {
         storageKey: "",
         email: "",
@@ -1451,7 +1617,7 @@
 
       if (!resolveAuthenticatedUserOrRedirect()) return;
 
-      /* ---------- 3. Dynamic Database Collections (Null Until Loaded) ---------- */
+      /* ---------- 4. Dynamic State & Local Persistence ---------- */
       let allVideos = [];
       let allRepos = [];
       let activeRepoId = null;
@@ -1459,8 +1625,35 @@
       let pendingPublishNonce = "";
 
       const likedVideoIds = new Set(JSON.parse(window.localStorage.getItem(`gomution_likes_${userState.storageKey}`) || "[]"));
+      const followedCreators = new Set(JSON.parse(window.localStorage.getItem(`gomution_follows_${userState.storageKey}`) || "[]"));
       let watchHistory = JSON.parse(window.localStorage.getItem(`gomution_history_${userState.storageKey}`) || "[]");
+      let playbackPositions = JSON.parse(window.localStorage.getItem(`gomution_resume_${userState.storageKey}`) || "{}");
       let searchInterests = JSON.parse(window.localStorage.getItem(`gomution_interests_${userState.storageKey}`) || "[]");
+
+      function queueOfflineAction(action) {
+        try {
+          const key = `gomution_offline_queue_${userState.storageKey}`;
+          const existing = JSON.parse(window.localStorage.getItem(key) || "[]");
+          existing.push(action);
+          window.localStorage.setItem(key, JSON.stringify(existing));
+        } catch (_e) {}
+      }
+
+      async function flushOfflineQueue() {
+        if (!navigator.onLine || !C || typeof C.rtdb !== "function") return;
+        const key = `gomution_offline_queue_${userState.storageKey}`;
+        let queue = [];
+        try { queue = JSON.parse(window.localStorage.getItem(key) || "[]"); } catch (_e) {}
+        if (!queue.length) return;
+        window.localStorage.removeItem(key);
+        for (const item of queue) {
+          try {
+            await C.rtdb(item.path, item.method, item.payload);
+          } catch (_e) {
+            queueOfflineAction(item);
+          }
+        }
+      }
 
       function isCurrentUserOwner(item) {
         if (!item) return false;
@@ -1482,8 +1675,48 @@
         return parts[0].slice(0, 2).toUpperCase();
       }
 
-      /* ---------- 4. Fetch User Profile, Videos, Repos & Weekly TikTok Avatar from Firebase ---------- */
+      /* ---------- 5. Automated Canvas Video Snapshot Capture ---------- */
+      function captureVideoFrameSnapshot(videoFile) {
+        return new Promise((resolve) => {
+          if (!videoFile || !videoFile.type.startsWith("video/")) return resolve("");
+          const tempUrl = URL.createObjectURL(videoFile);
+          const tempVid = document.createElement("video");
+          tempVid.muted = true;
+          tempVid.playsInline = true;
+          tempVid.preload = "metadata";
+          tempVid.src = tempUrl;
+
+          const cleanup = (result) => {
+            URL.revokeObjectURL(tempUrl);
+            resolve(result);
+          };
+
+          tempVid.onloadeddata = () => {
+            tempVid.currentTime = Math.min(1.2, (tempVid.duration || 1) * 0.25);
+          };
+
+          tempVid.onseeked = () => {
+            try {
+              const canvas = document.createElement("canvas");
+              canvas.width = 480;
+              canvas.height = 270;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(tempVid, 0, 0, canvas.width, canvas.height);
+              cleanup(canvas.toDataURL("image/jpeg", 0.78));
+            } catch (_e) {
+              cleanup("");
+            }
+          };
+
+          tempVid.onerror = () => cleanup("");
+          setTimeout(() => cleanup(""), 3500);
+        });
+      }
+
+      /* ---------- 6. Fetch Profile, Cover Photo, Videos, Repos & Weekly TikTok Avatar ---------- */
       async function loadWorkspaceFromDatabase() {
+        await flushOfflineQueue();
+
         if (!C || typeof C.rtdb !== "function") {
           renderAllViews();
           return;
@@ -1492,7 +1725,6 @@
         try {
           const profile = await C.rtdb(`users/${userState.storageKey}`, "GET");
           if (!profile || typeof profile !== "object") {
-            // Require valid registered profile in database
             window.location.replace("./auth.html?mode=signup&next=stream.html");
             return;
           }
@@ -1510,7 +1742,15 @@
           userState.quotaMb = Number(profile.storageQuotaMb) || 50;
           userState.usedMb = Number(profile.storageUsedMb) || 0;
 
-          // Fetch all stream videos
+          // Sync profile & cover locally so chat.html and other pages immediately reflect changes
+          try {
+            window.localStorage.setItem(`gomution_profile_visuals_${userState.storageKey}`, JSON.stringify({
+              avatarUrl: userState.avatarUrl,
+              coverUrl: userState.coverUrl,
+              fullName: userState.fullName
+            }));
+          } catch (_e) {}
+
           const videosNode = await C.rtdb("gomution/streamVideos", "GET");
           if (videosNode && typeof videosNode === "object") {
             allVideos = Object.keys(videosNode)
@@ -1521,7 +1761,6 @@
             allVideos = [];
           }
 
-          // Fetch all stream repos
           const reposNode = await C.rtdb("gomution/streamRepos", "GET");
           if (reposNode && typeof reposNode === "object") {
             allRepos = Object.keys(reposNode)
@@ -1532,7 +1771,6 @@
             allRepos = [];
           }
 
-          // Fetch developer-controlled TikTok weekly avatar, announcements & payment account
           const controlNode = await C.rtdb("gomution/developerControl", "GET");
           if (controlNode && typeof controlNode === "object") {
             if (controlNode.announcement && controlNode.announcement.active && controlNode.announcement.message) {
@@ -1570,7 +1808,7 @@
         renderAllViews();
       }
 
-      /* ---------- 5. Render Profile, Blurred Wallpaper & Settings ---------- */
+      /* ---------- 7. Render Profile, Blurred Cover Wallpaper & Settings ---------- */
       function renderProfileAndSettings() {
         document.getElementById("settingsHeroName").textContent = userState.fullName;
         document.getElementById("settingsHeroEmail").textContent = userState.email;
@@ -1608,10 +1846,10 @@
         document.getElementById("settingsQuotaFill").style.width = `${pct}%`;
 
         renderMyOwnProjects();
-        renderWatchHistory("");
+        renderWatchHistory(document.getElementById("historySearchInput").value);
       }
 
-      /* ---------- 6. Render Community Video Tube (Excludes Current User's Own Videos) ---------- */
+      /* ---------- 8. Render Community Video Tube (Excludes Current User's Own Videos) ---------- */
       function formatSeconds(sec) {
         if (!isFinite(sec) || sec < 0) return "0:00";
         const m = Math.floor(sec / 60);
@@ -1619,12 +1857,17 @@
         return `${m}:${String(s).padStart(2, "0")}`;
       }
 
+      function getVideoPreviewImage(v) {
+        if (v.poster && v.poster !== "./167.png") return v.poster;
+        if (v.youtubeId) return `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`;
+        return "./167.png";
+      }
+
       function renderCommunityVideoTube(query) {
         const grid = document.getElementById("videoTubeGrid");
         const emptyEl = document.getElementById("videoTubeEmpty");
         const q = String(query || "").trim().toLowerCase();
 
-        // Strictly show OTHER creators' videos on the public feed
         const communityVideos = allVideos.filter((v) => !isCurrentUserOwner(v));
         const filtered = communityVideos.filter((v) =>
           !q ||
@@ -1640,71 +1883,87 @@
         }
 
         emptyEl.style.display = "none";
-        grid.innerHTML = filtered.map((v) => {
-          const isLiked = likedVideoIds.has(v.id);
-          const likesCount = Number(v.likes || 0) + (isLiked ? 1 : 0);
-          const hasDirectVideo = Boolean(v.videoUrl && !v.youtubeId);
-
-          return `
-            <article class="video-card-open" data-vid-card="${v.id}">
-              <div class="custom-player-shell" data-open-watch="${v.id}">
-                <div class="fast-forward-badge" id="ffBadge_${v.id}">&#9193; 2x Fast Forward</div>
-                ${hasDirectVideo
-                  ? `<video class="scroll-watch-video" src="${v.videoUrl}" poster="${v.poster || "./167.png"}" muted playsinline preload="metadata"></video>`
-                  : `<img src="${v.poster || (v.youtubeId ? `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg` : "./167.png")}" alt="${v.title}" />`
-                }
-                <div class="player-hud" onclick="event.stopPropagation()">
-                  <div class="scrubber-track" data-scrub-for="${v.id}">
-                    <div class="scrubber-red-fill" id="redFill_${v.id}"></div>
-                  </div>
-                  <div class="player-btn-row">
-                    <div class="player-ctrl-group">
-                      <button type="button" class="p-ctrl-btn" data-toggle-play="${v.id}">Play / Pause</button>
-                      <button type="button" class="p-ctrl-btn" data-skip-forward="${v.id}">+10s</button>
-                      <span id="timeLabel_${v.id}">0:00</span>
-                    </div>
-                    <span style="color:#67e8f9; font-weight:800;">${v.fileFormat || (v.youtubeId ? "YouTube" : "Video")}</span>
-                  </div>
-                </div>
-              </div>
-
-              <h3 class="video-meta-title" data-open-watch="${v.id}">${v.title}</h3>
-              <div class="video-meta-desc">By <strong>${v.creator || "Creator"}</strong> &bull; ${v.category || "Invention"} &mdash; ${v.summary || ""}</div>
-
-              <div class="video-engagement-row">
-                <button type="button" class="pill-chip-btn ${isLiked ? "active" : ""}" data-like-vid="${v.id}">
-                  &#9829; ${likesCount}
-                </button>
-                <button type="button" class="pill-chip-btn" data-open-watch="${v.id}">
-                  Watch Full View
-                </button>
-                <a class="pill-chip-btn" href="./chat.html?to=${encodeURIComponent(v.creatorEmail || v.ownerKey || "")}&name=${encodeURIComponent(v.creator || "Creator")}">
-                  Message Creator
-                </a>
-              </div>
-            </article>
-          `;
-        }).join("");
-
-        wireCommunityVideoInteractions();
+        grid.innerHTML = filtered.map((v) => buildVideoCardMarkup(v)).join("");
+        wireCommunityVideoInteractions(grid);
       }
 
-      function wireCommunityVideoInteractions() {
-        document.querySelectorAll("[data-vid-card]").forEach((card) => {
+      function buildVideoCardMarkup(v) {
+        const isLiked = likedVideoIds.has(v.id);
+        const likesCount = Number(v.likes || 0) + (isLiked ? 1 : 0);
+        const hasDirectVideo = Boolean(v.videoUrl && !v.youtubeId);
+        const savedPos = playbackPositions[v.id];
+        const creatorId = v.ownerKey || v.creatorEmail || v.creator || "";
+        const isFollowing = followedCreators.has(creatorId);
+
+        return `
+          <article class="video-card-open" data-vid-card="${v.id}">
+            <div class="custom-player-shell" data-open-watch="${v.id}">
+              <div class="fast-forward-badge" id="ffBadge_${v.id}">&#9193; 2x Fast Forward</div>
+              ${savedPos && savedPos.seconds > 3 ? `<div class="resume-badge">Resume ${formatSeconds(savedPos.seconds)}</div>` : ""}
+              ${hasDirectVideo
+                ? `<video class="scroll-watch-video" src="${v.videoUrl}" poster="${getVideoPreviewImage(v)}" muted playsinline preload="metadata"></video>`
+                : `<img src="${getVideoPreviewImage(v)}" alt="${v.title}" />`
+              }
+              <div class="player-hud" onclick="event.stopPropagation()">
+                <div class="scrubber-track" data-scrub-for="${v.id}">
+                  <div class="scrubber-red-fill" id="redFill_${v.id}"></div>
+                </div>
+                <div class="player-btn-row">
+                  <div class="player-ctrl-group">
+                    <button type="button" class="p-ctrl-btn" data-toggle-play="${v.id}">Play / Pause</button>
+                    <button type="button" class="p-ctrl-btn" data-skip-forward="${v.id}">+10s</button>
+                    <span id="timeLabel_${v.id}">0:00</span>
+                  </div>
+                  <span style="color:#67e8f9; font-weight:800;">${v.fileFormat || (v.youtubeId ? "YouTube" : "Video")}</span>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="video-meta-title" data-open-watch="${v.id}">${v.title}</h3>
+            <div class="video-meta-desc">By <strong>${v.creator || "Creator"}</strong> &bull; ${v.category || "Invention"} &mdash; ${v.summary || ""}</div>
+
+            <div class="video-engagement-row">
+              <button type="button" class="pill-chip-btn ${isLiked ? "active" : ""}" data-like-vid="${v.id}">
+                &#9829; ${likesCount}
+              </button>
+              <button type="button" class="pill-chip-btn ${isFollowing ? "active" : ""}" data-follow-creator="${creatorId}">
+                ${isFollowing ? "&#10003; Following" : "+ Follow Creator"}
+              </button>
+              <button type="button" class="pill-chip-btn" data-open-watch="${v.id}">
+                Watch &amp; Ask AI
+              </button>
+            </div>
+          </article>
+        `;
+      }
+
+      function wireCommunityVideoInteractions(scopeEl) {
+        scopeEl.querySelectorAll("[data-vid-card]").forEach((card) => {
           const id = card.getAttribute("data-vid-card");
           const shell = card.querySelector(".custom-player-shell");
           const videoEl = card.querySelector("video");
-          const ffBadge = document.getElementById(`ffBadge_${id}`);
-          const redFill = document.getElementById(`redFill_${id}`);
-          const timeLabel = document.getElementById(`timeLabel_${id}`);
+          const ffBadge = card.querySelector(`#ffBadge_${id}`);
+          const redFill = card.querySelector(`#redFill_${id}`);
+          const timeLabel = card.querySelector(`#timeLabel_${id}`);
           const scrubTrack = card.querySelector(`[data-scrub-for="${id}"]`);
 
           if (videoEl) {
+            const saved = playbackPositions[id];
+            if (saved && saved.seconds > 3) {
+              videoEl.addEventListener("loadedmetadata", () => {
+                if (saved.seconds < videoEl.duration - 2) {
+                  videoEl.currentTime = saved.seconds;
+                }
+              }, { once: true });
+            }
+
             videoEl.addEventListener("timeupdate", () => {
               if (videoEl.duration > 0) {
                 const pct = (videoEl.currentTime / videoEl.duration) * 100;
                 if (redFill) redFill.style.width = `${pct}%`;
                 if (timeLabel) timeLabel.textContent = `${formatSeconds(videoEl.currentTime)} / ${formatSeconds(videoEl.duration)}`;
+                playbackPositions[id] = { seconds: videoEl.currentTime, percent: Math.round(pct) };
+                window.localStorage.setItem(`gomution_resume_${userState.storageKey}`, JSON.stringify(playbackPositions));
               }
             });
 
@@ -1768,8 +2027,7 @@
           }
         });
 
-        // Open Dedicated Watch Page on Click
-        document.querySelectorAll("[data-open-watch]").forEach((el) => {
+        scopeEl.querySelectorAll("[data-open-watch]").forEach((el) => {
           el.addEventListener("click", () => {
             const vidId = el.getAttribute("data-open-watch");
             const item = allVideos.find((x) => x.id === vidId);
@@ -1777,18 +2035,27 @@
           });
         });
 
-        // Like Toggle
-        document.querySelectorAll("[data-like-vid]").forEach((btn) => {
+        scopeEl.querySelectorAll("[data-like-vid]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const vidId = btn.getAttribute("data-like-vid");
             if (likedVideoIds.has(vidId)) likedVideoIds.delete(vidId);
             else likedVideoIds.add(vidId);
             window.localStorage.setItem(`gomution_likes_${userState.storageKey}`, JSON.stringify(Array.from(likedVideoIds)));
-            renderCommunityVideoTube(document.getElementById("globalSearchInput").value);
+            renderAllViews();
           });
         });
 
-        // Autoplay When Video Stays Steady in View While Scrolling
+        scopeEl.querySelectorAll("[data-follow-creator]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const cId = btn.getAttribute("data-follow-creator");
+            if (!cId) return;
+            if (followedCreators.has(cId)) followedCreators.delete(cId);
+            else followedCreators.add(cId);
+            window.localStorage.setItem(`gomution_follows_${userState.storageKey}`, JSON.stringify(Array.from(followedCreators)));
+            renderAllViews();
+          });
+        });
+
         if ("IntersectionObserver" in window) {
           const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
@@ -1801,18 +2068,24 @@
             });
           }, { threshold: [0.25, 0.75] });
 
-          document.querySelectorAll(".scroll-watch-video").forEach((v) => observer.observe(v));
+          scopeEl.querySelectorAll(".scroll-watch-video").forEach((v) => observer.observe(v));
         }
       }
 
-      /* ---------- 7. Dedicated Watch Page + Direct Handoff to chat.html GOMUTION AI ---------- */
+      /* ---------- 9. Dedicated Watch Page + Visual History + Direct Handoff to chat.html AI ---------- */
       function recordWatchHistory(video) {
+        const posterImg = getVideoPreviewImage(video);
+        const pos = playbackPositions[video.id] || { seconds: 0, percent: 15 };
         watchHistory = [
           {
             id: video.id,
             title: video.title,
             creator: video.creator || "Creator",
             category: video.category || "Invention",
+            poster: posterImg,
+            youtubeId: video.youtubeId || "",
+            videoUrl: video.videoUrl || "",
+            progressPercent: pos.percent || 15,
             watchedAt: Date.now()
           },
           ...watchHistory.filter((h) => h.id !== video.id)
@@ -1836,21 +2109,70 @@
         if (video.youtubeId) {
           mount.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
         } else if (video.videoUrl) {
-          mount.innerHTML = `<video src="${video.videoUrl}" poster="${video.poster || "./167.png"}" controls autoplay playsinline></video>`;
+          mount.innerHTML = `<video id="activeTheaterVideoEl" src="${video.videoUrl}" poster="${getVideoPreviewImage(video)}" controls autoplay playsinline></video>`;
+          const tVid = document.getElementById("activeTheaterVideoEl");
+          const saved = playbackPositions[video.id];
+          if (tVid && saved && saved.seconds > 3) {
+            tVid.addEventListener("loadedmetadata", () => {
+              if (saved.seconds < tVid.duration - 2) tVid.currentTime = saved.seconds;
+            }, { once: true });
+          }
+          if (tVid) {
+            tVid.addEventListener("timeupdate", () => {
+              if (tVid.duration > 0) {
+                const pct = Math.round((tVid.currentTime / tVid.duration) * 100);
+                playbackPositions[video.id] = { seconds: tVid.currentTime, percent: pct };
+                window.localStorage.setItem(`gomution_resume_${userState.storageKey}`, JSON.stringify(playbackPositions));
+              }
+            });
+          }
         } else {
-          mount.innerHTML = `<img src="${video.poster || "./167.png"}" alt="${video.title}" />`;
+          mount.innerHTML = `<img src="${getVideoPreviewImage(video)}" alt="${video.title}" />`;
         }
 
         document.getElementById("watchPageTitle").textContent = video.title;
         document.getElementById("watchPageCreator").textContent = `Published by ${video.creator || "Creator"} • ${video.category || "Invention"}`;
         document.getElementById("watchPageSummary").textContent = video.summary || "";
 
+        // Render Bill of Materials / Components List if provided
+        const bomCard = document.getElementById("watchBomCard");
+        const bomList = document.getElementById("watchBomList");
+        const parts = Array.isArray(video.components)
+          ? video.components
+          : (typeof video.components === "string" && video.components.trim()
+              ? video.components.split(",").map((s) => s.trim()).filter(Boolean)
+              : []);
+
+        if (parts.length) {
+          bomCard.style.display = "block";
+          bomList.innerHTML = parts.map((part) => `
+            <li>
+              <input type="checkbox" />
+              <span>${part}</span>
+            </li>
+          `).join("");
+        } else {
+          bomCard.style.display = "none";
+        }
+
+        const creatorId = video.ownerKey || video.creatorEmail || video.creator || "";
+        const followBtn = document.getElementById("watchFollowCreatorBtn");
+        followBtn.textContent = followedCreators.has(creatorId) ? "✓ Following Creator" : "+ Follow Creator";
+        followBtn.onclick = () => {
+          if (!creatorId) return;
+          if (followedCreators.has(creatorId)) followedCreators.delete(creatorId);
+          else followedCreators.add(creatorId);
+          window.localStorage.setItem(`gomution_follows_${userState.storageKey}`, JSON.stringify(Array.from(followedCreators)));
+          followBtn.textContent = followedCreators.has(creatorId) ? "✓ Following Creator" : "+ Follow Creator";
+          renderFollowingCreators();
+        };
+
         const chatBtn = document.getElementById("watchCreatorChatBtn");
         chatBtn.onclick = () => {
           window.location.href = `./chat.html?to=${encodeURIComponent(video.creatorEmail || video.ownerKey || "")}&name=${encodeURIComponent(video.creator || "Creator")}`;
         };
 
-        // Other videos by this creator + related category videos (excluding current user's own videos)
+        // Related & Other Videos by This Creator (Excludes Current User's Own Videos)
         const communityPool = allVideos.filter((v) => !isCurrentUserOwner(v) && v.id !== video.id);
         const bySameCreator = communityPool.filter((v) => String(v.creator || "").toLowerCase() === String(video.creator || "").toLowerCase());
         const relatedPool = bySameCreator.length ? bySameCreator : communityPool.slice(0, 6);
@@ -1862,7 +2184,7 @@
         const relList = document.getElementById("watchRelatedList");
         relList.innerHTML = relatedPool.map((r) => `
           <div style="display:flex; gap:12px; cursor:pointer; align-items:center;" data-switch-watch="${r.id}">
-            <img src="${r.poster || (r.youtubeId ? `https://i.ytimg.com/vi/${r.youtubeId}/hqdefault.jpg` : "./167.png")}" alt="${r.title}" style="width:128px; aspect-ratio:16/9; border-radius:9px; object-fit:cover; flex-shrink:0;" />
+            <img src="${getVideoPreviewImage(r)}" alt="${r.title}" style="width:128px; aspect-ratio:16/9; border-radius:9px; object-fit:cover; flex-shrink:0;" />
             <div>
               <strong style="font-size:0.88rem; display:block; line-height:1.3;">${r.title}</strong>
               <span style="font-size:0.77rem; color:var(--st-muted);">${r.creator || "Creator"}</span>
@@ -1886,34 +2208,42 @@
         activeWatchVideo = null;
       });
 
-      // Seamless Handoff to chat.html GOMUTION AI with Exact Video Question
-      function routeQuestionToGomutionAi(questionText) {
-        if (!activeWatchVideo) return;
-        const prompt = `Regarding the video "${activeWatchVideo.title}" (${activeWatchVideo.category || "Invention"} by ${activeWatchVideo.creator || "Creator"}): ${questionText}`;
+      /* ---------- 10. Direct Seamless Handoff to chat.html GOMUTION AI With Exact Query ---------- */
+      function routePromptToGomutionAi(contextLabel, questionText) {
+        const fullPrompt = `${contextLabel}: ${questionText}`;
         try {
           window.localStorage.setItem("gomution_ai_handoff_prompt", JSON.stringify({
-            prompt,
-            videoId: activeWatchVideo.id,
-            videoTitle: activeWatchVideo.title,
+            prompt: fullPrompt,
+            question: questionText,
+            context: contextLabel,
+            videoId: activeWatchVideo ? activeWatchVideo.id : "",
+            videoTitle: activeWatchVideo ? activeWatchVideo.title : "",
             createdAt: Date.now()
           }));
+          window.sessionStorage.setItem("gomution_ai_handoff_prompt", fullPrompt);
         } catch (_e) {}
-        window.location.href = `./chat.html?aiPrompt=${encodeURIComponent(prompt)}`;
+
+        const targetUrl = `./chat.html?mode=ai&aiPrompt=${encodeURIComponent(fullPrompt)}&q=${encodeURIComponent(questionText)}`;
+        window.location.href = targetUrl;
       }
 
       document.getElementById("handoffToChatAiForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const q = document.getElementById("handoffAiQuestionInput").value.trim();
-        if (q) routeQuestionToGomutionAi(q);
+        if (!q || !activeWatchVideo) return;
+        const ctx = `Regarding the video "${activeWatchVideo.title}" (${activeWatchVideo.category || "Invention"} by ${activeWatchVideo.creator || "Creator"})`;
+        routePromptToGomutionAi(ctx, q);
       });
 
       document.querySelectorAll("[data-quick-ai]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          routeQuestionToGomutionAi(btn.getAttribute("data-quick-ai"));
+          if (!activeWatchVideo) return;
+          const ctx = `Regarding the video "${activeWatchVideo.title}" (${activeWatchVideo.category || "Invention"} by ${activeWatchVideo.creator || "Creator"})`;
+          routePromptToGomutionAi(ctx, btn.getAttribute("data-quick-ai"));
         });
       });
 
-      /* ---------- 8. Community Code & Circuit Tree (Excludes Current User's Own Files) ---------- */
+      /* ---------- 11. Community Code & Circuit Tree ---------- */
       function renderCommunityRepoTree(query) {
         const splitView = document.getElementById("repoSplitView");
         const emptyEl = document.getElementById("repoEmptyState");
@@ -1951,6 +2281,11 @@
         document.getElementById("repoActiveMeta").textContent = `By ${current.author || "Creator"} • ${current.category || "Repository"}`;
         document.getElementById("repoCodeDisplay").textContent = current.content || current.summary || "";
 
+        document.getElementById("askAiAboutRepoBtn").onclick = () => {
+          const snippet = String(current.content || current.summary || "").slice(0, 500);
+          routePromptToGomutionAi(`Explain this project file "${current.filename}" (${current.category || "Code & Circuit"})`, snippet);
+        };
+
         document.getElementById("chatRepoAuthorBtn").onclick = () => {
           window.location.href = `./chat.html?to=${encodeURIComponent(current.creatorEmail || current.ownerKey || "")}&name=${encodeURIComponent(current.author || "Creator")}`;
         };
@@ -1973,7 +2308,7 @@
         }
       });
 
-      /* ---------- 9. Recommended Builds (Based on Search & Watch Interests) ---------- */
+      /* ---------- 12. Recommended Builds & Following Creators ---------- */
       function renderRecommendedBuilds() {
         const grid = document.getElementById("recommendedList");
         const emptyEl = document.getElementById("recommendedEmpty");
@@ -1996,25 +2331,31 @@
 
         const list = matched.length ? matched : communityVideos.slice(0, 6);
         emptyEl.style.display = "none";
-        grid.innerHTML = list.map((v) => `
-          <article class="video-card-open" style="cursor:pointer;" data-rec-watch="${v.id}">
-            <div class="custom-player-shell">
-              <img src="${v.poster || (v.youtubeId ? `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg` : "./167.png")}" alt="${v.title}" />
-            </div>
-            <h3 class="video-meta-title">${v.title}</h3>
-            <div class="video-meta-desc">By <strong>${v.creator || "Creator"}</strong> &bull; ${v.category || "Invention"}</div>
-          </article>
-        `).join("");
-
-        grid.querySelectorAll("[data-rec-watch]").forEach((card) => {
-          card.addEventListener("click", () => {
-            const item = allVideos.find((x) => x.id === card.getAttribute("data-rec-watch"));
-            if (item) openWatchPage(item);
-          });
-        });
+        grid.innerHTML = list.map((v) => buildVideoCardMarkup(v)).join("");
+        wireCommunityVideoInteractions(grid);
       }
 
-      /* ---------- 10. Settings: Own Published Inventions & Watch History ---------- */
+      function renderFollowingCreators() {
+        const grid = document.getElementById("followingList");
+        const emptyEl = document.getElementById("followingEmpty");
+        const communityVideos = allVideos.filter((v) => !isCurrentUserOwner(v));
+        const followedVideos = communityVideos.filter((v) => {
+          const cid = v.ownerKey || v.creatorEmail || v.creator || "";
+          return followedCreators.has(cid);
+        });
+
+        if (!followedVideos.length) {
+          grid.innerHTML = "";
+          emptyEl.style.display = "block";
+          return;
+        }
+
+        emptyEl.style.display = "none";
+        grid.innerHTML = followedVideos.map((v) => buildVideoCardMarkup(v)).join("");
+        wireCommunityVideoInteractions(grid);
+      }
+
+      /* ---------- 13. Settings: Own Published Inventions & Visual Watch History ---------- */
       function renderMyOwnProjects() {
         const container = document.getElementById("myOwnProjectsList");
         const myVideos = allVideos.filter((v) => isCurrentUserOwner(v));
@@ -2027,16 +2368,21 @@
 
         container.innerHTML = [
           ...myVideos.map((v) => `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--st-border);">
-              <div>
-                <span style="font-size:0.73rem; color:#6ee7b7; font-weight:800;">VIDEO &bull; ${v.category || "Invention"}</span>
-                <strong style="display:block; font-size:0.95rem;">${v.title}</strong>
+            <div class="history-video-item">
+              <div class="history-video-left">
+                <div class="history-thumb-wrap">
+                  <img src="${getVideoPreviewImage(v)}" alt="${v.title}" />
+                </div>
+                <div>
+                  <span style="font-size:0.73rem; color:#6ee7b7; font-weight:800;">VIDEO &bull; ${v.category || "Invention"}</span>
+                  <strong style="display:block; font-size:0.95rem;">${v.title}</strong>
+                </div>
               </div>
               <button type="button" class="pill-chip-btn" style="color:#fca5a5;" data-del-my-vid="${v.id}">Remove</button>
             </div>
           `),
           ...myRepos.map((r) => `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--st-border);">
+            <div class="history-video-item">
               <div>
                 <span style="font-size:0.73rem; color:#67e8f9; font-weight:800;">${r.fileFormat || "FILE"} &bull; ${r.category || "Code"}</span>
                 <strong style="display:block; font-size:0.95rem;">${r.filename}</strong>
@@ -2087,15 +2433,45 @@
           return;
         }
 
-        listEl.innerHTML = items.map((h) => `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid var(--st-border);">
-            <div>
-              <strong style="font-size:0.92rem; display:block;">${h.title}</strong>
-              <span style="font-size:0.78rem; color:var(--st-muted);">By ${h.creator} &bull; Watched ${new Date(h.watchedAt).toLocaleDateString()}</span>
+        listEl.innerHTML = items.map((h) => {
+          const liveVideo = allVideos.find((v) => v.id === h.id);
+          const thumbSrc = liveVideo ? getVideoPreviewImage(liveVideo) : (h.poster || (h.youtubeId ? `https://i.ytimg.com/vi/${h.youtubeId}/hqdefault.jpg` : "./167.png"));
+          const directSrc = (liveVideo && liveVideo.videoUrl && !liveVideo.youtubeId) ? liveVideo.videoUrl : (h.videoUrl && !h.youtubeId ? h.videoUrl : "");
+          const pct = (playbackPositions[h.id] && playbackPositions[h.id].percent) || h.progressPercent || 20;
+
+          return `
+            <div class="history-video-item">
+              <div class="history-video-left" data-resume-history="${h.id}">
+                <div class="history-thumb-wrap">
+                  ${directSrc
+                    ? `<video src="${directSrc}" poster="${thumbSrc}" muted playsinline preload="metadata"></video>`
+                    : `<img src="${thumbSrc}" alt="${h.title}" />`
+                  }
+                  <div class="history-progress-mini"><span style="width:${Math.min(100, pct)}%;"></span></div>
+                </div>
+                <div>
+                  <strong style="font-size:0.94rem; display:block; line-height:1.3;">${h.title}</strong>
+                  <span style="font-size:0.78rem; color:var(--st-muted);">By ${h.creator} &bull; Watched ${new Date(h.watchedAt).toLocaleDateString()}</span>
+                </div>
+              </div>
+              <div style="display:flex; gap:7px;">
+                <button type="button" class="pill-chip-btn" data-resume-history="${h.id}">Watch Again</button>
+                <button type="button" class="pill-chip-btn" style="color:#fca5a5;" data-del-hist="${h.id}">Delete</button>
+              </div>
             </div>
-            <button type="button" class="pill-chip-btn" style="color:#fca5a5;" data-del-hist="${h.id}">Delete</button>
-          </div>
-        `).join("");
+          `;
+        }).join("");
+
+        listEl.querySelectorAll("[data-resume-history]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const id = el.getAttribute("data-resume-history");
+            const targetVideo = allVideos.find((x) => x.id === id);
+            if (targetVideo) {
+              document.getElementById("settingsSubpage").classList.remove("open");
+              openWatchPage(targetVideo);
+            }
+          });
+        });
 
         listEl.querySelectorAll("[data-del-hist]").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -2123,9 +2499,10 @@
         renderCommunityVideoTube(q);
         renderCommunityRepoTree(q);
         renderRecommendedBuilds();
+        renderFollowingCreators();
       }
 
-      /* ---------- 11. Publish Invention Flow (Launched From Settings) ---------- */
+      /* ---------- 14. Publish Invention Flow (Launched From Settings) ---------- */
       let importedFileMeta = null;
       let importedYoutubeMeta = null;
 
@@ -2144,7 +2521,7 @@
         document.getElementById("inventionFileInput").click();
       });
 
-      document.getElementById("inventionFileInput").addEventListener("change", (e) => {
+      document.getElementById("inventionFileInput").addEventListener("change", async (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
 
@@ -2158,6 +2535,8 @@
           document.getElementById("pubProjectTitle").value = file.name.replace(/\.[^/.]+$/, "");
         }
 
+        const capturedSnapshot = await captureVideoFrameSnapshot(file);
+
         const reader = new FileReader();
         reader.onload = () => {
           importedFileMeta = {
@@ -2165,6 +2544,7 @@
             ext,
             mimeType: file.type || "application/octet-stream",
             sizeMb,
+            posterSnapshot: capturedSnapshot,
             dataUrl: typeof reader.result === "string" ? reader.result : ""
           };
         };
@@ -2225,7 +2605,9 @@
 
         const title = document.getElementById("pubProjectTitle").value.trim();
         const category = document.getElementById("pubProjectCategory").value.trim();
+        const bomText = document.getElementById("pubProjectBom").value.trim();
         const summary = document.getElementById("pubProjectSummary").value.trim();
+        const components = bomText ? bomText.split(",").map((s) => s.trim()).filter(Boolean) : [];
 
         setSyncSpinner(true, "GOMUTION is syncing your project to the cloud...");
 
@@ -2237,6 +2619,10 @@
 
           if (isVideo) {
             const vidId = "vid_" + Date.now();
+            const resolvedPoster = importedYoutubeMeta
+              ? importedYoutubeMeta.poster
+              : ((importedFileMeta && importedFileMeta.posterSnapshot) || userState.coverUrl || "./167.png");
+
             const newVid = {
               id: vidId,
               ownerKey: userState.storageKey,
@@ -2244,18 +2630,21 @@
               creator: userState.fullName,
               title,
               category,
+              components,
               summary,
               fileFormat: importedYoutubeMeta ? "YouTube Video" : (importedFileMeta ? importedFileMeta.ext : "Video"),
               youtubeId: importedYoutubeMeta ? importedYoutubeMeta.youtubeId : "",
               videoUrl: importedFileMeta ? importedFileMeta.dataUrl : "",
-              poster: importedYoutubeMeta ? importedYoutubeMeta.poster : (userState.coverUrl || "./167.png"),
+              poster: resolvedPoster,
               likes: 0,
               integritySig: signature,
               createdAt: Date.now()
             };
 
-            if (C && typeof C.rtdb === "function") {
+            if (C && typeof C.rtdb === "function" && navigator.onLine) {
               await C.rtdb(`gomution/streamVideos/${vidId}`, "PUT", newVid);
+            } else {
+              queueOfflineAction({ path: `gomution/streamVideos/${vidId}`, method: "PUT", payload: newVid });
             }
             allVideos.unshift(newVid);
           } else {
@@ -2267,6 +2656,7 @@
               author: userState.fullName,
               filename: importedFileMeta ? importedFileMeta.filename : `${title.toLowerCase().replace(/\s+/g, "_")}.txt`,
               category,
+              components,
               summary,
               fileFormat: importedFileMeta ? importedFileMeta.ext : "TEXT",
               content: importedFileMeta && importedFileMeta.dataUrl && !importedFileMeta.dataUrl.startsWith("data:")
@@ -2276,8 +2666,10 @@
               createdAt: Date.now()
             };
 
-            if (C && typeof C.rtdb === "function") {
+            if (C && typeof C.rtdb === "function" && navigator.onLine) {
               await C.rtdb(`gomution/streamRepos/${repoId}`, "PUT", newRepo);
+            } else {
+              queueOfflineAction({ path: `gomution/streamRepos/${repoId}`, method: "PUT", payload: newRepo });
             }
             allRepos.unshift(newRepo);
           }
@@ -2294,7 +2686,7 @@
         }
       });
 
-      /* ---------- 12. Settings Interactions (Stylized Uploaders, Profile Sync, Storage Receipt & Sign Out) ---------- */
+      /* ---------- 15. Settings Interactions ---------- */
       document.getElementById("openSettingsBtn").addEventListener("click", () => {
         document.getElementById("settingsSubpage").classList.add("open");
       });
@@ -2311,7 +2703,6 @@
         });
       });
 
-      // Stylized Dropzone Triggers
       document.getElementById("avatarDropTrigger").addEventListener("click", () => document.getElementById("settingsAvatarInput").click());
       document.getElementById("coverDropTrigger").addEventListener("click", () => document.getElementById("settingsCoverInput").click());
       document.getElementById("receiptDropTrigger").addEventListener("click", () => document.getElementById("txReceiptFileInput").click());
@@ -2361,6 +2752,14 @@
 
           if (avatarFile) userState.avatarUrl = await readFileAsDataUrl(avatarFile);
           if (coverFile) userState.coverUrl = await readFileAsDataUrl(coverFile);
+
+          try {
+            window.localStorage.setItem(`gomution_profile_visuals_${userState.storageKey}`, JSON.stringify({
+              avatarUrl: userState.avatarUrl,
+              coverUrl: userState.coverUrl,
+              fullName: userState.fullName
+            }));
+          } catch (_e) {}
 
           if (C && typeof C.rtdb === "function") {
             if (userState.avatarUrl) await C.rtdb(`users/${userState.storageKey}/avatarUrl`, "PUT", userState.avatarUrl);
@@ -2443,7 +2842,7 @@
         window.location.replace("./auth.html?mode=signin");
       });
 
-      /* ---------- 13. Top Back Button, Mode Pills & Search ---------- */
+      /* ---------- 16. Top Back Button, Mode Pills & Search ---------- */
       document.getElementById("backNavBtn").addEventListener("click", () => {
         if (window.history.length > 1) {
           window.history.back();
@@ -2478,7 +2877,7 @@
         renderRecommendedBuilds();
       });
 
-      /* ---------- 14. Boot Workspace ---------- */
+      /* ---------- 17. Boot Workspace ---------- */
       loadWorkspaceFromDatabase();
     })();
   </script>
