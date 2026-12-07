@@ -41,7 +41,7 @@
       --bg-msg-in: #ffffff;
       --bg-msg-out: #dcfce7;
       --border-subtle: rgba(15, 23, 42, 0.12);
-      --glass-bg: rgba(255, 255, 255, 0.9);
+      --glass-bg: rgba(255, 255, 255, 0.92);
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
@@ -225,11 +225,6 @@
       color: var(--text-primary);
     }
 
-    .icon-btn.active-tool {
-      background: var(--accent-cyan-soft);
-      color: var(--accent-cyan);
-    }
-
     .search-box-wrap {
       padding: 10px 12px 6px;
       display: flex;
@@ -326,6 +321,7 @@
       place-items: center;
       font-size: 0.78rem;
       font-weight: 800;
+      overflow: hidden;
     }
 
     .chat-list {
@@ -510,9 +506,39 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
     }
+
+    .wave-canvas-wrap {
+      width: 100%;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #05070a;
+    }
+
+    #liveWaveCanvas {
+      width: 100%;
+      height: 54px;
+      display: block;
+    }
+
+    .transcript-box {
+      display: none;
+      margin-bottom: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      color: var(--text-primary);
+      max-height: 92px;
+      overflow-y: auto;
+    }
+
+    .transcript-box.open { display: block; }
 
     .call-stage {
       display: grid;
@@ -551,7 +577,7 @@
     }
 
     .call-hud.fullscreen-mode .call-tile video {
-      max-height: 55dvh;
+      max-height: 46dvh;
       flex: 1;
     }
 
@@ -797,7 +823,7 @@
       gap: 4px;
       flex-wrap: wrap;
       margin-top: 3px;
-      opacity: 0.88;
+      opacity: 0.9;
     }
 
     .msg-mini-btn {
@@ -1021,15 +1047,15 @@
         </div>
 
         <div class="header-actions">
-          <button class="icon-btn" id="openGlobalSearchBtn" title="Find user by @handle, email, or phone" type="button">🔍</button>
-          <button class="icon-btn" id="openSettingsBtn" title="Settings" type="button">⚙️</button>
+          <button class="icon-btn" id="openGlobalSearchBtn" title="Search users by @username, email, or phone" type="button">🔍</button>
+          <button class="icon-btn" id="openSettingsBtn" title="Settings &amp; Profile" type="button">⚙️</button>
         </div>
       </div>
 
       <div class="search-box-wrap">
         <div class="search-input-box">
           <span>💬</span>
-          <input type="search" id="sidebarSearch" placeholder="Filter active chats..." />
+          <input type="search" id="sidebarSearch" placeholder="Search active chats..." />
         </div>
       </div>
 
@@ -1047,7 +1073,7 @@
 
     <main class="chat-main" id="chatMain">
       <div class="chat-header">
-        <div class="chat-header-left" id="chatHeaderProfileTrigger" title="Chat settings &amp; wallpaper">
+        <div class="chat-header-left" id="chatHeaderProfileTrigger" title="Chat &amp; Profile Settings">
           <button class="back-mobile-btn" id="backToListBtn" title="Back to chats" type="button">←</button>
           <div class="avatar sm" id="activeAvatar" style="background: linear-gradient(135deg, #06b6d4, #10b981);">AI</div>
           <div class="chat-header-meta">
@@ -1060,7 +1086,8 @@
           <button class="icon-btn" id="liveAiBtn" title="Go Live with GOMUTION AI" type="button">🎙️</button>
           <button class="icon-btn" id="voiceCallBtn" title="Voice Call" type="button" disabled>📞</button>
           <button class="icon-btn" id="videoCallBtn" title="Video Call" type="button" disabled>🎥</button>
-          <button class="icon-btn" id="workspaceDrawerBtn" title="Room Scratchpad, Split &amp; Game" type="button">🧩</button>
+          <button class="icon-btn" id="recordOfflineVideoBtn" title="Record Offline Video Note" type="button">🎬</button>
+          <button class="icon-btn" id="workspaceDrawerBtn" title="Scratchpad, Split &amp; Game" type="button">🧩</button>
           <button class="icon-btn" id="toggleSearchBtn" title="Search in chat" type="button">🔎</button>
         </div>
       </div>
@@ -1078,9 +1105,17 @@
           </div>
           <div style="display:flex; gap:6px; align-items:center;">
             <span id="callSignalingBadge" style="font-size:0.72rem; color:var(--text-muted);">Ready</span>
+            <button class="call-pill-btn" id="toggleTranscriptBtn" type="button">📝 Transcript</button>
             <button class="call-pill-btn" id="toggleFullscreenHudBtn" type="button">⛶ Full</button>
           </div>
         </div>
+
+        <div class="wave-canvas-wrap">
+          <canvas id="liveWaveCanvas" width="600" height="54"></canvas>
+        </div>
+
+        <div class="transcript-box" id="liveTranscriptBox">Live transcription ready...</div>
+
         <div class="call-stage" id="callStage">
           <div class="call-tile" id="localTile">
             <strong>You (Tap to Swap)</strong>
@@ -1091,6 +1126,7 @@
             <video id="remoteCallVideo" autoplay playsinline></video>
           </div>
         </div>
+
         <div class="call-controls">
           <button class="call-pill-btn accept" id="acceptCallBtn" type="button" style="display:none;">Answer Call</button>
           <button class="call-pill-btn active" id="toggleMicBtn" type="button">🎙️ Mic On</button>
@@ -1114,7 +1150,7 @@
         </div>
         <div id="splitResultText" style="font-size:0.78rem; color:var(--accent-emerald); margin-top:6px;"></div>
 
-        <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border-subtle);">
+        <div id="gameSection" style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border-subtle);">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <strong style="font-size:0.84rem; color:var(--accent-emerald);">🎮 Split Challenge Game</strong>
             <button class="btn-secondary" id="newGameRoundBtn" type="button">New Challenge</button>
@@ -1154,7 +1190,7 @@
         <input id="chatFileInput" type="file" accept="image/*,video/mp4,video/webm,audio/*,application/pdf,.txt,.md,.json,.csv" hidden />
 
         <div class="composer-box">
-          <textarea id="msgInput" rows="1" placeholder="Type a message (@gomution or @gomution ai to summon AI)..." autocomplete="off"></textarea>
+          <textarea id="msgInput" rows="1" placeholder="Type a message (type @gomution to summon AI)..." autocomplete="off"></textarea>
         </div>
 
         <button class="send-btn" id="chatSendBtn" title="Send" type="submit">➤</button>
@@ -1177,17 +1213,22 @@
     </div>
   </div>
 
-  <!-- Settings & Chat Customization Modal -->
+  <!-- Settings & Profile Modal -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
       <div class="modal-title">
-        <span>GOMUTION Settings</span>
+        <span>GOMUTION Profile &amp; Settings</span>
         <button class="icon-btn" id="closeSettingsBtn" type="button">✕</button>
       </div>
 
       <div class="setting-row">
-        <label for="settingUsername">Your Username (@handle)</label>
+        <label for="settingUsername">Username (@handle)</label>
         <input type="text" id="settingUsername" placeholder="Enter your username" />
+      </div>
+
+      <div class="setting-row">
+        <label for="settingProfileAvatarFile">Profile Picture (Stored as compact data URI)</label>
+        <input type="file" id="settingProfileAvatarFile" accept="image/*" />
       </div>
 
       <div class="setting-row">
@@ -1219,6 +1260,11 @@
       </div>
 
       <div class="setting-check">
+        <span>Data Saver Mode (Prefer local/offline when enabled)</span>
+        <input type="checkbox" id="settingDataSaver" />
+      </div>
+
+      <div class="setting-check">
         <span>Enable App Lock (Security Question)</span>
         <input type="checkbox" id="settingLockEnabled" />
       </div>
@@ -1234,7 +1280,12 @@
       </div>
 
       <div class="setting-check">
-        <span>Voice Lock (Respond primarily to your voice in Live AI)</span>
+        <span>Biometric Fingerprint Unlock (WebAuthn)</span>
+        <button class="btn-secondary" id="registerBiometricBtn" type="button">Enroll Fingerprint</button>
+      </div>
+
+      <div class="setting-check">
+        <span>Voice Lock (Focus on your voice in Live AI)</span>
         <input type="checkbox" id="settingVoiceLock" />
       </div>
 
@@ -1257,14 +1308,17 @@
         <span>🔒 GOMUTION App Locked</span>
       </div>
       <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:10px;">
-        Enter your security answer to unlock <strong id="lockedHandleLabel">@member</strong>.
+        Unlock <strong id="lockedHandleLabel">@member</strong> using your fingerprint or security answer.
       </p>
       <div class="setting-row">
         <label id="unlockQuestionPrompt">Security Question</label>
         <input type="password" id="unlockAnswerInput" placeholder="Enter your answer..." />
       </div>
       <div id="unlockErrorMsg" style="font-size:0.76rem; color:var(--accent-red); margin-bottom:8px;"></div>
-      <button class="btn-primary" id="confirmUnlockBtn" type="button" style="width:100%;">Unlock GOMUTION</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-secondary" id="biometricUnlockBtn" type="button" style="flex:1;">👆 Use Fingerprint</button>
+        <button class="btn-primary" id="confirmUnlockBtn" type="button" style="flex:1;">Unlock</button>
+      </div>
     </div>
   </div>
 
@@ -1333,7 +1387,9 @@
       let replyDraft = null;
       let pendingAttachment = null;
       let inchatQuery = "";
+      let filter = "all";
       let learnedEmojis = [];
+      let pendingAvatarDataUrl = "";
       const expandedMsgIds = new Set();
       const threadWallpapers = {};
       const threadNotes = {};
@@ -1343,12 +1399,15 @@
 
       let settings = {
         username: C.cleanHandle(session.handle) || "member",
+        avatarUrl: "",
         theme: "dark",
         disappearSec: 0,
         statusText: "Building with GOMUTION",
+        dataSaver: false,
         lockEnabled: false,
         secQuestion: "",
         secAnswer: "",
+        biometricEnabled: false,
         voiceLock: false,
         gameEnabled: true
       };
@@ -1359,6 +1418,7 @@
       let isLiveAiSession = false;
       let callPollTimer = null;
       let callClockTimer = null;
+      let waveRafId = null;
       let callSeconds = 0;
       let micOn = true;
       let camOn = false;
@@ -1371,7 +1431,7 @@
       const aiContext = [
         {
           role: "system",
-          content: "You are GOMUTION AI inside GOMUTION. Be clear, intelligent, and helpful with electronics, robotics, software engineering, and general problem solving. When asked for code, provide clean code blocks. When asked for structured comparisons or lists, include markdown tables where helpful."
+          content: "You are GOMUTION AI inside GOMUTION. Be clear, intelligent, and helpful with electronics, robotics, software engineering, and general problem solving. Provide clean code blocks when asked for code, and use markdown tables when comparing structured data."
         }
       ];
 
@@ -1379,7 +1439,7 @@
         {
           id: "ai_welcome",
           sender: AI_NAME,
-          text: "Welcome to GOMUTION AI. Ask technical questions, attach files or images for inspection, type @gomution in any chat to summon me, or tap the mic to go Live.",
+          text: "GOMUTION AI online. Type @gomution in any chat to summon me, attach files or images for inspection, or tap the mic to go Live.",
           createdAt: Date.now()
         }
       ];
@@ -1390,6 +1450,7 @@
         search: document.getElementById("sidebarSearch"),
         filterTabs: document.getElementById("filterTabs"),
         statusStrip: document.getElementById("statusStrip"),
+        myAvatar: document.getElementById("myAvatar"),
         myName: document.getElementById("myDisplayName"),
         myInitials: document.getElementById("myAvatarInitials"),
         myStatus: document.getElementById("myStatusText"),
@@ -1409,10 +1470,13 @@
         liveAiBtn: document.getElementById("liveAiBtn"),
         voiceBtn: document.getElementById("voiceCallBtn"),
         videoBtn: document.getElementById("videoCallBtn"),
+        recordOfflineVideoBtn: document.getElementById("recordOfflineVideoBtn"),
         callHud: document.getElementById("callHud"),
         callHudTitle: document.getElementById("callHudTitle"),
         callTimer: document.getElementById("callTimer"),
         callBadge: document.getElementById("callSignalingBadge"),
+        waveCanvas: document.getElementById("liveWaveCanvas"),
+        transcriptBox: document.getElementById("liveTranscriptBox"),
         acceptBtn: document.getElementById("acceptCallBtn"),
         localTile: document.getElementById("localTile"),
         remoteTile: document.getElementById("remoteTile"),
@@ -1461,11 +1525,38 @@
         } catch (_e) {}
       }
 
+      async function compressAvatarToDataUrl(file) {
+        if (!file) return "";
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement("canvas");
+              canvas.width = 96;
+              canvas.height = 96;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, 96, 96);
+              resolve(canvas.toDataURL("image/jpeg", 0.72));
+            };
+            img.onerror = () => resolve("");
+            img.src = String(reader.result || "");
+          };
+          reader.onerror = () => resolve("");
+          reader.readAsDataURL(file);
+        });
+      }
+
       async function saveSettings() {
         settings.username = C.cleanHandle(document.getElementById("settingUsername").value) || currentHandle();
+        if (pendingAvatarDataUrl) {
+          settings.avatarUrl = pendingAvatarDataUrl;
+          pendingAvatarDataUrl = "";
+        }
         settings.theme = document.getElementById("settingThemeSelect").value || "dark";
         settings.disappearSec = parseInt(document.getElementById("settingDisappearSec").value, 10) || 0;
         settings.statusText = document.getElementById("settingStatusText").value.trim() || "Active on GOMUTION";
+        settings.dataSaver = document.getElementById("settingDataSaver").checked;
         settings.lockEnabled = document.getElementById("settingLockEnabled").checked;
         settings.secQuestion = document.getElementById("settingSecQuestion").value.trim();
         settings.secAnswer = document.getElementById("settingSecAnswer").value.trim();
@@ -1482,6 +1573,11 @@
         const h = currentHandle();
         try {
           await C.rtdb(`gomution/userSettings/${h}`, "PUT", settings);
+          await C.rtdb(`users/${h}/handle`, "PUT", h);
+          await C.rtdb(`users/${h}/statusLine`, "PUT", settings.statusText);
+          if (settings.avatarUrl) {
+            await C.rtdb(`users/${h}/avatarUrl`, "PUT", settings.avatarUrl);
+          }
           await C.rtdb(`gomution/statuses/${h}`, "PUT", {
             handle: h,
             text: settings.statusText,
@@ -1500,10 +1596,22 @@
 
       function applyChatWallpaper() {
         const customBg = threadWallpapers[activeThread];
-        if (customBg) {
-          el.chatMain.style.backgroundColor = customBg;
-        } else {
-          el.chatMain.style.backgroundColor = "";
+        el.chatMain.style.backgroundColor = customBg || "";
+      }
+
+      function renderAvatarInto(container, initials, avatarUrl) {
+        const existingImg = container.querySelector("img");
+        if (existingImg) existingImg.remove();
+        const span = container.querySelector("span:not(.online-dot)");
+        if (avatarUrl && C.isSafeMediaUrl(avatarUrl)) {
+          const img = document.createElement("img");
+          img.src = avatarUrl;
+          img.alt = initials;
+          container.insertBefore(img, container.firstChild);
+          if (span) span.style.display = "none";
+        } else if (span) {
+          span.textContent = initials;
+          span.style.display = "";
         }
       }
 
@@ -1512,10 +1620,11 @@
         el.myName.textContent = "@" + h;
         el.myInitials.textContent = h.slice(0, 2).toUpperCase();
         el.myStatus.textContent = settings.statusText || "Online";
+        renderAvatarInto(el.myAvatar, h.slice(0, 2).toUpperCase(), settings.avatarUrl);
       }
 
       function enforceAppLockIfNeeded() {
-        if (!settings.lockEnabled || !settings.secAnswer) return;
+        if (!settings.lockEnabled || (!settings.secAnswer && !settings.biometricEnabled)) return;
         document.getElementById("lockedHandleLabel").textContent = "@" + currentHandle();
         document.getElementById("unlockQuestionPrompt").textContent = settings.secQuestion || "Security Question";
         document.getElementById("unlockAnswerInput").value = "";
@@ -1570,16 +1679,6 @@
             mainGain.gain.setValueAtTime(0.001, now);
             mainGain.gain.linearRampToValueAtTime(0.14, now + 0.04);
             mainGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.36);
-
-            modulator.connect(modGain);
-            modGain.connect(carrier.frequency);
-            carrier.connect(mainGain);
-            mainGain.connect(audioCtx.destination);
-
-            carrier.start(now);
-            modulator.start(now);
-            carrier.stop(now + 0.38);
-            modulator.stop(now + 0.38);
           } else {
             carrier.frequency.setValueAtTime(660, now);
             carrier.frequency.exponentialRampToValueAtTime(330, now + 0.22);
@@ -1587,18 +1686,74 @@
             modGain.gain.setValueAtTime(45, now);
             mainGain.gain.setValueAtTime(0.12, now);
             mainGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.25);
-
-            modulator.connect(modGain);
-            modGain.connect(carrier.frequency);
-            carrier.connect(mainGain);
-            mainGain.connect(audioCtx.destination);
-
-            carrier.start(now);
-            modulator.start(now);
-            carrier.stop(now + 0.26);
-            modulator.stop(now + 0.26);
           }
+
+          modulator.connect(modGain);
+          modGain.connect(carrier.frequency);
+          carrier.connect(mainGain);
+          mainGain.connect(audioCtx.destination);
+
+          carrier.start(now);
+          modulator.start(now);
+          carrier.stop(now + 0.38);
+          modulator.stop(now + 0.38);
         } catch (_e) {}
+      }
+
+      // Live animated wave pattern canvas
+      function startWaveVisualizer() {
+        stopWaveVisualizer();
+        const canvas = el.waveCanvas;
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        let phase = 0;
+
+        function drawFrame() {
+          const w = canvas.width;
+          const h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = "#05070a";
+          ctx.fillRect(0, 0, w, h);
+
+          const active = isLiveAiSession || Boolean(activeCallId);
+          const amp = active ? 16 : 4;
+
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = "#06b6d4";
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 6) {
+            const norm = x / w;
+            const env = Math.sin(norm * Math.PI);
+            const y = h / 2 + Math.sin(x * 0.045 + phase) * amp * env;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = "#10b981";
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 6) {
+            const norm = x / w;
+            const env = Math.sin(norm * Math.PI);
+            const y = h / 2 + Math.cos(x * 0.07 - phase * 1.3) * (amp * 0.65) * env;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          phase += active ? 0.16 : 0.04;
+          waveRafId = requestAnimationFrame(drawFrame);
+        }
+
+        drawFrame();
+      }
+
+      function stopWaveVisualizer() {
+        if (waveRafId) {
+          cancelAnimationFrame(waveRafId);
+          waveRafId = null;
+        }
       }
 
       // Dynamic emoji learning based on conversation words
@@ -1703,7 +1858,6 @@
         });
       }
 
-      // WhatsApp-style active conversations list (plus AI & Global room)
       function renderThreadList() {
         const q = el.search.value.trim().toLowerCase();
         const me = currentHandle();
@@ -1751,6 +1905,7 @@
             title: "@" + h,
             type: "direct",
             initials: h.slice(0, 2).toUpperCase(),
+            avatarUrl: u && u.avatarUrl ? u.avatarUrl : "",
             color: "linear-gradient(135deg, #06b6d4, #2563eb)",
             sub,
             badge: isOnline ? "Online" : "DM",
@@ -1766,17 +1921,20 @@
         });
 
         if (!visible.length) {
-          el.list.innerHTML = '<div class="system-banner">No active conversations yet. Tap 🔍 to search users by handle, email, or phone.</div>';
+          el.list.innerHTML = '<div class="system-banner">No matching conversations. Tap 🔍 to search users by @handle, email, or phone.</div>';
           return;
         }
 
         el.list.innerHTML = visible.map((item) => {
           const isAct = activeThread === item.id;
           const subClass = item.isDraft ? "draft" : (item.online ? "online" : "");
+          const avContent = item.avatarUrl && C.isSafeMediaUrl(item.avatarUrl)
+            ? `<img src="${escapeHtml(item.avatarUrl)}" alt="${item.initials}" />`
+            : item.initials;
           return `
             <div class="chat-item ${isAct ? "active" : ""}" data-id="${item.id}" data-title="${item.title}">
               <div class="avatar" style="background:${item.color}">
-                ${item.initials}
+                ${avContent}
                 ${item.online ? '<span class="online-dot"></span>' : ""}
               </div>
               <div class="chat-item-body">
@@ -1799,7 +1957,6 @@
         });
       }
 
-      // Global user search by username, email, or phone
       function renderGlobalUserResults() {
         const q = el.globalQuery.value.trim().toLowerCase().replace(/^@/, "");
         const me = currentHandle();
@@ -1855,7 +2012,6 @@
           .replace(/"/g, "&quot;");
       }
 
-      // Rich WhatsApp-style formatting: links, phone numbers, and >10 char Read More / collapse
       function buildFormattedTextNode(rawText, msgId) {
         const container = document.createElement("div");
         const str = String(rawText || "");
@@ -2178,7 +2334,13 @@ startxref
         el.voiceBtn.style.opacity = isDm ? "1" : "0.45";
         el.videoBtn.style.opacity = isDm ? "1" : "0.45";
 
+        const peer = getPeerFromDm();
+        const peerAvatar = peer && users[peer] ? users[peer].avatarUrl : "";
         el.activeAv.textContent = activeThread === "ai" ? "GM" : activeThread === "global" ? "#" : activeTitle.replace(/^@/, "").slice(0, 2).toUpperCase();
+        if (peerAvatar && C.isSafeMediaUrl(peerAvatar)) {
+          el.activeAv.innerHTML = `<img src="${escapeHtml(peerAvatar)}" alt="Avatar" />`;
+        }
+
         el.activeTitle.textContent = activeTitle;
         el.notesInput.value = threadNotes[activeThread] || "";
         el.input.value = draftsByThread[activeThread] || "";
@@ -2191,7 +2353,6 @@ startxref
           return;
         }
 
-        const peer = getPeerFromDm();
         el.activeSub.textContent = peer && users[peer]
           ? C.presenceText(users[peer].lastSeen, users[peer].showOnline)
           : "community room";
@@ -2231,7 +2392,6 @@ startxref
         await checkIncomingCall();
       }
 
-      // Inspect attached image/file metadata & content for AI analysis
       async function inspectAttachmentForAi(att) {
         if (!att || !att.dataUrl) return "";
         const infoParts = [`Attached file name: "${att.fileName || "file"}", type: ${att.kind || "binary"}`];
@@ -2326,7 +2486,7 @@ startxref
 
         const wantsVideoLookup = /\b(video|watch|tutorial|stream|clip)\b/i.test(lower);
         let streamContext = "";
-        if (wantsVideoLookup) {
+        if (wantsVideoLookup && !settings.dataSaver) {
           try {
             const streams = await C.rtdb("gomution/streams", "GET");
             if (streams && typeof streams === "object") {
@@ -2342,21 +2502,20 @@ startxref
           } catch (_e) {}
         }
 
-        // Offline quick reasoning fallback for simple queries when offline
-        if (!navigator.onLine) {
-          let offlineReply = "Offline mode active: ";
+        if (!navigator.onLine || settings.dataSaver) {
+          let offlineReply = settings.dataSaver ? "Data-saver / local mode: " : "Offline mode active: ";
           const mathMatch = cleanPrompt.match(/^([\d\s+\-*/().]+)$/);
           if (mathMatch) {
             try {
               const val = Function('"use strict";return (' + mathMatch[1] + ")")();
               offlineReply += `${mathMatch[1].trim()} = ${val}`;
             } catch (_e) {
-              offlineReply += "Unable to evaluate expression offline.";
+              offlineReply += "Unable to evaluate expression locally.";
             }
           } else if (att) {
-            offlineReply += `Scanned local file "${att.fileName}" (${att.kind || "file"}). Connect to the internet for deeper cloud analysis.`;
+            offlineReply += `Scanned local file "${att.fileName}" (${att.kind || "file"}).`;
           } else {
-            offlineReply += `Saved your query "${cleanPrompt}". Simple calculations and local notes work offline; reconnect for full GOMUTION AI reasoning.`;
+            offlineReply += `Processed "${cleanPrompt}" locally.`;
           }
           return { text: offlineReply + streamContext, warningNote: medicalWarning, generatedImageUrl };
         }
@@ -2424,11 +2583,9 @@ startxref
             threadMsgs = [...aiHistory];
             renderMessages();
           }
-        } else {
-          if (activeThread === targetThread) {
-            threadMsgs.push(aiMsg);
-            renderMessages();
-          }
+        } else if (activeThread === targetThread) {
+          threadMsgs.push(aiMsg);
+          renderMessages();
         }
 
         const res = await askGomutionAi(userPrompt, att, (partial) => {
@@ -2535,7 +2692,63 @@ startxref
         saveDraftForThread(activeThread, el.input.value);
       });
 
-      // WebRTC Calls & Offline Call Notifications
+      // Offline video note recording
+      let mediaRec = null;
+      let recChunks = [];
+      let recordingActive = false;
+
+      el.recordOfflineVideoBtn.addEventListener("click", async () => {
+        if (!recordingActive) {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+            return;
+          }
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+            recChunks = [];
+            mediaRec = new MediaRecorder(stream);
+            mediaRec.ondataavailable = (ev) => {
+              if (ev.data && ev.data.size > 0) recChunks.push(ev.data);
+            };
+            mediaRec.onstop = async () => {
+              stream.getTracks().forEach((t) => t.stop());
+              const blob = new Blob(recChunks, { type: "video/webm" });
+              const reader = new FileReader();
+              reader.onload = async () => {
+                const now = Date.now();
+                const vidMsg = {
+                  id: "vidnote_" + now,
+                  sender: currentHandle(),
+                  text: `Video call note recorded at ${new Date(now).toLocaleTimeString()}`,
+                  mediaType: "video",
+                  mediaDataUrl: String(reader.result || ""),
+                  fileName: `gomution-video-${now}.webm`,
+                  createdAt: now
+                };
+                if (activeThread === "ai") {
+                  aiHistory.push(vidMsg);
+                  threadMsgs = [...aiHistory];
+                  renderMessages();
+                } else {
+                  await C.rtdb(`gomution/chats/${activeThread}/${vidMsg.id}`, "PUT", vidMsg);
+                  await loadThread();
+                }
+              };
+              reader.readAsDataURL(blob);
+            };
+            mediaRec.start();
+            recordingActive = true;
+            el.recordOfflineVideoBtn.textContent = "⏹️";
+          } catch (_e) {}
+        } else {
+          recordingActive = false;
+          el.recordOfflineVideoBtn.textContent = "🎬";
+          if (mediaRec && mediaRec.state !== "inactive") {
+            mediaRec.stop();
+          }
+        }
+      });
+
+      // WebRTC Calls & Live AI Mode
       function roomFor(a, b) {
         return "call_" + [a, b].sort().join("__");
       }
@@ -2559,6 +2772,13 @@ startxref
         }
       }
 
+      function appendTranscriptLine(speaker, text) {
+        const line = document.createElement("div");
+        line.textContent = `${speaker}: ${text}`;
+        el.transcriptBox.appendChild(line);
+        el.transcriptBox.scrollTop = el.transcriptBox.scrollHeight;
+      }
+
       function startLiveAiVoiceLoop() {
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SR) return;
@@ -2573,8 +2793,10 @@ startxref
           if (!last || !last[0]) return;
           const spoken = String(last[0].transcript || "").trim();
           if (!spoken) return;
+          appendTranscriptLine("@" + currentHandle(), spoken);
           el.callBadge.textContent = `Heard: "${spoken.slice(0, 32)}"`;
           const res = await askGomutionAi(spoken, null, () => {});
+          appendTranscriptLine(AI_NAME, res.text);
           if (res.text && "speechSynthesis" in window) {
             const utter = new SpeechSynthesisUtterance(res.text.slice(0, 420));
             window.speechSynthesis.cancel();
@@ -2610,9 +2832,11 @@ startxref
         await endCall();
         isLiveAiSession = true;
         playFmLiveTone("start");
+        startWaveVisualizer();
         el.remotePeerLabel.textContent = AI_NAME + " (Live)";
         el.callHudTitle.textContent = "GOMUTION AI Live Session";
         el.callBadge.textContent = settings.voiceLock ? "Voice Lock Active • Listening" : "Live AI Active • Listening";
+        el.transcriptBox.textContent = "";
         el.callHud.classList.add("active", "fullscreen-mode");
 
         try {
@@ -2632,6 +2856,7 @@ startxref
         const hadLive = isLiveAiSession;
         isLiveAiSession = false;
         stopSpeechListener();
+        stopWaveVisualizer();
         if ("speechSynthesis" in window) {
           try { window.speechSynthesis.cancel(); } catch (_e) {}
         }
@@ -2662,6 +2887,7 @@ startxref
         el.localVid.srcObject = null;
         el.remoteVid.srcObject = null;
         el.callHud.classList.remove("active", "fullscreen-mode");
+        el.transcriptBox.classList.remove("open");
         el.acceptBtn.style.display = "none";
         swappedMain = false;
         appliedAnswer = false;
@@ -2699,6 +2925,7 @@ startxref
         await endCall();
         const me = currentHandle();
         activeCallId = roomFor(me, peer);
+        startWaveVisualizer();
         el.remotePeerLabel.textContent = "@" + peer;
         el.callHudTitle.textContent = `${wantVideo ? "Video" : "Voice"} Call • @${peer}`;
         el.callBadge.textContent = `Calling @${peer}...`;
@@ -2748,6 +2975,7 @@ startxref
         await C.rtdb(`gomution/calls/${activeCallId}/status`, "PUT", "active");
         el.acceptBtn.style.display = "none";
         el.callBadge.textContent = `Connected • @${room.caller}`;
+        startWaveVisualizer();
         startCallClock();
         pollCall();
       }
@@ -2809,6 +3037,10 @@ startxref
       el.localTile.addEventListener("click", swapCallTiles);
       el.remoteTile.addEventListener("click", swapCallTiles);
 
+      document.getElementById("toggleTranscriptBtn").addEventListener("click", () => {
+        el.transcriptBox.classList.toggle("open");
+      });
+
       document.getElementById("toggleFullscreenHudBtn").addEventListener("click", () => {
         el.callHud.classList.toggle("fullscreen-mode");
       });
@@ -2828,6 +3060,57 @@ startxref
         } catch (_e) {}
       });
 
+      // Biometric WebAuthn helper
+      async function runBiometricPrompt(enroll = false) {
+        if (!window.PublicKeyCredential || !navigator.credentials) {
+          return false;
+        }
+        try {
+          const challenge = new Uint8Array(16);
+          crypto.getRandomValues(challenge);
+          if (enroll) {
+            const userId = new TextEncoder().encode(currentHandle());
+            await navigator.credentials.create({
+              publicKey: {
+                challenge,
+                rp: { name: "GOMUTION" },
+                user: { id: userId, name: currentHandle(), displayName: "@" + currentHandle() },
+                pubKeyCredParams: [{ alg: -7, type: "public-key" }, { alg: -257, type: "public-key" }],
+                authenticatorSelection: { userVerification: "required" },
+                timeout: 45000
+              }
+            });
+            return true;
+          } else {
+            await navigator.credentials.get({
+              publicKey: {
+                challenge,
+                userVerification: "required",
+                timeout: 45000
+              }
+            });
+            return true;
+          }
+        } catch (_e) {
+          return false;
+        }
+      }
+
+      document.getElementById("registerBiometricBtn").addEventListener("click", async () => {
+        const ok = await runBiometricPrompt(true);
+        settings.biometricEnabled = ok;
+        document.getElementById("registerBiometricBtn").textContent = ok ? "✓ Enrolled" : "Unavailable";
+      });
+
+      document.getElementById("biometricUnlockBtn").addEventListener("click", async () => {
+        const ok = await runBiometricPrompt(false);
+        if (ok) {
+          el.unlockModal.classList.remove("open");
+        } else {
+          document.getElementById("unlockErrorMsg").textContent = "Fingerprint check not available; use your security answer.";
+        }
+      });
+
       // Workspace drawer (scratchpad + expense split + split game)
       const GAME_PROMPTS = [
         { q: "What is the voltage drop across a 1kΩ resistor with 5mA current (in V)?", a: "5" },
@@ -2839,8 +3122,7 @@ startxref
       let gameScore = 0;
 
       function renderGamePanel() {
-        const gameBlock = document.getElementById("gameQuestionBox").parentElement;
-        gameBlock.style.display = settings.gameEnabled ? "block" : "none";
+        document.getElementById("gameSection").style.display = settings.gameEnabled ? "block" : "none";
         const item = GAME_PROMPTS[currentGameIdx % GAME_PROMPTS.length];
         document.getElementById("gameQuestionBox").textContent = item.q;
         document.getElementById("gameScoreBox").textContent = `Score: ${gameScore}`;
@@ -2908,12 +3190,21 @@ startxref
 
       el.globalQuery.addEventListener("input", renderGlobalUserResults);
 
+      document.getElementById("settingProfileAvatarFile").addEventListener("change", async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) {
+          pendingAvatarDataUrl = await compressAvatarToDataUrl(f);
+        }
+      });
+
       function openSettingsModal() {
+        pendingAvatarDataUrl = "";
         document.getElementById("settingUsername").value = currentHandle();
         document.getElementById("settingThemeSelect").value = settings.theme || "dark";
         document.getElementById("settingChatBg").value = threadWallpapers[activeThread] || (settings.theme === "light" ? "#eef3f8" : "#090d14");
         document.getElementById("settingDisappearSec").value = String(settings.disappearSec || 0);
         document.getElementById("settingStatusText").value = settings.statusText || "";
+        document.getElementById("settingDataSaver").checked = Boolean(settings.dataSaver);
         document.getElementById("settingLockEnabled").checked = Boolean(settings.lockEnabled);
         document.getElementById("settingSecQuestion").value = settings.secQuestion || "";
         document.getElementById("settingSecAnswer").value = settings.secAnswer || "";
@@ -2936,6 +3227,7 @@ startxref
         delete threadWallpapers[activeThread];
         settings.theme = "dark";
         settings.disappearSec = 0;
+        settings.dataSaver = false;
         settings.lockEnabled = false;
         settings.voiceLock = false;
         settings.gameEnabled = true;
@@ -2957,7 +3249,6 @@ startxref
         el.statusModal.classList.remove("open");
       });
 
-      // Attachment & composer controls
       document.getElementById("attachFileBtn").addEventListener("click", () => el.fileInput.click());
       el.fileInput.addEventListener("change", async () => {
         const f = el.fileInput.files && el.fileInput.files[0];
@@ -3059,8 +3350,6 @@ startxref
       el.videoBtn.addEventListener("click", () => startCall(true));
       el.acceptBtn.addEventListener("click", answerCall);
       document.getElementById("hangupCallBtn").addEventListener("click", endCall);
-
-      let filter = "all";
 
       async function syncContactsAndThread() {
         const rawUsers = await C.rtdb("users", "GET");
