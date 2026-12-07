@@ -6,12 +6,39 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://*.googleapis.com https://*.youtube.com https://*.ytimg.com https://www.tiktok.com https://*.pages.dev; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';" />
   <link rel="icon" type="image/png" href="/167.png" />
   <title>GOMUTION — Creator Stream &amp; Inventions</title>
+  <script>
+    /* Immediate Synchronous Auth Gate: Redirects unauthenticated visitors to auth.html before any UI renders */
+    (function enforceImmediateAuthGate() {
+      try {
+        var valid = false;
+        var timedRaw = window.localStorage.getItem("gomution_timed_auth");
+        if (timedRaw) {
+          var timed = JSON.parse(timedRaw);
+          if (timed && timed.email && Number(timed.expiresAt) > Date.now()) {
+            valid = true;
+          }
+        }
+        if (!valid) {
+          var sessRaw = window.localStorage.getItem("gomution_device_session") || window.sessionStorage.getItem("gomution_device_session");
+          if (sessRaw) {
+            var sess = JSON.parse(sessRaw);
+            if (sess && sess.email) valid = true;
+          }
+        }
+        if (!valid) {
+          window.location.replace("./auth.html?mode=signin&next=stream.html");
+        }
+      } catch (_err) {
+        window.location.replace("./auth.html?mode=signin&next=stream.html");
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="./css/global.css" />
   <style>
     :root {
       --st-bg: #050912;
-      --st-surface: rgba(13, 20, 36, 0.84);
-      --st-surface-elevated: rgba(20, 30, 52, 0.94);
+      --st-surface: rgba(13, 20, 36, 0.86);
+      --st-surface-elevated: rgba(20, 30, 52, 0.95);
       --st-border: rgba(148, 163, 184, 0.16);
       --st-text: #f8fafc;
       --st-secondary: #cbd5e1;
@@ -38,7 +65,7 @@
       overflow-x: hidden;
     }
 
-    /* Deeply Blurred Cover Photo Background Synced from Creator Profile */
+    /* Deeply Blurred Cover Wallpaper Synced from User Profile */
     .cover-wallpaper-layer {
       position: fixed;
       inset: 0;
@@ -51,34 +78,33 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: blur(48px) saturate(1.3) brightness(0.3);
+      filter: blur(48px) saturate(1.3) brightness(0.28);
       transform: scale(1.18);
+      opacity: 0;
       transition: opacity 0.4s ease;
+    }
+
+    .cover-wallpaper-img.loaded {
+      opacity: 1;
     }
 
     .cover-wallpaper-scrim {
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 12% 8%, rgba(6, 182, 212, 0.14), transparent 44%),
-        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.12), transparent 42%),
-        linear-gradient(180deg, rgba(5, 9, 18, 0.62) 0%, rgba(5, 9, 18, 0.96) 100%);
+        radial-gradient(circle at 14% 10%, rgba(6, 182, 212, 0.14), transparent 44%),
+        radial-gradient(circle at 86% 14%, rgba(16, 185, 129, 0.12), transparent 42%),
+        linear-gradient(180deg, rgba(5, 9, 18, 0.64) 0%, rgba(5, 9, 18, 0.96) 100%);
     }
 
-    .fancy-display {
-      font-family: "Georgia", "Times New Roman", "Palatino Linotype", serif;
-      font-style: italic;
-      letter-spacing: -0.015em;
-    }
-
-    /* Minimal Top Navigation: Strictly Back & Settings Only */
+    /* Minimal Top Header: Strictly Back & Settings Buttons Only */
     .st-header {
       position: sticky;
       top: 0;
       z-index: 50;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      background: rgba(5, 9, 18, 0.86);
+      background: rgba(5, 9, 18, 0.88);
       border-bottom: 1px solid var(--st-border);
     }
 
@@ -99,11 +125,10 @@
       font-size: 0.84rem;
       font-weight: 750;
       color: var(--st-secondary);
-      text-decoration: none;
-      padding: 7px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
       border: 1px solid var(--st-border);
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       cursor: pointer;
       transition: all 0.16s ease;
     }
@@ -143,7 +168,7 @@
       padding: 20px 18px 64px;
     }
 
-    /* Live Community Announcement Strip (Populated Dynamically Only When Active in Database) */
+    /* Live Community Notice Strip (Visible Only When Active in Database) */
     .community-notice-bar {
       display: none;
       margin-bottom: 18px;
@@ -174,87 +199,7 @@
       margin-right: 8px;
     }
 
-    /* Creator Top Welcome Strip & Official TikTok Hub */
-    .creator-welcome-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding-bottom: 18px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--st-border);
-    }
-
-    .creator-badge-group {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-
-    .creator-avatar-ring {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      padding: 2px;
-      background: linear-gradient(135deg, var(--st-emerald), var(--st-cyan));
-      flex-shrink: 0;
-    }
-
-    .creator-avatar-ring img, .creator-initials {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #0d1424;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 1.1rem;
-      color: #6ee7b7;
-    }
-
-    .creator-welcome-text h1 {
-      font-size: 1.22rem;
-      font-weight: 900;
-      line-height: 1.25;
-    }
-
-    .creator-welcome-text p {
-      font-size: 0.83rem;
-      color: var(--st-muted);
-    }
-
-    /* Official TikTok Creator Community Pill */
-    .tiktok-community-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.82);
-      border: 1px solid rgba(6, 182, 212, 0.35);
-      text-decoration: none;
-      color: var(--st-text);
-      font-size: 0.82rem;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .tiktok-community-pill:hover {
-      transform: translateY(-1px);
-      border-color: var(--st-emerald);
-    }
-
-    .tt-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22d3ee;
-      box-shadow: 0 0 8px #22d3ee;
-    }
-
-    /* Unified View Switcher & Publish Trigger */
+    /* Unified 3-Mode Pill Switcher + Search Bar (Community Discovery Only) */
     .stream-controls-bar {
       display: flex;
       align-items: center;
@@ -295,21 +240,14 @@
       box-shadow: 0 2px 12px rgba(16, 185, 129, 0.32);
     }
 
-    .right-tools {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
     .stream-search {
-      padding: 8px 14px;
+      padding: 9px 16px;
       border-radius: 999px;
       border: 1px solid var(--st-border);
-      background: rgba(13, 20, 36, 0.88);
+      background: rgba(13, 20, 36, 0.9);
       color: var(--st-text);
       font-size: 0.85rem;
-      min-width: 210px;
+      min-width: 240px;
       outline: none;
     }
 
@@ -318,7 +256,7 @@
     }
 
     .primary-cta-btn {
-      padding: 9px 17px;
+      padding: 10px 18px;
       border-radius: 999px;
       border: 1px solid rgba(110, 231, 183, 0.45);
       background: var(--st-emerald);
@@ -334,7 +272,7 @@
       transform: translateY(-1px);
     }
 
-    /* Section Containers */
+    /* Panels */
     .workspace-panel {
       display: none;
       animation: panelFade 0.2s ease;
@@ -349,9 +287,8 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Empty / Loading State (Zero Hardcoded Dummy Posts) */
     .empty-stream-state {
-      padding: 46px 20px;
+      padding: 48px 20px;
       text-align: center;
       border-top: 1px solid var(--st-border);
       border-bottom: 1px solid var(--st-border);
@@ -367,10 +304,10 @@
       font-size: 0.88rem;
       color: var(--st-muted);
       max-width: 480px;
-      margin: 0 auto 16px;
+      margin: 0 auto;
     }
 
-    /* VIDEO TUBE: YouTube-Style Custom Player, Red Scrubber Line & Related Videos */
+    /* VIDEO TUBE: Community Invention Videos Only (Excludes Current User's Own Uploads) */
     .video-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
@@ -394,6 +331,8 @@
       background: #070c17;
       border: 1px solid var(--st-border);
       cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .custom-player-shell video,
@@ -406,17 +345,43 @@
       display: block;
     }
 
-    /* Custom Video Controls & Red Progress Bar Over White Track */
+    /* Long-Press 2x Fast-Forward Pill Badge (YouTube Hold-to-Speed Style) */
+    .fast-forward-badge {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(5, 9, 18, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 850;
+      letter-spacing: 0.03em;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .fast-forward-badge.active {
+      display: inline-flex;
+    }
+
+    /* Custom Controls & Red Scrubber Line Over White Track */
     .player-hud {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      padding: 22px 12px 10px;
-      background: linear-gradient(180deg, transparent, rgba(3, 6, 12, 0.92));
+      padding: 24px 12px 10px;
+      background: linear-gradient(180deg, transparent, rgba(3, 6, 12, 0.94));
       display: flex;
       flex-direction: column;
       gap: 7px;
+      z-index: 5;
     }
 
     .scrubber-track {
@@ -424,7 +389,7 @@
       width: 100%;
       height: 4px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.36);
       cursor: pointer;
       transition: height 0.14s ease;
     }
@@ -458,23 +423,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       color: #f8fafc;
     }
 
     .player-ctrl-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .p-ctrl-btn {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.15);
       border: none;
       color: #ffffff;
       padding: 4px 9px;
       border-radius: 6px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -510,11 +475,15 @@
       padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid var(--st-border);
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.78);
       color: var(--st-secondary);
       font-size: 0.78rem;
       font-weight: 750;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .pill-chip-btn:hover, .pill-chip-btn.active {
@@ -522,75 +491,84 @@
       color: #34d399;
     }
 
-    /* Full Theater Player + Creator's Other Projects + GOMUTION Video AI Assistant */
-    .theater-stage {
+    /* DEDICATED FULL-VIEW VIDEO WATCH PAGE (YouTube Watch Page Style + Direct Handoff to chat.html AI) */
+    .dedicated-subpage {
       display: none;
-      margin-bottom: 28px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--st-border);
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: #050912;
+      overflow-y: auto;
+      padding: 20px 18px 64px;
     }
 
-    .theater-stage.open {
+    .dedicated-subpage.open {
       display: block;
     }
 
-    .theater-grid {
+    .subpage-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .subpage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--st-border);
+    }
+
+    .watch-layout-grid {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 22px;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
       align-items: start;
     }
 
     @media (max-width: 860px) {
-      .theater-grid {
+      .watch-layout-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .ai-video-assistant {
-      padding: 16px;
+    .ai-handoff-card {
+      padding: 18px;
       border-radius: 14px;
-      background: rgba(13, 20, 36, 0.88);
-      border: 1px solid rgba(6, 182, 212, 0.32);
+      background: rgba(13, 20, 36, 0.92);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      margin-top: 16px;
     }
 
-    .ai-video-assistant h4 {
-      font-size: 0.94rem;
+    .ai-handoff-card h4 {
+      font-size: 0.96rem;
       font-weight: 850;
       color: #67e8f9;
       margin-bottom: 6px;
     }
 
-    .ai-reply-log {
-      min-height: 76px;
-      max-height: 180px;
-      overflow-y: auto;
-      font-size: 0.83rem;
-      color: var(--st-secondary);
-      padding: 10px;
-      border-radius: 10px;
-      background: rgba(5, 9, 18, 0.72);
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-
-    .ai-ask-row {
+    .ai-handoff-row {
       display: flex;
       gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
     }
 
-    .ai-ask-row input {
+    .ai-handoff-row input {
       flex: 1;
-      padding: 8px 12px;
+      min-width: 200px;
+      padding: 10px 14px;
       border-radius: 999px;
       border: 1px solid var(--st-border);
       background: #080d1a;
       color: var(--st-text);
-      font-size: 0.83rem;
+      font-size: 0.85rem;
       outline: none;
     }
 
-    /* CODE & SCHEMATIC REPOSITORY TREE */
+    /* CODE & CIRCUIT REPOSITORY TREE */
     .repo-split {
       display: grid;
       grid-template-columns: 260px 1fr;
@@ -659,118 +637,219 @@
       white-space: pre;
     }
 
-    /* DEDICATED FULL-SCREEN PUBLISH INVENTION PAGE */
-    .dedicated-subpage {
+    /* SETTINGS WORKSPACE: Structured Profile, Stylized Upload Dropzones, TikTok Hub, Own Projects, Watch History, 500 MB Storage & Sign Out */
+    .settings-hero-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--st-border);
+      background: rgba(13, 20, 36, 0.92);
+      margin-bottom: 24px;
+    }
+
+    .settings-cover-banner {
+      height: 150px;
+      width: 100%;
+      background: linear-gradient(125deg, rgba(16, 185, 129, 0.28), rgba(6, 182, 212, 0.25));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .settings-cover-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 70;
-      background: #060a14;
-      overflow-y: auto;
-      padding: 20px 18px 60px;
     }
 
-    .dedicated-subpage.open {
-      display: block;
+    .settings-identity-row {
+      padding: 0 22px 22px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: -38px;
+      position: relative;
+      z-index: 2;
     }
 
-    .subpage-inner {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .subpage-header {
+    .settings-avatar-circle {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 3px solid #050912;
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      overflow: hidden;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding-bottom: 16px;
-      margin-bottom: 22px;
+      justify-content: center;
+      font-size: 1.55rem;
+      font-weight: 950;
+      color: #041309;
+      flex-shrink: 0;
+    }
+
+    .settings-avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .settings-tabs-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--st-border);
     }
 
-    .drop-zone-box {
-      border: 2px dashed rgba(6, 182, 212, 0.45);
-      border-radius: 14px;
-      padding: 24px 16px;
-      text-align: center;
-      background: rgba(6, 182, 212, 0.06);
-      cursor: pointer;
-      transition: border-color 0.16s ease, background 0.16s ease;
-    }
-
-    .drop-zone-box:hover {
-      border-color: var(--st-emerald);
-      background: rgba(16, 185, 129, 0.08);
-    }
-
-    .detected-format-pill {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 4px 12px;
+    .settings-tab-btn {
+      padding: 8px 15px;
       border-radius: 999px;
-      font-size: 0.79rem;
-      font-weight: 850;
-      background: rgba(16, 185, 129, 0.18);
-      color: #34d399;
-    }
-
-    .form-field {
-      margin-bottom: 15px;
-    }
-
-    .form-field label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 750;
-      color: var(--st-secondary);
-      margin-bottom: 6px;
-    }
-
-    .form-field input, .form-field select, .form-field textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
       border: 1px solid var(--st-border);
-      background: #0f172a;
-      color: var(--st-text);
-      font-size: 0.92rem;
-      outline: none;
+      background: rgba(15, 23, 42, 0.78);
+      color: var(--st-secondary);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
-      border-color: var(--st-cyan);
+    .settings-tab-btn.active {
+      background: var(--st-emerald);
+      color: #041309;
+      border-color: var(--st-emerald);
     }
 
-    /* SETTINGS DRAWER / VIEW: Profile, Cover Photo, 500 MB Storage + Receipt Upload & Sign Out */
-    .settings-grid {
+    .settings-subpanel {
+      display: none;
+    }
+
+    .settings-subpanel.active {
+      display: block;
+    }
+
+    .settings-two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 22px;
+      gap: 20px;
     }
 
-    @media (max-width: 760px) {
-      .settings-grid {
+    @media (max-width: 780px) {
+      .settings-two-col {
         grid-template-columns: 1fr;
       }
     }
 
-    .settings-block {
-      padding: 18px;
-      border-radius: 14px;
-      background: rgba(13, 20, 36, 0.88);
+    .settings-section-card {
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(13, 20, 36, 0.9);
       border: 1px solid var(--st-border);
     }
 
-    .settings-block h3 {
-      font-size: 1.02rem;
+    .settings-section-card h3 {
+      font-size: 1.04rem;
       font-weight: 850;
       margin-bottom: 6px;
     }
 
-    .settings-block p {
+    .settings-section-card p {
       font-size: 0.83rem;
       color: var(--st-muted);
       margin-bottom: 14px;
+    }
+
+    /* Custom Stylized Upload Dropzones (Replaces Plain File Inputs) */
+    .stylized-upload-zone {
+      border: 2px dashed rgba(6, 182, 212, 0.42);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      background: rgba(6, 182, 212, 0.05);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      margin-bottom: 14px;
+    }
+
+    .stylized-upload-zone:hover {
+      border-color: var(--st-emerald);
+      background: rgba(16, 185, 129, 0.09);
+    }
+
+    .upload-zone-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--st-text);
+    }
+
+    .upload-zone-sub {
+      font-size: 0.77rem;
+      color: var(--st-muted);
+      margin-top: 3px;
+    }
+
+    .upload-badge-selected {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+    }
+
+    /* Official TikTok Card Inside Settings */
+    .tiktok-settings-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.12), rgba(16, 185, 129, 0.1));
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .tiktok-avatar-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #22d3ee;
+      background: #080e1c;
+    }
+
+    .form-field {
+      margin-bottom: 14px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 750;
+      color: var(--st-secondary);
+      margin-bottom: 5px;
+    }
+
+    .form-field input, .form-field textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--st-border);
+      background: #09101f;
+      color: var(--st-text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-field input:focus, .form-field textarea:focus {
+      border-color: var(--st-cyan);
     }
 
     .quota-bar-track {
@@ -815,7 +894,7 @@
       background: rgba(239, 68, 68, 0.24);
     }
 
-    /* FULL-SCREEN BLURRED GOMUTION LOADING SPINNER OVERLAY */
+    /* Full-Screen Blurred GOMUTION Loading Spinner Overlay */
     .gomution-sync-overlay {
       display: none;
       position: fixed;
@@ -823,7 +902,7 @@
       z-index: 200;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      background: rgba(4, 8, 16, 0.76);
+      background: rgba(4, 8, 16, 0.78);
       flex-direction: column;
       align-items: center;
       justify-content: center;
@@ -873,12 +952,6 @@
       to { transform: rotate(-360deg); }
     }
 
-    .sync-status-label {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--st-text);
-    }
-
     .st-footer {
       position: relative;
       z-index: 10;
@@ -901,9 +974,9 @@
   </style>
 </head>
 <body>
-  <!-- Deeply Blurred Cover Photo Wallpaper Synced with Creator Profile -->
+  <!-- Deeply Blurred Cover Photo Wallpaper Synced from User Profile -->
   <div class="cover-wallpaper-layer" aria-hidden="true">
-    <img id="blurredCoverImg" class="cover-wallpaper-img" src="./167.png" alt="" />
+    <img id="blurredCoverImg" class="cover-wallpaper-img" src="" alt="" />
     <div class="cover-wallpaper-scrim"></div>
   </div>
 
@@ -912,13 +985,15 @@
     <div class="gm-spinner-ring">
       <div class="gm-spinner-core">GM</div>
     </div>
-    <div class="sync-status-label" id="syncOverlayText">GOMUTION is saving and syncing your project...</div>
+    <div id="syncOverlayText" style="font-size:0.96rem; font-weight:800; color:var(--st-text);">
+      GOMUTION is syncing your project...
+    </div>
   </div>
 
   <!-- Minimal Header: Strictly Back & Settings Buttons Only -->
   <header class="st-header">
     <div class="st-header-inner">
-      <button type="button" class="nav-action-btn" id="backNavBtn" aria-label="Go back to previous page">
+      <button type="button" class="nav-action-btn" id="backNavBtn" aria-label="Go back">
         &larr; Back
       </button>
 
@@ -927,45 +1002,24 @@
         <span>GOMUTION</span>
       </div>
 
-      <button type="button" class="nav-action-btn" id="openSettingsBtn" aria-label="Open profile and storage settings">
+      <button type="button" class="nav-action-btn" id="openSettingsBtn" aria-label="Open settings">
         &#9881; Settings
       </button>
     </div>
   </header>
 
   <main class="st-main">
-    <!-- Live Community Announcement Banner (Only visible when active in database) -->
+    <!-- Live Community Notice Strip (Visible Only When Active in Database) -->
     <section id="communityNoticeBar" class="community-notice-bar" aria-live="polite">
       <div>
-        <span class="notice-tag" id="noticeTag">Announcement</span>
+        <span class="notice-tag" id="noticeTag">Update</span>
         <span id="noticeMessage" style="font-size:0.86rem; font-weight:600;"></span>
       </div>
-      <a id="noticeLink" href="./chat.html" style="color:#67e8f9; font-size:0.82rem; font-weight:800; text-decoration:none;">Learn More &rarr;</a>
+      <a id="noticeLink" href="./chat.html" style="color:#67e8f9; font-size:0.82rem; font-weight:800; text-decoration:none;">Open Chat &rarr;</a>
     </section>
 
-    <!-- Creator Identity Strip & Official TikTok Hub -->
-    <section class="creator-welcome-row" aria-label="Creator profile overview">
-      <div class="creator-badge-group">
-        <div class="creator-avatar-ring">
-          <img id="headerAvatarImg" src="" alt="Creator Avatar" style="display:none;" />
-          <div id="headerAvatarFallback" class="creator-initials">GM</div>
-        </div>
-        <div class="creator-welcome-text">
-          <h1 id="headerCreatorName">Loading Creator Space...</h1>
-          <p id="headerCreatorBio">Synced with your profile &amp; cover photo across GOMUTION</p>
-        </div>
-      </div>
-
-      <a class="tiktok-community-pill" href="https://www.tiktok.com/@godfreyanthony682" target="_blank" rel="noopener noreferrer">
-        <span class="tt-dot"></span>
-        <span>
-          <strong>@godfreyanthony682</strong> on TikTok &bull; <span id="tiktokFollowersText">Follow Live Builds</span>
-        </span>
-      </a>
-    </section>
-
-    <!-- Unified 3-Mode Pill Switcher + Search + Publish Invention -->
-    <section class="stream-controls-bar" aria-label="Workspace modes">
+    <!-- Unified View Switcher & Search (Shows Community Creators' Work Only) -->
+    <section class="stream-controls-bar" aria-label="Explore community inventions">
       <div class="view-pills" role="tablist">
         <button type="button" class="view-pill-btn active" data-panel="videoTube" role="tab" aria-selected="true">
           Video Tube
@@ -973,70 +1027,29 @@
         <button type="button" class="view-pill-btn" data-panel="repoTree" role="tab" aria-selected="false">
           Code &amp; Circuit Tree
         </button>
-        <button type="button" class="view-pill-btn" data-panel="myFeed" role="tab" aria-selected="false">
-          My Activity Stream
+        <button type="button" class="view-pill-btn" data-panel="recommendedFeed" role="tab" aria-selected="false">
+          Recommended Builds
         </button>
       </div>
 
-      <div class="right-tools">
-        <input id="globalSearchInput" class="stream-search" type="search" placeholder="Search inventions, videos, code..." aria-label="Search stream" />
-        <button type="button" class="primary-cta-btn" id="launchPublishPageBtn">+ Publish Invention</button>
-      </div>
+      <input id="globalSearchInput" class="stream-search" type="search" placeholder="Search inventions, circuits, creators..." aria-label="Search community inventions" />
     </section>
 
-    <!-- PANEL 1: VIDEO TUBE (100% Dynamically Loaded from Database, Zero Hardcoded Dummy Data) -->
-    <section id="panel-videoTube" class="workspace-panel active" aria-label="Invention Video Tube">
-      <!-- Active Theater Stage (Opens when user clicks any video to watch, see creator's other videos & ask GOMUTION AI) -->
-      <div id="theaterStage" class="theater-stage">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <strong style="font-size:0.9rem; color:#6ee7b7;">Now Watching Invention Demo</strong>
-          <button type="button" class="pill-chip-btn" id="closeTheaterBtn">Close Player</button>
-        </div>
-
-        <div class="theater-grid">
-          <div>
-            <div id="theaterPlayerMount" class="custom-player-shell" style="cursor:default;"></div>
-            <h2 id="theaterTitle" style="font-size:1.18rem; font-weight:900; margin-top:12px;"></h2>
-            <p id="theaterSummary" style="font-size:0.86rem; color:var(--st-secondary); margin-top:4px;"></p>
-
-            <!-- More Videos Published by This Same Creator -->
-            <div style="margin-top:20px;">
-              <h4 style="font-size:0.88rem; font-weight:850; color:var(--st-muted); margin-bottom:10px;" id="moreByCreatorLabel">More builds from this creator</h4>
-              <div id="creatorRelatedGrid" class="video-grid" style="grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:14px;"></div>
-            </div>
-          </div>
-
-          <!-- GOMUTION Video AI Assistant -->
-          <aside class="ai-video-assistant" aria-label="GOMUTION Video Assistant">
-            <h4>Ask GOMUTION AI About This Video</h4>
-            <p style="font-size:0.78rem; color:var(--st-muted); margin-bottom:8px;">
-              Ask how this invention works, what parts are used, or how to build a similar prototype.
-            </p>
-            <div id="aiVideoReplyLog" class="ai-reply-log">
-              Ready to help! Ask any question about the invention you are watching right now.
-            </div>
-            <form id="aiVideoForm" class="ai-ask-row">
-              <input id="aiVideoQuestion" type="text" placeholder="Ask about parts, wiring, or steps..." required />
-              <button type="submit" class="primary-cta-btn" style="padding:7px 14px;">Ask</button>
-            </form>
-          </aside>
-        </div>
-      </div>
-
+    <!-- PANEL 1: VIDEO TUBE (Community Creators' Videos Only) -->
+    <section id="panel-videoTube" class="workspace-panel active" aria-label="Community Video Tube">
       <div id="videoTubeGrid" class="video-grid"></div>
       <div id="videoTubeEmpty" class="empty-stream-state" style="display:none;">
-        <h3>No Invention Videos Published Yet</h3>
-        <p>Be the first creator to upload a hardware prototype video or import your YouTube invention link.</p>
-        <button type="button" class="primary-cta-btn" onclick="document.getElementById('launchPublishPageBtn').click()">Publish First Video</button>
+        <h3>No Community Invention Videos Available Yet</h3>
+        <p>Videos published by other creators on GOMUTION will appear here automatically. You can upload and manage your own inventions inside Settings.</p>
       </div>
     </section>
 
-    <!-- PANEL 2: CODE & CIRCUIT TREE -->
-    <section id="panel-repoTree" class="workspace-panel" aria-label="Code and Circuit Repository Tree">
+    <!-- PANEL 2: CODE & CIRCUIT TREE (Community Creators' Files Only) -->
+    <section id="panel-repoTree" class="workspace-panel" aria-label="Community Code and Circuit Tree">
       <div id="repoSplitView" class="repo-split" style="display:none;">
         <aside class="repo-sidebar">
           <div style="font-size:0.74rem; font-weight:900; text-transform:uppercase; letter-spacing:0.07em; color:var(--st-muted); margin-bottom:8px;">
-            Published Project Files
+            Community Project Files
           </div>
           <ul id="repoTreeList" class="repo-tree-ul"></ul>
         </aside>
@@ -1047,52 +1060,97 @@
               <strong id="repoActiveFilename" style="font-size:1rem;"></strong>
               <div id="repoActiveMeta" style="font-size:0.79rem; color:var(--st-muted);"></div>
             </div>
-            <button type="button" class="pill-chip-btn" id="copyRepoCodeBtn">Copy File Content</button>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="pill-chip-btn" id="chatRepoAuthorBtn">Message Creator</button>
+              <button type="button" class="pill-chip-btn" id="copyRepoCodeBtn">Copy Content</button>
+            </div>
           </div>
           <pre id="repoCodeDisplay" class="code-display-box"></pre>
         </div>
       </div>
 
       <div id="repoEmptyState" class="empty-stream-state">
-        <h3>No Code or Circuit Files Published Yet</h3>
-        <p>Upload source code, schematic netlists, or build guides so fellow builders can inspect and learn from your work.</p>
-        <button type="button" class="primary-cta-btn" onclick="document.getElementById('launchPublishPageBtn').click()">Upload Project File</button>
+        <h3>No Community Code or Circuit Files Yet</h3>
+        <p>Source code and circuit schematics shared by other creators will appear here once published.</p>
       </div>
     </section>
 
-    <!-- PANEL 3: MY ACTIVITY STREAM -->
-    <section id="panel-myFeed" class="workspace-panel" aria-label="My Activity Stream">
-      <div id="myActivityList"></div>
+    <!-- PANEL 3: RECOMMENDED BUILDS (Matched to User's Search & Watch Interests) -->
+    <section id="panel-recommendedFeed" class="workspace-panel" aria-label="Recommended Builds">
+      <div id="recommendedList" class="video-grid"></div>
+      <div id="recommendedEmpty" class="empty-stream-state" style="display:none;">
+        <h3>No Recommendations Yet</h3>
+        <p>Search or watch a few invention videos in Video Tube to tailor your recommended builds feed.</p>
+      </div>
     </section>
   </main>
 
-  <!-- DEDICATED FULL-SCREEN PUBLISH INVENTION PAGE (Supports Any File Import OR Auto YouTube URL Fetch) -->
-  <section id="publishSubpage" class="dedicated-subpage" role="dialog" aria-modal="true" aria-labelledby="pubPageHeading">
+  <!-- FULL-PAGE DEDICATED YOUTUBE-STYLE WATCH VIEW (Opens When Clicking Any Video) -->
+  <section id="watchVideoSubpage" class="dedicated-subpage" role="dialog" aria-modal="true" aria-labelledby="watchPageTitle">
     <div class="subpage-inner">
       <div class="subpage-header">
-        <h2 id="pubPageHeading" style="font-size:1.25rem; font-weight:900;">Publish Your Invention</h2>
-        <button type="button" class="nav-action-btn" id="closePublishPageBtn">&larr; Back to Stream</button>
+        <button type="button" class="nav-action-btn" id="closeWatchPageBtn">&larr; Back to Video Tube</button>
+        <button type="button" class="pill-chip-btn" id="watchCreatorChatBtn">Chat With Creator</button>
       </div>
 
-      <p style="font-size:0.86rem; color:var(--st-secondary); margin-bottom:18px;">
-        Choose any file directly from your device (video, source code, schematic, PDF, or text) or paste a YouTube video link to automatically import its details.
-      </p>
+      <div class="watch-layout-grid">
+        <div>
+          <div id="watchPlayerMount" class="custom-player-shell" style="cursor:default;"></div>
+          <h1 id="watchPageTitle" style="font-size:1.25rem; font-weight:900; margin-top:14px;"></h1>
+          <div id="watchPageCreator" style="font-size:0.84rem; color:#6ee7b7; font-weight:750; margin-top:4px;"></div>
+          <p id="watchPageSummary" style="font-size:0.88rem; color:var(--st-secondary); margin-top:8px;"></p>
 
-      <form id="publishInventionForm">
-        <!-- File Import Drop Zone with Automatic File Format Detection -->
-        <div class="form-field">
-          <label>Import File From Your Device</label>
-          <div class="drop-zone-box" id="fileDropZone">
-            <input type="file" id="inventionFileInput" style="display:none;" />
-            <div style="font-weight:800; font-size:0.94rem; color:var(--st-text);">Tap here to choose any file from your phone or computer</div>
-            <div style="font-size:0.8rem; color:var(--st-muted); margin-top:4px;">Supports MP4, WebM, JS, HTML, Python, C++, INO, TXT, PDF, ZIP, and schematics</div>
-            <div id="detectedFormatPill" class="detected-format-pill" style="display:none;">Format: None selected</div>
+          <!-- Ask GOMUTION AI About This Video -> Direct Seamless Handoff to chat.html -->
+          <div class="ai-handoff-card">
+            <h4>Ask GOMUTION AI About This Video</h4>
+            <p style="font-size:0.81rem; color:var(--st-muted);">
+              Type your question below or tap a quick prompt to open GOMUTION AI in Creator Chat with this video's details pre-loaded.
+            </p>
+            <div style="display:flex; gap:7px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="pill-chip-btn" data-quick-ai="How does this invention work step by step?">How does this work?</button>
+              <button type="button" class="pill-chip-btn" data-quick-ai="What components or tools do I need to build this?">Components needed</button>
+            </div>
+            <form id="handoffToChatAiForm" class="ai-handoff-row">
+              <input id="handoffAiQuestionInput" type="text" placeholder="Ask GOMUTION AI anything about this build..." required />
+              <button type="submit" class="primary-cta-btn">Ask in GOMUTION AI &rarr;</button>
+            </form>
           </div>
         </div>
 
-        <!-- Or Paste YouTube URL for Automatic Title & Thumbnail Fetching -->
+        <!-- Related & Other Videos Published by This Creator -->
+        <div>
+          <h3 id="watchRelatedHeading" style="font-size:0.95rem; font-weight:850; margin-bottom:12px;">More From This Creator &amp; Related</h3>
+          <div id="watchRelatedList" style="display:flex; flex-direction:column; gap:14px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEDICATED PUBLISH INVENTION PAGE (Launched From Settings Only) -->
+  <section id="publishSubpage" class="dedicated-subpage" role="dialog" aria-modal="true" aria-labelledby="pubPageHeading">
+    <div class="subpage-inner" style="max-width:680px;">
+      <div class="subpage-header">
+        <h2 id="pubPageHeading" style="font-size:1.22rem; font-weight:900;">Publish New Invention</h2>
+        <button type="button" class="nav-action-btn" id="closePublishPageBtn">&larr; Back to Settings</button>
+      </div>
+
+      <p style="font-size:0.86rem; color:var(--st-secondary); margin-bottom:18px;">
+        Import any file directly from your device or paste a YouTube video link to automatically fetch its details and sync it to GOMUTION.
+      </p>
+
+      <form id="publishInventionForm">
         <div class="form-field">
-          <label for="youtubeImportInput">Or Paste a YouTube Video Link (Auto-Fetches Video Details)</label>
+          <label>Choose File From Your Device</label>
+          <div class="stylized-upload-zone" id="fileDropZone">
+            <input type="file" id="inventionFileInput" style="display:none;" />
+            <div class="upload-zone-title">Tap to select a video, code file, schematic, or document</div>
+            <div class="upload-zone-sub">Automatic format detection for MP4, WebM, JS, HTML, Python, C++, INO, PDF, TXT, and schematics</div>
+            <div id="detectedFormatPill" class="upload-badge-selected" style="display:none;"></div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="youtubeImportInput">Or Paste a YouTube Link (Auto-Fetches Video Details)</label>
           <div style="display:flex; gap:8px;">
             <input id="youtubeImportInput" type="url" placeholder="https://www.youtube.com/watch?v=..." />
             <button type="button" class="pill-chip-btn" id="fetchYoutubeBtn" style="white-space:nowrap;">Fetch Video</button>
@@ -1102,7 +1160,7 @@
 
         <div class="form-field">
           <label for="pubProjectTitle">Project Title</label>
-          <input id="pubProjectTitle" type="text" placeholder="Give your invention a clear name" required />
+          <input id="pubProjectTitle" type="text" placeholder="Enter your invention title" required />
         </div>
 
         <div class="form-field">
@@ -1111,92 +1169,194 @@
         </div>
 
         <div class="form-field">
-          <label for="pubProjectSummary">How It Works (Description)</label>
-          <textarea id="pubProjectSummary" rows="4" placeholder="Describe what you built and how it works..." required></textarea>
+          <label for="pubProjectSummary">Description</label>
+          <textarea id="pubProjectSummary" rows="4" placeholder="Explain how your project works..." required></textarea>
         </div>
 
         <button type="submit" class="primary-cta-btn" style="width:100%; padding:13px; font-size:0.95rem;">
-          Publish &amp; Sync to GOMUTION
+          Publish &amp; Sync Project
         </button>
       </form>
     </div>
   </section>
 
-  <!-- DEDICATED SETTINGS SUBPAGE (Profile Photo, Blurred Cover Photo, 500 MB Storage + Receipt Upload, Sign Out) -->
+  <!-- STRUCTURED SETTINGS SUBPAGE: Profile, Cover Photo, TikTok Hub, Own Projects, Watch History, 500 MB Storage & Sign Out -->
   <section id="settingsSubpage" class="dedicated-subpage" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
-    <div class="subpage-inner" style="max-width:860px;">
+    <div class="subpage-inner" style="max-width:940px;">
       <div class="subpage-header">
-        <h2 id="settingsHeading" style="font-size:1.25rem; font-weight:900;">Account Settings &amp; Creator Storage</h2>
+        <h2 id="settingsHeading" style="font-size:1.24rem; font-weight:900;">Creator Settings &amp; Workspace</h2>
         <button type="button" class="nav-action-btn" id="closeSettingsPageBtn">&larr; Back to Stream</button>
       </div>
 
-      <div class="settings-grid">
-        <!-- Block 1: Profile Picture & Blurred Cover Background Sync -->
-        <div class="settings-block">
-          <h3>Your Profile &amp; Cover Wallpaper</h3>
-          <p>Update your profile picture and cover photo here. Your cover photo automatically creates the soft blurred wallpaper across your Stream and Creator Chat.</p>
-
-          <div class="form-field">
-            <label for="settingsFullName">Display Name</label>
-            <input id="settingsFullName" type="text" placeholder="Your creator name" />
-          </div>
-
-          <div class="form-field">
-            <label for="settingsAvatarInput">Upload Profile Picture</label>
-            <input id="settingsAvatarInput" type="file" accept="image/*" />
-          </div>
-
-          <div class="form-field">
-            <label for="settingsCoverInput">Upload Cover Photo (Blurred Wallpaper)</label>
-            <input id="settingsCoverInput" type="file" accept="image/*" />
-          </div>
-
-          <button type="button" class="primary-cta-btn" id="saveProfileSettingsBtn" style="width:100%;">Save Profile &amp; Wallpaper</button>
+      <!-- Profile Hero Banner & Initials/Photo Avatar -->
+      <div class="settings-hero-card">
+        <div class="settings-cover-banner">
+          <img id="settingsCoverPreviewImg" src="" alt="Cover Wallpaper" />
         </div>
-
-        <!-- Block 2: Project Storage Quota (50 MB -> 500 MB Upgrade + Receipt Upload + Timestamp) -->
-        <div class="settings-block">
-          <h3>Creator Project Storage</h3>
-          <p>Expand your personal storage capacity to <strong>500 MB</strong> to store larger invention videos, multi-file projects, and high-resolution schematics.</p>
-
-          <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:800;">
-            <span>Current Usage</span>
-            <span id="settingsQuotaReadout">0.0 MB / 50 MB</span>
-          </div>
-          <div class="quota-bar-track">
-            <div id="settingsQuotaFill" class="quota-bar-fill"></div>
+        <div class="settings-identity-row">
+          <div style="display:flex; align-items:flex-end; gap:14px;">
+            <div class="settings-avatar-circle" id="settingsAvatarCircle">
+              <img id="settingsAvatarPreviewImg" src="" alt="Profile Photo" />
+              <span id="settingsAvatarInitials">GM</span>
+            </div>
+            <div style="padding-bottom:4px;">
+              <h3 id="settingsHeroName" style="font-size:1.18rem; font-weight:900;"></h3>
+              <div id="settingsHeroEmail" style="font-size:0.82rem; color:var(--st-muted);"></div>
+            </div>
           </div>
 
-          <div class="account-transfer-card" id="paymentAccountDisplay">
-            Loading official payment account details...
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="./chat.html" class="pill-chip-btn">Open Creator Chat</a>
+            <button type="button" class="primary-cta-btn" id="settingsOpenPublishBtn">+ Publish New Invention</button>
           </div>
-
-          <form id="storageReceiptForm">
-            <div class="form-field">
-              <label for="txDateTimeInput">Date &amp; Time You Sent Payment</label>
-              <input id="txDateTimeInput" type="datetime-local" required />
-            </div>
-
-            <div class="form-field">
-              <label for="txSenderNameInput">Sender / Account Name Used</label>
-              <input id="txSenderNameInput" type="text" placeholder="Name on your transfer" required />
-            </div>
-
-            <div class="form-field">
-              <label for="txReceiptFileInput">Upload Payment Receipt (Screenshot or PDF)</label>
-              <input id="txReceiptFileInput" type="file" accept="image/*,.pdf" required />
-            </div>
-
-            <button type="submit" class="primary-cta-btn" style="width:100%;">Submit Payment Receipt for 500 MB Upgrade</button>
-          </form>
         </div>
       </div>
 
-      <!-- Sign Out Area Inside Settings Only -->
-      <div class="settings-block" style="margin-top:22px;">
-        <h3>Session &amp; Sign Out</h3>
-        <p>Sign out of your account on this device. You can sign back in anytime using your email and passcode.</p>
-        <button type="button" class="danger-signout-btn" id="settingsSignOutBtn">Sign Out of GOMUTION</button>
+      <!-- Organized Settings Navigation Tabs -->
+      <div class="settings-tabs-bar" role="tablist">
+        <button type="button" class="settings-tab-btn active" data-stab="profileTab">Profile &amp; Appearance</button>
+        <button type="button" class="settings-tab-btn" data-stab="myBuildsTab">My Published Inventions</button>
+        <button type="button" class="settings-tab-btn" data-stab="watchHistoryTab">Watch History</button>
+        <button type="button" class="settings-tab-btn" data-stab="storageTab">500 MB Storage &amp; Billing</button>
+      </div>
+
+      <!-- TAB 1: Profile & Appearance + Official TikTok Community -->
+      <div id="stab-profileTab" class="settings-subpanel active">
+        <!-- Official TikTok Community Card (Avatar Synced Weekly from developer.html) -->
+        <div class="tiktok-settings-card">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <img id="tiktokWeeklyAvatar" class="tiktok-avatar-badge" src="./167.png" alt="TikTok Creator Avatar" />
+            <div>
+              <strong style="font-size:0.95rem; display:block;">Official GOMUTION TikTok (@godfreyanthony682)</strong>
+              <span id="tiktokFollowersLabel" style="font-size:0.81rem; color:var(--st-secondary);">Watch live hardware prototypes and behind-the-scenes builds</span>
+            </div>
+          </div>
+          <a href="https://www.tiktok.com/@godfreyanthony682" target="_blank" rel="noopener noreferrer" class="primary-cta-btn" style="text-decoration:none;">
+            Follow on TikTok
+          </a>
+        </div>
+
+        <div class="settings-two-col">
+          <div class="settings-section-card">
+            <h3>Profile Photo &amp; Cover Wallpaper</h3>
+            <p>Your cover photo creates the soft blurred wallpaper across your Stream and Creator Chat. Until you upload a photo, your first and last name initials are shown.</p>
+
+            <div class="stylized-upload-zone" id="avatarDropTrigger">
+              <input type="file" id="settingsAvatarInput" accept="image/*" style="display:none;" />
+              <div class="upload-zone-title">Choose Profile Picture</div>
+              <div class="upload-zone-sub">Replaces your initials badge across all pages</div>
+              <div id="avatarSelectedTag" class="upload-badge-selected" style="display:none;"></div>
+            </div>
+
+            <div class="stylized-upload-zone" id="coverDropTrigger">
+              <input type="file" id="settingsCoverInput" accept="image/*" style="display:none;" />
+              <div class="upload-zone-title">Choose Cover Wallpaper</div>
+              <div class="upload-zone-sub">Applies a soft blurred background synced with Creator Chat</div>
+              <div id="coverSelectedTag" class="upload-badge-selected" style="display:none;"></div>
+            </div>
+
+            <button type="button" class="primary-cta-btn" id="saveAppearanceBtn" style="width:100%;">Save Photos &amp; Wallpaper</button>
+          </div>
+
+          <div class="settings-section-card">
+            <h3>Account Details &amp; Session</h3>
+            <p>Update how your creator name appears when you publish projects or message fellow builders.</p>
+
+            <div class="form-field">
+              <label for="settingsFirstName">First Name</label>
+              <input id="settingsFirstName" type="text" placeholder="First name" />
+            </div>
+
+            <div class="form-field">
+              <label for="settingsLastName">Last Name</label>
+              <input id="settingsLastName" type="text" placeholder="Last name" />
+            </div>
+
+            <button type="button" class="primary-cta-btn" id="saveNameBtn" style="width:100%; margin-bottom:18px;">Update Display Name</button>
+
+            <hr style="border:none; border-top:1px solid var(--st-border); margin:16px 0;" />
+            <button type="button" class="danger-signout-btn" id="settingsSignOutBtn">Sign Out of GOMUTION</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: My Published Inventions (Only Current User's Projects Appear Here) -->
+      <div id="stab-myBuildsTab" class="settings-subpanel">
+        <div class="settings-section-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div>
+              <h3>My Published Inventions &amp; Files</h3>
+              <p style="margin-bottom:0;">Manage the videos, source code, and schematics you have published to GOMUTION.</p>
+            </div>
+            <button type="button" class="primary-cta-btn" id="myBuildsPublishBtn">+ Publish New</button>
+          </div>
+          <div id="myOwnProjectsList"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Watch History (Searchable & Clearable) -->
+      <div id="stab-watchHistoryTab" class="settings-subpanel">
+        <div class="settings-section-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div>
+              <h3>Your Video Watch History</h3>
+              <p style="margin-bottom:0;">Videos you have watched are saved here so you can revisit any build anytime.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input id="historySearchInput" class="stream-search" style="min-width:190px;" type="search" placeholder="Search watch history..." />
+              <button type="button" class="pill-chip-btn" id="clearHistoryBtn" style="color:#fca5a5;">Clear All History</button>
+            </div>
+          </div>
+          <div id="watchHistoryList"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: 500 MB Storage Expansion & Payment Receipt Verification -->
+      <div id="stab-storageTab" class="settings-subpanel">
+        <div class="settings-two-col">
+          <div class="settings-section-card">
+            <h3>Project Storage Capacity</h3>
+            <p>Upgrade from <strong>50 MB</strong> to <strong>500 MB</strong> so you can upload larger invention videos and complete multi-file engineering projects.</p>
+
+            <div style="display:flex; justify-content:space-between; font-size:0.83rem; font-weight:800;">
+              <span>Storage Used</span>
+              <span id="settingsQuotaReadout">0.0 MB / 50 MB</span>
+            </div>
+            <div class="quota-bar-track">
+              <div id="settingsQuotaFill" class="quota-bar-fill"></div>
+            </div>
+
+            <div class="account-transfer-card" id="paymentAccountDisplay">
+              Loading official transfer account details...
+            </div>
+          </div>
+
+          <div class="settings-section-card">
+            <h3>Submit Payment Receipt</h3>
+            <p>After sending your transfer to the official account, enter the exact date and time of payment and upload your receipt.</p>
+
+            <form id="storageReceiptForm">
+              <div class="form-field">
+                <label for="txDateTimeInput">Date &amp; Time of Payment</label>
+                <input id="txDateTimeInput" type="datetime-local" required />
+              </div>
+
+              <div class="form-field">
+                <label for="txSenderNameInput">Sender / Depositor Name</label>
+                <input id="txSenderNameInput" type="text" placeholder="Name used on transfer" required />
+              </div>
+
+              <div class="stylized-upload-zone" id="receiptDropTrigger">
+                <input type="file" id="txReceiptFileInput" accept="image/*,.pdf" style="display:none;" required />
+                <div class="upload-zone-title">Tap to Upload Payment Receipt</div>
+                <div class="upload-zone-sub">Supports screenshot image or PDF receipt</div>
+                <div id="receiptSelectedTag" class="upload-badge-selected" style="display:none;"></div>
+              </div>
+
+              <button type="submit" class="primary-cta-btn" style="width:100%;">Submit Receipt for 500 MB Upgrade</button>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1224,7 +1384,7 @@
       /* ---------- 1. Cryptographic Integrity Helpers ---------- */
       async function computeIntegritySignature(payloadText) {
         const encoder = new TextEncoder();
-        const data = encoder.encode("GOMUTION_STREAM_V2::" + payloadText);
+        const data = encoder.encode("GOMUTION_STREAM_V3::" + payloadText);
         if (window.crypto && window.crypto.subtle) {
           const digest = await window.crypto.subtle.digest("SHA-256", data);
           return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -1241,7 +1401,6 @@
         return "nonce_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
       }
 
-      /* ---------- 2. Blurred GOMUTION Spinner Controller ---------- */
       function setSyncSpinner(visible, message) {
         const overlay = document.getElementById("gomutionSyncOverlay");
         const label = document.getElementById("syncOverlayText");
@@ -1249,10 +1408,12 @@
         if (overlay) overlay.classList.toggle("active", Boolean(visible));
       }
 
-      /* ---------- 3. Live State (Strictly Null/Empty Until Fetched from Firebase) ---------- */
+      /* ---------- 2. Authenticated User Resolution (No Default/Guest Account Allowed) ---------- */
       let userState = {
         storageKey: "",
         email: "",
+        firstName: "",
+        lastName: "",
         fullName: "",
         avatarUrl: "",
         coverUrl: "",
@@ -1260,80 +1421,118 @@
         usedMb: 0
       };
 
-      let streamVideos = [];
-      let streamRepos = [];
-      let activeRepoId = null;
-      let activeTheaterVideo = null;
-      let pendingPublishNonce = "";
-
-      const likedVideos = new Set(JSON.parse(window.localStorage.getItem("gomution_liked_videos") || "[]"));
-
-      function resolveActiveUser() {
+      function resolveAuthenticatedUserOrRedirect() {
         try {
           if (C && typeof C.getDeviceSession === "function") {
             const sess = C.getDeviceSession();
             if (sess && sess.email) {
               userState.storageKey = sess.storageKey || ("usr_" + sess.email.toLowerCase().replace(/[^a-z0-9]/g, "_"));
               userState.email = sess.email;
+              userState.fullName = sess.fullName || "";
             }
           }
           const timedRaw = window.localStorage.getItem("gomution_timed_auth");
           if (timedRaw) {
             const timed = JSON.parse(timedRaw);
-            if (timed && Date.now() < Number(timed.expiresAt) && timed.email) {
+            if (timed && timed.email && Number(timed.expiresAt) > Date.now()) {
               userState.storageKey = timed.storageKey || userState.storageKey;
               userState.email = timed.email;
+              userState.fullName = timed.fullName || userState.fullName;
             }
           }
         } catch (_e) {}
+
+        if (!userState.email || !userState.storageKey) {
+          window.location.replace("./auth.html?mode=signin&next=stream.html");
+          return false;
+        }
+        return true;
       }
 
-      /* ---------- 4. Fetch Profile, Cover Photo, Videos, Repos & Admin Payment Details from Firebase ---------- */
-      async function fetchAllFromDatabase() {
-        resolveActiveUser();
+      if (!resolveAuthenticatedUserOrRedirect()) return;
+
+      /* ---------- 3. Dynamic Database Collections (Null Until Loaded) ---------- */
+      let allVideos = [];
+      let allRepos = [];
+      let activeRepoId = null;
+      let activeWatchVideo = null;
+      let pendingPublishNonce = "";
+
+      const likedVideoIds = new Set(JSON.parse(window.localStorage.getItem(`gomution_likes_${userState.storageKey}`) || "[]"));
+      let watchHistory = JSON.parse(window.localStorage.getItem(`gomution_history_${userState.storageKey}`) || "[]");
+      let searchInterests = JSON.parse(window.localStorage.getItem(`gomution_interests_${userState.storageKey}`) || "[]");
+
+      function isCurrentUserOwner(item) {
+        if (!item) return false;
+        if (item.ownerKey && item.ownerKey === userState.storageKey) return true;
+        if (item.creatorEmail && item.creatorEmail.toLowerCase() === userState.email.toLowerCase()) return true;
+        return false;
+      }
+
+      function computeInitials(first, last, full) {
+        const f = String(first || "").trim();
+        const l = String(last || "").trim();
+        if (f && l) {
+          return f.charAt(0).toUpperCase() + l.charAt(0).toLowerCase();
+        }
+        const parts = String(full || userState.email || "GM").trim().split(/\s+/);
+        if (parts.length >= 2) {
+          return parts[0].charAt(0).toUpperCase() + parts[1].charAt(0).toLowerCase();
+        }
+        return parts[0].slice(0, 2).toUpperCase();
+      }
+
+      /* ---------- 4. Fetch User Profile, Videos, Repos & Weekly TikTok Avatar from Firebase ---------- */
+      async function loadWorkspaceFromDatabase() {
         if (!C || typeof C.rtdb !== "function") {
-          renderEverything();
+          renderAllViews();
           return;
         }
 
         try {
-          if (userState.storageKey) {
-            const profile = await C.rtdb(`users/${userState.storageKey}`, "GET");
-            if (profile && typeof profile === "object") {
-              userState.fullName = profile.fullName || `${profile.firstName || ""} ${profile.lastName || ""}`.trim();
-              userState.avatarUrl = profile.avatarUrl || profile.photoUrl || "";
-              userState.coverUrl = profile.coverUrl || profile.bannerUrl || "";
-              userState.quotaMb = Number(profile.storageQuotaMb) || 50;
-              userState.usedMb = Number(profile.storageUsedMb) || 0;
-            }
+          const profile = await C.rtdb(`users/${userState.storageKey}`, "GET");
+          if (!profile || typeof profile !== "object") {
+            // Require valid registered profile in database
+            window.location.replace("./auth.html?mode=signup&next=stream.html");
+            return;
           }
 
-          // Fetch dynamic videos (zero hardcoded fallbacks)
+          userState.firstName = profile.firstName || (profile.fullName || "").split(" ")[0] || "";
+          userState.lastName = profile.lastName || (profile.fullName || "").split(" ").slice(1).join(" ") || "";
+          userState.fullName = profile.fullName || `${userState.firstName} ${userState.lastName}`.trim();
+          if (!userState.fullName) {
+            window.location.replace("./auth.html?mode=signup&next=stream.html");
+            return;
+          }
+
+          userState.avatarUrl = profile.avatarUrl || profile.photoUrl || "";
+          userState.coverUrl = profile.coverUrl || profile.bannerUrl || "";
+          userState.quotaMb = Number(profile.storageQuotaMb) || 50;
+          userState.usedMb = Number(profile.storageUsedMb) || 0;
+
+          // Fetch all stream videos
           const videosNode = await C.rtdb("gomution/streamVideos", "GET");
           if (videosNode && typeof videosNode === "object") {
-            streamVideos = Object.keys(videosNode)
+            allVideos = Object.keys(videosNode)
               .map((k) => ({ id: k, ...videosNode[k] }))
               .filter((v) => v && v.title)
               .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
           } else {
-            streamVideos = [];
+            allVideos = [];
           }
 
-          // Fetch dynamic code & circuit repositories
+          // Fetch all stream repos
           const reposNode = await C.rtdb("gomution/streamRepos", "GET");
           if (reposNode && typeof reposNode === "object") {
-            streamRepos = Object.keys(reposNode)
+            allRepos = Object.keys(reposNode)
               .map((k) => ({ id: k, ...reposNode[k] }))
               .filter((r) => r && r.filename)
               .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
-            if (streamRepos.length && !activeRepoId) {
-              activeRepoId = streamRepos[0].id;
-            }
           } else {
-            streamRepos = [];
+            allRepos = [];
           }
 
-          // Fetch community announcements, TikTok follower count & payment account from Firebase
+          // Fetch developer-controlled TikTok weekly avatar, announcements & payment account
           const controlNode = await C.rtdb("gomution/developerControl", "GET");
           if (controlNode && typeof controlNode === "object") {
             if (controlNode.announcement && controlNode.announcement.active && controlNode.announcement.message) {
@@ -1345,59 +1544,74 @@
               document.getElementById("communityNoticeBar").classList.add("visible");
             }
 
+            if (controlNode.tiktokAvatarUrl) {
+              document.getElementById("tiktokWeeklyAvatar").src = controlNode.tiktokAvatarUrl;
+            }
             if (controlNode.tiktokFollowers) {
-              document.getElementById("tiktokFollowersText").textContent = `${controlNode.tiktokFollowers} Followers`;
+              document.getElementById("tiktokFollowersLabel").textContent = `${controlNode.tiktokFollowers} Followers • Watch live builds & prototypes`;
             }
 
             const acctBox = document.getElementById("paymentAccountDisplay");
             if (controlNode.paymentAccount && controlNode.paymentAccount.accountNumber) {
               const pa = controlNode.paymentAccount;
               acctBox.innerHTML = `
-                <strong style="color:#6ee7b7; display:block; margin-bottom:4px;">Official Payment Account for 500 MB Expansion</strong>
+                <strong style="color:#6ee7b7; display:block; margin-bottom:4px;">Official Transfer Account for 500 MB Upgrade</strong>
                 Bank: <strong>${pa.bankName || "GOMUTION Settlement Bank"}</strong><br/>
                 Account Number: <strong>${pa.accountNumber}</strong><br/>
                 Account Name: <strong>${pa.accountName || "GOMUTION"}</strong><br/>
-                Upgrade Amount: <strong>${pa.upgradeFee || "500 MB Creator Plan"}</strong>
+                Upgrade Fee: <strong>${pa.upgradeFee || "500 MB Storage Plan"}</strong>
               `;
             } else {
-              acctBox.textContent = "Payment account details will appear here once configured by the platform team.";
+              acctBox.textContent = "Transfer account details will appear here once updated by the GOMUTION team.";
             }
           }
         } catch (_e) {}
 
-        renderEverything();
+        renderAllViews();
       }
 
-      /* ---------- 5. Render Creator Profile, Blurred Cover Wallpaper & Settings ---------- */
-      function renderCreatorProfile() {
-        const displayName = userState.fullName || userState.email || "Creator Workspace";
-        document.getElementById("headerCreatorName").textContent = displayName;
-        document.getElementById("settingsFullName").value = userState.fullName || "";
+      /* ---------- 5. Render Profile, Blurred Wallpaper & Settings ---------- */
+      function renderProfileAndSettings() {
+        document.getElementById("settingsHeroName").textContent = userState.fullName;
+        document.getElementById("settingsHeroEmail").textContent = userState.email;
+        document.getElementById("settingsFirstName").value = userState.firstName;
+        document.getElementById("settingsLastName").value = userState.lastName;
 
-        const avatarImg = document.getElementById("headerAvatarImg");
-        const avatarFallback = document.getElementById("headerAvatarFallback");
+        const initials = computeInitials(userState.firstName, userState.lastName, userState.fullName);
+        const initialsEl = document.getElementById("settingsAvatarInitials");
+        const avatarImg = document.getElementById("settingsAvatarPreviewImg");
+
         if (userState.avatarUrl) {
           avatarImg.src = userState.avatarUrl;
           avatarImg.style.display = "block";
-          avatarFallback.style.display = "none";
+          initialsEl.style.display = "none";
         } else {
-          const initials = displayName.split(" ").map((s) => s[0]).join("").slice(0, 2).toUpperCase() || "GM";
-          avatarFallback.textContent = initials;
-          avatarFallback.style.display = "flex";
+          initialsEl.textContent = initials;
+          initialsEl.style.display = "block";
           avatarImg.style.display = "none";
         }
 
-        const coverImg = document.getElementById("blurredCoverImg");
+        const coverBannerImg = document.getElementById("settingsCoverPreviewImg");
+        const bgBlurImg = document.getElementById("blurredCoverImg");
         if (userState.coverUrl) {
-          coverImg.src = userState.coverUrl;
+          coverBannerImg.src = userState.coverUrl;
+          coverBannerImg.style.display = "block";
+          bgBlurImg.src = userState.coverUrl;
+          bgBlurImg.classList.add("loaded");
+        } else {
+          coverBannerImg.style.display = "none";
+          bgBlurImg.classList.remove("loaded");
         }
 
         const pct = Math.min(100, Math.round((userState.usedMb / userState.quotaMb) * 100));
         document.getElementById("settingsQuotaReadout").textContent = `${userState.usedMb.toFixed(1)} MB / ${userState.quotaMb} MB`;
         document.getElementById("settingsQuotaFill").style.width = `${pct}%`;
+
+        renderMyOwnProjects();
+        renderWatchHistory("");
       }
 
-      /* ---------- 6. Video Tube Rendering With Custom Controls, Red Progress Line & Auto-Play on Scroll ---------- */
+      /* ---------- 6. Render Community Video Tube (Excludes Current User's Own Videos) ---------- */
       function formatSeconds(sec) {
         if (!isFinite(sec) || sec < 0) return "0:00";
         const m = Math.floor(sec / 60);
@@ -1405,33 +1619,36 @@
         return `${m}:${String(s).padStart(2, "0")}`;
       }
 
-      function renderVideoTube(filterText) {
+      function renderCommunityVideoTube(query) {
         const grid = document.getElementById("videoTubeGrid");
         const emptyEl = document.getElementById("videoTubeEmpty");
-        const q = String(filterText || "").trim().toLowerCase();
+        const q = String(query || "").trim().toLowerCase();
 
-        const list = streamVideos.filter((v) =>
+        // Strictly show OTHER creators' videos on the public feed
+        const communityVideos = allVideos.filter((v) => !isCurrentUserOwner(v));
+        const filtered = communityVideos.filter((v) =>
           !q ||
           String(v.title || "").toLowerCase().includes(q) ||
           String(v.category || "").toLowerCase().includes(q) ||
           String(v.creator || "").toLowerCase().includes(q)
         );
 
-        if (!list.length) {
+        if (!filtered.length) {
           grid.innerHTML = "";
           emptyEl.style.display = "block";
           return;
         }
 
         emptyEl.style.display = "none";
-        grid.innerHTML = list.map((v) => {
-          const isLiked = likedVideos.has(v.id);
+        grid.innerHTML = filtered.map((v) => {
+          const isLiked = likedVideoIds.has(v.id);
           const likesCount = Number(v.likes || 0) + (isLiked ? 1 : 0);
           const hasDirectVideo = Boolean(v.videoUrl && !v.youtubeId);
 
           return `
             <article class="video-card-open" data-vid-card="${v.id}">
-              <div class="custom-player-shell" data-open-theater="${v.id}">
+              <div class="custom-player-shell" data-open-watch="${v.id}">
+                <div class="fast-forward-badge" id="ffBadge_${v.id}">&#9193; 2x Fast Forward</div>
                 ${hasDirectVideo
                   ? `<video class="scroll-watch-video" src="${v.videoUrl}" poster="${v.poster || "./167.png"}" muted playsinline preload="metadata"></video>`
                   : `<img src="${v.poster || (v.youtubeId ? `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg` : "./167.png")}" alt="${v.title}" />`
@@ -1451,32 +1668,33 @@
                 </div>
               </div>
 
-              <h3 class="video-meta-title" data-open-theater="${v.id}">${v.title}</h3>
+              <h3 class="video-meta-title" data-open-watch="${v.id}">${v.title}</h3>
               <div class="video-meta-desc">By <strong>${v.creator || "Creator"}</strong> &bull; ${v.category || "Invention"} &mdash; ${v.summary || ""}</div>
 
               <div class="video-engagement-row">
                 <button type="button" class="pill-chip-btn ${isLiked ? "active" : ""}" data-like-vid="${v.id}">
                   &#9829; ${likesCount}
                 </button>
-                <button type="button" class="pill-chip-btn" data-open-theater="${v.id}">
-                  Watch &amp; Ask AI
+                <button type="button" class="pill-chip-btn" data-open-watch="${v.id}">
+                  Watch Full View
                 </button>
-                <button type="button" class="pill-chip-btn" data-share-vid="${v.id}">
-                  Share
-                </button>
+                <a class="pill-chip-btn" href="./chat.html?to=${encodeURIComponent(v.creatorEmail || v.ownerKey || "")}&name=${encodeURIComponent(v.creator || "Creator")}">
+                  Message Creator
+                </a>
               </div>
             </article>
           `;
         }).join("");
 
-        wireVideoCards();
+        wireCommunityVideoInteractions();
       }
 
-      function wireVideoCards() {
-        // Play / Pause / +10s & Red Scrubber Line
+      function wireCommunityVideoInteractions() {
         document.querySelectorAll("[data-vid-card]").forEach((card) => {
           const id = card.getAttribute("data-vid-card");
+          const shell = card.querySelector(".custom-player-shell");
           const videoEl = card.querySelector("video");
+          const ffBadge = document.getElementById(`ffBadge_${id}`);
           const redFill = document.getElementById(`redFill_${id}`);
           const timeLabel = document.getElementById(`timeLabel_${id}`);
           const scrubTrack = card.querySelector(`[data-scrub-for="${id}"]`);
@@ -1518,47 +1736,59 @@
                 }
               });
             }
+
+            // Hold-to-Fast-Forward (2x Speed + Visual Indicator While Holding)
+            let holdTimer = null;
+            let didHold = false;
+
+            const startHold = () => {
+              didHold = false;
+              holdTimer = setTimeout(() => {
+                didHold = true;
+                videoEl.playbackRate = 2.0;
+                if (videoEl.paused) videoEl.play().catch(() => {});
+                if (ffBadge) ffBadge.classList.add("active");
+              }, 260);
+            };
+
+            const endHold = (e) => {
+              clearTimeout(holdTimer);
+              videoEl.playbackRate = 1.0;
+              if (ffBadge) ffBadge.classList.remove("active");
+              if (didHold && e) {
+                e.stopPropagation();
+                e.preventDefault();
+              }
+            };
+
+            shell.addEventListener("pointerdown", startHold);
+            shell.addEventListener("pointerup", endHold);
+            shell.addEventListener("pointerleave", endHold);
+            shell.addEventListener("pointercancel", endHold);
           }
         });
 
-        // Open Theater View (Shows full player, creator's other videos & GOMUTION Video AI Assistant)
-        document.querySelectorAll("[data-open-theater]").forEach((el) => {
+        // Open Dedicated Watch Page on Click
+        document.querySelectorAll("[data-open-watch]").forEach((el) => {
           el.addEventListener("click", () => {
-            const vidId = el.getAttribute("data-open-theater");
-            const item = streamVideos.find((x) => x.id === vidId);
-            if (item) openTheaterForVideo(item);
+            const vidId = el.getAttribute("data-open-watch");
+            const item = allVideos.find((x) => x.id === vidId);
+            if (item) openWatchPage(item);
           });
         });
 
-        // Like Button
+        // Like Toggle
         document.querySelectorAll("[data-like-vid]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const vidId = btn.getAttribute("data-like-vid");
-            if (likedVideos.has(vidId)) likedVideos.delete(vidId);
-            else likedVideos.add(vidId);
-            window.localStorage.setItem("gomution_liked_videos", JSON.stringify(Array.from(likedVideos)));
-            renderVideoTube(document.getElementById("globalSearchInput").value);
-            renderMyActivity();
+            if (likedVideoIds.has(vidId)) likedVideoIds.delete(vidId);
+            else likedVideoIds.add(vidId);
+            window.localStorage.setItem(`gomution_likes_${userState.storageKey}`, JSON.stringify(Array.from(likedVideoIds)));
+            renderCommunityVideoTube(document.getElementById("globalSearchInput").value);
           });
         });
 
-        // Share Button
-        document.querySelectorAll("[data-share-vid]").forEach((btn) => {
-          btn.addEventListener("click", async () => {
-            const vidId = btn.getAttribute("data-share-vid");
-            const item = streamVideos.find((x) => x.id === vidId);
-            const shareText = item ? `${item.title} on GOMUTION: ${window.location.href}` : window.location.href;
-            if (navigator.share) {
-              try { await navigator.share({ title: item ? item.title : "GOMUTION", text: shareText, url: window.location.href }); } catch (_e) {}
-            } else if (navigator.clipboard) {
-              await navigator.clipboard.writeText(shareText);
-              btn.textContent = "Copied!";
-              setTimeout(() => { btn.textContent = "Share"; }, 1600);
-            }
-          });
-        });
-
-        // Auto-Play When Video Stays Steady in View While Scrolling
+        // Autoplay When Video Stays Steady in View While Scrolling
         if ("IntersectionObserver" in window) {
           const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
@@ -1575,12 +1805,34 @@
         }
       }
 
-      /* ---------- 7. Theater View, Creator's Other Projects & GOMUTION Video AI Assistant ---------- */
-      function openTheaterForVideo(video) {
-        activeTheaterVideo = video;
-        const stage = document.getElementById("theaterStage");
-        const mount = document.getElementById("theaterPlayerMount");
+      /* ---------- 7. Dedicated Watch Page + Direct Handoff to chat.html GOMUTION AI ---------- */
+      function recordWatchHistory(video) {
+        watchHistory = [
+          {
+            id: video.id,
+            title: video.title,
+            creator: video.creator || "Creator",
+            category: video.category || "Invention",
+            watchedAt: Date.now()
+          },
+          ...watchHistory.filter((h) => h.id !== video.id)
+        ].slice(0, 60);
+        window.localStorage.setItem(`gomution_history_${userState.storageKey}`, JSON.stringify(watchHistory));
 
+        if (video.category && !searchInterests.includes(video.category.toLowerCase())) {
+          searchInterests.unshift(video.category.toLowerCase());
+          searchInterests = searchInterests.slice(0, 15);
+          window.localStorage.setItem(`gomution_interests_${userState.storageKey}`, JSON.stringify(searchInterests));
+        }
+        renderWatchHistory(document.getElementById("historySearchInput").value);
+        renderRecommendedBuilds();
+      }
+
+      function openWatchPage(video) {
+        activeWatchVideo = video;
+        recordWatchHistory(video);
+
+        const mount = document.getElementById("watchPlayerMount");
         if (video.youtubeId) {
           mount.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
         } else if (video.videoUrl) {
@@ -1589,71 +1841,92 @@
           mount.innerHTML = `<img src="${video.poster || "./167.png"}" alt="${video.title}" />`;
         }
 
-        document.getElementById("theaterTitle").textContent = video.title;
-        document.getElementById("theaterSummary").textContent = `Published by ${video.creator || "Creator"} • ${video.category || "Invention"} — ${video.summary || ""}`;
-        document.getElementById("aiVideoReplyLog").textContent = `Watching "${video.title}". Ask me anything about how this project is built or how it functions.`;
+        document.getElementById("watchPageTitle").textContent = video.title;
+        document.getElementById("watchPageCreator").textContent = `Published by ${video.creator || "Creator"} • ${video.category || "Invention"}`;
+        document.getElementById("watchPageSummary").textContent = video.summary || "";
 
-        // Render other videos published by this same creator
-        const creatorName = String(video.creator || "").toLowerCase();
-        const others = streamVideos.filter((v) => v.id !== video.id && String(v.creator || "").toLowerCase() === creatorName);
-        document.getElementById("moreByCreatorLabel").textContent = others.length
-          ? `More inventions published by ${video.creator}`
-          : `Other inventions on GOMUTION`;
+        const chatBtn = document.getElementById("watchCreatorChatBtn");
+        chatBtn.onclick = () => {
+          window.location.href = `./chat.html?to=${encodeURIComponent(video.creatorEmail || video.ownerKey || "")}&name=${encodeURIComponent(video.creator || "Creator")}`;
+        };
 
-        const relatedList = others.length ? others : streamVideos.filter((v) => v.id !== video.id).slice(0, 4);
-        const relGrid = document.getElementById("creatorRelatedGrid");
-        relGrid.innerHTML = relatedList.map((r) => `
-          <div class="video-card-open" style="cursor:pointer;" data-switch-theater="${r.id}">
-            <div class="custom-player-shell">
-              <img src="${r.poster || (r.youtubeId ? `https://i.ytimg.com/vi/${r.youtubeId}/hqdefault.jpg` : "./167.png")}" alt="${r.title}" />
+        // Other videos by this creator + related category videos (excluding current user's own videos)
+        const communityPool = allVideos.filter((v) => !isCurrentUserOwner(v) && v.id !== video.id);
+        const bySameCreator = communityPool.filter((v) => String(v.creator || "").toLowerCase() === String(video.creator || "").toLowerCase());
+        const relatedPool = bySameCreator.length ? bySameCreator : communityPool.slice(0, 6);
+
+        document.getElementById("watchRelatedHeading").textContent = bySameCreator.length
+          ? `More Videos Published by ${video.creator}`
+          : "Related Invention Videos";
+
+        const relList = document.getElementById("watchRelatedList");
+        relList.innerHTML = relatedPool.map((r) => `
+          <div style="display:flex; gap:12px; cursor:pointer; align-items:center;" data-switch-watch="${r.id}">
+            <img src="${r.poster || (r.youtubeId ? `https://i.ytimg.com/vi/${r.youtubeId}/hqdefault.jpg` : "./167.png")}" alt="${r.title}" style="width:128px; aspect-ratio:16/9; border-radius:9px; object-fit:cover; flex-shrink:0;" />
+            <div>
+              <strong style="font-size:0.88rem; display:block; line-height:1.3;">${r.title}</strong>
+              <span style="font-size:0.77rem; color:var(--st-muted);">${r.creator || "Creator"}</span>
             </div>
-            <strong style="font-size:0.88rem;">${r.title}</strong>
           </div>
-        `).join("");
+        `).join("") || `<p style="font-size:0.83rem; color:var(--st-muted);">No additional videos available yet.</p>`;
 
-        relGrid.querySelectorAll("[data-switch-theater]").forEach((card) => {
-          card.addEventListener("click", () => {
-            const next = streamVideos.find((x) => x.id === card.getAttribute("data-switch-theater"));
-            if (next) openTheaterForVideo(next);
+        relList.querySelectorAll("[data-switch-watch]").forEach((row) => {
+          row.addEventListener("click", () => {
+            const next = allVideos.find((x) => x.id === row.getAttribute("data-switch-watch"));
+            if (next) openWatchPage(next);
           });
         });
 
-        stage.classList.add("open");
-        stage.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("watchVideoSubpage").classList.add("open");
       }
 
-      document.getElementById("closeTheaterBtn").addEventListener("click", () => {
-        document.getElementById("theaterStage").classList.remove("open");
-        document.getElementById("theaterPlayerMount").innerHTML = "";
-        activeTheaterVideo = null;
+      document.getElementById("closeWatchPageBtn").addEventListener("click", () => {
+        document.getElementById("watchVideoSubpage").classList.remove("open");
+        document.getElementById("watchPlayerMount").innerHTML = "";
+        activeWatchVideo = null;
       });
 
-      document.getElementById("aiVideoForm").addEventListener("submit", (e) => {
+      // Seamless Handoff to chat.html GOMUTION AI with Exact Video Question
+      function routeQuestionToGomutionAi(questionText) {
+        if (!activeWatchVideo) return;
+        const prompt = `Regarding the video "${activeWatchVideo.title}" (${activeWatchVideo.category || "Invention"} by ${activeWatchVideo.creator || "Creator"}): ${questionText}`;
+        try {
+          window.localStorage.setItem("gomution_ai_handoff_prompt", JSON.stringify({
+            prompt,
+            videoId: activeWatchVideo.id,
+            videoTitle: activeWatchVideo.title,
+            createdAt: Date.now()
+          }));
+        } catch (_e) {}
+        window.location.href = `./chat.html?aiPrompt=${encodeURIComponent(prompt)}`;
+      }
+
+      document.getElementById("handoffToChatAiForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        const qInput = document.getElementById("aiVideoQuestion");
-        const question = qInput.value.trim();
-        if (!question || !activeTheaterVideo) return;
-
-        const log = document.getElementById("aiVideoReplyLog");
-        const v = activeTheaterVideo;
-        const reply = `GOMUTION AI on "${v.title}": This ${v.category || "invention"} project by ${v.creator || "the creator"} focuses on ${v.summary || "practical hands-on engineering"}. For your question ("${question}"), inspect the circuit connections and power ratings carefully before testing your own build.`;
-        log.textContent = reply;
-        qInput.value = "";
+        const q = document.getElementById("handoffAiQuestionInput").value.trim();
+        if (q) routeQuestionToGomutionAi(q);
       });
 
-      /* ---------- 8. Code & Circuit Repository Tree Rendering ---------- */
-      function renderRepoTree(filterText) {
+      document.querySelectorAll("[data-quick-ai]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          routeQuestionToGomutionAi(btn.getAttribute("data-quick-ai"));
+        });
+      });
+
+      /* ---------- 8. Community Code & Circuit Tree (Excludes Current User's Own Files) ---------- */
+      function renderCommunityRepoTree(query) {
         const splitView = document.getElementById("repoSplitView");
         const emptyEl = document.getElementById("repoEmptyState");
-        const q = String(filterText || "").trim().toLowerCase();
+        const q = String(query || "").trim().toLowerCase();
 
-        const list = streamRepos.filter((r) =>
+        const communityRepos = allRepos.filter((r) => !isCurrentUserOwner(r));
+        const filtered = communityRepos.filter((r) =>
           !q ||
           String(r.filename || "").toLowerCase().includes(q) ||
           String(r.category || "").toLowerCase().includes(q)
         );
 
-        if (!list.length) {
+        if (!filtered.length) {
           splitView.style.display = "none";
           emptyEl.style.display = "block";
           return;
@@ -1661,10 +1934,10 @@
 
         splitView.style.display = "grid";
         emptyEl.style.display = "none";
-        if (!list.some((x) => x.id === activeRepoId)) activeRepoId = list[0].id;
+        if (!filtered.some((x) => x.id === activeRepoId)) activeRepoId = filtered[0].id;
 
         const ul = document.getElementById("repoTreeList");
-        ul.innerHTML = list.map((f) => `
+        ul.innerHTML = filtered.map((f) => `
           <li>
             <button type="button" class="repo-item-btn ${f.id === activeRepoId ? "active" : ""}" data-repo-select="${f.id}">
               <span>&#128196; ${f.filename}</span>
@@ -1673,15 +1946,19 @@
           </li>
         `).join("");
 
-        const current = list.find((x) => x.id === activeRepoId) || list[0];
+        const current = filtered.find((x) => x.id === activeRepoId) || filtered[0];
         document.getElementById("repoActiveFilename").textContent = current.filename;
         document.getElementById("repoActiveMeta").textContent = `By ${current.author || "Creator"} • ${current.category || "Repository"}`;
         document.getElementById("repoCodeDisplay").textContent = current.content || current.summary || "";
 
+        document.getElementById("chatRepoAuthorBtn").onclick = () => {
+          window.location.href = `./chat.html?to=${encodeURIComponent(current.creatorEmail || current.ownerKey || "")}&name=${encodeURIComponent(current.author || "Creator")}`;
+        };
+
         ul.querySelectorAll("[data-repo-select]").forEach((btn) => {
           btn.addEventListener("click", () => {
             activeRepoId = btn.getAttribute("data-repo-select");
-            renderRepoTree(document.getElementById("globalSearchInput").value);
+            renderCommunityRepoTree(document.getElementById("globalSearchInput").value);
           });
         });
       }
@@ -1692,61 +1969,173 @@
           await navigator.clipboard.writeText(text);
           const btn = document.getElementById("copyRepoCodeBtn");
           btn.textContent = "Copied!";
-          setTimeout(() => { btn.textContent = "Copy File Content"; }, 1500);
+          setTimeout(() => { btn.textContent = "Copy Content"; }, 1500);
         }
       });
 
-      /* ---------- 9. My Activity Stream ---------- */
-      function renderMyActivity() {
-        const mount = document.getElementById("myActivityList");
-        const myLiked = streamVideos.filter((v) => likedVideos.has(v.id));
+      /* ---------- 9. Recommended Builds (Based on Search & Watch Interests) ---------- */
+      function renderRecommendedBuilds() {
+        const grid = document.getElementById("recommendedList");
+        const emptyEl = document.getElementById("recommendedEmpty");
+        const communityVideos = allVideos.filter((v) => !isCurrentUserOwner(v));
 
-        if (!myLiked.length && !streamVideos.length && !streamRepos.length) {
-          mount.innerHTML = `
-            <div class="empty-stream-state">
-              <h3>Your Personal Activity Feed is Ready</h3>
-              <p>Videos you like and inventions you publish will appear right here automatically.</p>
-            </div>
-          `;
+        if (!communityVideos.length) {
+          grid.innerHTML = "";
+          emptyEl.style.display = "block";
           return;
         }
 
-        mount.innerHTML = myLiked.map((v) => `
-          <div style="padding:14px 0; border-bottom:1px solid var(--st-border);">
-            <div style="font-size:0.76rem; color:#67e8f9; font-weight:800;">Liked Invention Video</div>
-            <strong style="font-size:1rem;">${v.title}</strong>
-            <p style="font-size:0.84rem; color:var(--st-muted);">${v.summary || ""}</p>
-          </div>
-        `).join("") || `
-          <div class="empty-stream-state">
-            <h3>No Liked Videos Yet</h3>
-            <p>Tap the heart button on any invention video in Video Tube to bookmark it here.</p>
-          </div>
-        `;
+        const matched = searchInterests.length
+          ? communityVideos.filter((v) =>
+              searchInterests.some((term) =>
+                String(v.title || "").toLowerCase().includes(term) ||
+                String(v.category || "").toLowerCase().includes(term)
+              )
+            )
+          : communityVideos.slice(0, 6);
+
+        const list = matched.length ? matched : communityVideos.slice(0, 6);
+        emptyEl.style.display = "none";
+        grid.innerHTML = list.map((v) => `
+          <article class="video-card-open" style="cursor:pointer;" data-rec-watch="${v.id}">
+            <div class="custom-player-shell">
+              <img src="${v.poster || (v.youtubeId ? `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg` : "./167.png")}" alt="${v.title}" />
+            </div>
+            <h3 class="video-meta-title">${v.title}</h3>
+            <div class="video-meta-desc">By <strong>${v.creator || "Creator"}</strong> &bull; ${v.category || "Invention"}</div>
+          </article>
+        `).join("");
+
+        grid.querySelectorAll("[data-rec-watch]").forEach((card) => {
+          card.addEventListener("click", () => {
+            const item = allVideos.find((x) => x.id === card.getAttribute("data-rec-watch"));
+            if (item) openWatchPage(item);
+          });
+        });
       }
 
-      function renderEverything() {
+      /* ---------- 10. Settings: Own Published Inventions & Watch History ---------- */
+      function renderMyOwnProjects() {
+        const container = document.getElementById("myOwnProjectsList");
+        const myVideos = allVideos.filter((v) => isCurrentUserOwner(v));
+        const myRepos = allRepos.filter((r) => isCurrentUserOwner(r));
+
+        if (!myVideos.length && !myRepos.length) {
+          container.innerHTML = `<p style="font-size:0.85rem; color:var(--st-muted);">You haven't published any inventions yet. Tap "+ Publish New" above to share your first build.</p>`;
+          return;
+        }
+
+        container.innerHTML = [
+          ...myVideos.map((v) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--st-border);">
+              <div>
+                <span style="font-size:0.73rem; color:#6ee7b7; font-weight:800;">VIDEO &bull; ${v.category || "Invention"}</span>
+                <strong style="display:block; font-size:0.95rem;">${v.title}</strong>
+              </div>
+              <button type="button" class="pill-chip-btn" style="color:#fca5a5;" data-del-my-vid="${v.id}">Remove</button>
+            </div>
+          `),
+          ...myRepos.map((r) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--st-border);">
+              <div>
+                <span style="font-size:0.73rem; color:#67e8f9; font-weight:800;">${r.fileFormat || "FILE"} &bull; ${r.category || "Code"}</span>
+                <strong style="display:block; font-size:0.95rem;">${r.filename}</strong>
+              </div>
+              <button type="button" class="pill-chip-btn" style="color:#fca5a5;" data-del-my-repo="${r.id}">Remove</button>
+            </div>
+          `)
+        ].join("");
+
+        container.querySelectorAll("[data-del-my-vid]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.getAttribute("data-del-my-vid");
+            setSyncSpinner(true, "Removing video...");
+            try {
+              if (C && typeof C.rtdb === "function") await C.rtdb(`gomution/streamVideos/${id}`, "DELETE");
+              allVideos = allVideos.filter((x) => x.id !== id);
+              renderMyOwnProjects();
+            } finally {
+              setSyncSpinner(false);
+            }
+          });
+        });
+
+        container.querySelectorAll("[data-del-my-repo]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.getAttribute("data-del-my-repo");
+            setSyncSpinner(true, "Removing file...");
+            try {
+              if (C && typeof C.rtdb === "function") await C.rtdb(`gomution/streamRepos/${id}`, "DELETE");
+              allRepos = allRepos.filter((x) => x.id !== id);
+              renderMyOwnProjects();
+            } finally {
+              setSyncSpinner(false);
+            }
+          });
+        });
+      }
+
+      function renderWatchHistory(filterQuery) {
+        const listEl = document.getElementById("watchHistoryList");
+        const q = String(filterQuery || "").trim().toLowerCase();
+        const items = watchHistory.filter((h) =>
+          !q || h.title.toLowerCase().includes(q) || h.creator.toLowerCase().includes(q)
+        );
+
+        if (!items.length) {
+          listEl.innerHTML = `<p style="font-size:0.85rem; color:var(--st-muted);">No watched videos found in your history.</p>`;
+          return;
+        }
+
+        listEl.innerHTML = items.map((h) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid var(--st-border);">
+            <div>
+              <strong style="font-size:0.92rem; display:block;">${h.title}</strong>
+              <span style="font-size:0.78rem; color:var(--st-muted);">By ${h.creator} &bull; Watched ${new Date(h.watchedAt).toLocaleDateString()}</span>
+            </div>
+            <button type="button" class="pill-chip-btn" style="color:#fca5a5;" data-del-hist="${h.id}">Delete</button>
+          </div>
+        `).join("");
+
+        listEl.querySelectorAll("[data-del-hist]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-del-hist");
+            watchHistory = watchHistory.filter((x) => x.id !== id);
+            window.localStorage.setItem(`gomution_history_${userState.storageKey}`, JSON.stringify(watchHistory));
+            renderWatchHistory(document.getElementById("historySearchInput").value);
+          });
+        });
+      }
+
+      document.getElementById("historySearchInput").addEventListener("input", (e) => {
+        renderWatchHistory(e.target.value);
+      });
+
+      document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+        watchHistory = [];
+        window.localStorage.setItem(`gomution_history_${userState.storageKey}`, "[]");
+        renderWatchHistory("");
+      });
+
+      function renderAllViews() {
         const q = document.getElementById("globalSearchInput").value;
-        renderCreatorProfile();
-        renderVideoTube(q);
-        renderRepoTree(q);
-        renderMyActivity();
+        renderProfileAndSettings();
+        renderCommunityVideoTube(q);
+        renderCommunityRepoTree(q);
+        renderRecommendedBuilds();
       }
 
-      /* ---------- 10. Dedicated Publish Invention Subpage (File Import + Auto YouTube URL Fetch) ---------- */
+      /* ---------- 11. Publish Invention Flow (Launched From Settings) ---------- */
       let importedFileMeta = null;
       let importedYoutubeMeta = null;
 
-      function extractYoutubeVideoId(url) {
-        const match = String(url || "").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-        return match ? match[1] : "";
-      }
-
-      document.getElementById("launchPublishPageBtn").addEventListener("click", () => {
+      function openPublishFromSettings() {
         pendingPublishNonce = generateSubmissionNonce();
         document.getElementById("publishSubpage").classList.add("open");
-      });
+      }
 
+      document.getElementById("settingsOpenPublishBtn").addEventListener("click", openPublishFromSettings);
+      document.getElementById("myBuildsPublishBtn").addEventListener("click", openPublishFromSettings);
       document.getElementById("closePublishPageBtn").addEventListener("click", () => {
         document.getElementById("publishSubpage").classList.remove("open");
       });
@@ -1763,7 +2152,7 @@
         const sizeMb = Math.max(0.1, +(file.size / (1024 * 1024)).toFixed(2));
         const pill = document.getElementById("detectedFormatPill");
         pill.style.display = "inline-block";
-        pill.textContent = `File Format: ${ext} • ${file.name} (${sizeMb} MB)`;
+        pill.textContent = `Detected Format: ${ext} • ${file.name} (${sizeMb} MB)`;
 
         if (!document.getElementById("pubProjectTitle").value) {
           document.getElementById("pubProjectTitle").value = file.name.replace(/\.[^/.]+$/, "");
@@ -1786,6 +2175,11 @@
         }
       });
 
+      function extractYoutubeVideoId(url) {
+        const match = String(url || "").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        return match ? match[1] : "";
+      }
+
       document.getElementById("fetchYoutubeBtn").addEventListener("click", async () => {
         const urlVal = document.getElementById("youtubeImportInput").value.trim();
         const ytId = extractYoutubeVideoId(urlVal);
@@ -1802,7 +2196,7 @@
         preview.style.color = "#67e8f9";
         preview.textContent = "Fetching video details from YouTube...";
 
-        let fetchedTitle = "YouTube Invention Build";
+        let fetchedTitle = "YouTube Invention Demo";
         try {
           const resp = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(urlVal)}&format=json`);
           if (resp.ok) {
@@ -1820,7 +2214,7 @@
         document.getElementById("pubProjectTitle").value = fetchedTitle;
         const pill = document.getElementById("detectedFormatPill");
         pill.style.display = "inline-block";
-        pill.textContent = `File Format: YOUTUBE VIDEO (${ytId})`;
+        pill.textContent = `Detected Format: YOUTUBE VIDEO (${ytId})`;
         preview.style.color = "#6ee7b7";
         preview.textContent = `Imported: "${fetchedTitle}"`;
       });
@@ -1832,12 +2226,11 @@
         const title = document.getElementById("pubProjectTitle").value.trim();
         const category = document.getElementById("pubProjectCategory").value.trim();
         const summary = document.getElementById("pubProjectSummary").value.trim();
-        const creator = userState.fullName || userState.email || "GOMUTION Creator";
 
-        setSyncSpinner(true, "GOMUTION is encrypting and syncing your project to the cloud...");
+        setSyncSpinner(true, "GOMUTION is syncing your project to the cloud...");
 
         try {
-          const signature = await computeIntegritySignature(`${pendingPublishNonce}:${title}:${creator}`);
+          const signature = await computeIntegritySignature(`${pendingPublishNonce}:${title}:${userState.storageKey}`);
           pendingPublishNonce = "";
 
           const isVideo = Boolean(importedYoutubeMeta) || (importedFileMeta && importedFileMeta.mimeType.startsWith("video/"));
@@ -1846,8 +2239,10 @@
             const vidId = "vid_" + Date.now();
             const newVid = {
               id: vidId,
+              ownerKey: userState.storageKey,
+              creatorEmail: userState.email,
+              creator: userState.fullName,
               title,
-              creator,
               category,
               summary,
               fileFormat: importedYoutubeMeta ? "YouTube Video" : (importedFileMeta ? importedFileMeta.ext : "Video"),
@@ -1862,13 +2257,15 @@
             if (C && typeof C.rtdb === "function") {
               await C.rtdb(`gomution/streamVideos/${vidId}`, "PUT", newVid);
             }
-            streamVideos.unshift(newVid);
+            allVideos.unshift(newVid);
           } else {
             const repoId = "repo_" + Date.now();
             const newRepo = {
               id: repoId,
+              ownerKey: userState.storageKey,
+              creatorEmail: userState.email,
+              author: userState.fullName,
               filename: importedFileMeta ? importedFileMeta.filename : `${title.toLowerCase().replace(/\s+/g, "_")}.txt`,
-              author: creator,
               category,
               summary,
               fileFormat: importedFileMeta ? importedFileMeta.ext : "TEXT",
@@ -1882,8 +2279,7 @@
             if (C && typeof C.rtdb === "function") {
               await C.rtdb(`gomution/streamRepos/${repoId}`, "PUT", newRepo);
             }
-            streamRepos.unshift(newRepo);
-            activeRepoId = repoId;
+            allRepos.unshift(newRepo);
           }
 
           importedFileMeta = null;
@@ -1892,13 +2288,13 @@
           document.getElementById("detectedFormatPill").style.display = "none";
           document.getElementById("ytFetchPreview").style.display = "none";
           document.getElementById("publishSubpage").classList.remove("open");
-          renderEverything();
+          renderAllViews();
         } finally {
           setSyncSpinner(false);
         }
       });
 
-      /* ---------- 11. Settings Subpage (Profile, Cover Photo, 500 MB Receipt Upload & Sign Out) ---------- */
+      /* ---------- 12. Settings Interactions (Stylized Uploaders, Profile Sync, Storage Receipt & Sign Out) ---------- */
       document.getElementById("openSettingsBtn").addEventListener("click", () => {
         document.getElementById("settingsSubpage").classList.add("open");
       });
@@ -1907,7 +2303,47 @@
         document.getElementById("settingsSubpage").classList.remove("open");
       });
 
-      function readImageAsDataUrl(file) {
+      document.querySelectorAll(".settings-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-stab");
+          document.querySelectorAll(".settings-tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".settings-subpanel").forEach((p) => p.classList.toggle("active", p.id === `stab-${target}`));
+        });
+      });
+
+      // Stylized Dropzone Triggers
+      document.getElementById("avatarDropTrigger").addEventListener("click", () => document.getElementById("settingsAvatarInput").click());
+      document.getElementById("coverDropTrigger").addEventListener("click", () => document.getElementById("settingsCoverInput").click());
+      document.getElementById("receiptDropTrigger").addEventListener("click", () => document.getElementById("txReceiptFileInput").click());
+
+      document.getElementById("settingsAvatarInput").addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) {
+          const tag = document.getElementById("avatarSelectedTag");
+          tag.style.display = "inline-block";
+          tag.textContent = `Selected: ${f.name}`;
+        }
+      });
+
+      document.getElementById("settingsCoverInput").addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) {
+          const tag = document.getElementById("coverSelectedTag");
+          tag.style.display = "inline-block";
+          tag.textContent = `Selected: ${f.name}`;
+        }
+      });
+
+      document.getElementById("txReceiptFileInput").addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) {
+          const tag = document.getElementById("receiptSelectedTag");
+          tag.style.display = "inline-block";
+          tag.textContent = `Receipt Ready: ${f.name}`;
+        }
+      });
+
+      function readFileAsDataUrl(file) {
         return new Promise((resolve) => {
           if (!file) return resolve("");
           const reader = new FileReader();
@@ -1917,24 +2353,43 @@
         });
       }
 
-      document.getElementById("saveProfileSettingsBtn").addEventListener("click", async () => {
-        setSyncSpinner(true, "GOMUTION is updating your profile and blurred cover wallpaper...");
+      document.getElementById("saveAppearanceBtn").addEventListener("click", async () => {
+        setSyncSpinner(true, "GOMUTION is updating your profile picture and blurred cover wallpaper...");
         try {
-          const newName = document.getElementById("settingsFullName").value.trim();
           const avatarFile = document.getElementById("settingsAvatarInput").files[0];
           const coverFile = document.getElementById("settingsCoverInput").files[0];
 
-          if (newName) userState.fullName = newName;
-          if (avatarFile) userState.avatarUrl = await readImageAsDataUrl(avatarFile);
-          if (coverFile) userState.coverUrl = await readImageAsDataUrl(coverFile);
+          if (avatarFile) userState.avatarUrl = await readFileAsDataUrl(avatarFile);
+          if (coverFile) userState.coverUrl = await readFileAsDataUrl(coverFile);
 
-          if (C && typeof C.rtdb === "function" && userState.storageKey) {
-            await C.rtdb(`users/${userState.storageKey}/fullName`, "PUT", userState.fullName);
+          if (C && typeof C.rtdb === "function") {
             if (userState.avatarUrl) await C.rtdb(`users/${userState.storageKey}/avatarUrl`, "PUT", userState.avatarUrl);
             if (userState.coverUrl) await C.rtdb(`users/${userState.storageKey}/coverUrl`, "PUT", userState.coverUrl);
           }
 
-          renderCreatorProfile();
+          renderProfileAndSettings();
+        } finally {
+          setSyncSpinner(false);
+        }
+      });
+
+      document.getElementById("saveNameBtn").addEventListener("click", async () => {
+        const first = document.getElementById("settingsFirstName").value.trim();
+        const last = document.getElementById("settingsLastName").value.trim();
+        if (!first) return;
+
+        setSyncSpinner(true, "Saving creator name...");
+        try {
+          userState.firstName = first;
+          userState.lastName = last;
+          userState.fullName = `${first} ${last}`.trim();
+
+          if (C && typeof C.rtdb === "function") {
+            await C.rtdb(`users/${userState.storageKey}/firstName`, "PUT", userState.firstName);
+            await C.rtdb(`users/${userState.storageKey}/lastName`, "PUT", userState.lastName);
+            await C.rtdb(`users/${userState.storageKey}/fullName`, "PUT", userState.fullName);
+          }
+          renderProfileAndSettings();
         } finally {
           setSyncSpinner(false);
         }
@@ -1945,19 +2400,20 @@
         const txDateTime = document.getElementById("txDateTimeInput").value;
         const senderName = document.getElementById("txSenderNameInput").value.trim();
         const receiptFile = document.getElementById("txReceiptFileInput").files[0];
+        if (!receiptFile) return;
 
         setSyncSpinner(true, "GOMUTION is uploading your payment receipt for 500 MB storage approval...");
         try {
-          const receiptDataUrl = await readImageAsDataUrl(receiptFile);
+          const receiptDataUrl = await readFileAsDataUrl(receiptFile);
           const upgradeId = "upg_" + Date.now();
           const payload = {
             id: upgradeId,
-            storageKey: userState.storageKey || "guest",
+            storageKey: userState.storageKey,
             email: userState.email,
             fullName: userState.fullName,
             senderName,
             paymentDateTime: txDateTime,
-            receiptFileName: receiptFile ? receiptFile.name : "receipt",
+            receiptFileName: receiptFile.name,
             receiptDataUrl,
             requestedQuotaMb: 500,
             status: "pending_review",
@@ -1969,9 +2425,10 @@
           }
 
           document.getElementById("storageReceiptForm").reset();
+          document.getElementById("receiptSelectedTag").style.display = "none";
           document.getElementById("paymentAccountDisplay").innerHTML = `
-            <strong style="color:#34d399;">Receipt Uploaded Successfully!</strong><br/>
-            Your payment receipt (${txDateTime}) has been saved and will expand your storage to 500 MB once verified.
+            <strong style="color:#34d399;">Payment Receipt Submitted!</strong><br/>
+            Your payment timestamp (${txDateTime}) and receipt have been recorded for 500 MB storage activation.
           `;
         } finally {
           setSyncSpinner(false);
@@ -1983,10 +2440,10 @@
         if (C && typeof C.clearDeviceSession === "function") {
           C.clearDeviceSession();
         }
-        window.location.href = "./auth.html?mode=signin";
+        window.location.replace("./auth.html?mode=signin");
       });
 
-      /* ---------- 12. Header Back Button, Mode Pills & Search ---------- */
+      /* ---------- 13. Top Back Button, Mode Pills & Search ---------- */
       document.getElementById("backNavBtn").addEventListener("click", () => {
         if (window.history.length > 1) {
           window.history.back();
@@ -2010,13 +2467,19 @@
       });
 
       document.getElementById("globalSearchInput").addEventListener("input", (e) => {
-        const val = e.target.value;
-        renderVideoTube(val);
-        renderRepoTree(val);
+        const val = e.target.value.trim();
+        if (val.length >= 3 && !searchInterests.includes(val.toLowerCase())) {
+          searchInterests.unshift(val.toLowerCase());
+          searchInterests = searchInterests.slice(0, 15);
+          window.localStorage.setItem(`gomution_interests_${userState.storageKey}`, JSON.stringify(searchInterests));
+        }
+        renderCommunityVideoTube(val);
+        renderCommunityRepoTree(val);
+        renderRecommendedBuilds();
       });
 
-      /* ---------- 13. Boot Workspace ---------- */
-      fetchAllFromDatabase();
+      /* ---------- 14. Boot Workspace ---------- */
+      loadWorkspaceFromDatabase();
     })();
   </script>
 </body>
