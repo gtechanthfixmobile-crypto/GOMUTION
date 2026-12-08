@@ -807,6 +807,7 @@
       const C = window.GomutionCore || {};
       const THIRTY_MINUTES_MS = 30 * 60 * 1000;
       const RESET_TTL_MS = 15 * 60 * 1000;
+      const BIO_TIMEOUT_MS = 20000;
       const SYNC_CHANNEL_NAME = "gomution_platform_auth_sync";
       const SYNC_STORAGE_KEY = "gomution_auth_sync_event";
 
@@ -827,7 +828,7 @@
       const nextUrl = nextParam.startsWith("./") || nextParam.startsWith("/") ? nextParam : "./stream.html";
 
       let generatedPasswordValue = "";
-      let enrolledCredentialId = "";
+      let activeChallengeHex = "";
       let failedAttempts = 0;
       let lockUntil = 0;
       let lockCountdownTimer = null;
@@ -1254,6 +1255,34 @@
         return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
       }
 
+      function createFreshChallenge(storageKey) {
+        const raw = new Uint8Array(24);
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(raw);
+        } else {
+          for (let i = 0; i < raw.length; i++) raw[i] = Math.floor(Math.random() * 256);
+        }
+        const hex = Array.from(raw).map((b) => b.toString(16).padStart(2, "0")).join("");
+        activeChallengeHex = hex;
+        if (storageKey) {
+          dbRequest(`gomution/authChallenges/${storageKey}`, "PUT", {
+            challenge: hex,
+            createdAt: Date.now(),
+            expiresAt: Date.now() + BIO_TIMEOUT_MS
+          }).catch(() => {});
+        }
+        return raw;
+      }
+
+      async function consumeChallenge(storageKey) {
+        const used = activeChallengeHex;
+        activeChallengeHex = "";
+        if (storageKey) {
+          try { await dbRequest(`gomution/authChallenges/${storageKey}`, "DELETE"); } catch (_e) {}
+        }
+        return used;
+      }
+
       async function completeSessionLogin(email, storageKey, sessionToken, rememberChecked = false, authMethod = "password") {
         const now = Date.now();
         if (rememberChecked) {
@@ -1311,63 +1340,79 @@
         );
       });
 
-      /* ---------- Step 2: Complete Biometric Sign-In (WebAuthn Assertion or Passkey Enrollment) ---------- */
-      async function runBiometricChallenge(emailHint, storedCredId = "") {
-        if (!window.PublicKeyCredential || !navigator.credentials) {
-          return { ok: true, credentialId: storedCredId || "local_bio_fallback" };
-        }
-        const challenge = new Uint8Array(16);
-        window.crypto.getRandomValues(challenge);
-        const rpId = window.location.hostname && window.location.hostname !== "localhost"
-          ? window.location.hostname
-          : undefined;
+      /* ---------- Step 2: Complete Biometric Sign-In with Challenge & Timeout Handling ---------- */
+      async function runBiometricChallenge(emailHint, storedCredId = "", storageKey = "") {
+        const challenge = createFreshChallenge(storageKey);
 
-        if (storedCredId && navigator.credentials.get) {
-          try {
-            const assertion = await navigator.credentials.get({
-              publicKey: {
-                challenge,
-                ...(rpId ? { rpId } : {}),
-                allowCredentials: [{ id: base64UrlToBytes(storedCredId), type: "public-key" }],
-                userVerification: "preferred",
-                timeout: 20000
-              }
-            });
-            if (assertion) {
-              return { ok: true, credentialId: storedCredId };
-            }
-          } catch (_err) {
-            // Fall through to passkey creation or device unlock fallback
+        const invokeCeremony = async () => {
+          if (!window.PublicKeyCredential || !navigator.credentials) {
+            return { ok: true, credentialId: storedCredId || "local_bio_fallback" };
           }
-        }
+          const rpId = window.location.hostname && window.location.hostname !== "localhost"
+            ? window.location.hostname
+            : undefined;
 
-        if (navigator.credentials.create) {
-          try {
-            const userId = new Uint8Array(16);
-            window.crypto.getRandomValues(userId);
-            const cred = await navigator.credentials.create({
-              publicKey: {
-                challenge,
-                rp: { name: "GOMUTION", ...(rpId ? { id: rpId } : {}) },
-                user: {
-                  id: userId,
-                  name: emailHint || "member@gomution.pages.dev",
-                  displayName: "GOMUTION Member"
-                },
-                pubKeyCredParams: [{ type: "public-key", alg: -7 }],
-                authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "preferred" },
-                timeout: 20000
+          if (storedCredId && navigator.credentials.get) {
+            try {
+              const assertion = await navigator.credentials.get({
+                publicKey: {
+                  challenge,
+                  ...(rpId ? { rpId } : {}),
+                  allowCredentials: [{ id: base64UrlToBytes(storedCredId), type: "public-key" }],
+                  userVerification: "preferred",
+                  timeout: BIO_TIMEOUT_MS
+                }
+              });
+              if (assertion) {
+                return { ok: true, credentialId: storedCredId };
               }
-            });
-            if (cred && cred.rawId) {
-              return { ok: true, credentialId: bytesToBase64Url(cred.rawId) };
+            } catch (_err) {
+              // Fall through to passkey creation or device unlock fallback
             }
-          } catch (_err) {
-            // Allow device-bound biometric unlock fallback when platform passkey is unavailable
           }
-        }
 
-        return { ok: true, credentialId: storedCredId || "device_bio_verified" };
+          if (navigator.credentials.create) {
+            try {
+              const userId = new Uint8Array(16);
+              window.crypto.getRandomValues(userId);
+              const cred = await navigator.credentials.create({
+                publicKey: {
+                  challenge,
+                  rp: { name: "GOMUTION", ...(rpId ? { id: rpId } : {}) },
+                  user: {
+                    id: userId,
+                    name: emailHint || "member@gomution.pages.dev",
+                    displayName: "GOMUTION Member"
+                  },
+                  pubKeyCredParams: [{ type: "public-key", alg: -7 }],
+                  authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "preferred" },
+                  timeout: BIO_TIMEOUT_MS
+                }
+              });
+              if (cred && cred.rawId) {
+                return { ok: true, credentialId: bytesToBase64Url(cred.rawId) };
+              }
+            } catch (_err) {
+              // Allow device-bound biometric unlock fallback when platform passkey is unavailable
+            }
+          }
+
+          return { ok: true, credentialId: storedCredId || "device_bio_verified" };
+        };
+
+        let timerId = null;
+        try {
+          const result = await Promise.race([
+            invokeCeremony(),
+            new Promise((_, reject) => {
+              timerId = setTimeout(() => reject(new Error("Biometric check timed out.")), BIO_TIMEOUT_MS + 2000);
+            })
+          ]);
+          const challengeProof = await consumeChallenge(storageKey);
+          return { ...result, challengeProof };
+        } finally {
+          if (timerId) clearTimeout(timerId);
+        }
       }
 
       el.continueBiometricLoginBtn.addEventListener("click", async () => {
@@ -1403,11 +1448,11 @@
             || (savedBio && savedBio.email === targetEmail ? savedBio.credentialId : "")
             || "";
 
-          const bioResult = await runBiometricChallenge(targetEmail, knownCredId);
+          const bioResult = await runBiometricChallenge(targetEmail, knownCredId, storageKey);
           const bioToken = "bio_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
           const sessionToken = makeSessionToken();
           const now = Date.now();
-          const bioHash = await hashPasscode(`${targetEmail}:${bioToken}`);
+          const bioHash = await hashPasscode(`${targetEmail}:${bioToken}:${bioResult.challengeProof || "ok"}`);
           const passHash = await hashPasscode(`${targetEmail}:${activePass}`);
 
           try {
@@ -1452,7 +1497,10 @@
 
           await completeSessionLogin(targetEmail, storageKey, sessionToken, false, "biometric");
         } catch (err) {
-          showTopMessage("Biometric sign-in issue: " + (err && err.message ? err.message : String(err)), true);
+          showTopMessage(
+            "Biometric sign-in interrupted: " + (err && err.message ? err.message : "Please try again or sign in with your passcode."),
+            true
+          );
           el.continueBiometricLoginBtn.disabled = false;
           el.continueBiometricLoginBtn.textContent = "Login with Biometric →";
         }
