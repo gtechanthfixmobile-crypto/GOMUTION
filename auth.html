@@ -365,7 +365,6 @@
       color: #041309;
     }
 
-    /* Dual Biometric Control Strip */
     .bio-action-strip {
       display: flex;
       align-items: center;
@@ -414,7 +413,6 @@
       transform: none;
     }
 
-    /* Registration Generated Password + 1-Minute Swiping Copy/Save Bubble */
     .pass-prompt-box {
       display: none;
       margin-bottom: 15px;
@@ -473,7 +471,6 @@
       flex-wrap: wrap;
     }
 
-    /* Single Animated Swiping Bubble Button (Copy <-> Save every 1 minute) */
     .morph-bubble-btn {
       position: relative;
       flex: 1 1 200px;
@@ -744,7 +741,7 @@
         </div>
         <div class="story-point">
           <strong>Register Once with Biometric + Auto Passcode</strong>
-          <span>In Create Account, tap Biometric Register to generate a compliant strong password, copy or save it via the rotating bubble, and bind your biometric ID to your email.</span>
+          <span>In Create Account, tap Biometric Register to generate a compliant strong password, copy or save it via the 1-minute rotating bubble, and bind your biometric ID to your email.</span>
         </div>
         <div class="story-point">
           <strong>Fast Biometric or Passcode Sign-In</strong>
@@ -761,16 +758,14 @@
 
       <div id="topFeedback" class="top-feedback" role="status" aria-live="polite"></div>
 
-      <!-- Mode-Aware Biometric Action Strip -->
       <div class="bio-action-strip" id="bioActionStrip">
         <div class="bio-action-text">
           <strong id="bioStripTitle">Register with Biometric</strong>
-          <span id="bioStripDesc">Generates a strong password, binds your biometric ID to your email, and saves your account.</span>
+          <span id="bioStripDesc">Generates a strong password, binds your biometric ID to your email, and lets you copy or save it.</span>
         </div>
         <button type="button" class="bio-btn" id="bioPrimaryBtn">Register Biometric</button>
       </div>
 
-      <!-- Registration Only: Generated Password + 1-Minute Rotating Copy/Save Bubble Button -->
       <div class="pass-prompt-box" id="passPromptBox">
         <div class="pass-prompt-header">
           <div class="pass-prompt-title">Generated Strong Password (All 4 Rules Met)</div>
@@ -910,7 +905,8 @@
       const THIRTY_MINUTES_MS = 30 * 60 * 1000;
       const RESET_TTL_MS = 15 * 60 * 1000;
       const BIO_TIMEOUT_MS = 20000;
-      const BUBBLE_SWIPE_INTERVAL_MS = 60 * 1000; // Swipes between Copy and Save every 1 minute
+      const BUBBLE_SWIPE_INTERVAL_MS = 60 * 1000;
+      const BIO_MAP_STORAGE_KEY = "gomution_biometric_email_map_v1";
       const SYNC_CHANNEL_NAME = "gomution_platform_auth_sync";
       const SYNC_STORAGE_KEY = "gomution_auth_sync_event";
 
@@ -933,6 +929,7 @@
       let generatedPasswordValue = "";
       let pendingBiometricCredentialId = "";
       let pendingBiometricHash = "";
+      let pendingBiometricEmail = "";
       let activeChallengeHex = "";
       let bubbleIsSaveMode = false;
       let bubbleSwipeTimer = null;
@@ -977,6 +974,23 @@
         confirmResetBtn: document.getElementById("confirmResetBtn")
       };
 
+      /* ---------- Lifecycle Cleanup ---------- */
+      function cleanupTimers() {
+        if (bubbleSwipeTimer) {
+          clearInterval(bubbleSwipeTimer);
+          bubbleSwipeTimer = null;
+        }
+        if (lockCountdownTimer) {
+          clearInterval(lockCountdownTimer);
+          lockCountdownTimer = null;
+        }
+      }
+
+      window.addEventListener("pagehide", () => {
+        cleanupTimers();
+        try { if (broadcastCh) broadcastCh.close(); } catch (_e) {}
+      });
+
       /* ---------- Cross-Platform / Multi-Tab Sync Engine ---------- */
       function emitPlatformSync(type, payload = {}) {
         const eventObj = {
@@ -1013,7 +1027,7 @@
         }
       });
 
-      /* ---------- RTDB Adapter with Safe Fallback ---------- */
+      /* ---------- Resilient RTDB Adapter with Retry ---------- */
       function getRestDatabaseBase() {
         if (C && typeof C.databaseURL === "string" && C.databaseURL.trim()) {
           return C.databaseURL.trim().replace(/\/+$/, "");
@@ -1024,7 +1038,9 @@
         return "";
       }
 
-      async function dbRequest(path, method = "GET", body = null) {
+      const waitMs = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      async function dbRequestOnce(path, method = "GET", body = null) {
         const cleanPath = String(path || "").replace(/^\/+/, "");
         if (typeof C.rtdb === "function") {
           return await C.rtdb(cleanPath, method, body);
@@ -1040,6 +1056,21 @@
         const res = await fetch(url, opts);
         if (!res.ok) throw new Error(`Database error (${res.status})`);
         return await res.json();
+      }
+
+      async function dbRequest(path, method = "GET", body = null, retries = 2) {
+        let lastErr = null;
+        for (let attempt = 0; attempt <= retries; attempt++) {
+          try {
+            return await dbRequestOnce(path, method, body);
+          } catch (err) {
+            lastErr = err;
+            if (attempt < retries) {
+              await waitMs(180 * (attempt + 1));
+            }
+          }
+        }
+        throw lastErr;
       }
 
       /* ---------- UI & Error Helpers ---------- */
@@ -1226,7 +1257,10 @@
       }
 
       function startBubbleSwipeCycle() {
-        stopBubbleSwipeCycle();
+        if (bubbleSwipeTimer) {
+          clearInterval(bubbleSwipeTimer);
+          bubbleSwipeTimer = null;
+        }
         setBubbleMode(false);
         bubbleSwipeTimer = setInterval(() => {
           setBubbleMode(!bubbleIsSaveMode);
@@ -1274,7 +1308,6 @@
       el.morphBubbleBtn.addEventListener("click", async () => {
         if (!generatedPasswordValue) return;
         if (!bubbleIsSaveMode) {
-          // Copy Password action
           const copied = await copyToClipboard(generatedPasswordValue);
           showTopMessage(
             copied
@@ -1284,7 +1317,6 @@
           );
           setBubbleMode(true);
         } else {
-          // Save Password action
           try {
             window.localStorage.setItem("gomution_saved_passcode", generatedPasswordValue);
           } catch (_e) {}
@@ -1294,7 +1326,7 @@
         }
       });
 
-      /* ---------- Database & Session Helpers ---------- */
+      /* ---------- Database & Biometric Registry Helpers ---------- */
       function safeKeyFromEmail(email) {
         return "usr_" + String(email || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "_");
       }
@@ -1305,11 +1337,129 @@
         if (typeof raw === "string") {
           try { obj = JSON.parse(raw); } catch (_e) { return null; }
         }
+        if (typeof obj !== "object" || Array.isArray(obj)) return null;
+
+        // Preserve original biometric fields even if C.parseRecord returns a curated subset
+        const rawBioId = obj.biometricCredentialId || obj.credentialId || "";
+        const rawBioHash = obj.biometricHash || "";
+
         if (typeof C.parseRecord === "function") {
           const parsed = C.parseRecord(obj, key);
-          if (parsed && typeof parsed === "object") return parsed;
+          if (parsed && typeof parsed === "object") {
+            return {
+              id: key,
+              ...obj,
+              ...parsed,
+              biometricCredentialId: parsed.biometricCredentialId || rawBioId,
+              biometricHash: parsed.biometricHash || rawBioHash
+            };
+          }
         }
-        return typeof obj === "object" && !Array.isArray(obj) ? { id: key, ...obj } : null;
+        return { id: key, ...obj };
+      }
+
+      function readLocalBiometricMap() {
+        try {
+          const raw = window.localStorage.getItem(BIO_MAP_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (_e) {
+          return {};
+        }
+      }
+
+      function writeLocalBiometricMap(email, credentialId, bioHash) {
+        const cleanEmail = String(email || "").trim().toLowerCase();
+        if (!cleanEmail || !credentialId) return;
+        const map = readLocalBiometricMap();
+        map[cleanEmail] = {
+          email: cleanEmail,
+          storageKey: safeKeyFromEmail(cleanEmail),
+          credentialId,
+          bioHash: bioHash || "",
+          updatedAt: Date.now()
+        };
+        try {
+          window.localStorage.setItem(BIO_MAP_STORAGE_KEY, JSON.stringify(map));
+          window.localStorage.setItem(
+            "gomution_device_biometric",
+            JSON.stringify(map[cleanEmail])
+          );
+        } catch (_e) {}
+      }
+
+      async function persistBiometricLink(email, storageKey, credentialId, bioHash) {
+        const cleanEmail = String(email || "").trim().toLowerCase();
+        const key = storageKey || safeKeyFromEmail(cleanEmail);
+        writeLocalBiometricMap(cleanEmail, credentialId, bioHash);
+
+        const linkPayload = {
+          email: cleanEmail,
+          storageKey: key,
+          credentialId,
+          bioHash: bioHash || "",
+          linkedAt: Date.now()
+        };
+
+        try {
+          await dbRequest(`gomution/biometricLinks/${key}`, "PUT", linkPayload);
+        } catch (_e) {}
+
+        try {
+          await dbRequest(`users/${key}/biometricCredentialId`, "PUT", credentialId);
+          if (bioHash) {
+            await dbRequest(`users/${key}/biometricHash`, "PUT", bioHash);
+          }
+        } catch (_e) {}
+      }
+
+      async function resolveLinkedBiometric(email, accountRecord = null) {
+        const cleanEmail = String(email || "").trim().toLowerCase();
+        const key = (accountRecord && accountRecord.id) ? accountRecord.id : safeKeyFromEmail(cleanEmail);
+
+        // 1. Check account record first
+        if (accountRecord && accountRecord.biometricCredentialId) {
+          return {
+            credentialId: accountRecord.biometricCredentialId,
+            bioHash: accountRecord.biometricHash || "",
+            source: "user_record"
+          };
+        }
+
+        // 2. Check dedicated Firebase biometricLinks index
+        try {
+          const linkRec = await dbRequest(`gomution/biometricLinks/${key}`, "GET");
+          if (linkRec && typeof linkRec === "object" && linkRec.credentialId) {
+            return {
+              credentialId: linkRec.credentialId,
+              bioHash: linkRec.bioHash || "",
+              source: "rtdb_link_index"
+            };
+          }
+        } catch (_e) {}
+
+        // 3. Check local device biometric map & legacy single-entry key
+        const map = readLocalBiometricMap();
+        if (map[cleanEmail] && map[cleanEmail].credentialId) {
+          return {
+            credentialId: map[cleanEmail].credentialId,
+            bioHash: map[cleanEmail].bioHash || "",
+            source: "local_map"
+          };
+        }
+
+        try {
+          const legacy = JSON.parse(window.localStorage.getItem("gomution_device_biometric") || "null");
+          if (legacy && String(legacy.email || "").toLowerCase() === cleanEmail && legacy.credentialId) {
+            return {
+              credentialId: legacy.credentialId,
+              bioHash: legacy.bioHash || "",
+              source: "local_legacy"
+            };
+          }
+        } catch (_e) {}
+
+        return null;
       }
 
       async function findAccountByEmail(email) {
@@ -1552,15 +1702,11 @@
         return true;
       }
 
-      /* ---------- Biometric Strip Button Handler (Distinct Register vs Sign In) ---------- */
+      /* ---------- Biometric Strip Button Handler ---------- */
       el.bioPrimaryBtn.addEventListener("click", async () => {
         clearAllErrors();
 
         if (isRegister) {
-          /* CREATE ACCOUNT MODE:
-             1. Auto-generate a compliant strong password + show 1-min swiping Copy/Save bubble
-             2. Validate email & names (if entered, or prompt user to enter email first)
-             3. Scan biometric & bind its credential ID + email to Firebase */
           const emailCheck = validateRealEmail(el.email.value);
           if (!emailCheck.ok) {
             setFieldError("groupEmail", "errEmail", "Enter your email address first so your biometric ID can be linked to it.");
@@ -1590,20 +1736,11 @@
             const enrolled = await enrollDeviceBiometric(cleanEmail, storageKey);
             pendingBiometricCredentialId = enrolled.credentialId;
             pendingBiometricHash = enrolled.bioHash;
+            pendingBiometricEmail = cleanEmail;
 
-            try {
-              window.localStorage.setItem(
-                "gomution_device_biometric",
-                JSON.stringify({
-                  email: cleanEmail,
-                  credentialId: enrolled.credentialId,
-                  bioHash: enrolled.bioHash,
-                  savedAt: Date.now()
-                })
-              );
-            } catch (_e) {}
+            // Save link in local map + Firebase biometricLinks index right away
+            await persistBiometricLink(cleanEmail, storageKey, enrolled.credentialId, enrolled.bioHash);
 
-            // If First & Last Name are already filled, save account to Firebase immediately
             if (validateHumanName(el.firstName.value) && validateHumanName(el.lastName.value)) {
               const firstName = el.firstName.value.trim();
               const lastName = el.lastName.value.trim();
@@ -1630,12 +1767,12 @@
               });
 
               showTopMessage(
-                "Biometric registered & linked to your email! Copy or save your generated password above, then click 'Create My Account' or wait to continue.",
+                "Biometric registered & linked to your email! Copy or save your generated password above, then click 'Create My Account'.",
                 false
               );
             } else {
               showTopMessage(
-                "Biometric scanned & ready! Copy or save your generated password above, fill in your First and Last Name, and click 'Create My Account'.",
+                "Biometric scanned & linked to " + cleanEmail + "! Copy or save your generated password above, enter your First and Last Name, and click 'Create My Account'.",
                 false
               );
             }
@@ -1649,9 +1786,6 @@
             el.bioPrimaryBtn.textContent = "Register Biometric";
           }
         } else {
-          /* SIGN IN MODE:
-             Do NOT generate any password.
-             Verify that the email exists in Firebase, has a registered biometric ID, and matches the user's biometric scan. */
           const emailCheck = validateRealEmail(el.email.value);
           if (!emailCheck.ok) {
             setFieldError("groupEmail", "errEmail", "Enter the email address registered with your biometric.");
@@ -1665,20 +1799,9 @@
 
           try {
             const account = await findAccountByEmail(cleanEmail);
-            if (!account) {
-              setFieldError("groupEmail", "errEmail", "No account was found with this email address.");
-              return;
-            }
+            const linkedBio = await resolveLinkedBiometric(cleanEmail, account);
 
-            let localBio = null;
-            try {
-              localBio = JSON.parse(window.localStorage.getItem("gomution_device_biometric") || "null");
-            } catch (_e) {}
-
-            const registeredCredId = account.biometricCredentialId
-              || (localBio && localBio.email === cleanEmail ? localBio.credentialId : "");
-
-            if (!registeredCredId) {
+            if (!linkedBio || !linkedBio.credentialId) {
               showTopMessage(
                 "No biometric ID is linked to this email yet. Please sign in using your passcode below.",
                 true
@@ -1687,10 +1810,14 @@
               return;
             }
 
-            const storageKey = account.id || safeKeyFromEmail(cleanEmail);
-            await verifyRegisteredBiometric(cleanEmail, registeredCredId, storageKey);
+            const storageKey = (account && account.id) ? account.id : safeKeyFromEmail(cleanEmail);
+            await verifyRegisteredBiometric(cleanEmail, linkedBio.credentialId, storageKey);
 
-            // Auto-fill saved password visually if cached on device, then log in
+            // Ensure link is synchronized on account if it was only in the index/local map
+            if (account && !account.biometricCredentialId) {
+              await persistBiometricLink(cleanEmail, storageKey, linkedBio.credentialId, linkedBio.bioHash);
+            }
+
             try {
               const savedPwd = window.localStorage.getItem("gomution_saved_passcode");
               if (savedPwd) el.pass.value = savedPwd;
@@ -1698,8 +1825,12 @@
 
             const sessionToken = makeSessionToken();
             const now = Date.now();
-            await dbRequest(`users/${storageKey}/sessionToken`, "PUT", sessionToken);
-            await dbRequest(`users/${storageKey}/lastSeen`, "PUT", now);
+            try {
+              if (account) {
+                await dbRequest(`users/${storageKey}/sessionToken`, "PUT", sessionToken);
+                await dbRequest(`users/${storageKey}/lastSeen`, "PUT", now);
+              }
+            } catch (_e) {}
 
             showTopMessage("Biometric verified for " + cleanEmail + "! Signing you in...", false);
             await completeSessionLogin(cleanEmail, storageKey, sessionToken, false, "biometric");
@@ -1856,12 +1987,15 @@
           const now = Date.now();
 
           if (isRegister) {
-            // Allow completing profile if biometric enrollment already created the stub record for this email
-            const isOwnPendingStub = existingAccount
-              && pendingBiometricCredentialId
-              && existingAccount.biometricCredentialId === pendingBiometricCredentialId;
+            const linkedForEmail = (pendingBiometricCredentialId && pendingBiometricEmail === cleanEmail)
+              ? { credentialId: pendingBiometricCredentialId, bioHash: pendingBiometricHash }
+              : await resolveLinkedBiometric(cleanEmail, existingAccount);
 
-            if (existingAccount && !isOwnPendingStub) {
+            const isOwnBiometricRecord = existingAccount
+              && linkedForEmail
+              && existingAccount.biometricCredentialId === linkedForEmail.credentialId;
+
+            if (existingAccount && !isOwnBiometricRecord) {
               setFieldError(
                 "groupEmail",
                 "errEmail",
@@ -1874,6 +2008,8 @@
             const lastName = el.lastName.value.trim();
             const fullName = `${firstName} ${lastName}`;
             const storageKey = safeKeyFromEmail(cleanEmail);
+            const finalCredId = linkedForEmail ? linkedForEmail.credentialId : "";
+            const finalBioHash = linkedForEmail ? linkedForEmail.bioHash : "";
 
             const newUserRecord = {
               id: storageKey,
@@ -1883,8 +2019,8 @@
               handle: storageKey,
               email: cleanEmail,
               passHash,
-              biometricCredentialId: pendingBiometricCredentialId || "",
-              biometricHash: pendingBiometricHash || "",
+              biometricCredentialId: finalCredId,
+              biometricHash: finalBioHash,
               sessionToken,
               role: "member",
               statusLine: "Active Creator on GOMUTION",
@@ -1893,12 +2029,15 @@
             };
 
             await dbRequest(`users/${storageKey}`, "PUT", newUserRecord);
+            if (finalCredId) {
+              await persistBiometricLink(cleanEmail, storageKey, finalCredId, finalBioHash);
+            }
 
             try { window.localStorage.setItem("gomution_saved_passcode", pass); } catch (_e) {}
             refreshSavedPassButton();
 
             const rememberChecked = Boolean(el.rememberCheck.checked);
-            const methodUsed = pendingBiometricCredentialId ? "biometric_register" : "password";
+            const methodUsed = finalCredId ? "biometric_register" : "password";
             await completeSessionLogin(cleanEmail, storageKey, sessionToken, rememberChecked, methodUsed);
           } else {
             if (!existingAccount) {
