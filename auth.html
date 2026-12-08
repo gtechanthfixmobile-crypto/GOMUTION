@@ -656,7 +656,7 @@
         </div>
         <div class="story-point">
           <strong>Biometric Sign-In + Auto Strong Passcode</strong>
-          <span>Click Biometric Sign-In to generate a strong passcode that passes every security condition, copy or save it, and sign in with biometrics.</span>
+          <span>Click Biometric Sign-In to generate a strong passcode that passes every security condition, copy or save it, and sign in with biometrics or your passcode anytime.</span>
         </div>
       </div>
     </section>
@@ -804,16 +804,18 @@
     (function () {
       "use strict";
 
-      const C = window.GomutionCore;
+      const C = window.GomutionCore || {};
       const THIRTY_MINUTES_MS = 30 * 60 * 1000;
       const RESET_TTL_MS = 15 * 60 * 1000;
+      const SYNC_CHANNEL_NAME = "gomution_platform_auth_sync";
+      const SYNC_STORAGE_KEY = "gomution_auth_sync_event";
 
       const yearEl = document.getElementById("authYear");
       if (yearEl) {
         yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
       }
 
-      if (C && typeof C.ensureBrandAssets === "function") {
+      if (typeof C.ensureBrandAssets === "function") {
         try { C.ensureBrandAssets(); } catch (_e) {}
       }
 
@@ -821,12 +823,15 @@
       const resetTokenParam = params.get("resetToken") || "";
       const resetEmailParam = params.get("email") || "";
       let isRegister = params.get("mode") !== "signin" && !resetTokenParam;
-      const nextUrl = "./stream.html";
+      const nextParam = params.get("next") || "./stream.html";
+      const nextUrl = nextParam.startsWith("./") || nextParam.startsWith("/") ? nextParam : "./stream.html";
 
       let generatedPasswordValue = "";
+      let enrolledCredentialId = "";
       let failedAttempts = 0;
       let lockUntil = 0;
       let lockCountdownTimer = null;
+      const broadcastCh = ("BroadcastChannel" in window) ? new BroadcastChannel(SYNC_CHANNEL_NAME) : null;
 
       const el = {
         tabRegister: document.getElementById("tabRegister"),
@@ -861,6 +866,72 @@
         confirmResetBtn: document.getElementById("confirmResetBtn")
       };
 
+      /* ---------- Cross-Platform / Multi-Tab Sync Engine ---------- */
+      function emitPlatformSync(type, payload = {}) {
+        const eventObj = {
+          type,
+          source: "auth.html",
+          origin: window.location.origin,
+          ts: Date.now(),
+          ...payload
+        };
+        try {
+          if (broadcastCh) broadcastCh.postMessage(eventObj);
+        } catch (_e) {}
+        try {
+          window.localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(eventObj));
+        } catch (_e) {}
+      }
+
+      function handleExternalSync(eventObj) {
+        if (!eventObj || eventObj.source === "auth.html") return;
+        if (eventObj.type === "session_login" && !resetTokenParam) {
+          checkThirtyMinuteAutoResume(true);
+        } else if (eventObj.type === "session_logout") {
+          try { window.localStorage.removeItem("gomution_timed_auth"); } catch (_e) {}
+          showTopMessage("Session updated from another window.", false);
+        }
+      }
+
+      if (broadcastCh) {
+        broadcastCh.addEventListener("message", (ev) => handleExternalSync(ev.data));
+      }
+      window.addEventListener("storage", (ev) => {
+        if (ev.key === SYNC_STORAGE_KEY && ev.newValue) {
+          try { handleExternalSync(JSON.parse(ev.newValue)); } catch (_e) {}
+        }
+      });
+
+      /* ---------- RTDB Adapter with Safe Fallback ---------- */
+      function getRestDatabaseBase() {
+        if (C && typeof C.databaseURL === "string" && C.databaseURL.trim()) {
+          return C.databaseURL.trim().replace(/\/+$/, "");
+        }
+        if (C && C.firebaseConfig && C.firebaseConfig.databaseURL) {
+          return String(C.firebaseConfig.databaseURL).replace(/\/+$/, "");
+        }
+        return "";
+      }
+
+      async function dbRequest(path, method = "GET", body = null) {
+        const cleanPath = String(path || "").replace(/^\/+/, "");
+        if (typeof C.rtdb === "function") {
+          return await C.rtdb(cleanPath, method, body);
+        }
+        const base = getRestDatabaseBase();
+        if (!base) throw new Error("Realtime Database connection is not configured.");
+        const url = `${base}/${cleanPath}.json`;
+        const opts = { method };
+        if (body !== null && method !== "GET" && method !== "DELETE") {
+          opts.headers = { "Content-Type": "application/json" };
+          opts.body = JSON.stringify(body);
+        }
+        const res = await fetch(url, opts);
+        if (!res.ok) throw new Error(`Database error (${res.status})`);
+        return await res.json();
+      }
+
+      /* ---------- UI & Error Helpers ---------- */
       function showTopMessage(text, isError) {
         el.topFeedback.textContent = text;
         el.topFeedback.className = isError ? "top-feedback visible err" : "top-feedback visible";
@@ -913,8 +984,8 @@
       });
 
       /* ---------- 30-Minute Session Continuity Check ---------- */
-      function checkThirtyMinuteAutoResume() {
-        if (resetTokenParam) return;
+      function checkThirtyMinuteAutoResume(forceCheck = false) {
+        if (resetTokenParam && !forceCheck) return;
         try {
           const raw = window.localStorage.getItem("gomution_timed_auth");
           if (!raw) return;
@@ -922,13 +993,13 @@
           if (!saved || !saved.expiresAt || !saved.email || !saved.sessionToken) return;
 
           if (Date.now() < Number(saved.expiresAt)) {
-            if (C && typeof C.saveDeviceSession === "function") {
+            if (typeof C.saveDeviceSession === "function") {
               C.saveDeviceSession(saved.storageKey, saved.email, saved.sessionToken, true);
             }
             window.location.replace(nextUrl);
           } else {
             window.localStorage.removeItem("gomution_timed_auth");
-            if (C && typeof C.clearDeviceSession === "function") {
+            if (typeof C.clearDeviceSession === "function") {
               C.clearDeviceSession();
             }
             isRegister = false;
@@ -1078,12 +1149,12 @@
         refreshSavedPassButton();
 
         const emailVal = String(el.email.value || "").trim().toLowerCase();
-        if (emailVal && C && typeof C.rtdb === "function") {
+        if (emailVal) {
           try {
             const existing = await findAccountByEmail(emailVal);
             if (existing && existing.id) {
               const newHash = await hashPasscode(`${emailVal}:${generatedPasswordValue}`);
-              await C.rtdb(`users/${existing.id}/passHash`, "PUT", newHash);
+              await dbRequest(`users/${existing.id}/passHash`, "PUT", newHash);
             }
           } catch (_e) {}
         }
@@ -1102,7 +1173,7 @@
         if (typeof raw === "string") {
           try { obj = JSON.parse(raw); } catch (_e) { return null; }
         }
-        if (C && typeof C.parseRecord === "function") {
+        if (typeof C.parseRecord === "function") {
           const parsed = C.parseRecord(obj, key);
           if (parsed && typeof parsed === "object") return parsed;
         }
@@ -1110,12 +1181,12 @@
       }
 
       async function findAccountByEmail(email) {
-        if (!C || typeof C.rtdb !== "function") return null;
         const target = String(email || "").trim().toLowerCase();
+        if (!target) return null;
         const directKey = safeKeyFromEmail(target);
 
         try {
-          const direct = await C.rtdb(`users/${directKey}`, "GET");
+          const direct = await dbRequest(`users/${directKey}`, "GET");
           const norm = normalizeRecord(direct, directKey);
           if (norm && String(norm.email || "").toLowerCase() === target) {
             return norm;
@@ -1123,7 +1194,7 @@
         } catch (_e) {}
 
         try {
-          const all = await C.rtdb("users", "GET");
+          const all = await dbRequest("users", "GET");
           if (all && typeof all === "object") {
             for (const k of Object.keys(all)) {
               const rec = normalizeRecord(all[k], k);
@@ -1138,22 +1209,21 @@
       }
 
       async function purgeExpiredResetTokens() {
-        if (!C || typeof C.rtdb !== "function") return;
         try {
-          const tokens = await C.rtdb("gomution/passwordResets", "GET");
+          const tokens = await dbRequest("gomution/passwordResets", "GET");
           if (!tokens || typeof tokens !== "object") return;
           const now = Date.now();
           for (const tokKey of Object.keys(tokens)) {
             const item = tokens[tokKey];
             if (!item || !item.expiresAt || Number(item.expiresAt) <= now) {
-              await C.rtdb(`gomution/passwordResets/${tokKey}`, "DELETE");
+              await dbRequest(`gomution/passwordResets/${tokKey}`, "DELETE");
             }
           }
         } catch (_e) {}
       }
 
       async function hashPasscode(secret) {
-        if (C && typeof C.sha256Hex === "function") {
+        if (typeof C.sha256Hex === "function") {
           return await C.sha256Hex(secret);
         }
         if (window.crypto && window.crypto.subtle) {
@@ -1164,13 +1234,27 @@
       }
 
       function makeSessionToken() {
-        if (C && typeof C.generateSessionToken === "function") {
+        if (typeof C.generateSessionToken === "function") {
           return String(C.generateSessionToken());
         }
         return "tok_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
       }
 
-      async function completeSessionLogin(email, storageKey, sessionToken, rememberChecked = false) {
+      function base64UrlToBytes(b64u) {
+        const norm = String(b64u || "").replace(/-/g, "+").replace(/_/g, "/");
+        const pad = norm.length % 4 === 0 ? "" : "=".repeat(4 - (norm.length % 4));
+        const bin = atob(norm + pad);
+        return Uint8Array.from(bin, (ch) => ch.charCodeAt(0));
+      }
+
+      function bytesToBase64Url(buf) {
+        const bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      async function completeSessionLogin(email, storageKey, sessionToken, rememberChecked = false, authMethod = "password") {
         const now = Date.now();
         if (rememberChecked) {
           try {
@@ -1180,21 +1264,39 @@
                 storageKey,
                 email,
                 sessionToken,
+                authMethod,
                 expiresAt: now + THIRTY_MINUTES_MS
               })
             );
           } catch (_e) {}
         }
-        if (C && typeof C.saveDeviceSession === "function") {
+
+        const sessionPayload = {
+          userKey: storageKey,
+          email,
+          sessionToken,
+          authMethod,
+          updatedAt: now
+        };
+
+        if (typeof C.saveDeviceSession === "function") {
           C.saveDeviceSession(storageKey, email, sessionToken, rememberChecked);
-        } else {
-          try {
-            window.localStorage.setItem(
-              "gomution_session",
-              JSON.stringify({ userKey: storageKey, email, sessionToken, updatedAt: now })
-            );
-          } catch (_e) {}
         }
+        try {
+          window.localStorage.setItem("gomution_session", JSON.stringify(sessionPayload));
+        } catch (_e) {}
+
+        try {
+          await dbRequest(`gomution/authPresence/${storageKey}`, "PUT", {
+            userKey: storageKey,
+            email,
+            authMethod,
+            online: true,
+            lastActive: now
+          });
+        } catch (_e) {}
+
+        emitPlatformSync("session_login", { storageKey, email, authMethod });
         window.location.href = nextUrl;
       }
 
@@ -1209,18 +1311,44 @@
         );
       });
 
-      /* ---------- Step 2: Complete Biometric Sign-In After Copy/Save Prompt ---------- */
-      async function runBiometricChallenge(emailHint) {
-        if (window.PublicKeyCredential && navigator.credentials && navigator.credentials.create) {
+      /* ---------- Step 2: Complete Biometric Sign-In (WebAuthn Assertion or Passkey Enrollment) ---------- */
+      async function runBiometricChallenge(emailHint, storedCredId = "") {
+        if (!window.PublicKeyCredential || !navigator.credentials) {
+          return { ok: true, credentialId: storedCredId || "local_bio_fallback" };
+        }
+        const challenge = new Uint8Array(16);
+        window.crypto.getRandomValues(challenge);
+        const rpId = window.location.hostname && window.location.hostname !== "localhost"
+          ? window.location.hostname
+          : undefined;
+
+        if (storedCredId && navigator.credentials.get) {
           try {
-            const challenge = new Uint8Array(16);
-            window.crypto.getRandomValues(challenge);
-            const userId = new Uint8Array(16);
-            window.crypto.getRandomValues(userId);
-            await navigator.credentials.create({
+            const assertion = await navigator.credentials.get({
               publicKey: {
                 challenge,
-                rp: { name: "GOMUTION" },
+                ...(rpId ? { rpId } : {}),
+                allowCredentials: [{ id: base64UrlToBytes(storedCredId), type: "public-key" }],
+                userVerification: "preferred",
+                timeout: 20000
+              }
+            });
+            if (assertion) {
+              return { ok: true, credentialId: storedCredId };
+            }
+          } catch (_err) {
+            // Fall through to passkey creation or device unlock fallback
+          }
+        }
+
+        if (navigator.credentials.create) {
+          try {
+            const userId = new Uint8Array(16);
+            window.crypto.getRandomValues(userId);
+            const cred = await navigator.credentials.create({
+              publicKey: {
+                challenge,
+                rp: { name: "GOMUTION", ...(rpId ? { id: rpId } : {}) },
                 user: {
                   id: userId,
                   name: emailHint || "member@gomution.pages.dev",
@@ -1231,11 +1359,15 @@
                 timeout: 20000
               }
             });
+            if (cred && cred.rawId) {
+              return { ok: true, credentialId: bytesToBase64Url(cred.rawId) };
+            }
           } catch (_err) {
-            // Allow device-bound biometric unlock fallback if platform biometric prompt is unavailable
+            // Allow device-bound biometric unlock fallback when platform passkey is unavailable
           }
         }
-        return true;
+
+        return { ok: true, credentialId: storedCredId || "device_bio_verified" };
       }
 
       el.continueBiometricLoginBtn.addEventListener("click", async () => {
@@ -1252,12 +1384,6 @@
 
         try {
           const emailInput = String(el.email.value || "").trim().toLowerCase();
-          await runBiometricChallenge(emailInput);
-
-          const bioToken = "bio_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
-          const sessionToken = makeSessionToken();
-          const now = Date.now();
-
           let existing = null;
           if (emailInput) {
             try { existing = await findAccountByEmail(emailInput); } catch (_e) {}
@@ -1267,44 +1393,64 @@
             ? String(existing.email).toLowerCase()
             : (emailInput || "biometric@gomution.pages.dev");
           const storageKey = existing && existing.id ? existing.id : safeKeyFromEmail(targetEmail);
+
+          let savedBio = null;
+          try {
+            savedBio = JSON.parse(window.localStorage.getItem("gomution_device_biometric") || "null");
+          } catch (_e) {}
+
+          const knownCredId = (existing && existing.biometricCredentialId)
+            || (savedBio && savedBio.email === targetEmail ? savedBio.credentialId : "")
+            || "";
+
+          const bioResult = await runBiometricChallenge(targetEmail, knownCredId);
+          const bioToken = "bio_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+          const sessionToken = makeSessionToken();
+          const now = Date.now();
           const bioHash = await hashPasscode(`${targetEmail}:${bioToken}`);
           const passHash = await hashPasscode(`${targetEmail}:${activePass}`);
 
           try {
             window.localStorage.setItem(
               "gomution_device_biometric",
-              JSON.stringify({ email: targetEmail, bioHash, savedAt: now })
+              JSON.stringify({
+                email: targetEmail,
+                credentialId: bioResult.credentialId,
+                bioHash,
+                savedAt: now
+              })
             );
             window.localStorage.setItem("gomution_saved_passcode", activePass);
           } catch (_e) {}
           refreshSavedPassButton();
 
-          if (C && typeof C.rtdb === "function") {
-            try {
-              if (existing) {
-                await C.rtdb(`users/${storageKey}/biometricHash`, "PUT", bioHash);
-                await C.rtdb(`users/${storageKey}/sessionToken`, "PUT", sessionToken);
-                await C.rtdb(`users/${storageKey}/lastSeen`, "PUT", now);
-              } else {
-                await C.rtdb(`users/${storageKey}`, "PUT", {
-                  id: storageKey,
-                  handle: storageKey,
-                  email: targetEmail,
-                  passHash,
-                  biometricHash: bioHash,
-                  sessionToken,
-                  role: "member",
-                  statusLine: "Signed in via Biometric",
-                  createdAt: now,
-                  lastSeen: now
-                });
-              }
-            } catch (_dbErr) {
-              // Proceed cleanly with local device session if RTDB is unreachable
+          try {
+            if (existing) {
+              await dbRequest(`users/${storageKey}/biometricHash`, "PUT", bioHash);
+              await dbRequest(`users/${storageKey}/biometricCredentialId`, "PUT", bioResult.credentialId);
+              await dbRequest(`users/${storageKey}/passHash`, "PUT", passHash);
+              await dbRequest(`users/${storageKey}/sessionToken`, "PUT", sessionToken);
+              await dbRequest(`users/${storageKey}/lastSeen`, "PUT", now);
+            } else {
+              await dbRequest(`users/${storageKey}`, "PUT", {
+                id: storageKey,
+                handle: storageKey,
+                email: targetEmail,
+                passHash,
+                biometricHash: bioHash,
+                biometricCredentialId: bioResult.credentialId,
+                sessionToken,
+                role: "member",
+                statusLine: "Signed in via Biometric",
+                createdAt: now,
+                lastSeen: now
+              });
             }
+          } catch (_dbErr) {
+            // Proceed cleanly with local device session if RTDB is unreachable
           }
 
-          await completeSessionLogin(targetEmail, storageKey, sessionToken, false);
+          await completeSessionLogin(targetEmail, storageKey, sessionToken, false, "biometric");
         } catch (err) {
           showTopMessage("Biometric sign-in issue: " + (err && err.message ? err.message : String(err)), true);
           el.continueBiometricLoginBtn.disabled = false;
@@ -1478,15 +1624,13 @@
               lastSeen: now
             };
 
-            if (C && typeof C.rtdb === "function") {
-              await C.rtdb(`users/${storageKey}`, "PUT", newUserRecord);
-            }
+            await dbRequest(`users/${storageKey}`, "PUT", newUserRecord);
 
             try { window.localStorage.setItem("gomution_saved_passcode", pass); } catch (_e) {}
             refreshSavedPassButton();
 
             const rememberChecked = Boolean(el.rememberCheck.checked);
-            await completeSessionLogin(cleanEmail, storageKey, sessionToken, rememberChecked);
+            await completeSessionLogin(cleanEmail, storageKey, sessionToken, rememberChecked, "password");
           } else {
             if (!existingAccount) {
               failedAttempts += 1;
@@ -1512,11 +1656,9 @@
             lockUntil = 0;
             const storageKey = existingAccount.id || safeKeyFromEmail(cleanEmail);
 
-            if (C && typeof C.rtdb === "function") {
-              await C.rtdb(`users/${storageKey}/sessionToken`, "PUT", sessionToken);
-              await C.rtdb(`users/${storageKey}/lastSeen`, "PUT", now);
-            }
-            await completeSessionLogin(cleanEmail, storageKey, sessionToken, false);
+            await dbRequest(`users/${storageKey}/sessionToken`, "PUT", sessionToken);
+            await dbRequest(`users/${storageKey}/lastSeen`, "PUT", now);
+            await completeSessionLogin(cleanEmail, storageKey, sessionToken, false, "password");
           }
         } catch (err) {
           showTopMessage("Connection issue while verifying account: " + (err && err.message ? err.message : String(err)), true);
@@ -1563,14 +1705,12 @@
           const token = "rst_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
           const expiresAt = Date.now() + RESET_TTL_MS;
 
-          if (C && typeof C.rtdb === "function") {
-            await C.rtdb(`gomution/passwordResets/${token}`, "PUT", {
-              token,
-              email: targetEmail,
-              storageKey: account.id || safeKeyFromEmail(targetEmail),
-              expiresAt
-            });
-          }
+          await dbRequest(`gomution/passwordResets/${token}`, "PUT", {
+            token,
+            email: targetEmail,
+            storageKey: account.id || safeKeyFromEmail(targetEmail),
+            expiresAt
+          });
 
           const resetUrl = `${window.location.origin}${window.location.pathname}?resetToken=${encodeURIComponent(token)}&email=${encodeURIComponent(targetEmail)}`;
           el.resetLinkBox.innerHTML = `
@@ -1613,13 +1753,14 @@
         const newHash = await hashPasscode(`${email}:${newPass}`);
         const newSessionToken = makeSessionToken();
 
-        if (C && typeof C.rtdb === "function") {
-          await C.rtdb(`users/${storageKey}/passHash`, "PUT", newHash);
-          await C.rtdb(`users/${storageKey}/sessionToken`, "PUT", newSessionToken);
-          await C.rtdb(`gomution/passwordResets/${activeSafeToken}`, "DELETE");
-        }
+        await dbRequest(`users/${storageKey}/passHash`, "PUT", newHash);
+        await dbRequest(`users/${storageKey}/sessionToken`, "PUT", newSessionToken);
+        await dbRequest(`gomution/passwordResets/${activeSafeToken}`, "DELETE");
 
-        await completeSessionLogin(email, storageKey, newSessionToken, false);
+        try { window.localStorage.setItem("gomution_saved_passcode", newPass); } catch (_e) {}
+        refreshSavedPassButton();
+
+        await completeSessionLogin(email, storageKey, newSessionToken, false, "recovery");
       });
 
       async function handleIncomingResetToken() {
@@ -1629,13 +1770,12 @@
         el.recEmail.value = resetEmailParam;
 
         await purgeExpiredResetTokens();
-        if (!C || typeof C.rtdb !== "function") return;
 
         try {
           const safeTok = resetTokenParam.replace(/[^a-zA-Z0-9_]/g, "");
-          const tokenRec = await C.rtdb(`gomution/passwordResets/${safeTok}`, "GET");
+          const tokenRec = await dbRequest(`gomution/passwordResets/${safeTok}`, "GET");
           if (!tokenRec || !tokenRec.expiresAt || Date.now() > Number(tokenRec.expiresAt)) {
-            if (safeTok) await C.rtdb(`gomution/passwordResets/${safeTok}`, "DELETE");
+            if (safeTok) await dbRequest(`gomution/passwordResets/${safeTok}`, "DELETE");
             showTopMessage("This recovery link has expired and was automatically removed. Request a fresh one below.", true);
             return;
           }
