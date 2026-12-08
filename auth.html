@@ -32,8 +32,9 @@
       min-height: 100dvh;
       background-color: var(--auth-bg);
       background-image:
-        radial-gradient(circle at 14% 8%, rgba(6, 182, 212, 0.12), transparent 44%),
-        radial-gradient(circle at 86% 12%, rgba(16, 185, 129, 0.11), transparent 42%),
+        radial-gradient(circle at 14% 8%, rgba(6, 182, 212, 0.13), transparent 44%),
+        radial-gradient(circle at 86% 12%, rgba(16, 185, 129, 0.12), transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.06), transparent 50%),
         linear-gradient(180deg, #070b14 0%, #050811 100%);
       color: var(--auth-text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -96,12 +97,13 @@
       padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--auth-border);
-      transition: border-color 0.16s ease, color 0.16s ease;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
     }
 
     .back-link:hover {
       color: #6ee7b7;
       border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.07);
     }
 
     .auth-main {
@@ -135,6 +137,10 @@
       font-size: 0.78rem;
       font-weight: 800;
       color: #67e8f9;
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
       margin-bottom: 12px;
     }
 
@@ -189,12 +195,20 @@
 
     .auth-form-area {
       width: 100%;
-      max-width: 460px;
+      max-width: 468px;
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid var(--auth-border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(10px);
     }
 
     @media (max-width: 820px) {
       .auth-form-area {
         max-width: 100%;
+        padding: 14px;
+        border-radius: 16px;
       }
     }
 
@@ -202,11 +216,11 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(7, 11, 20, 0.85);
       border: 1px solid var(--auth-border);
       padding: 4px;
       border-radius: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .mode-btn {
@@ -241,7 +255,15 @@
     }
 
     .field-group {
-      margin-bottom: 15px;
+      margin-bottom: 14px;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
     }
 
     .field-group label {
@@ -250,6 +272,26 @@
       font-weight: 700;
       color: var(--auth-secondary);
       margin-bottom: 5px;
+    }
+
+    .field-label-row label {
+      margin-bottom: 0;
+    }
+
+    .bio-status-chip {
+      font-size: 0.7rem;
+      font-weight: 750;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--auth-muted);
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .bio-status-chip.linked {
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.12);
     }
 
     .field-group input {
@@ -292,6 +334,11 @@
       margin-top: 4px;
       font-size: 0.76rem;
       color: var(--auth-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .pass-wrap {
@@ -321,6 +368,34 @@
       background: rgba(148, 163, 184, 0.12);
     }
 
+    .strength-meter-wrap {
+      margin-top: 8px;
+    }
+
+    .strength-bar-bg {
+      height: 5px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+
+    .strength-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--auth-red);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .strength-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--auth-muted);
+      margin-top: 4px;
+    }
+
     .checklist {
       list-style: none;
       display: grid;
@@ -329,7 +404,7 @@
       font-size: 0.78rem;
       color: var(--auth-muted);
       margin-top: 8px;
-      padding: 8px 4px 2px;
+      padding: 6px 4px 2px;
     }
 
     .checklist li {
@@ -365,7 +440,7 @@
       color: #041309;
     }
 
-    /* Register-Only Biometric Strip */
+    /* Biometric Strip (Works in both Register and Sign In) */
     .bio-action-strip {
       display: flex;
       align-items: center;
@@ -374,8 +449,8 @@
       padding: 11px 12px;
       margin-bottom: 14px;
       border-radius: 12px;
-      border: 1px dashed rgba(6, 182, 212, 0.42);
-      background: rgba(6, 182, 212, 0.06);
+      border: 1px dashed rgba(6, 182, 212, 0.45);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(16, 185, 129, 0.05));
     }
 
     .bio-action-text {
@@ -394,8 +469,8 @@
       white-space: nowrap;
       padding: 9px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(6, 182, 212, 0.52);
-      background: rgba(6, 182, 212, 0.18);
+      border: 1px solid rgba(6, 182, 212, 0.55);
+      background: rgba(6, 182, 212, 0.2);
       color: #67e8f9;
       font-size: 0.8rem;
       font-weight: 850;
@@ -404,7 +479,7 @@
     }
 
     .bio-btn:hover {
-      background: rgba(6, 182, 212, 0.3);
+      background: rgba(6, 182, 212, 0.32);
       transform: translateY(-1px);
     }
 
@@ -466,7 +541,6 @@
       margin-bottom: 10px;
     }
 
-    /* Single Bubble Container that Fades Out & In Every 30 Seconds */
     .single-fade-bubble-btn {
       width: 100%;
       height: 44px;
@@ -513,7 +587,7 @@
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      margin: 4px 0 16px;
+      margin: 4px 0 14px;
       font-size: 0.83rem;
       color: var(--auth-secondary);
       cursor: pointer;
@@ -533,7 +607,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin: -4px 0 16px;
+      margin: -2px 0 14px;
       font-size: 0.82rem;
     }
 
@@ -542,7 +616,7 @@
       border: none;
       padding: 0;
       color: #67e8f9;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
@@ -698,16 +772,16 @@
 
       <div class="story-points">
         <div class="story-point">
+          <strong>Biometric or Passcode — Both Ways</strong>
+          <span>Sign up with Biometric or Passcode, and sign in with Biometric or Passcode whenever you return.</span>
+        </div>
+        <div class="story-point">
           <strong>One Real Email, One Personal Account</strong>
           <span>Your email address belongs exclusively to your account so your work and identity stay clearly yours across the entire platform.</span>
         </div>
         <div class="story-point">
-          <strong>Register with Biometric + Auto Passcode</strong>
-          <span>In Create Account, register your biometric to generate a strong password, use the 30-second fade-swapping Copy/Save bubble, and create your account.</span>
-        </div>
-        <div class="story-point">
-          <strong>Seamless Sign In</strong>
-          <span>In Sign In, tap Sign In to verify your registered biometric ID for that email in Firebase or sign in with your passcode directly into your stream.</span>
+          <strong>30-Second Smart Copy &amp; Save Bubble</strong>
+          <span>When registering with biometric, a single button smoothly fades between Copy and Save every 30 seconds and executes whichever state is active.</span>
         </div>
       </div>
     </section>
@@ -720,16 +794,16 @@
 
       <div id="topFeedback" class="top-feedback" role="status" aria-live="polite"></div>
 
-      <!-- Create Account Biometric Registration Strip -->
+      <!-- Biometric Action Strip (Works in both Create Account & Sign In) -->
       <div class="bio-action-strip" id="bioActionStrip">
         <div class="bio-action-text">
-          <strong>Register with Biometric</strong>
-          <span>Generates a strong password, links your biometric ID to your email, and completes your account.</span>
+          <strong id="bioStripTitle">Register with Biometric</strong>
+          <span id="bioStripDesc">Generates a strong password, binds your biometric ID to your email, and lets you copy or save it.</span>
         </div>
-        <button type="button" class="bio-btn" id="bioRegisterBtn">Register Biometric</button>
+        <button type="button" class="bio-btn" id="bioActionBtn">Register Biometric</button>
       </div>
 
-      <!-- Create Account Only: Generated Password + Single 30s Fade-Swapping Bubble Button -->
+      <!-- Generated Password Box + Single 30s Fade-Swapping Bubble Button -->
       <div class="pass-prompt-box" id="passPromptBox">
         <div class="pass-prompt-header">
           <div class="pass-prompt-title">Generated Strong Password (All 4 Rules Met)</div>
@@ -759,22 +833,38 @@
         </div>
 
         <div class="field-group" id="groupEmail">
-          <label for="authEmail">Email Address</label>
+          <div class="field-label-row">
+            <label for="authEmail">Email Address</label>
+            <span class="bio-status-chip" id="bioStatusChip">Biometric Ready</span>
+          </div>
           <input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email" required />
           <div class="inline-err" id="errEmail">Please enter a valid, active email address.</div>
-          <div class="field-hint" id="emailHint">Each email address is linked to one personal account.</div>
+          <div class="field-hint">
+            <span id="emailHint">Each email address is linked to one personal account.</span>
+            <button type="button" class="text-link-btn" id="autofillLastEmailBtn" style="display:none;">Use last email</button>
+          </div>
         </div>
 
         <div class="field-group" id="groupPass">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <label for="authPass" style="margin-bottom:5px;">Passcode</label>
-            <button type="button" class="text-link-btn" id="useSavedPassBtn" style="display:none; font-size:0.76rem;">Use Saved Passcode</button>
+          <div class="field-label-row">
+            <label for="authPass">Passcode</label>
+            <button type="button" class="text-link-btn" id="useSavedPassBtn" style="display:none;">Use Saved Passcode</button>
           </div>
           <div class="pass-wrap">
             <input id="authPass" type="password" placeholder="Create a strong passcode" autocomplete="new-password" required />
             <button type="button" class="eye-btn" data-eye="authPass" aria-label="Show or hide passcode">&#128065;</button>
           </div>
           <div class="inline-err" id="errPass">Please make sure all 4 passcode checks below are ticked green.</div>
+
+          <div class="strength-meter-wrap" id="strengthMeterWrap">
+            <div class="strength-bar-bg">
+              <div class="strength-bar-fill" id="strengthBarFill"></div>
+            </div>
+            <div class="strength-meta">
+              <span>Strength: <strong id="strengthLabel" style="color:var(--auth-muted);">None</strong></span>
+              <span id="strengthScoreText">0/4 rules</span>
+            </div>
+          </div>
 
           <ul id="passChecklist" class="checklist" aria-label="Passcode checklist">
             <li id="chkLen"><span class="tick-icon">&#10003;</span> 8+ characters</li>
@@ -793,13 +883,13 @@
           <div class="inline-err" id="errConfirm">Both passcodes must match exactly.</div>
         </div>
 
-        <label class="check-row" id="rememberRegisterRow">
+        <label class="check-row" id="rememberSessionRow">
           <input id="rememberCheck" type="checkbox" checked />
           <span>Remember me — Keep me signed in automatically for 30 minutes on this device</span>
         </label>
 
         <div class="helper-links-row" id="signInHelperRow" style="display:none;">
-          <span style="color:var(--auth-muted);">Uses registered biometric or passcode</span>
+          <span style="color:var(--auth-muted);">Sign in with Biometric above or Passcode below</span>
           <button type="button" class="text-link-btn" id="openRecoveryBtn">Forgot passcode?</button>
         </div>
 
@@ -860,8 +950,9 @@
       const THIRTY_MINUTES_MS = 30 * 60 * 1000;
       const RESET_TTL_MS = 15 * 60 * 1000;
       const BIO_TIMEOUT_MS = 20000;
-      const BUBBLE_FADE_INTERVAL_MS = 30 * 1000; // Fades & swaps between Copy and Save every 30s
+      const BUBBLE_FADE_INTERVAL_MS = 30 * 1000;
       const BIO_MAP_STORAGE_KEY = "gomution_biometric_email_map_v1";
+      const LAST_EMAIL_KEY = "gomution_last_auth_email_v1";
       const SYNC_CHANNEL_NAME = "gomution_platform_auth_sync";
       const SYNC_STORAGE_KEY = "gomution_auth_sync_event";
 
@@ -903,12 +994,16 @@
         tabSignIn: document.getElementById("tabSignIn"),
         topFeedback: document.getElementById("topFeedback"),
         bioActionStrip: document.getElementById("bioActionStrip"),
-        bioRegisterBtn: document.getElementById("bioRegisterBtn"),
+        bioStripTitle: document.getElementById("bioStripTitle"),
+        bioStripDesc: document.getElementById("bioStripDesc"),
+        bioActionBtn: document.getElementById("bioActionBtn"),
+        bioStatusChip: document.getElementById("bioStatusChip"),
         passPromptBox: document.getElementById("passPromptBox"),
         generatedPassText: document.getElementById("generatedPassText"),
         bubbleCycleLabel: document.getElementById("bubbleCycleLabel"),
         singleFadeBubbleBtn: document.getElementById("singleFadeBubbleBtn"),
         singleBubbleLabel: document.getElementById("singleBubbleLabel"),
+        autofillLastEmailBtn: document.getElementById("autofillLastEmailBtn"),
         useSavedPassBtn: document.getElementById("useSavedPassBtn"),
         authForm: document.getElementById("authForm"),
         nameFieldsGroup: document.getElementById("nameFieldsGroup"),
@@ -917,10 +1012,14 @@
         email: document.getElementById("authEmail"),
         emailHint: document.getElementById("emailHint"),
         pass: document.getElementById("authPass"),
+        strengthMeterWrap: document.getElementById("strengthMeterWrap"),
+        strengthBarFill: document.getElementById("strengthBarFill"),
+        strengthLabel: document.getElementById("strengthLabel"),
+        strengthScoreText: document.getElementById("strengthScoreText"),
         passChecklist: document.getElementById("passChecklist"),
         groupConfirm: document.getElementById("groupConfirm"),
         confirm: document.getElementById("authConfirm"),
-        rememberRegisterRow: document.getElementById("rememberRegisterRow"),
+        rememberSessionRow: document.getElementById("rememberSessionRow"),
         rememberCheck: document.getElementById("rememberCheck"),
         signInHelperRow: document.getElementById("signInHelperRow"),
         submitBtn: document.getElementById("submitBtn"),
@@ -1061,14 +1160,32 @@
         clearTopMessage();
       }
 
-      function refreshSavedPassButton() {
+      function refreshQuickHelpers() {
         try {
-          const saved = window.localStorage.getItem("gomution_saved_passcode");
-          el.useSavedPassBtn.style.display = saved ? "inline" : "none";
+          const savedPass = window.localStorage.getItem("gomution_saved_passcode");
+          el.useSavedPassBtn.style.display = savedPass ? "inline" : "none";
         } catch (_e) {
           el.useSavedPassBtn.style.display = "none";
         }
+
+        try {
+          const lastEmail = window.localStorage.getItem(LAST_EMAIL_KEY);
+          el.autofillLastEmailBtn.style.display = lastEmail ? "inline" : "none";
+        } catch (_e) {
+          el.autofillLastEmailBtn.style.display = "none";
+        }
       }
+
+      el.autofillLastEmailBtn.addEventListener("click", () => {
+        try {
+          const lastEmail = window.localStorage.getItem(LAST_EMAIL_KEY) || "";
+          if (!lastEmail) return;
+          el.email.value = lastEmail;
+          clearFieldError("groupEmail");
+          updateBioChipForEmail(lastEmail);
+          showTopMessage("Filled your last-used email address.", false);
+        } catch (_e) {}
+      });
 
       el.useSavedPassBtn.addEventListener("click", () => {
         try {
@@ -1099,7 +1216,7 @@
               C.saveDeviceSession(saved.storageKey, saved.email, saved.sessionToken, true);
             }
             isRedirectingToStream = true;
-            window.location.assign(nextUrl);
+            window.location.replace(nextUrl);
           } else {
             window.localStorage.removeItem("gomution_timed_auth");
             if (typeof C.clearDeviceSession === "function") {
@@ -1172,11 +1289,39 @@
       }
 
       function updateChecklistTicks() {
-        const rules = checkPasscodeRules(el.pass.value);
+        const passVal = el.pass.value;
+        const rules = checkPasscodeRules(passVal);
         document.getElementById("chkLen").classList.toggle("met", rules.len);
         document.getElementById("chkUpper").classList.toggle("met", rules.upper);
         document.getElementById("chkNum").classList.toggle("met", rules.num);
         document.getElementById("chkSym").classList.toggle("met", rules.sym);
+
+        const metCount = [rules.len, rules.upper, rules.num, rules.sym].filter(Boolean).length;
+        const bonus = passVal.length >= 14 && metCount === 4 ? 100 : metCount * 25;
+        el.strengthBarFill.style.width = `${passVal.length === 0 ? 0 : Math.max(12, bonus)}%`;
+        el.strengthScoreText.textContent = `${metCount}/4 rules`;
+
+        if (!passVal) {
+          el.strengthLabel.textContent = "None";
+          el.strengthLabel.style.color = "var(--auth-muted)";
+          el.strengthBarFill.style.background = "var(--auth-red)";
+        } else if (metCount <= 1) {
+          el.strengthLabel.textContent = "Weak";
+          el.strengthLabel.style.color = "#fca5a5";
+          el.strengthBarFill.style.background = "#ef4444";
+        } else if (metCount === 2) {
+          el.strengthLabel.textContent = "Fair";
+          el.strengthLabel.style.color = "#fcd34d";
+          el.strengthBarFill.style.background = "#f59e0b";
+        } else if (metCount === 3) {
+          el.strengthLabel.textContent = "Strong";
+          el.strengthLabel.style.color = "#67e8f9";
+          el.strengthBarFill.style.background = "#06b6d4";
+        } else {
+          el.strengthLabel.textContent = passVal.length >= 14 ? "Vault-Grade" : "Very Strong";
+          el.strengthLabel.style.color = "#34d399";
+          el.strengthBarFill.style.background = "#10b981";
+        }
       }
 
       /* ---------- Compliant Password Generator + Single 30s Fade-Swapping Bubble ---------- */
@@ -1311,7 +1456,7 @@
           try {
             window.localStorage.setItem("gomution_saved_passcode", generatedPasswordValue);
           } catch (_e) {}
-          refreshSavedPassButton();
+          refreshQuickHelpers();
           showTopMessage("Password saved securely on this device! Bubble will fade to Copy in 30s.", false);
           fadeSwapBubbleTo(false, false);
         }
@@ -1403,6 +1548,39 @@
         } catch (_e) {}
       }
 
+      function getQuickLocalBiometric(email) {
+        const cleanEmail = String(email || "").trim().toLowerCase();
+        if (!cleanEmail) return null;
+        const map = readLocalBiometricMap();
+        if (map[cleanEmail] && map[cleanEmail].credentialId) {
+          return map[cleanEmail];
+        }
+        try {
+          const legacy = JSON.parse(window.localStorage.getItem("gomution_device_biometric") || "null");
+          if (legacy && String(legacy.email || "").toLowerCase() === cleanEmail && legacy.credentialId) {
+            return legacy;
+          }
+        } catch (_e) {}
+        return null;
+      }
+
+      function updateBioChipForEmail(rawEmail) {
+        const cleanEmail = String(rawEmail || "").trim().toLowerCase();
+        if (!cleanEmail) {
+          el.bioStatusChip.textContent = "Biometric Ready";
+          el.bioStatusChip.classList.remove("linked");
+          return;
+        }
+        const localBio = getQuickLocalBiometric(cleanEmail);
+        if ((pendingBiometricCredentialId && pendingBiometricEmail === cleanEmail) || (localBio && localBio.credentialId)) {
+          el.bioStatusChip.textContent = "Biometric Linked";
+          el.bioStatusChip.classList.add("linked");
+        } else {
+          el.bioStatusChip.textContent = "Email Ready";
+          el.bioStatusChip.classList.remove("linked");
+        }
+      }
+
       async function resolveLinkedBiometric(email, accountRecord = null) {
         const cleanEmail = String(email || "").trim().toLowerCase();
         const key = (accountRecord && accountRecord.id) ? accountRecord.id : safeKeyFromEmail(cleanEmail);
@@ -1426,25 +1604,14 @@
           }
         } catch (_e) {}
 
-        const map = readLocalBiometricMap();
-        if (map[cleanEmail] && map[cleanEmail].credentialId) {
+        const localBio = getQuickLocalBiometric(cleanEmail);
+        if (localBio && localBio.credentialId) {
           return {
-            credentialId: map[cleanEmail].credentialId,
-            bioHash: map[cleanEmail].bioHash || "",
+            credentialId: localBio.credentialId,
+            bioHash: localBio.bioHash || "",
             source: "local_map"
           };
         }
-
-        try {
-          const legacy = JSON.parse(window.localStorage.getItem("gomution_device_biometric") || "null");
-          if (legacy && String(legacy.email || "").toLowerCase() === cleanEmail && legacy.credentialId) {
-            return {
-              credentialId: legacy.credentialId,
-              bioHash: legacy.bioHash || "",
-              source: "local_legacy"
-            };
-          }
-        } catch (_e) {}
 
         return null;
       }
@@ -1585,12 +1752,10 @@
         };
 
         try {
+          window.localStorage.setItem(LAST_EMAIL_KEY, email);
           if (typeof C.saveDeviceSession === "function") {
             C.saveDeviceSession(storageKey, email, sessionToken, rememberChecked);
           }
-        } catch (_e) {}
-
-        try {
           window.localStorage.setItem("gomution_session", JSON.stringify(sessionPayload));
           window.localStorage.setItem("gomution_active_user", JSON.stringify(sessionPayload));
           window.localStorage.setItem("gomution_user", JSON.stringify(sessionPayload));
@@ -1620,10 +1785,10 @@
         } catch (_e) {}
 
         emitPlatformSync("session_login", { storageKey, email, authMethod });
-        window.location.assign(nextUrl);
+        window.location.replace(nextUrl);
       }
 
-      /* ---------- WebAuthn Biometric Enrollment (Register Only) ---------- */
+      /* ---------- WebAuthn Biometric Enrollment (Sign Up) ---------- */
       async function enrollDeviceBiometric(email, storageKey) {
         const challenge = createFreshChallenge(storageKey);
         const includeRpId = canUseStrictRpId();
@@ -1676,7 +1841,7 @@
         return { credentialId, bioHash };
       }
 
-      /* ---------- Biometric Verification for Sign In (No Password Generation) ---------- */
+      /* ---------- Biometric Verification (Sign In) ---------- */
       async function verifyRegisteredBiometric(email, registeredCredId, storageKey) {
         const challenge = createFreshChallenge(storageKey);
         const includeRpId = canUseStrictRpId();
@@ -1717,55 +1882,105 @@
         }
       }
 
-      /* ---------- Create Account: Register Biometric Button ---------- */
-      el.bioRegisterBtn.addEventListener("click", async () => {
+      /* ---------- Biometric Button Handler (Works on Both Create Account & Sign In) ---------- */
+      el.bioActionBtn.addEventListener("click", async () => {
         clearAllErrors();
 
         const emailCheck = validateRealEmail(el.email.value);
         if (!emailCheck.ok) {
-          setFieldError("groupEmail", "errEmail", "Enter your email address first so your biometric ID can be linked to it.");
+          setFieldError("groupEmail", "errEmail", "Enter your email address first so biometric can match it.");
           el.email.focus();
           return;
         }
 
         const cleanEmail = emailCheck.email;
-        const strongPwd = generateStrongPassword(16);
-        showGeneratedPasswordPrompt(strongPwd);
 
-        el.bioRegisterBtn.disabled = true;
-        el.bioRegisterBtn.textContent = "Linking Biometric...";
+        if (isRegister) {
+          const strongPwd = generateStrongPassword(16);
+          showGeneratedPasswordPrompt(strongPwd);
 
-        try {
-          const existing = await findAccountByEmail(cleanEmail);
-          if (existing) {
-            setFieldError(
-              "groupEmail",
-              "errEmail",
-              "This email already has an account. Switch to 'Sign In' to log in."
+          el.bioActionBtn.disabled = true;
+          el.bioActionBtn.textContent = "Linking Biometric...";
+
+          try {
+            const existing = await findAccountByEmail(cleanEmail);
+            if (existing) {
+              setFieldError(
+                "groupEmail",
+                "errEmail",
+                "This email already has an account. Switch to 'Sign In' to log in."
+              );
+              return;
+            }
+
+            const storageKey = safeKeyFromEmail(cleanEmail);
+            const enrolled = await enrollDeviceBiometric(cleanEmail, storageKey);
+            pendingBiometricCredentialId = enrolled.credentialId;
+            pendingBiometricHash = enrolled.bioHash;
+            pendingBiometricEmail = cleanEmail;
+
+            await persistBiometricLink(cleanEmail, storageKey, enrolled.credentialId, enrolled.bioHash);
+            updateBioChipForEmail(cleanEmail);
+
+            showTopMessage(
+              "Biometric linked to " + cleanEmail + "! Copy or save your password via the 30s bubble, enter your name, and tap 'Create My Account'.",
+              false
             );
-            return;
+          } catch (err) {
+            showTopMessage(
+              "Biometric registration notice: " + (err && err.message ? err.message : "Could not complete biometric link."),
+              true
+            );
+          } finally {
+            el.bioActionBtn.disabled = false;
+            el.bioActionBtn.textContent = "Register Biometric";
           }
+        } else {
+          el.bioActionBtn.disabled = true;
+          el.bioActionBtn.textContent = "Verifying...";
 
-          const storageKey = safeKeyFromEmail(cleanEmail);
-          const enrolled = await enrollDeviceBiometric(cleanEmail, storageKey);
-          pendingBiometricCredentialId = enrolled.credentialId;
-          pendingBiometricHash = enrolled.bioHash;
-          pendingBiometricEmail = cleanEmail;
+          try {
+            const account = await findAccountByEmail(cleanEmail);
+            const linkedBio = await resolveLinkedBiometric(cleanEmail, account);
 
-          await persistBiometricLink(cleanEmail, storageKey, enrolled.credentialId, enrolled.bioHash);
+            if (!linkedBio || !linkedBio.credentialId) {
+              showTopMessage(
+                "No biometric ID is linked to this email yet. Enter your passcode below and tap 'Sign In with Passcode'.",
+                true
+              );
+              el.pass.focus();
+              return;
+            }
 
-          showTopMessage(
-            "Biometric linked to " + cleanEmail + "! Copy or save your password via the 30s bubble, enter your name, and tap 'Create My Account'.",
-            false
-          );
-        } catch (err) {
-          showTopMessage(
-            "Biometric registration notice: " + (err && err.message ? err.message : "Could not complete biometric link."),
-            true
-          );
-        } finally {
-          el.bioRegisterBtn.disabled = false;
-          el.bioRegisterBtn.textContent = "Register Biometric";
+            const storageKey = (account && account.id) ? account.id : safeKeyFromEmail(cleanEmail);
+            await verifyRegisteredBiometric(cleanEmail, linkedBio.credentialId, storageKey);
+
+            if (account && !account.biometricCredentialId) {
+              await persistBiometricLink(cleanEmail, storageKey, linkedBio.credentialId, linkedBio.bioHash);
+            }
+
+            const sessionToken = makeSessionToken();
+            const now = Date.now();
+            try {
+              if (account) {
+                await dbRequest(`users/${storageKey}/sessionToken`, "PUT", sessionToken);
+                await dbRequest(`users/${storageKey}/lastSeen`, "PUT", now);
+              }
+            } catch (_e) {}
+
+            showTopMessage("Biometric verified for " + cleanEmail + "! Opening stream...", false);
+            await completeSessionLogin(cleanEmail, storageKey, sessionToken, Boolean(el.rememberCheck.checked), "biometric", account);
+          } catch (err) {
+            showTopMessage(
+              "Biometric sign-in notice: " + (err && err.message ? err.message : "Use your passcode below to sign in."),
+              true
+            );
+          } finally {
+            if (!isRedirectingToStream) {
+              el.bioActionBtn.disabled = false;
+              el.bioActionBtn.textContent = "Sign In with Biometric";
+            }
+          }
         }
       });
 
@@ -1783,13 +1998,15 @@
         el.tabSignIn.setAttribute("aria-selected", String(!isRegister));
 
         el.nameFieldsGroup.style.display = isRegister ? "block" : "none";
-        el.bioActionStrip.style.display = isRegister ? "flex" : "none";
+        el.strengthMeterWrap.style.display = isRegister ? "block" : "none";
         el.passChecklist.style.display = isRegister ? "grid" : "none";
         el.groupConfirm.style.display = isRegister ? "block" : "none";
-        el.rememberRegisterRow.style.display = isRegister ? "flex" : "none";
         el.signInHelperRow.style.display = isRegister ? "none" : "flex";
 
         if (isRegister) {
+          el.bioStripTitle.textContent = "Register with Biometric";
+          el.bioStripDesc.textContent = "Generates a strong password, binds your biometric ID to your email, and lets you copy or save it.";
+          el.bioActionBtn.textContent = "Register Biometric";
           el.emailHint.textContent = "Each email address is linked to one personal account.";
           el.pass.placeholder = "Create a strong passcode";
           el.pass.setAttribute("autocomplete", "new-password");
@@ -1797,11 +2014,15 @@
           updateChecklistTicks();
         } else {
           hideGeneratedPasswordPrompt();
-          el.emailHint.textContent = "Enter your email, then tap Sign In (verifies your registered biometric or passcode).";
-          el.pass.placeholder = "Enter your passcode (optional if biometric is linked)";
+          el.bioStripTitle.textContent = "Sign In with Biometric";
+          el.bioStripDesc.textContent = "Verifies your linked biometric ID for this email—or sign in with your passcode below.";
+          el.bioActionBtn.textContent = "Sign In with Biometric";
+          el.emailHint.textContent = "Use Biometric above or enter your passcode below.";
+          el.pass.placeholder = "Enter your passcode";
           el.pass.setAttribute("autocomplete", "current-password");
-          el.submitBtn.textContent = "Sign In";
+          el.submitBtn.textContent = "Sign In with Passcode";
         }
+        updateBioChipForEmail(el.email.value);
       }
 
       el.tabRegister.addEventListener("click", () => setAuthMode(true));
@@ -1830,6 +2051,7 @@
       });
       el.email.addEventListener("input", () => {
         if (validateRealEmail(el.email.value).ok) clearFieldError("groupEmail");
+        updateBioChipForEmail(el.email.value);
       });
       el.pass.addEventListener("input", () => {
         if (isRegister) {
@@ -1850,7 +2072,7 @@
         });
       });
 
-      /* ---------- Unified Form Submit (Create Account or Unified Sign In) ---------- */
+      /* ---------- Form Submit (Create Account with Passcode/Biometric or Sign In with Passcode) ---------- */
       el.authForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         clearAllErrors();
@@ -1887,6 +2109,9 @@
             setFieldError("groupConfirm", "errConfirm", "Passcodes do not match.");
             hasInlineError = true;
           }
+        } else if (!pass) {
+          setFieldError("groupPass", "errPass", "Enter your passcode, or tap 'Sign In with Biometric' above.");
+          hasInlineError = true;
         }
 
         if (hasInlineError) return;
@@ -1949,42 +2174,12 @@
             }
 
             try { window.localStorage.setItem("gomution_saved_passcode", pass); } catch (_e) {}
-            refreshSavedPassButton();
+            refreshQuickHelpers();
 
             const rememberChecked = Boolean(el.rememberCheck.checked);
             const methodUsed = finalCredId ? "biometric_register" : "password";
             await completeSessionLogin(cleanEmail, storageKey, sessionToken, rememberChecked, methodUsed, newUserRecord);
           } else {
-            // SIGN IN MODE: Verify registered biometric ID for this email if linked, or verify passcode
-            const linkedBio = await resolveLinkedBiometric(cleanEmail, existingAccount);
-            const storageKey = (existingAccount && existingAccount.id)
-              ? existingAccount.id
-              : safeKeyFromEmail(cleanEmail);
-
-            if (!pass && linkedBio && linkedBio.credentialId) {
-              await verifyRegisteredBiometric(cleanEmail, linkedBio.credentialId, storageKey);
-              try {
-                if (existingAccount) {
-                  await dbRequest(`users/${storageKey}/sessionToken`, "PUT", sessionToken);
-                  await dbRequest(`users/${storageKey}/lastSeen`, "PUT", now);
-                }
-              } catch (_e) {}
-              showTopMessage("Biometric verified for " + cleanEmail + "! Opening your stream...", false);
-              await completeSessionLogin(cleanEmail, storageKey, sessionToken, false, "biometric", existingAccount);
-              return;
-            }
-
-            if (!pass) {
-              setFieldError(
-                "groupPass",
-                "errPass",
-                linkedBio && linkedBio.credentialId
-                  ? "Enter your passcode or tap Sign In again to verify your biometric."
-                  : "No biometric ID is linked to this email yet. Please enter your passcode."
-              );
-              return;
-            }
-
             if (!existingAccount) {
               failedAttempts += 1;
               if (failedAttempts >= 5) {
@@ -2002,23 +2197,24 @@
                 lockUntil = Date.now() + 25000;
                 startLockCountdown();
               }
-              setFieldError("groupPass", "errPass", "Incorrect passcode. Try again or click 'Forgot passcode?'.");
+              setFieldError("groupPass", "errPass", "Incorrect passcode. Try again, use Biometric above, or click 'Forgot passcode?'.");
               return;
             }
 
             failedAttempts = 0;
             lockUntil = 0;
+            const storageKey = existingAccount.id || safeKeyFromEmail(cleanEmail);
 
             await dbRequest(`users/${storageKey}/sessionToken`, "PUT", sessionToken);
             await dbRequest(`users/${storageKey}/lastSeen`, "PUT", now);
-            await completeSessionLogin(cleanEmail, storageKey, sessionToken, false, "password", existingAccount);
+            await completeSessionLogin(cleanEmail, storageKey, sessionToken, Boolean(el.rememberCheck.checked), "password", existingAccount);
           }
         } catch (err) {
           showTopMessage("Connection issue while verifying account: " + (err && err.message ? err.message : String(err)), true);
         } finally {
           if (!isRedirectingToStream) {
             el.submitBtn.disabled = false;
-            el.submitBtn.textContent = isRegister ? "Create My Account" : "Sign In";
+            el.submitBtn.textContent = isRegister ? "Create My Account" : "Sign In with Passcode";
           }
         }
       });
@@ -2113,7 +2309,7 @@
         await dbRequest(`gomution/passwordResets/${activeSafeToken}`, "DELETE");
 
         try { window.localStorage.setItem("gomution_saved_passcode", newPass); } catch (_e) {}
-        refreshSavedPassButton();
+        refreshQuickHelpers();
 
         await completeSessionLogin(email, storageKey, newSessionToken, false, "recovery");
       });
@@ -2143,7 +2339,7 @@
         }
       }
 
-      refreshSavedPassButton();
+      refreshQuickHelpers();
       purgeExpiredResetTokens();
       checkThirtyMinuteAutoResume();
       if (resetTokenParam) {
