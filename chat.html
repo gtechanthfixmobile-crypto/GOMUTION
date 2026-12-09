@@ -28,6 +28,8 @@
       --accent-emerald: #10b981;
       --accent-emerald-soft: rgba(16, 185, 129, 0.16);
       --accent-amber: #f59e0b;
+      --blue-live: #38bdf8;
+      --blue-live-deep: #1d4ed8;
       --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.42);
       --grid-line: rgba(6, 182, 212, 0.045);
     }
@@ -52,6 +54,8 @@
       --accent-emerald: #059669;
       --accent-emerald-soft: rgba(5, 150, 105, 0.14);
       --accent-amber: #d97706;
+      --blue-live: #0284c7;
+      --blue-live-deep: #1d4ed8;
       --shadow-soft: 0 10px 28px rgba(15, 23, 42, 0.08);
       --grid-line: rgba(2, 132, 199, 0.05);
     }
@@ -121,6 +125,7 @@
       min-width: 0;
       padding: 4px 6px;
       border-radius: 12px;
+      cursor: pointer;
     }
 
     .avatar {
@@ -136,7 +141,7 @@
       flex-shrink: 0;
       user-select: none;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-      overflow: hidden;
+      overflow: visible;
     }
 
     .avatar.sm {
@@ -148,6 +153,7 @@
     .avatar img {
       width: 100%;
       height: 100%;
+      border-radius: 50%;
       object-fit: cover;
     }
 
@@ -218,11 +224,49 @@
       font-size: 0.96rem;
       flex-shrink: 0;
       text-decoration: none;
+      position: relative;
     }
 
     .icon-btn:hover {
       background: var(--bg-surface-hover);
       color: var(--text-primary);
+    }
+
+    .unauth-green-dot {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      display: none;
+    }
+
+    .unauth-green-dot.visible {
+      display: block;
+    }
+
+    /* Floating Eye Icon for Member Directory & Friend Requests */
+    .floating-eye-btn {
+      position: fixed;
+      bottom: 82px;
+      right: 18px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #04101e;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.45);
+      z-index: 35;
+      transition: transform 0.15s ease;
+    }
+
+    .floating-eye-btn:active {
+      transform: scale(0.94);
     }
 
     .search-box-wrap {
@@ -485,6 +529,7 @@
       border: 1px solid rgba(56, 189, 248, 0.38);
       box-shadow: var(--shadow-soft);
       z-index: 25;
+      position: relative;
     }
 
     .call-hud.active { display: block; }
@@ -498,7 +543,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: radial-gradient(circle at 50% 35%, rgba(29, 78, 216, 0.22) 0%, rgba(7, 9, 13, 0.98) 72%);
+      background: radial-gradient(circle at 50% 38%, rgba(29, 78, 216, 0.28) 0%, rgba(7, 9, 13, 0.98) 74%);
     }
 
     .call-hud-top {
@@ -510,79 +555,143 @@
       flex-wrap: wrap;
     }
 
-    /* Classic Blue Gemini Live SVG Water-Drop & Ripple Orb */
-    .gemini-blue-orb-wrap {
+    /* Square -> Water Drop -> River -> Speech Wave Stage */
+    .gemini-live-stage {
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      margin: 4px 0 8px;
+      gap: 8px;
+      margin: 6px auto 10px;
+      width: 100%;
+      max-width: 420px;
     }
 
-    .gemini-blue-orb-wrap.active {
+    .gemini-live-stage.active {
       display: flex;
     }
 
-    .blue-water-svg {
-      width: 118px;
-      height: 118px;
+    .morph-svg {
+      width: 160px;
+      height: 110px;
       overflow: visible;
     }
 
-    .blue-ripple-ring {
+    .morph-square {
       transform-box: fill-box;
       transform-origin: center;
-      fill: none;
+      fill: rgba(56, 189, 248, 0.16);
       stroke: #38bdf8;
-      stroke-width: 2.2;
-      animation: blueWaterRipple 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      stroke-width: 2.5;
     }
 
-    .blue-ripple-ring.ring-2 {
-      stroke: #60a5fa;
-      animation-delay: 0.6s;
+    .morph-square.rotating {
+      animation: squareSpinPour 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .blue-drop-core {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: blueDropPulse 1.5s ease-in-out infinite;
+    .water-droplet {
+      opacity: 0;
+      fill: #38bdf8;
     }
 
-    @keyframes blueWaterRipple {
+    .water-droplet.falling {
+      animation: dropletFall 0.65s ease-in forwards;
+    }
+
+    .river-stream {
+      opacity: 0;
+      stroke: #38bdf8;
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+    }
+
+    .river-stream.flowing {
+      opacity: 1;
+    }
+
+    @keyframes squareSpinPour {
       0% {
-        transform: scale(0.45);
-        opacity: 0.9;
+        transform: rotate(0deg) scale(1);
+        rx: 8;
+        opacity: 1;
+      }
+      70% {
+        transform: rotate(155deg) scale(0.75);
+        rx: 26;
+        opacity: 1;
       }
       100% {
-        transform: scale(1.42);
+        transform: rotate(180deg) scale(0.35);
+        rx: 40;
         opacity: 0;
       }
     }
 
-    @keyframes blueDropPulse {
-      0%, 100% {
-        transform: scale(0.95);
+    @keyframes dropletFall {
+      0% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.6);
       }
-      50% {
-        transform: scale(1.08);
+      35% {
+        opacity: 1;
+        transform: translateY(8px) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(42px) scale(0.85);
       }
     }
 
     .wave-canvas-wrap {
       width: 100%;
       margin-bottom: 8px;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.28);
       background: #05070a;
     }
 
     #liveWaveCanvas {
       width: 100%;
-      height: 54px;
+      height: 62px;
       display: block;
+    }
+
+    /* Popover menu for Live + Add button */
+    .live-add-popover {
+      display: none;
+      position: fixed;
+      bottom: 84px;
+      right: 18px;
+      width: 220px;
+      background: var(--bg-sidebar);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: var(--shadow-soft);
+      z-index: 75;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .live-add-popover.open {
+      display: flex;
+    }
+
+    .live-add-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .live-add-item:hover {
+      background: var(--bg-surface-hover);
     }
 
     .transcript-box {
@@ -606,6 +715,10 @@
       gap: 8px;
       margin-bottom: 10px;
       flex: 1;
+    }
+
+    .call-stage.gemini-video-off #localTile {
+      display: none;
     }
 
     .call-tile {
@@ -637,7 +750,7 @@
     }
 
     .call-hud.fullscreen-mode .call-tile video {
-      max-height: 46dvh;
+      max-height: 44dvh;
       flex: 1;
     }
 
@@ -759,6 +872,7 @@
       border: 1px solid var(--border-subtle);
       white-space: pre-line;
       cursor: pointer;
+      user-select: none;
     }
 
     .msg-row.incoming .msg-bubble {
@@ -978,6 +1092,11 @@
       flex-shrink: 0;
     }
 
+    .send-btn.voice-mode {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #04101e;
+    }
+
     .btn-primary {
       background: var(--accent-red);
       color: #fff;
@@ -1037,6 +1156,23 @@
       justify-content: space-between;
     }
 
+    .settings-group-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .settings-group-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
     .setting-row {
       margin-bottom: 12px;
       font-size: 0.82rem;
@@ -1052,7 +1188,7 @@
     .setting-row input,
     .setting-row select {
       width: 100%;
-      background: var(--bg-surface);
+      background: var(--bg-app);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
       padding: 8px 10px;
@@ -1067,6 +1203,28 @@
       padding: 8px 0;
       border-bottom: 1px solid var(--border-subtle);
       font-size: 0.83rem;
+    }
+
+    .setting-check:last-child {
+      border-bottom: none;
+    }
+
+    .bubble-menu-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .bubble-menu-option:hover {
+      background: var(--bg-surface-hover);
     }
 
     @media (max-width: 780px) {
@@ -1091,7 +1249,7 @@
   <div class="app-shell" id="appShell">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <div class="me-card">
+        <div class="me-card" id="myProfileStatusTrigger" title="Tap to post a 27-hour status update">
           <div class="avatar" id="myAvatar" style="background: linear-gradient(135deg, #ef4444, #06b6d4);">
             <span id="myAvatarInitials">GM</span>
             <span class="online-dot"></span>
@@ -1108,7 +1266,12 @@
 
         <div class="header-actions">
           <button class="icon-btn" id="openGlobalSearchBtn" title="Search users by @username, email, or phone" type="button">🔍</button>
-          <button class="icon-btn" id="openSettingsBtn" title="Settings &amp; Profile" type="button">⚙️</button>
+          <button class="icon-btn" id="openSettingsBtn" title="Settings &amp; Profile" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0-.33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
         </div>
       </div>
 
@@ -1131,18 +1294,29 @@
       <div class="chat-list" id="chatList"></div>
     </aside>
 
+    <!-- Floating Eye Icon to Browse Registered Accounts & Add as Friend -->
+    <button class="floating-eye-btn" id="floatingEyeBtn" title="Browse GOMUTION Accounts &amp; Add Friends" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+    </button>
+
     <main class="chat-main" id="chatMain">
       <div class="chat-header">
         <div class="chat-header-left" id="chatHeaderProfileTrigger" title="Chat &amp; Profile Settings">
           <button class="back-mobile-btn" id="backToListBtn" title="Back to chats" type="button">←</button>
-          <div class="avatar sm" id="activeAvatar" style="background: linear-gradient(135deg, #06b6d4, #10b981);">AI</div>
+          <div class="avatar sm" id="activeAvatar" style="background: linear-gradient(135deg, #06b6d4, #10b981);">
+            <span id="activeAvatarText">GM</span>
+            <span class="unauth-green-dot" id="headerUnauthDot"></span>
+          </div>
           <div class="chat-header-meta">
             <div class="chat-header-title" id="activeChatTitle">GOMUTION AI</div>
             <div class="chat-header-sub" id="activeChatSub">online • GOMUTION Assistant</div>
           </div>
         </div>
 
-        <div class="header-actions">
+        <div class="header-actions" id="chatHeaderActions">
           <button class="icon-btn" id="liveAiBtn" title="Go Live with GOMUTION AI" type="button">🎙️</button>
           <button class="icon-btn" id="voiceCallBtn" title="Voice Call" type="button" disabled>📞</button>
           <button class="icon-btn" id="videoCallBtn" title="Video Call" type="button" disabled>🎥</button>
@@ -1160,7 +1334,7 @@
       <div class="call-hud" id="callHud">
         <div class="call-hud-top">
           <div>
-            <strong id="callHudTitle" style="color:#38bdf8;">GOMUTION Live &amp; Call HUD</strong>
+            <strong id="callHudTitle" style="color:var(--blue-live);">GOMUTION Live &amp; Call HUD</strong>
             <span id="callTimer" style="margin-left:8px; font-size:0.78rem; color:var(--accent-emerald); font-weight:700;">00:00</span>
           </div>
           <div style="display:flex; gap:6px; align-items:center;">
@@ -1170,32 +1344,22 @@
           </div>
         </div>
 
-        <!-- Classic Blue Gemini Live SVG Water-Drop & Ripple Indicator -->
-        <div class="gemini-blue-orb-wrap" id="geminiBlueOrbWrap">
-          <svg class="blue-water-svg" viewBox="0 0 120 120" aria-label="GOMUTION Blue Live Water Pulse">
-            <defs>
-              <radialGradient id="classicBlueDropGrad" cx="38%" cy="32%" r="68%">
-                <stop offset="0%" stop-color="#bae6fd" />
-                <stop offset="45%" stop-color="#38bdf8" />
-                <stop offset="100%" stop-color="#1d4ed8" />
-              </radialGradient>
-            </defs>
-            <circle class="blue-ripple-ring" cx="60" cy="60" r="34" />
-            <circle class="blue-ripple-ring ring-2" cx="60" cy="60" r="34" />
-            <g class="blue-drop-core">
-              <circle cx="60" cy="60" r="24" fill="url(#classicBlueDropGrad)" />
-              <ellipse cx="52" cy="50" rx="6" ry="3.5" transform="rotate(-25 52 50)" fill="rgba(255,255,255,0.5)" />
-            </g>
+        <!-- Square -> Water Drop -> River -> Speech Wave Stage -->
+        <div class="gemini-live-stage" id="geminiLiveStage">
+          <svg class="morph-svg" viewBox="0 0 220 110" aria-label="Square to Water Drop to River Transition">
+            <rect id="liveMorphSquare" class="morph-square" x="92" y="14" width="36" height="36" rx="6"></rect>
+            <circle id="liveWaterDrop" class="water-droplet" cx="110" cy="48" r="6"></circle>
+            <path id="liveRiverPath" class="river-stream" d="M 20 82 Q 65 72, 110 82 T 200 82" style="opacity:0;"></path>
           </svg>
         </div>
 
         <div class="wave-canvas-wrap">
-          <canvas id="liveWaveCanvas" width="600" height="54"></canvas>
+          <canvas id="liveWaveCanvas" width="600" height="62"></canvas>
         </div>
 
         <div class="transcript-box" id="liveTranscriptBox">Live transcription ready...</div>
 
-        <div class="call-stage" id="callStage">
+        <div class="call-stage gemini-video-off" id="callStage">
           <div class="call-tile" id="localTile">
             <strong>You (Tap to Swap)</strong>
             <video id="localCallVideo" autoplay muted playsinline></video>
@@ -1210,10 +1374,26 @@
           <button class="call-pill-btn accept" id="acceptCallBtn" type="button" style="display:none;">Answer Call</button>
           <button class="call-pill-btn active" id="toggleMicBtn" type="button">🎙️ Mic On</button>
           <button class="call-pill-btn" id="toggleCamBtn" type="button">📷 Cam Off</button>
+          <button class="call-pill-btn" id="livePlusMenuBtn" type="button">+ Add</button>
           <button class="call-pill-btn" id="shareScreenBtn" type="button">🖥️ Share Screen</button>
           <button class="call-pill-btn end" id="hangupCallBtn" type="button">End</button>
         </div>
       </div>
+
+      <!-- Popover for + Add inside Live Interface -->
+      <div class="live-add-popover" id="liveAddPopover">
+        <button class="live-add-item" id="liveShareImageBtn" type="button">
+          <span>🖼️ Share Image / Picture</span>
+        </button>
+        <button class="live-add-item" id="liveShareCameraBtn" type="button">
+          <span>📹 Live Video Camera</span>
+        </button>
+        <button class="live-add-item" id="liveToggleVideoScreenBtn" type="button">
+          <span>🖥️ Video Screen</span>
+          <span id="liveVideoScreenState" style="color:var(--accent-cyan);">Off</span>
+        </button>
+      </div>
+      <input id="liveImageInput" type="file" accept="image/*" hidden />
 
       <div class="workspace-drawer" id="workspaceDrawer">
         <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1272,13 +1452,68 @@
           <textarea id="msgInput" rows="1" placeholder="Type a message (type @gomution to summon AI)..." autocomplete="off"></textarea>
         </div>
 
-        <button class="send-btn" id="chatSendBtn" title="Send" type="submit">➤</button>
+        <button class="send-btn voice-mode" id="chatSendBtn" title="Voice input / Send" type="submit">🎙️</button>
       </form>
     </main>
   </div>
 
   <!-- Entry Audio Asset from GitHub asset/goto_ai_live_sound.aac -->
   <audio id="gotoAiLiveSound" src="./asset/goto_ai_live_sound.aac" preload="auto"></audio>
+
+  <!-- Floating Eye Modal: All Registered GOMUTION Users & Add as Friend -->
+  <div class="modal-backdrop" id="eyeDirectoryModal">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span>👁️ GOMUTION Accounts</span>
+        <button class="icon-btn" id="closeEyeDirectoryBtn" type="button">✕</button>
+      </div>
+      <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:10px;">
+        Browse accounts on GOMUTION and tap <strong>Add as Friend</strong> to send a friend request.
+      </p>
+      <div id="eyeDirectoryList"></div>
+    </div>
+  </div>
+
+  <!-- Long-Press AI Chat Bubble Menu Modal -->
+  <div class="modal-backdrop" id="bubbleMenuModal">
+    <div class="modal-card" style="max-width:360px;">
+      <div class="modal-title">
+        <span>AI Message Actions</span>
+        <button class="icon-btn" id="closeBubbleMenuBtn" type="button">✕</button>
+      </div>
+      <div id="bubbleMenuPreview" style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:10px; padding:8px; background:var(--bg-surface); border-radius:8px;"></div>
+      <button class="bubble-menu-option" id="bubbleReadAloudBtn" type="button">
+        <span>🔊 Read Aloud</span>
+        <span>Voice</span>
+      </button>
+      <button class="bubble-menu-option" id="bubbleReplyBtn" type="button">
+        <span>↩ Reply</span>
+        <span>Quote</span>
+      </button>
+      <button class="bubble-menu-option" id="bubbleDownloadBtn" type="button">
+        <span>⬇️ Download</span>
+        <span id="bubbleDownloadFormat">PDF / File</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 27-Hour Status Composer Modal -->
+  <div class="modal-backdrop" id="postStatusModal">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-title">
+        <span>🕒 Post 27-Hour Status</span>
+        <button class="icon-btn" id="closePostStatusModalBtn" type="button">✕</button>
+      </div>
+      <div class="setting-row">
+        <label for="newStatusInput">Status message (automatically expires after 27 hours)</label>
+        <input type="text" id="newStatusInput" placeholder="What are you working on?" />
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn-secondary" id="clearMyStatusBtn" type="button">Clear Status</button>
+        <button class="btn-primary" id="publishStatusBtn" type="button">Post Status</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Global User Search Modal -->
   <div class="modal-backdrop" id="globalSearchModal">
@@ -1303,77 +1538,86 @@
         <button class="icon-btn" id="closeSettingsBtn" type="button">✕</button>
       </div>
 
-      <div class="setting-row">
-        <label for="settingUsername">Username (@handle)</label>
-        <input type="text" id="settingUsername" placeholder="Enter your username" />
+      <div class="settings-group-card">
+        <div class="settings-group-title">Profile &amp; Appearance</div>
+        <div class="setting-row">
+          <label for="settingUsername">Username (@handle)</label>
+          <input type="text" id="settingUsername" placeholder="Enter your username" />
+        </div>
+
+        <div class="setting-row">
+          <label for="settingProfileAvatarFile">Profile Picture (Stored as compact data URI)</label>
+          <input type="file" id="settingProfileAvatarFile" accept="image/*" />
+        </div>
+
+        <div class="setting-row">
+          <label for="settingThemeSelect">App Theme</label>
+          <select id="settingThemeSelect">
+            <option value="dark">Dark Mode</option>
+            <option value="light">Light Mode</option>
+          </select>
+        </div>
+
+        <div class="setting-row" style="margin-bottom:0;">
+          <label for="settingChatBg">Current Chat Wallpaper Color</label>
+          <input type="color" id="settingChatBg" value="#090d14" style="height:38px; padding:3px;" />
+        </div>
       </div>
 
-      <div class="setting-row">
-        <label for="settingProfileAvatarFile">Profile Picture (Stored as compact data URI)</label>
-        <input type="file" id="settingProfileAvatarFile" accept="image/*" />
+      <div class="settings-group-card">
+        <div class="settings-group-title">Messaging &amp; Status</div>
+        <div class="setting-row">
+          <label for="settingDisappearSec">Disappearing Messages Timer</label>
+          <select id="settingDisappearSec">
+            <option value="0">Off</option>
+            <option value="30">30 Seconds</option>
+            <option value="300">5 Minutes</option>
+            <option value="3600">1 Hour</option>
+          </select>
+        </div>
+
+        <div class="setting-row" style="margin-bottom:0;">
+          <label for="settingStatusText">Your Status Update (27h Expiry)</label>
+          <input type="text" id="settingStatusText" placeholder="Share a quick status update..." />
+        </div>
       </div>
 
-      <div class="setting-row">
-        <label for="settingThemeSelect">App Theme</label>
-        <select id="settingThemeSelect">
-          <option value="dark">Dark Mode</option>
-          <option value="light">Light Mode</option>
-        </select>
-      </div>
+      <div class="settings-group-card">
+        <div class="settings-group-title">Security, Voice &amp; Features</div>
+        <div class="setting-check">
+          <span>Data Saver Mode (Prefer local/offline when enabled)</span>
+          <input type="checkbox" id="settingDataSaver" />
+        </div>
 
-      <div class="setting-row">
-        <label for="settingChatBg">Current Chat Wallpaper Color</label>
-        <input type="color" id="settingChatBg" value="#090d14" style="height:38px; padding:3px;" />
-      </div>
+        <div class="setting-check">
+          <span>Enable App Lock (Security Question)</span>
+          <input type="checkbox" id="settingLockEnabled" />
+        </div>
 
-      <div class="setting-row">
-        <label for="settingDisappearSec">Disappearing Messages Timer</label>
-        <select id="settingDisappearSec">
-          <option value="0">Off</option>
-          <option value="30">30 Seconds</option>
-          <option value="300">5 Minutes</option>
-          <option value="3600">1 Hour</option>
-        </select>
-      </div>
+        <div class="setting-row" style="margin-top:8px;">
+          <label for="settingSecQuestion">Security Question</label>
+          <input type="text" id="settingSecQuestion" placeholder="e.g. What is my favorite engineering project?" />
+        </div>
 
-      <div class="setting-row">
-        <label for="settingStatusText">Your Status Update</label>
-        <input type="text" id="settingStatusText" placeholder="Share a quick status update..." />
-      </div>
+        <div class="setting-row">
+          <label for="settingSecAnswer">Security Answer</label>
+          <input type="text" id="settingSecAnswer" placeholder="Secret answer for recovery" />
+        </div>
 
-      <div class="setting-check">
-        <span>Data Saver Mode (Prefer local/offline when enabled)</span>
-        <input type="checkbox" id="settingDataSaver" />
-      </div>
+        <div class="setting-check">
+          <span>Biometric Fingerprint Unlock (WebAuthn)</span>
+          <button class="btn-secondary" id="registerBiometricBtn" type="button">Enroll Fingerprint</button>
+        </div>
 
-      <div class="setting-check">
-        <span>Enable App Lock (Security Question)</span>
-        <input type="checkbox" id="settingLockEnabled" />
-      </div>
+        <div class="setting-check">
+          <span>Voice Lock (Focus on your voice in Live AI)</span>
+          <input type="checkbox" id="settingVoiceLock" />
+        </div>
 
-      <div class="setting-row" style="margin-top:8px;">
-        <label for="settingSecQuestion">Security Question</label>
-        <input type="text" id="settingSecQuestion" placeholder="e.g. What is my favorite engineering project?" />
-      </div>
-
-      <div class="setting-row">
-        <label for="settingSecAnswer">Security Answer</label>
-        <input type="text" id="settingSecAnswer" placeholder="Secret answer for recovery" />
-      </div>
-
-      <div class="setting-check">
-        <span>Biometric Fingerprint Unlock (WebAuthn)</span>
-        <button class="btn-secondary" id="registerBiometricBtn" type="button">Enroll Fingerprint</button>
-      </div>
-
-      <div class="setting-check">
-        <span>Voice Lock (Focus on your voice in Live AI)</span>
-        <input type="checkbox" id="settingVoiceLock" />
-      </div>
-
-      <div class="setting-check">
-        <span>Enable Split-Challenge Game in Drawer</span>
-        <input type="checkbox" id="settingGameEnabled" checked />
+        <div class="setting-check">
+          <span>Enable Split-Challenge Game in Drawer</span>
+          <input type="checkbox" id="settingGameEnabled" checked />
+        </div>
       </div>
 
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
@@ -1437,16 +1681,14 @@
       if (!session) return;
 
       const AI_NAME = "GOMUTION AI";
+      const AI_ICON_URL = "./671.png";
+      const TWENTY_SEVEN_HOURS_MS = 27 * 60 * 60 * 1000;
       const BASE_EMOJIS = ["👍", "❤️", "😂", "🔥", "⚡", "🚀", "🛠️", "✅", "💡", "🎯"];
       const ICE_SERVERS = [
         { urls: "stun:stun.l.google.com:19302" },
         { urls: "stun:stun1.l.google.com:19302" }
       ];
 
-      /**
-       * Reads GOMUTION_ElevenLab_Vioce_Config (JSON string or object)
-       * containing { evenlab_apikey, Adam_vioce_id }
-       */
       function readElevenLabConfig() {
         const raw =
           window.GOMUTION_ElevenLab_Vioce_Config ||
@@ -1496,15 +1738,19 @@
       const SENSITIVE_KEYWORDS = ["explicit", "nsfw", "violence", "weapon", "self-harm", "hate speech", "illegal"];
 
       let users = {};
+      let friendRequests = {};
       let activeThread = "ai";
       let activeTitle = AI_NAME;
       let threadMsgs = [];
       let replyDraft = null;
       let pendingAttachment = null;
+      let selectedBubbleMsg = null;
+      let pendingCallContact = null;
       let inchatQuery = "";
       let filter = "all";
       let learnedEmojis = [];
       let pendingAvatarDataUrl = "";
+      let liveVideoScreenOn = false;
       const expandedMsgIds = new Set();
       const threadWallpapers = {};
       const threadNotes = {};
@@ -1534,6 +1780,9 @@
       let callPollTimer = null;
       let callClockTimer = null;
       let waveRafId = null;
+      let liveAnalyser = null;
+      let liveMicStream = null;
+      let currentSpeechEnergy = 0.25;
       let callSeconds = 0;
       let micOn = true;
       let camOn = false;
@@ -1572,9 +1821,12 @@
         activeAv: document.getElementById("activeAvatar"),
         activeTitle: document.getElementById("activeChatTitle"),
         activeSub: document.getElementById("activeChatSub"),
+        headerUnauthDot: document.getElementById("headerUnauthDot"),
+        chatHeaderActions: document.getElementById("chatHeaderActions"),
         chatMain: document.getElementById("chatMain"),
         stream: document.getElementById("messagesArea"),
         input: document.getElementById("msgInput"),
+        sendBtn: document.getElementById("chatSendBtn"),
         fileInput: document.getElementById("chatFileInput"),
         replyBanner: document.getElementById("replyBanner"),
         replyAuthor: document.getElementById("replyBannerAuthor"),
@@ -1584,7 +1836,17 @@
         attachMeta: document.getElementById("attachBannerMeta"),
         liveAiBtn: document.getElementById("liveAiBtn"),
         liveChimeAudio: document.getElementById("gotoAiLiveSound"),
-        geminiBlueOrbWrap: document.getElementById("geminiBlueOrbWrap"),
+        geminiLiveStage: document.getElementById("geminiLiveStage"),
+        liveMorphSquare: document.getElementById("liveMorphSquare"),
+        liveWaterDrop: document.getElementById("liveWaterDrop"),
+        liveRiverPath: document.getElementById("liveRiverPath"),
+        livePlusMenuBtn: document.getElementById("livePlusMenuBtn"),
+        liveAddPopover: document.getElementById("liveAddPopover"),
+        liveShareImageBtn: document.getElementById("liveShareImageBtn"),
+        liveShareCameraBtn: document.getElementById("liveShareCameraBtn"),
+        liveToggleVideoScreenBtn: document.getElementById("liveToggleVideoScreenBtn"),
+        liveVideoScreenState: document.getElementById("liveVideoScreenState"),
+        liveImageInput: document.getElementById("liveImageInput"),
         voiceBtn: document.getElementById("voiceCallBtn"),
         videoBtn: document.getElementById("videoCallBtn"),
         recordOfflineVideoBtn: document.getElementById("recordOfflineVideoBtn"),
@@ -1595,6 +1857,7 @@
         waveCanvas: document.getElementById("liveWaveCanvas"),
         transcriptBox: document.getElementById("liveTranscriptBox"),
         acceptBtn: document.getElementById("acceptCallBtn"),
+        callStage: document.getElementById("callStage"),
         localTile: document.getElementById("localTile"),
         remoteTile: document.getElementById("remoteTile"),
         localVid: document.getElementById("localCallVideo"),
@@ -1604,6 +1867,13 @@
         notesInput: document.getElementById("sharedNotesInput"),
         inchatBar: document.getElementById("inchatSearchBar"),
         inchatInput: document.getElementById("inchatSearchInput"),
+        eyeDirectoryModal: document.getElementById("eyeDirectoryModal"),
+        eyeDirectoryList: document.getElementById("eyeDirectoryList"),
+        bubbleMenuModal: document.getElementById("bubbleMenuModal"),
+        bubbleMenuPreview: document.getElementById("bubbleMenuPreview"),
+        bubbleDownloadFormat: document.getElementById("bubbleDownloadFormat"),
+        postStatusModal: document.getElementById("postStatusModal"),
+        newStatusInput: document.getElementById("newStatusInput"),
         globalModal: document.getElementById("globalSearchModal"),
         globalQuery: document.getElementById("globalUserQuery"),
         globalResults: document.getElementById("globalSearchResults"),
@@ -1616,6 +1886,35 @@
 
       function currentHandle() {
         return C.cleanHandle(settings.username || session.handle) || "member";
+      }
+
+      function isUserAuthenticatedForAi() {
+        return Boolean(session && (session.uid || session.email || session.handle));
+      }
+
+      function syncSendButtonMode() {
+        const hasText = Boolean(el.input.value.trim() || pendingAttachment);
+        if (hasText) {
+          el.sendBtn.textContent = "➤";
+          el.sendBtn.title = "Send message";
+          el.sendBtn.classList.remove("voice-mode");
+        } else {
+          el.sendBtn.textContent = "🎙️";
+          el.sendBtn.title = "Voice prompt";
+          el.sendBtn.classList.add("voice-mode");
+        }
+      }
+
+      function updateHeaderControlsForThread() {
+        const isAi = activeThread === "ai";
+        const isDm = activeThread.startsWith("dm_");
+        el.voiceBtn.style.display = isAi ? "none" : "grid";
+        el.videoBtn.style.display = isAi ? "none" : "grid";
+        el.voiceBtn.disabled = !isDm;
+        el.videoBtn.disabled = !isDm;
+        el.voiceBtn.style.opacity = isDm ? "1" : "0.45";
+        el.videoBtn.style.opacity = isDm ? "1" : "0.45";
+        el.headerUnauthDot.classList.toggle("visible", isAi && !isUserAuthenticatedForAi());
       }
 
       async function loadPersistedState() {
@@ -1637,7 +1936,24 @@
         try {
           const savedStatuses = await C.rtdb("gomution/statuses", "GET");
           if (savedStatuses && typeof savedStatuses === "object") {
-            Object.assign(statusesByUser, savedStatuses);
+            const now = Date.now();
+            for (const k of Object.keys(savedStatuses)) {
+              const rec = C.parseRecord(savedStatuses[k], k);
+              if (!rec) continue;
+              const age = now - (rec.updatedAt || rec.createdAt || 0);
+              if (age >= TWENTY_SEVEN_HOURS_MS) {
+                try { await C.rtdb(`gomution/statuses/${k}`, "PUT", null); } catch (_e) {}
+              } else {
+                statusesByUser[C.cleanHandle(rec.handle || k)] = rec;
+              }
+            }
+          }
+        } catch (_e) {}
+
+        try {
+          const reqs = await C.rtdb(`gomution/friendRequests/${h}`, "GET");
+          if (reqs && typeof reqs === "object") {
+            friendRequests = reqs;
           }
         } catch (_e) {}
       }
@@ -1662,6 +1978,32 @@
           reader.onerror = () => resolve("");
           reader.readAsDataURL(file);
         });
+      }
+
+      async function postStatusUpdate(statusText) {
+        const h = currentHandle();
+        const trimmed = String(statusText || "").trim();
+        if (!trimmed) {
+          delete statusesByUser[h];
+          try { await C.rtdb(`gomution/statuses/${h}`, "PUT", null); } catch (_e) {}
+          renderStatusStrip();
+          return;
+        }
+        const now = Date.now();
+        const payload = {
+          handle: h,
+          text: trimmed,
+          updatedAt: now,
+          expiresAt: now + TWENTY_SEVEN_HOURS_MS
+        };
+        settings.statusText = trimmed;
+        statusesByUser[h] = payload;
+        renderMe();
+        renderStatusStrip();
+        try {
+          await C.rtdb(`gomution/statuses/${h}`, "PUT", payload);
+          await C.rtdb(`users/${h}/statusLine`, "PUT", trimmed);
+        } catch (_e) {}
       }
 
       async function saveSettings() {
@@ -1695,13 +2037,7 @@
           if (settings.avatarUrl) {
             await C.rtdb(`users/${h}/avatarUrl`, "PUT", settings.avatarUrl);
           }
-          await C.rtdb(`gomution/statuses/${h}`, "PUT", {
-            handle: h,
-            text: settings.statusText,
-            updatedAt: Date.now()
-          });
-          statusesByUser[h] = { handle: h, text: settings.statusText, updatedAt: Date.now() };
-          renderStatusStrip();
+          await postStatusUpdate(settings.statusText);
         } catch (_e) {}
 
         el.settingsModal.classList.remove("open");
@@ -1815,9 +2151,6 @@
         } catch (_e) {}
       }
 
-      /**
-       * Plays ./asset/goto_ai_live_sound.aac and resolves once playback completes.
-       */
       function playGotoAiLiveSound() {
         return new Promise((resolve) => {
           const audioEl = el.liveChimeAudio;
@@ -1861,14 +2194,31 @@
         });
       }
 
-      /**
-       * Speaks AI reply using ElevenLabs (Adam_vioce_id & evenlab_apikey from GOMUTION_ElevenLab_Vioce_Config),
-       * with browser speechSynthesis fallback.
-       */
+      function triggerSquareToRiverMorph() {
+        el.geminiLiveStage.classList.add("active");
+        el.liveMorphSquare.classList.remove("rotating");
+        el.liveWaterDrop.classList.remove("falling");
+        el.liveRiverPath.classList.remove("flowing");
+        el.liveRiverPath.style.opacity = "0";
+
+        void el.liveMorphSquare.offsetWidth;
+        el.liveMorphSquare.classList.add("rotating");
+
+        setTimeout(() => {
+          el.liveWaterDrop.classList.add("falling");
+        }, 520);
+
+        setTimeout(() => {
+          el.liveRiverPath.style.opacity = "1";
+          el.liveRiverPath.classList.add("flowing");
+        }, 1050);
+      }
+
       async function speakAiResponseWithElevenLabs(spokenText) {
         const cleanText = String(spokenText || "").replace(/```[\s\S]*?```/g, "").trim();
         if (!cleanText) return;
 
+        currentSpeechEnergy = 0.85;
         const cfg = readElevenLabConfig();
         if (cfg.evenlab_apikey && cfg.Adam_vioce_id && navigator.onLine && !settings.dataSaver) {
           try {
@@ -1893,14 +2243,19 @@
               await new Promise((resolve) => {
                 const voicePlayer = new Audio(objUrl);
                 voicePlayer.onended = () => {
+                  currentSpeechEnergy = 0.25;
                   URL.revokeObjectURL(objUrl);
                   resolve();
                 };
                 voicePlayer.onerror = () => {
+                  currentSpeechEnergy = 0.25;
                   URL.revokeObjectURL(objUrl);
                   resolve();
                 };
-                voicePlayer.play().catch(resolve);
+                voicePlayer.play().catch(() => {
+                  currentSpeechEnergy = 0.25;
+                  resolve();
+                });
               });
               return;
             }
@@ -1909,9 +2264,25 @@
 
         if ("speechSynthesis" in window) {
           const utter = new SpeechSynthesisUtterance(cleanText.slice(0, 420));
+          utter.onend = () => { currentSpeechEnergy = 0.25; };
           window.speechSynthesis.cancel();
           window.speechSynthesis.speak(utter);
+        } else {
+          currentSpeechEnergy = 0.25;
         }
+      }
+
+      function attachMicLevelAnalyser(stream) {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass || !stream) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          const src = audioCtx.createMediaStreamSource(stream);
+          liveAnalyser = audioCtx.createAnalyser();
+          liveAnalyser.fftSize = 128;
+          src.connect(liveAnalyser);
+          liveMicStream = stream;
+        } catch (_e) {}
       }
 
       function startWaveVisualizer() {
@@ -1919,6 +2290,7 @@
         const canvas = el.waveCanvas;
         if (!canvas) return;
         const ctx = canvas.getContext("2d");
+        const freqData = new Uint8Array(64);
         let phase = 0;
 
         function drawFrame() {
@@ -1928,13 +2300,22 @@
           ctx.fillStyle = "#05070a";
           ctx.fillRect(0, 0, w, h);
 
-          const active = isLiveAiSession || Boolean(activeCallId);
-          const amp = active ? 16 : 4;
+          let micLevel = currentSpeechEnergy;
+          if (liveAnalyser && (isLiveAiSession || activeCallId)) {
+            liveAnalyser.getByteFrequencyData(freqData);
+            let sum = 0;
+            for (let i = 0; i < freqData.length; i++) sum += freqData[i];
+            const avg = sum / (freqData.length * 255);
+            micLevel = Math.max(currentSpeechEnergy, Math.min(1, avg * 2.8));
+          }
 
-          ctx.lineWidth = 2.4;
+          const active = isLiveAiSession || Boolean(activeCallId);
+          const amp = active ? 8 + micLevel * 20 : 4;
+
+          ctx.lineWidth = 2.5;
           ctx.strokeStyle = "#38bdf8";
           ctx.beginPath();
-          for (let x = 0; x <= w; x += 6) {
+          for (let x = 0; x <= w; x += 5) {
             const norm = x / w;
             const env = Math.sin(norm * Math.PI);
             const y = h / 2 + Math.sin(x * 0.045 + phase) * amp * env;
@@ -1946,7 +2327,7 @@
           ctx.lineWidth = 1.6;
           ctx.strokeStyle = "#60a5fa";
           ctx.beginPath();
-          for (let x = 0; x <= w; x += 6) {
+          for (let x = 0; x <= w; x += 5) {
             const norm = x / w;
             const env = Math.sin(norm * Math.PI);
             const y = h / 2 + Math.cos(x * 0.07 - phase * 1.3) * (amp * 0.65) * env;
@@ -1955,7 +2336,7 @@
           }
           ctx.stroke();
 
-          phase += active ? 0.16 : 0.04;
+          phase += active ? 0.14 + micLevel * 0.14 : 0.04;
           waveRafId = requestAnimationFrame(drawFrame);
         }
 
@@ -1967,6 +2348,8 @@
           cancelAnimationFrame(waveRafId);
           waveRafId = null;
         }
+        liveAnalyser = null;
+        currentSpeechEnergy = 0.25;
       }
 
       function harvestEmojisFromText(text) {
@@ -1994,6 +2377,7 @@
         el.emojiStrip.querySelectorAll(".emoji-chip").forEach((chip) => {
           chip.addEventListener("click", () => {
             el.input.value += chip.textContent;
+            syncSendButtonMode();
             saveDraftForThread(activeThread, el.input.value);
             el.input.focus();
           });
@@ -2054,10 +2438,7 @@
         });
         el.statusStrip.innerHTML = html;
 
-        document.getElementById("addStatusChip").addEventListener("click", () => {
-          document.getElementById("settingStatusText").value = settings.statusText || "";
-          el.settingsModal.classList.add("open");
-        });
+        document.getElementById("addStatusChip").addEventListener("click", openPostStatusModal);
 
         el.statusStrip.querySelectorAll(".view-status-chip").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -2070,6 +2451,12 @@
         });
       }
 
+      function openPostStatusModal() {
+        el.newStatusInput.value = statusesByUser[currentHandle()]?.text || settings.statusText || "";
+        el.postStatusModal.classList.add("open");
+        el.newStatusInput.focus();
+      }
+
       function renderThreadList() {
         const q = el.search.value.trim().toLowerCase();
         const me = currentHandle();
@@ -2080,6 +2467,7 @@
           title: AI_NAME,
           type: "ai",
           initials: "GM",
+          avatarUrl: AI_ICON_URL,
           color: "linear-gradient(135deg, #06b6d4, #10b981)",
           sub: draftsByThread["ai"] ? "Draft: " + draftsByThread["ai"] : "online • GOMUTION Assistant",
           badge: "AI",
@@ -2141,7 +2529,7 @@
           const isAct = activeThread === item.id;
           const subClass = item.isDraft ? "draft" : (item.online ? "online" : "");
           const avContent = item.avatarUrl && C.isSafeMediaUrl(item.avatarUrl)
-            ? `<img src="${escapeHtml(item.avatarUrl)}" alt="${item.initials}" />`
+            ? `<img src="${escapeHtml(item.avatarUrl)}" alt="${item.initials}" onerror="this.style.display='none';this.parentNode.insertAdjacentText('afterbegin','${item.initials}');" />`
             : item.initials;
           return `
             <div class="chat-item ${isAct ? "active" : ""}" data-id="${item.id}" data-title="${item.title}">
@@ -2165,6 +2553,69 @@
         el.list.querySelectorAll(".chat-item").forEach((row) => {
           row.addEventListener("click", () => {
             selectThread(row.getAttribute("data-id"), row.getAttribute("data-title"));
+          });
+        });
+      }
+
+      async function sendFriendRequestTo(targetHandle) {
+        const cleanTarget = C.cleanHandle(targetHandle);
+        const me = currentHandle();
+        if (!cleanTarget || cleanTarget === me) return;
+        const reqId = `req_${me}_to_${cleanTarget}`;
+        try {
+          await C.rtdb(`gomution/friendRequests/${cleanTarget}/${reqId}`, "PUT", {
+            from: me,
+            to: cleanTarget,
+            status: "pending",
+            createdAt: Date.now()
+          });
+          await C.rtdb(`gomution/sentFriendRequests/${me}/${cleanTarget}`, "PUT", {
+            to: cleanTarget,
+            status: "pending",
+            createdAt: Date.now()
+          });
+        } catch (_e) {}
+        friendRequests[cleanTarget] = { status: "pending" };
+        renderEyeDirectoryList();
+      }
+
+      function renderEyeDirectoryList() {
+        const me = currentHandle();
+        const accounts = Object.keys(users)
+          .map((k) => {
+            const rec = users[k] || {};
+            const h = C.cleanHandle(rec.handle || k);
+            return { handle: h, statusLine: rec.statusLine || "GOMUTION Member", online: C.isOnline(rec) };
+          })
+          .filter((u) => u.handle && u.handle !== me);
+
+        if (!accounts.length) {
+          el.eyeDirectoryList.innerHTML = '<div class="system-banner">No other GOMUTION accounts found right now.</div>';
+          return;
+        }
+
+        el.eyeDirectoryList.innerHTML = accounts.map((u) => {
+          const alreadySent = friendRequests[u.handle] && friendRequests[u.handle].status === "pending";
+          return `
+            <div class="chat-item" style="border-radius:10px;">
+              <div class="avatar sm" style="background:linear-gradient(135deg,#0284c7,#38bdf8);">${u.handle.slice(0, 2).toUpperCase()}</div>
+              <div class="chat-item-body">
+                <div class="chat-item-name">@${u.handle}</div>
+                <div class="chat-item-preview ${u.online ? "online" : ""}">${escapeHtml(u.statusLine)}</div>
+              </div>
+              <button class="btn-secondary eye-add-friend-btn" data-handle="${u.handle}" type="button">
+                ${alreadySent ? "Requested" : "Add as Friend"}
+              </button>
+            </div>
+          `;
+        }).join("");
+
+        el.eyeDirectoryList.querySelectorAll(".eye-add-friend-btn").forEach((btn) => {
+          btn.addEventListener("click", async (ev) => {
+            ev.stopPropagation();
+            const h = btn.getAttribute("data-handle");
+            btn.textContent = "Requested";
+            await sendFriendRequestTo(h);
           });
         });
       }
@@ -2224,9 +2675,18 @@
           .replace(/"/g, "&quot;");
       }
 
+      function stripMarkdownFormattingForDisplay(rawText) {
+        return String(rawText || "")
+          .replace(/```(?:\w+)?\n([\s\S]*?)```/g, "$1")
+          .replace(/^#{1,6}\s+/gm, "")
+          .replace(/\*\*([^*]+)\*\*/g, "$1")
+          .replace(/\*([^*\n]+)\*/g, "$1")
+          .replace(/`([^`\n]+)`/g, "$1");
+      }
+
       function buildFormattedTextNode(rawText, msgId) {
         const container = document.createElement("div");
-        const str = String(rawText || "");
+        const str = stripMarkdownFormattingForDisplay(rawText);
         const isLong = str.length > 10;
         const isExpanded = expandedMsgIds.has(msgId);
         const shownText = (isLong && !isExpanded) ? str.slice(0, 10) : str;
@@ -2317,6 +2777,21 @@
         parentBubble.appendChild(table);
       }
 
+      function downloadGeneratedArtifact(msg) {
+        if (!msg) return;
+        if (msg.codeBlock) {
+          const blob = new Blob([msg.codeBlock], { type: "text/plain;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `GOMUTION-Code-${Date.now()}.txt`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          return;
+        }
+        downloadPdfFromText("GOMUTION-AI-Response", msg.text || "");
+      }
+
       function downloadPdfFromText(title, bodyText) {
         const safeTitle = String(title || "GOMUTION-Report").replace(/[^a-zA-Z0-9-_]/g, "_");
         const cleanBody = String(bodyText || "").replace(/[^\x20-\x7E\n]/g, " ");
@@ -2358,6 +2833,13 @@ startxref
         setTimeout(() => URL.revokeObjectURL(url), 1500);
       }
 
+      function openAiBubbleMenu(msg) {
+        selectedBubbleMsg = msg;
+        el.bubbleMenuPreview.textContent = String(msg.text || msg.fileName || "AI Response").slice(0, 120);
+        el.bubbleDownloadFormat.textContent = msg.codeBlock ? "Code File" : "PDF";
+        el.bubbleMenuModal.classList.add("open");
+      }
+
       function renderMessages() {
         const q = inchatQuery.trim().toLowerCase();
         const now = Date.now();
@@ -2383,11 +2865,35 @@ startxref
 
         list.forEach((m) => {
           const mine = m.sender === me;
+          const isAiBubble = m.sender === AI_NAME;
           const row = document.createElement("div");
           row.className = mine ? "msg-row outgoing" : "msg-row incoming";
 
           const bubble = document.createElement("div");
           bubble.className = "msg-bubble";
+
+          let pressTimer = null;
+          const startLongPress = () => {
+            if (!isAiBubble) return;
+            clearTimeout(pressTimer);
+            pressTimer = setTimeout(() => {
+              openAiBubbleMenu(m);
+            }, 460);
+          };
+          const cancelLongPress = () => {
+            clearTimeout(pressTimer);
+          };
+
+          bubble.addEventListener("pointerdown", startLongPress);
+          bubble.addEventListener("pointerup", cancelLongPress);
+          bubble.addEventListener("pointerleave", cancelLongPress);
+          bubble.addEventListener("contextmenu", (ev) => {
+            if (isAiBubble) {
+              ev.preventDefault();
+              openAiBubbleMenu(m);
+            }
+          });
+
           bubble.addEventListener("click", () => {
             if (String(m.text || "").length > 10) {
               if (expandedMsgIds.has(m.id)) {
@@ -2402,7 +2908,7 @@ startxref
           if (!mine) {
             const snd = document.createElement("div");
             snd.className = "msg-sender-label";
-            snd.textContent = m.sender === AI_NAME ? AI_NAME : "@" + m.sender;
+            snd.textContent = isAiBubble ? AI_NAME : "@" + m.sender;
             bubble.appendChild(snd);
           }
 
@@ -2521,7 +3027,7 @@ startxref
             acts.appendChild(copyCodeBtn);
           }
 
-          if (m.sender === AI_NAME && m.text) {
+          if (isAiBubble && m.text) {
             const pdfBtn = document.createElement("button");
             pdfBtn.type = "button";
             pdfBtn.className = "msg-mini-btn";
@@ -2540,22 +3046,41 @@ startxref
       }
 
       async function loadThread() {
-        const isDm = activeThread.startsWith("dm_");
-        el.voiceBtn.disabled = !isDm;
-        el.videoBtn.disabled = !isDm;
-        el.voiceBtn.style.opacity = isDm ? "1" : "0.45";
-        el.videoBtn.style.opacity = isDm ? "1" : "0.45";
+        updateHeaderControlsForThread();
 
         const peer = getPeerFromDm();
         const peerAvatar = peer && users[peer] ? users[peer].avatarUrl : "";
-        el.activeAv.textContent = activeThread === "ai" ? "GM" : activeThread === "global" ? "#" : activeTitle.replace(/^@/, "").slice(0, 2).toUpperCase();
-        if (peerAvatar && C.isSafeMediaUrl(peerAvatar)) {
-          el.activeAv.innerHTML = `<img src="${escapeHtml(peerAvatar)}" alt="Avatar" />`;
+        const initialText = activeThread === "ai" ? "GM" : activeThread === "global" ? "#" : activeTitle.replace(/^@/, "").slice(0, 2).toUpperCase();
+        const chosenAvUrl = activeThread === "ai" ? AI_ICON_URL : peerAvatar;
+
+        const prevImg = el.activeAv.querySelector("img");
+        if (prevImg) prevImg.remove();
+        let avSpan = el.activeAv.querySelector("span:not(.unauth-green-dot)");
+        if (!avSpan) {
+          avSpan = document.createElement("span");
+          el.activeAv.insertBefore(avSpan, el.activeAv.firstChild);
+        }
+
+        if (chosenAvUrl && C.isSafeMediaUrl(chosenAvUrl)) {
+          const img = document.createElement("img");
+          img.src = chosenAvUrl;
+          img.alt = initialText;
+          img.onerror = () => {
+            img.remove();
+            avSpan.textContent = initialText;
+            avSpan.style.display = "";
+          };
+          el.activeAv.insertBefore(img, el.activeAv.firstChild);
+          avSpan.style.display = "none";
+        } else {
+          avSpan.textContent = initialText;
+          avSpan.style.display = "";
         }
 
         el.activeTitle.textContent = activeTitle;
         el.notesInput.value = threadNotes[activeThread] || "";
         el.input.value = draftsByThread[activeThread] || "";
+        syncSendButtonMode();
         applyChatWallpaper();
 
         if (activeThread === "ai") {
@@ -2676,6 +3201,35 @@ startxref
         return canvas.toDataURL("image/png");
       }
 
+      function findMatchingContactByName(queryText) {
+        const callMatch = String(queryText || "").match(/\b(?:call|ring|phone)\s+(?:my\s+(?:friend\s+)?)?@?([a-zA-Z0-9_.-]+)/i);
+        if (!callMatch) return null;
+        const target = callMatch[1].toLowerCase();
+        const me = currentHandle();
+        for (const k of Object.keys(users)) {
+          const h = C.cleanHandle(users[k]?.handle || k).toLowerCase();
+          if (h && h !== me && (h === target || h.includes(target))) {
+            return h;
+          }
+        }
+        return null;
+      }
+
+      function promptPuterSignInIfNeeded() {
+        if (isUserAuthenticatedForAi()) return true;
+        try {
+          sessionStorage.setItem("gomution_return_after_auth", window.location.href);
+        } catch (_e) {}
+        if (window.puter && window.puter.auth && typeof window.puter.auth.signIn === "function") {
+          window.puter.auth.signIn().catch(() => {
+            window.location.href = "./auth.html";
+          });
+        } else {
+          window.location.href = "./auth.html";
+        }
+        return false;
+      }
+
       async function askGomutionAi(promptText, att, onChunk) {
         const cleanPrompt = String(promptText || "").trim();
         const lower = cleanPrompt.toLowerCase();
@@ -2692,6 +3246,29 @@ startxref
         const medicalWarning = isMedical
           ? "Medical Notice: This information is for general educational reference only and is not a substitute for professional medical diagnosis or treatment."
           : "";
+
+        // Check if user is asking AI to place a call to a contact
+        const matchedContact = findMatchingContactByName(cleanPrompt);
+        if (matchedContact) {
+          pendingCallContact = matchedContact;
+          return {
+            text: `I found @${matchedContact} in GOMUTION. Should I place the call to @${matchedContact} now? Reply "yes" or "call now" to confirm.`,
+            warningNote: ""
+          };
+        }
+
+        if (pendingCallContact && /\b(yes|confirm|call now|place call|go ahead)\b/i.test(lower)) {
+          const target = pendingCallContact;
+          pendingCallContact = null;
+          const dmId = "dm_" + [currentHandle(), target].sort().join("__");
+          markConversated(dmId);
+          await selectThread(dmId, "@" + target);
+          await startCall(false);
+          return {
+            text: `Placing voice call to @${target} now.`,
+            warningNote: ""
+          };
+        }
 
         const wantsImage = /\b(draw|generate image|create image|picture of|illustration)\b/i.test(lower);
         const generatedImageUrl = wantsImage ? generateLocalCanvasImage(cleanPrompt) : "";
@@ -2730,6 +3307,14 @@ startxref
             offlineReply += `Processed "${cleanPrompt}" locally.`;
           }
           return { text: offlineReply + streamContext, warningNote: medicalWarning, generatedImageUrl };
+        }
+
+        if (!isUserAuthenticatedForAi()) {
+          promptPuterSignInIfNeeded();
+          return {
+            text: "Sign in is required to fetch AI responses. Redirecting to sign in and returning you here...",
+            warningNote: ""
+          };
         }
 
         const scanMeta = att ? await inspectAttachmentForAi(att) : "";
@@ -2831,10 +3416,34 @@ startxref
         }
       }
 
+      function triggerSingleVoicePromptInput() {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          el.input.focus();
+          return;
+        }
+        const rec = new SR();
+        rec.lang = "en-US";
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        rec.onresult = async (ev) => {
+          const spoken = String(ev.results?.[0]?.[0]?.transcript || "").trim();
+          if (spoken) {
+            el.input.value = spoken;
+            syncSendButtonMode();
+            await sendMessage();
+          }
+        };
+        try { rec.start(); } catch (_e) {}
+      }
+
       async function sendMessage(overrideText = null) {
         const text = overrideText !== null ? String(overrideText).trim() : el.input.value.trim();
         const att = pendingAttachment;
-        if (!text && !att) return;
+        if (!text && !att) {
+          triggerSingleVoicePromptInput();
+          return;
+        }
 
         const targetThread = activeThread;
         const me = currentHandle();
@@ -2860,6 +3469,7 @@ startxref
         if (overrideText === null) {
           el.input.value = "";
           el.input.style.height = "auto";
+          syncSendButtonMode();
           await saveDraftForThread(targetThread, "");
         }
         pendingAttachment = null;
@@ -2901,6 +3511,7 @@ startxref
       el.input.addEventListener("input", () => {
         el.input.style.height = "auto";
         el.input.style.height = Math.min(el.input.scrollHeight, 110) + "px";
+        syncSendButtonMode();
         saveDraftForThread(activeThread, el.input.value);
       });
 
@@ -3037,12 +3648,15 @@ startxref
       async function goLiveWithAi() {
         await endCall();
         isLiveAiSession = true;
+        liveVideoScreenOn = false;
+        el.liveVideoScreenState.textContent = "Off";
+        el.callStage.classList.add("gemini-video-off");
         el.remotePeerLabel.textContent = AI_NAME + " (Live)";
         el.callHudTitle.textContent = "GOMUTION AI Live Session";
         el.callBadge.textContent = "Playing live chime...";
         el.transcriptBox.textContent = "";
-        el.geminiBlueOrbWrap.classList.add("active");
         el.callHud.classList.add("active", "fullscreen-mode");
+        triggerSquareToRiverMorph();
         startWaveVisualizer();
 
         await playGotoAiLiveSound();
@@ -3052,10 +3666,11 @@ startxref
 
         try {
           if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-            localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
-            camOn = true;
+            localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+            camOn = false;
             micOn = true;
             el.localVid.srcObject = localStream;
+            attachMicLevelAnalyser(localStream);
           }
         } catch (_e) {}
 
@@ -3066,9 +3681,11 @@ startxref
       async function endCall() {
         const hadLive = isLiveAiSession;
         isLiveAiSession = false;
+        liveVideoScreenOn = false;
+        el.liveAddPopover.classList.remove("open");
+        el.geminiLiveStage.classList.remove("active");
         stopSpeechListener();
         stopWaveVisualizer();
-        el.geminiBlueOrbWrap.classList.remove("active");
         if ("speechSynthesis" in window) {
           try { window.speechSynthesis.cancel(); } catch (_e) {}
         }
@@ -3096,6 +3713,7 @@ startxref
         if (hadLive) playFmLiveTone("end");
         if (pc) { try { pc.close(); } catch (_e) {} pc = null; }
         if (localStream) { localStream.getTracks().forEach((t) => t.stop()); localStream = null; }
+        liveMicStream = null;
         el.localVid.srcObject = null;
         el.remoteVid.srcObject = null;
         el.callHud.classList.remove("active", "fullscreen-mode");
@@ -3105,6 +3723,59 @@ startxref
         appliedAnswer = false;
         addedCandidates.clear();
       }
+
+      // + Add controls inside Live Interface
+      el.livePlusMenuBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        el.liveAddPopover.classList.toggle("open");
+      });
+
+      document.addEventListener("click", (ev) => {
+        if (!ev.target.closest("#liveAddPopover") && !ev.target.closest("#livePlusMenuBtn")) {
+          el.liveAddPopover.classList.remove("open");
+        }
+      });
+
+      el.liveShareImageBtn.addEventListener("click", () => {
+        el.liveAddPopover.classList.remove("open");
+        el.liveImageInput.click();
+      });
+
+      el.liveImageInput.addEventListener("change", async () => {
+        const f = el.liveImageInput.files && el.liveImageInput.files[0];
+        if (!f) return;
+        pendingAttachment = await C.processAttachment(f, "auto", "");
+        appendTranscriptLine("@" + currentHandle(), `[Shared image: ${pendingAttachment.fileName}]`);
+        await sendMessage(`Shared image ${pendingAttachment.fileName} during Live session.`);
+        el.liveImageInput.value = "";
+      });
+
+      el.liveShareCameraBtn.addEventListener("click", async () => {
+        el.liveAddPopover.classList.remove("open");
+        liveVideoScreenOn = true;
+        el.liveVideoScreenState.textContent = "On";
+        el.callStage.classList.remove("gemini-video-off");
+        try {
+          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            const camStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+            const vTrack = camStream.getVideoTracks()[0];
+            if (vTrack) {
+              if (!localStream) localStream = new MediaStream();
+              localStream.getVideoTracks().forEach((t) => t.stop());
+              localStream.addTrack(vTrack);
+              el.localVid.srcObject = localStream;
+              camOn = true;
+            }
+          }
+        } catch (_e) {}
+      });
+
+      el.liveToggleVideoScreenBtn.addEventListener("click", () => {
+        liveVideoScreenOn = !liveVideoScreenOn;
+        el.liveVideoScreenState.textContent = liveVideoScreenOn ? "On" : "Off";
+        el.callStage.classList.toggle("gemini-video-off", !liveVideoScreenOn);
+        el.liveAddPopover.classList.remove("open");
+      });
 
       async function setupPc(roomId, wantVideo) {
         const conn = new RTCPeerConnection({ iceServers: ICE_SERVERS });
@@ -3118,6 +3789,7 @@ startxref
 
         localStream.getTracks().forEach((t) => conn.addTrack(t, localStream));
         el.localVid.srcObject = localStream;
+        attachMicLevelAnalyser(localStream);
 
         conn.ontrack = (ev) => {
           if (ev.streams && ev.streams[0]) el.remoteVid.srcObject = ev.streams[0];
@@ -3137,6 +3809,7 @@ startxref
         await endCall();
         const me = currentHandle();
         activeCallId = roomFor(me, peer);
+        el.callStage.classList.remove("gemini-video-off");
         startWaveVisualizer();
         el.remotePeerLabel.textContent = "@" + peer;
         el.callHudTitle.textContent = `${wantVideo ? "Video" : "Voice"} Call • @${peer}`;
@@ -3176,6 +3849,7 @@ startxref
         const room = C.parseRecord(await C.rtdb(`gomution/calls/${activeCallId}`, "GET"), activeCallId);
         if (!room || !room.offer) return;
         const wantVideo = room.callType === "video";
+        el.callStage.classList.remove("gemini-video-off");
         el.remotePeerLabel.textContent = "@" + room.caller;
         el.callHudTitle.textContent = `${wantVideo ? "Video" : "Voice"} Call • @${room.caller}`;
 
@@ -3263,6 +3937,7 @@ startxref
           const dispStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
           const track = dispStream.getVideoTracks()[0];
           if (track) {
+            el.callStage.classList.remove("gemini-video-off");
             el.localVid.srcObject = dispStream;
             if (pc) {
               const sender = pc.getSenders().find((s) => s.track && s.track.kind === "video");
@@ -3386,6 +4061,55 @@ startxref
         if (lastSplitText) await sendMessage(lastSplitText);
       });
 
+      // Floating Eye modal
+      document.getElementById("floatingEyeBtn").addEventListener("click", () => {
+        renderEyeDirectoryList();
+        el.eyeDirectoryModal.classList.add("open");
+      });
+      document.getElementById("closeEyeDirectoryBtn").addEventListener("click", () => {
+        el.eyeDirectoryModal.classList.remove("open");
+      });
+
+      // Bubble long-press modal actions
+      document.getElementById("closeBubbleMenuBtn").addEventListener("click", () => {
+        el.bubbleMenuModal.classList.remove("open");
+      });
+      document.getElementById("bubbleReadAloudBtn").addEventListener("click", async () => {
+        const msg = selectedBubbleMsg;
+        el.bubbleMenuModal.classList.remove("open");
+        if (msg && msg.text) await speakAiResponseWithElevenLabs(msg.text);
+      });
+      document.getElementById("bubbleReplyBtn").addEventListener("click", () => {
+        const msg = selectedBubbleMsg;
+        el.bubbleMenuModal.classList.remove("open");
+        if (msg) {
+          replyDraft = { sender: msg.sender, text: msg.text || msg.fileName || "AI Response" };
+          el.replyAuthor.textContent = `Replying to ${replyDraft.sender}`;
+          el.replyText.textContent = replyDraft.text.slice(0, 80);
+          el.replyBanner.classList.add("active");
+          el.input.focus();
+        }
+      });
+      document.getElementById("bubbleDownloadBtn").addEventListener("click", () => {
+        const msg = selectedBubbleMsg;
+        el.bubbleMenuModal.classList.remove("open");
+        if (msg) downloadGeneratedArtifact(msg);
+      });
+
+      // 27-hour status modal actions
+      document.getElementById("myProfileStatusTrigger").addEventListener("click", openPostStatusModal);
+      document.getElementById("closePostStatusModalBtn").addEventListener("click", () => {
+        el.postStatusModal.classList.remove("open");
+      });
+      document.getElementById("publishStatusBtn").addEventListener("click", async () => {
+        await postStatusUpdate(el.newStatusInput.value);
+        el.postStatusModal.classList.remove("open");
+      });
+      document.getElementById("clearMyStatusBtn").addEventListener("click", async () => {
+        await postStatusUpdate("");
+        el.postStatusModal.classList.remove("open");
+      });
+
       document.getElementById("openGlobalSearchBtn").addEventListener("click", () => {
         el.globalQuery.value = "";
         renderGlobalUserResults();
@@ -3466,12 +4190,14 @@ startxref
         el.attachName.textContent = `Attached: ${pendingAttachment.fileName}`;
         el.attachMeta.textContent = `${pendingAttachment.kind || "file"} • Scanned & ready`;
         el.attachBanner.classList.add("active");
+        syncSendButtonMode();
       });
 
       document.getElementById("cancelAttachBtn").addEventListener("click", () => {
         pendingAttachment = null;
         el.fileInput.value = "";
         el.attachBanner.classList.remove("active");
+        syncSendButtonMode();
       });
 
       document.getElementById("cancelReplyBtn").addEventListener("click", () => {
@@ -3528,6 +4254,11 @@ startxref
 
       document.getElementById("toggleCamBtn").addEventListener("click", async (e) => {
         camOn = !camOn;
+        if (camOn) {
+          liveVideoScreenOn = true;
+          el.liveVideoScreenState.textContent = "On";
+          el.callStage.classList.remove("gemini-video-off");
+        }
         if (localStream) {
           const vTracks = localStream.getVideoTracks();
           if (vTracks.length) {
@@ -3574,10 +4305,18 @@ startxref
         try {
           const stRaw = await C.rtdb("gomution/statuses", "GET");
           if (stRaw && typeof stRaw === "object") {
-            Object.keys(stRaw).forEach((k) => {
+            const now = Date.now();
+            for (const k of Object.keys(stRaw)) {
               const rec = C.parseRecord(stRaw[k], k);
-              if (rec) statusesByUser[C.cleanHandle(rec.handle || k)] = rec;
-            });
+              if (!rec) continue;
+              const age = now - (rec.updatedAt || rec.createdAt || 0);
+              if (age >= TWENTY_SEVEN_HOURS_MS) {
+                delete statusesByUser[C.cleanHandle(rec.handle || k)];
+                try { await C.rtdb(`gomution/statuses/${k}`, "PUT", null); } catch (_e) {}
+              } else {
+                statusesByUser[C.cleanHandle(rec.handle || k)] = rec;
+              }
+            }
           }
         } catch (_e) {}
 
@@ -3593,6 +4332,7 @@ startxref
       renderMe();
       renderEmojiStrip();
       renderGamePanel();
+      syncSendButtonMode();
       enforceAppLockIfNeeded();
       await syncContactsAndThread();
 
