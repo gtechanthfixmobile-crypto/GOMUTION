@@ -9,40 +9,41 @@
   <link rel="stylesheet" href="./css/global.css" />
   <style>
     :root {
-      --bg-app: #07090d;
-      --bg-sidebar: #0c1017;
-      --bg-chat: #090d14;
-      --bg-surface: #121824;
-      --bg-surface-hover: #1a2233;
-      --bg-msg-in: #141c2b;
-      --bg-msg-out: #0d2e28;
+      --bg-app: #06080c;
+      --bg-sidebar: #0b0f17;
+      --bg-chat: #080c13;
+      --bg-surface: #111827;
+      --bg-surface-hover: #192336;
+      --bg-msg-in: #131c2e;
+      --bg-msg-out: #0b2d26;
       --border-subtle: rgba(148, 163, 184, 0.14);
-      --glass-bg: rgba(18, 24, 36, 0.88);
-      --text-primary: #f1f5f9;
+      --border-strong: rgba(56, 189, 248, 0.28);
+      --glass-bg: rgba(13, 19, 31, 0.88);
+      --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
       --accent-red: #ef4444;
-      --accent-red-soft: rgba(239, 68, 68, 0.15);
+      --accent-red-soft: rgba(239, 68, 68, 0.14);
       --accent-cyan: #06b6d4;
       --accent-cyan-soft: rgba(6, 182, 212, 0.14);
       --accent-emerald: #10b981;
       --accent-emerald-soft: rgba(16, 185, 129, 0.16);
       --accent-amber: #f59e0b;
       --blue-live: #38bdf8;
-      --blue-live-deep: #1d4ed8;
-      --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.42);
-      --grid-line: rgba(6, 182, 212, 0.045);
+      --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --grid-line: rgba(56, 189, 248, 0.035);
     }
 
     [data-theme="light"] {
-      --bg-app: #e8eef5;
+      --bg-app: #e6ecf5;
       --bg-sidebar: #f8fafc;
-      --bg-chat: #eef3f8;
+      --bg-chat: #eef3f9;
       --bg-surface: #ffffff;
       --bg-surface-hover: #e2e8f0;
       --bg-msg-in: #ffffff;
       --bg-msg-out: #dcfce7;
-      --border-subtle: rgba(15, 23, 42, 0.12);
+      --border-subtle: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(2, 132, 199, 0.25);
       --glass-bg: rgba(255, 255, 255, 0.92);
       --text-primary: #0f172a;
       --text-secondary: #475569;
@@ -55,9 +56,8 @@
       --accent-emerald-soft: rgba(5, 150, 105, 0.14);
       --accent-amber: #d97706;
       --blue-live: #0284c7;
-      --blue-live-deep: #1d4ed8;
       --shadow-soft: 0 10px 28px rgba(15, 23, 42, 0.08);
-      --grid-line: rgba(2, 132, 199, 0.05);
+      --grid-line: rgba(2, 132, 199, 0.045);
     }
 
     * {
@@ -96,7 +96,7 @@
     }
 
     .sidebar {
-      width: 380px;
+      width: 390px;
       max-width: 100vw;
       height: 100%;
       background: var(--bg-sidebar);
@@ -105,11 +105,11 @@
       flex-direction: column;
       z-index: 20;
       flex-shrink: 0;
-      transition: transform 0.25s ease;
+      transition: transform 0.24s ease;
     }
 
     .sidebar-header {
-      padding: 11px 14px;
+      padding: 12px 14px;
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
@@ -126,11 +126,16 @@
       padding: 4px 6px;
       border-radius: 12px;
       cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .me-card:hover {
+      background: var(--bg-surface-hover);
     }
 
     .avatar {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       display: grid;
       place-items: center;
@@ -140,13 +145,12 @@
       position: relative;
       flex-shrink: 0;
       user-select: none;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-      overflow: visible;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
     .avatar.sm {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       font-size: 0.82rem;
     }
 
@@ -172,11 +176,11 @@
     .me-info { min-width: 0; }
 
     .brand-tag {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent-red);
+      color: var(--accent-cyan);
       display: flex;
       align-items: center;
       gap: 6px;
@@ -192,7 +196,7 @@
     }
 
     .me-name {
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
@@ -201,7 +205,7 @@
 
     .me-sub {
       font-size: 0.72rem;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -215,8 +219,8 @@
     }
 
     .icon-btn {
-      width: 34px;
-      height: 34px;
+      width: 35px;
+      height: 35px;
       border-radius: 50%;
       display: grid;
       place-items: center;
@@ -246,7 +250,7 @@
 
     .floating-eye-btn {
       position: fixed;
-      bottom: 82px;
+      bottom: 84px;
       right: 18px;
       width: 48px;
       height: 48px;
@@ -280,6 +284,11 @@
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 8px 12px;
+      transition: border-color 0.15s;
+    }
+
+    .search-input-box:focus-within {
+      border-color: var(--accent-cyan);
     }
 
     .search-input-box input {
@@ -299,7 +308,7 @@
     }
 
     .filter-tab {
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 600;
@@ -307,18 +316,32 @@
       color: var(--text-secondary);
       border: 1px solid var(--border-subtle);
       white-space: nowrap;
+      transition: all 0.15s;
     }
 
     .filter-tab.active {
-      background: var(--accent-red-soft);
-      color: var(--accent-red);
-      border-color: rgba(239, 68, 68, 0.35);
+      background: var(--accent-cyan-soft);
+      color: var(--accent-cyan);
+      border-color: var(--border-strong);
+    }
+
+    .status-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px 2px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: var(--bg-app);
     }
 
     .status-strip {
       display: flex;
-      gap: 10px;
-      padding: 8px 12px;
+      gap: 12px;
+      padding: 8px 14px 10px;
       border-bottom: 1px solid var(--border-subtle);
       overflow-x: auto;
       background: var(--bg-app);
@@ -329,26 +352,31 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      min-width: 60px;
-      font-size: 0.68rem;
+      min-width: 64px;
+      max-width: 72px;
+      font-size: 0.69rem;
       color: var(--text-secondary);
+      text-align: center;
     }
 
     .status-ring {
-      width: 42px;
-      height: 42px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      padding: 2px;
-      background: linear-gradient(135deg, #25d366, var(--accent-cyan));
+      padding: 2.5px;
+      background: linear-gradient(135deg, #10b981, #06b6d4, #3b82f6);
       display: grid;
       place-items: center;
+      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.22);
     }
 
     .status-ring.add-ring {
       background: var(--bg-surface);
-      border: 1px dashed var(--accent-cyan);
+      border: 1.5px dashed var(--accent-cyan);
       color: var(--accent-cyan);
-      font-weight: 800;
+      font-size: 1.2rem;
+      font-weight: 700;
+      box-shadow: none;
     }
 
     .status-inner {
@@ -358,9 +386,10 @@
       background: var(--bg-surface);
       display: grid;
       place-items: center;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 800;
       overflow: hidden;
+      border: 2px solid var(--bg-app);
     }
 
     .status-inner img {
@@ -369,10 +398,24 @@
       object-fit: cover;
     }
 
+    .status-label {
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .status-age {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+    }
+
     .chat-list {
       flex: 1;
       overflow-y: auto;
-      padding: 4px 0;
+      padding: 6px 0;
     }
 
     .chat-item {
@@ -409,6 +452,13 @@
       text-overflow: ellipsis;
     }
 
+    .chat-item-handle-sub {
+      font-size: 0.72rem;
+      color: var(--accent-cyan);
+      font-weight: 600;
+      margin-left: 4px;
+    }
+
     .chat-item-bottom {
       display: flex;
       justify-content: space-between;
@@ -417,7 +467,7 @@
     }
 
     .chat-item-preview {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--text-secondary);
       white-space: nowrap;
       overflow: hidden;
@@ -428,11 +478,12 @@
     .chat-item-preview.draft { color: var(--accent-amber); font-weight: 600; }
 
     .region-badge {
-      font-size: 0.66rem;
-      padding: 2px 6px;
-      border-radius: 6px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
       background: var(--bg-surface);
-      color: var(--text-muted);
+      color: var(--text-secondary);
       border: 1px solid var(--border-subtle);
       flex-shrink: 0;
     }
@@ -452,9 +503,9 @@
     }
 
     .chat-header {
-      padding: 9px 14px;
+      padding: 10px 14px;
       background: var(--glass-bg);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
@@ -485,14 +536,14 @@
 
     .chat-header-title {
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .chat-header-sub {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--text-secondary);
       white-space: nowrap;
       overflow: hidden;
@@ -501,7 +552,7 @@
 
     .pinned-bar {
       display: none;
-      padding: 6px 14px;
+      padding: 7px 14px;
       background: var(--accent-cyan-soft);
       border-bottom: 1px solid var(--border-subtle);
       font-size: 0.76rem;
@@ -541,7 +592,7 @@
       border-radius: 16px;
       background: var(--glass-bg);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(56, 189, 248, 0.38);
+      border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-soft);
       z-index: 25;
       position: relative;
@@ -558,7 +609,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: radial-gradient(circle at 50% 38%, rgba(29, 78, 216, 0.28) 0%, rgba(7, 9, 13, 0.98) 74%);
+      background: radial-gradient(circle at 50% 38%, rgba(29, 78, 216, 0.24) 0%, rgba(6, 8, 12, 0.98) 76%);
     }
 
     .call-hud-top {
@@ -581,9 +632,7 @@
       max-width: 420px;
     }
 
-    .gemini-live-stage.active {
-      display: flex;
-    }
+    .gemini-live-stage.active { display: flex; }
 
     .morph-svg {
       width: 160px;
@@ -620,9 +669,7 @@
       stroke-linecap: round;
     }
 
-    .river-stream.flowing {
-      opacity: 1;
-    }
+    .river-stream.flowing { opacity: 1; }
 
     @keyframes squareSpinPour {
       0% { transform: rotate(0deg) scale(1); rx: 8; opacity: 1; }
@@ -641,13 +688,13 @@
       margin-bottom: 8px;
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      border: 1px solid var(--border-strong);
       background: #05070a;
     }
 
     #liveWaveCanvas {
       width: 100%;
-      height: 62px;
+      height: 60px;
       display: block;
     }
 
@@ -656,9 +703,9 @@
       position: fixed;
       bottom: 84px;
       right: 18px;
-      width: 220px;
+      width: 224px;
       background: var(--bg-sidebar);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid var(--border-strong);
       border-radius: 14px;
       padding: 8px;
       box-shadow: var(--shadow-soft);
@@ -718,7 +765,6 @@
       justify-content: space-between;
       font-size: 0.76rem;
       cursor: pointer;
-      position: relative;
     }
 
     .call-tile.swapped-main {
@@ -748,7 +794,7 @@
     }
 
     .call-pill-btn {
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 700;
@@ -808,19 +854,19 @@
       padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       -webkit-overflow-scrolling: touch;
     }
 
     .system-banner {
       align-self: center;
-      max-width: 90%;
+      max-width: 92%;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
-      font-size: 0.74rem;
-      padding: 6px 12px;
-      border-radius: 10px;
+      font-size: 0.76rem;
+      padding: 8px 14px;
+      border-radius: 12px;
       text-align: center;
       margin: 4px 0 6px;
     }
@@ -828,8 +874,8 @@
     .msg-row {
       display: flex;
       flex-direction: column;
-      max-width: 80%;
-      animation: msgPop 0.15s ease-out;
+      max-width: 82%;
+      animation: msgPop 0.16s ease-out;
     }
 
     @keyframes msgPop {
@@ -848,13 +894,13 @@
     }
 
     .msg-bubble {
-      padding: 9px 12px 7px;
-      border-radius: 15px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+      padding: 10px 13px 8px;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
       word-wrap: break-word;
       overflow-wrap: anywhere;
-      line-height: 1.42;
-      font-size: 0.89rem;
+      line-height: 1.46;
+      font-size: 0.9rem;
       border: 1px solid var(--border-subtle);
       white-space: pre-line;
       cursor: pointer;
@@ -875,11 +921,11 @@
       font-size: 0.72rem;
       font-weight: 700;
       color: var(--accent-cyan);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .msg-reply-box {
-      background: rgba(0, 0, 0, 0.16);
+      background: rgba(0, 0, 0, 0.18);
       border-left: 3px solid var(--accent-cyan);
       border-radius: 6px;
       padding: 5px 8px;
@@ -923,9 +969,9 @@
       background: #05070a;
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 9px 11px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.76rem;
+      font-size: 0.77rem;
       color: #e2e8f0;
       overflow-x: auto;
       white-space: pre;
@@ -935,12 +981,12 @@
       width: 100%;
       border-collapse: collapse;
       margin-top: 8px;
-      font-size: 0.76rem;
+      font-size: 0.77rem;
     }
 
     .msg-table th, .msg-table td {
       border: 1px solid var(--border-subtle);
-      padding: 5px 7px;
+      padding: 6px 8px;
       text-align: left;
     }
 
@@ -966,12 +1012,12 @@
       display: flex;
       gap: 4px;
       flex-wrap: wrap;
-      margin-top: 5px;
+      margin-top: 6px;
     }
 
     .reaction-tag {
       font-size: 0.7rem;
-      padding: 1px 6px;
+      padding: 1px 7px;
       border-radius: 999px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -997,17 +1043,22 @@
       display: flex;
       gap: 4px;
       flex-wrap: wrap;
-      margin-top: 3px;
-      opacity: 0.92;
+      margin-top: 4px;
     }
 
     .msg-mini-btn {
       font-size: 0.69rem;
-      padding: 2px 6px;
-      border-radius: 6px;
+      padding: 2px 7px;
+      border-radius: 7px;
       background: var(--bg-surface);
       color: var(--text-secondary);
       border: 1px solid var(--border-subtle);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .msg-mini-btn:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
     }
 
     .quick-prompts-row {
@@ -1018,13 +1069,19 @@
     }
 
     .quick-chip {
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       color: var(--text-secondary);
       white-space: nowrap;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .quick-chip:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
     }
 
     .composer-banner {
@@ -1048,7 +1105,7 @@
 
     .emoji-strip {
       display: none;
-      padding: 6px 14px;
+      padding: 7px 14px;
       background: var(--bg-surface);
       border-top: 1px solid var(--border-subtle);
       gap: 7px;
@@ -1058,8 +1115,8 @@
     .emoji-strip.open { display: flex; }
 
     .emoji-chip {
-      font-size: 1.1rem;
-      padding: 4px 7px;
+      font-size: 1.08rem;
+      padding: 4px 8px;
       border-radius: 8px;
       background: var(--bg-app);
       border: 1px solid var(--border-subtle);
@@ -1079,9 +1136,14 @@
       background: var(--bg-app);
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
-      padding: 5px 11px;
+      padding: 5px 12px;
       display: flex;
       align-items: flex-end;
+      transition: border-color 0.15s;
+    }
+
+    .composer-box:focus-within {
+      border-color: var(--accent-cyan);
     }
 
     .composer-box textarea {
@@ -1120,7 +1182,7 @@
       color: #fff;
       font-weight: 700;
       font-size: 0.82rem;
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 10px;
       text-decoration: none;
       display: inline-block;
@@ -1131,8 +1193,8 @@
       color: var(--text-primary);
       border: 1px solid var(--border-subtle);
       font-weight: 600;
-      font-size: 0.82rem;
-      padding: 7px 12px;
+      font-size: 0.8rem;
+      padding: 6px 11px;
       border-radius: 10px;
       text-decoration: none;
       display: inline-block;
@@ -1141,8 +1203,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1174,6 +1236,38 @@
       justify-content: space-between;
     }
 
+    .story-progress-track {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .story-progress-seg {
+      flex: 1;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .story-progress-seg.active {
+      background: var(--accent-cyan);
+    }
+
+    .story-viewer-stage {
+      background: linear-gradient(160deg, rgba(6, 182, 212, 0.14), rgba(17, 24, 39, 0.95));
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
     .setting-row {
       margin-bottom: 12px;
       font-size: 0.82rem;
@@ -1182,7 +1276,7 @@
     .setting-row label {
       display: block;
       color: var(--text-secondary);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       font-weight: 600;
     }
 
@@ -1194,6 +1288,7 @@
       border-radius: 10px;
       padding: 8px 10px;
       font-size: 0.84rem;
+      outline: none;
     }
 
     .bubble-menu-option {
@@ -1234,7 +1329,7 @@
   <div class="app-shell" id="appShell">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <div class="me-card" id="myProfileStatusTrigger" title="Tap to post a WhatsApp-style status (27h expiry)">
+        <div class="me-card" id="myProfileStatusTrigger" title="Tap to post a status (27h expiry)">
           <div class="avatar" id="myAvatar" style="background: linear-gradient(135deg, #2563eb, #06b6d4);">
             <span id="myAvatarInitials">GM</span>
             <span class="online-dot"></span>
@@ -1242,19 +1337,19 @@
           <div class="me-info">
             <div class="brand-tag">
               <span>GOMUTION</span>
-              <span class="mode-pill">LIVE</span>
+              <span class="mode-pill" id="aiStatusPill">AI READY</span>
             </div>
             <div class="me-name" id="myDisplayName">@member</div>
-            <div class="me-sub" id="myStatusText">Active now • Tap for status</div>
+            <div class="me-sub" id="myStatusText">Active now • Tap to post status</div>
           </div>
         </div>
 
         <div class="header-actions">
-          <button class="icon-btn" id="openGlobalSearchBtn" title="Search GOMUTION accounts by @username, email, or phone" type="button">🔍</button>
+          <button class="icon-btn" id="openGlobalSearchBtn" title="Search GOMUTION accounts by @username, name, email, or phone" type="button">🔍</button>
           <a class="icon-btn" id="openSettingsLink" href="./settings.html" title="Settings" aria-label="Settings">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="3"></circle>
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0-.33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l-.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0-.33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l-.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
             </svg>
           </a>
         </div>
@@ -1263,7 +1358,7 @@
       <div class="search-box-wrap">
         <div class="search-input-box">
           <span>💬</span>
-          <input type="search" id="sidebarSearch" placeholder="Search active chats..." />
+          <input type="search" id="sidebarSearch" placeholder="Search chats or @username..." />
         </div>
       </div>
 
@@ -1274,6 +1369,10 @@
         <button class="filter-tab" data-filter="direct" type="button">Direct</button>
       </div>
 
+      <div class="status-section-head">
+        <span>Status Updates (27h)</span>
+        <button id="quickPostStatusBtn" style="font-size:0.68rem; color:var(--accent-cyan); font-weight:700;" type="button">+ Share</button>
+      </div>
       <div class="status-strip" id="statusStrip"></div>
 
       <div class="chat-list" id="chatList"></div>
@@ -1304,7 +1403,7 @@
           <button class="icon-btn" id="liveAiBtn" title="Go Live with GOMUTION AI" type="button">🎙️</button>
           <button class="icon-btn" id="voiceCallBtn" title="Voice Call" type="button" disabled>📞</button>
           <button class="icon-btn" id="videoCallBtn" title="Video Call" type="button" disabled>🎥</button>
-          <button class="icon-btn" id="recordOfflineVideoBtn" title="Record Offline Video Note" type="button">🎬</button>
+          <button class="icon-btn" id="recordOfflineVideoBtn" title="Record Video Note" type="button">🎬</button>
           <button class="icon-btn" id="workspaceDrawerBtn" title="Scratchpad, Split &amp; Game" type="button">🧩</button>
           <button class="icon-btn" id="toggleSearchBtn" title="Search in chat" type="button">🔎</button>
         </div>
@@ -1342,7 +1441,7 @@
         </div>
 
         <div class="wave-canvas-wrap">
-          <canvas id="liveWaveCanvas" width="600" height="62"></canvas>
+          <canvas id="liveWaveCanvas" width="600" height="60"></canvas>
         </div>
 
         <div class="transcript-box" id="liveTranscriptBox">Live transcription ready...</div>
@@ -1443,7 +1542,7 @@
         <input id="chatFileInput" type="file" accept="image/*,video/mp4,video/webm,video/quicktime,video/ogg,audio/*,application/pdf,.txt,.md,.json,.csv" hidden />
 
         <div class="composer-box">
-          <textarea id="msgInput" rows="1" placeholder="Type anything (@gomution for AI, /settings for Settings)..." autocomplete="off"></textarea>
+          <textarea id="msgInput" rows="1" placeholder="Message or ask GOMUTION AI (@gomution)..." autocomplete="off"></textarea>
         </div>
 
         <button class="send-btn voice-mode" id="chatSendBtn" title="Voice input / Send" type="submit">🎙️</button>
@@ -1460,9 +1559,7 @@
         <span>👁️ GOMUTION Accounts</span>
         <button class="icon-btn" id="closeEyeDirectoryBtn" type="button">✕</button>
       </div>
-      <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:10px;">
-        All accounts created on GOMUTION. Tap <strong>Add as Friend</strong> to send a request.
-      </p>
+      <input type="search" id="eyeDirectoryFilter" placeholder="Filter by @username, name, email, or phone..." style="width:100%; background:var(--bg-app); border:1px solid var(--border-subtle); border-radius:10px; padding:8px 11px; margin-bottom:10px; font-size:0.84rem; outline:none;" />
       <div id="eyeDirectoryList"></div>
     </div>
   </div>
@@ -1490,7 +1587,7 @@
     </div>
   </div>
 
-  <!-- WhatsApp-Style Status Composer Modal (Text, Image, or Allowed Video Formats, 27h Expiry) -->
+  <!-- Status Composer Modal (Text, Image, or Allowed Video Formats, 27h Expiry) -->
   <div class="modal-backdrop" id="postStatusModal">
     <div class="modal-card" style="max-width:440px;">
       <div class="modal-title">
@@ -1499,10 +1596,10 @@
       </div>
       <div class="setting-row">
         <label for="newStatusInput">Status caption / text</label>
-        <input type="text" id="newStatusInput" placeholder="Share a status update..." />
+        <input type="text" id="newStatusInput" placeholder="What are you working on or sharing?" />
       </div>
       <div class="setting-row">
-        <label for="statusMediaInput">Upload Photo or Allowed Video (.mp4, .webm, .mov, .ogg)</label>
+        <label for="statusMediaInput">Photo or Video (.mp4, .webm, .mov, .ogg)</label>
         <input type="file" id="statusMediaInput" accept="image/*,video/mp4,video/webm,video/quicktime,video/ogg" />
       </div>
       <div id="statusPreviewBox" style="margin-bottom:12px;"></div>
@@ -1521,21 +1618,27 @@
         <button class="icon-btn" id="closeGlobalSearchBtn" type="button">✕</button>
       </div>
       <div class="setting-row">
-        <label for="globalUserQuery">Search by username (@handle), email, or phone number</label>
-        <input type="text" id="globalUserQuery" placeholder="Type @username, email, or phone..." />
+        <label for="globalUserQuery">Search by @username, name, email, or phone</label>
+        <input type="text" id="globalUserQuery" placeholder="Type @username, name, email, or phone..." />
       </div>
       <div id="globalSearchResults"></div>
     </div>
   </div>
 
-  <!-- Status View Modal -->
+  <!-- Modern Story Status Viewer Modal -->
   <div class="modal-backdrop" id="statusModal">
-    <div class="modal-card">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="story-progress-track" id="storyProgressTrack"></div>
       <div class="modal-title">
         <span id="statusModalTitle">Status Update</span>
         <button class="icon-btn" id="closeStatusModalBtn" type="button">✕</button>
       </div>
-      <div id="statusModalBody" style="font-size:0.92rem; padding:12px; border-radius:12px; background:var(--bg-surface);"></div>
+      <div class="story-viewer-stage" id="statusModalBody"></div>
+      <div style="display:flex; justify-content:space-between; gap:8px; margin-top:12px;">
+        <button class="btn-secondary" id="prevStoryBtn" type="button">← Prev</button>
+        <span id="storyCounterLabel" style="font-size:0.75rem; color:var(--text-muted); align-self:center;">1 / 1</span>
+        <button class="btn-secondary" id="nextStoryBtn" type="button">Next →</button>
+      </div>
     </div>
   </div>
 
@@ -1634,6 +1737,8 @@
       let filter = "all";
       let learnedEmojis = [];
       let liveVideoScreenOn = false;
+      let storyList = [];
+      let storyIndex = 0;
       const expandedMsgIds = new Set();
       const pinnedMsgByThread = {};
       const reactionsByMsg = {};
@@ -1644,6 +1749,7 @@
 
       let settings = {
         username: C.cleanHandle(session.handle) || "member",
+        displayName: session.displayName || session.name || "",
         avatarUrl: "",
         theme: "dark",
         disappearSec: 0,
@@ -1674,7 +1780,7 @@
       const aiContext = [
         {
           role: "system",
-          content: "You are GOMUTION AI inside GOMUTION. Be clear, intelligent, and helpful with electronics, robotics, software engineering, and general problem solving. Provide clean code blocks when asked for code, and use markdown tables when comparing structured data."
+          content: "You are GOMUTION AI inside GOMUTION. Give accurate, clear, well-structured answers across electronics, robotics, software engineering, and general problem solving. Use fenced code blocks for code and markdown tables for structured comparisons."
         }
       ];
 
@@ -1682,7 +1788,7 @@
         {
           id: "ai_welcome",
           sender: AI_NAME,
-          text: "GOMUTION AI online. Type anything here or use @gomution in rooms/DMs to summon me.",
+          text: "GOMUTION AI is ready. Ask anything here or mention @gomution in rooms and direct chats.",
           createdAt: Date.now()
         }
       ];
@@ -1693,6 +1799,7 @@
         search: document.getElementById("sidebarSearch"),
         filterTabs: document.getElementById("filterTabs"),
         statusStrip: document.getElementById("statusStrip"),
+        aiStatusPill: document.getElementById("aiStatusPill"),
         myAvatar: document.getElementById("myAvatar"),
         myName: document.getElementById("myDisplayName"),
         myInitials: document.getElementById("myAvatarInitials"),
@@ -1748,6 +1855,7 @@
         inchatBar: document.getElementById("inchatSearchBar"),
         inchatInput: document.getElementById("inchatSearchInput"),
         eyeDirectoryModal: document.getElementById("eyeDirectoryModal"),
+        eyeDirectoryFilter: document.getElementById("eyeDirectoryFilter"),
         eyeDirectoryList: document.getElementById("eyeDirectoryList"),
         bubbleMenuModal: document.getElementById("bubbleMenuModal"),
         bubbleMenuPreview: document.getElementById("bubbleMenuPreview"),
@@ -1760,6 +1868,8 @@
         globalQuery: document.getElementById("globalUserQuery"),
         globalResults: document.getElementById("globalSearchResults"),
         statusModal: document.getElementById("statusModal"),
+        storyProgressTrack: document.getElementById("storyProgressTrack"),
+        storyCounterLabel: document.getElementById("storyCounterLabel"),
         lightbox: document.getElementById("lightboxModal"),
         lightboxImg: document.getElementById("lightboxImg")
       };
@@ -1768,8 +1878,54 @@
         return C.cleanHandle(settings.username || session.handle) || "member";
       }
 
+      function formatUserLabel(handle, rec = null) {
+        const clean = C.cleanHandle(handle);
+        const disp = String((rec && (rec.displayName || rec.fullName || rec.name)) || "").trim();
+        if (disp && disp.toLowerCase().replace(/^@/, "") !== clean.toLowerCase()) {
+          return `${disp} (@${clean})`;
+        }
+        return "@" + clean;
+      }
+
+      function normalizeUserRecord(rawKey, rawRec) {
+        const rec = C.parseRecord(rawRec, rawKey) || {};
+        const handle = C.cleanHandle(rec.handle || rec.username || rawKey);
+        if (!handle) return null;
+        return {
+          ...rec,
+          handle,
+          displayName: String(rec.displayName || rec.fullName || rec.name || "").trim(),
+          email: String(rec.email || "").trim(),
+          phone: String(rec.phone || rec.phoneNumber || rec.mobile || rec.contact || "").trim(),
+          statusLine: String(rec.statusLine || rec.bio || "GOMUTION Member").trim(),
+          avatarUrl: String(rec.avatarUrl || rec.photoUrl || "").trim()
+        };
+      }
+
+      function formatRelativeAge(ts) {
+        if (!ts) return "recently";
+        const diffSec = Math.max(0, Math.floor((Date.now() - Number(ts)) / 1000));
+        if (diffSec < 60) return "just now";
+        const mins = Math.floor(diffSec / 60);
+        if (mins < 60) return `${mins}m ago`;
+        const hrs = Math.floor(mins / 60);
+        if (hrs < 27) return `${hrs}h ago`;
+        return "expired";
+      }
+
       function isUserAuthenticated() {
         return Boolean(session && (session.uid || session.email || session.handle));
+      }
+
+      function updateAiReadinessPill() {
+        const hasPuterAi = Boolean(window.puter && window.puter.ai && typeof window.puter.ai.chat === "function");
+        if (!navigator.onLine || settings.dataSaver) {
+          el.aiStatusPill.textContent = "LOCAL AI";
+        } else if (hasPuterAi) {
+          el.aiStatusPill.textContent = "PUTER AI";
+        } else {
+          el.aiStatusPill.textContent = "AI INIT";
+        }
       }
 
       function syncSendButtonMode() {
@@ -1859,6 +2015,7 @@
         const now = Date.now();
         const payload = {
           handle: h,
+          displayName: settings.displayName || (users[h] && users[h].displayName) || "",
           text: trimmed || (mediaObj ? `Shared ${mediaObj.mediaType} status` : ""),
           mediaType: mediaObj ? mediaObj.mediaType : "text",
           mediaDataUrl: mediaObj ? mediaObj.dataUrl : "",
@@ -1905,10 +2062,12 @@
 
       function renderMe() {
         const h = currentHandle();
-        el.myName.textContent = "@" + h;
+        const meRec = users[h] || {};
+        el.myName.textContent = formatUserLabel(h, { ...meRec, displayName: settings.displayName || meRec.displayName });
         el.myInitials.textContent = h.slice(0, 2).toUpperCase();
-        el.myStatus.textContent = settings.statusText || "Online";
-        renderAvatarInto(el.myAvatar, h.slice(0, 2).toUpperCase(), settings.avatarUrl);
+        el.myStatus.textContent = settings.statusText || "Online • Tap to post status";
+        renderAvatarInto(el.myAvatar, h.slice(0, 2).toUpperCase(), settings.avatarUrl || meRec.avatarUrl);
+        updateAiReadinessPill();
       }
 
       let touchStartY = 0;
@@ -2232,27 +2391,74 @@
         } catch (_e) {}
       }
 
+      function renderStoryAtIndex(idx) {
+        if (!storyList.length) return;
+        storyIndex = ((idx % storyList.length) + storyList.length) % storyList.length;
+        const item = storyList[storyIndex];
+        const st = item.status;
+
+        el.storyProgressTrack.innerHTML = storyList
+          .map((_, i) => `<div class="story-progress-seg ${i <= storyIndex ? "active" : ""}"></div>`)
+          .join("");
+
+        document.getElementById("statusModalTitle").textContent =
+          `${formatUserLabel(item.handle, users[item.handle])} • ${formatRelativeAge(st.updatedAt || st.createdAt)}`;
+        el.storyCounterLabel.textContent = `${storyIndex + 1} / ${storyList.length}`;
+
+        const bodyEl = document.getElementById("statusModalBody");
+        bodyEl.innerHTML = "";
+
+        if (st.mediaType === "video" && st.mediaDataUrl && C.isSafeMediaUrl(st.mediaDataUrl)) {
+          const vid = document.createElement("video");
+          vid.src = st.mediaDataUrl;
+          vid.controls = true;
+          vid.autoplay = true;
+          vid.playsInline = true;
+          vid.style.cssText = "width:100%;max-height:280px;border-radius:12px;background:#000;";
+          bodyEl.appendChild(vid);
+        } else if (st.mediaType === "image" && st.mediaDataUrl && C.isSafeMediaUrl(st.mediaDataUrl)) {
+          const img = document.createElement("img");
+          img.src = st.mediaDataUrl;
+          img.alt = `@${item.handle} status`;
+          img.style.cssText = "width:100%;max-height:280px;border-radius:12px;object-fit:contain;";
+          bodyEl.appendChild(img);
+        }
+
+        const cap = document.createElement("div");
+        cap.style.cssText = "font-size:0.95rem;font-weight:600;line-height:1.45;padding:4px 8px;";
+        cap.textContent = st.text || "";
+        bodyEl.appendChild(cap);
+      }
+
       function renderStatusStrip() {
         const meH = currentHandle();
+        storyList = Object.keys(statusesByUser)
+          .map((h) => ({ handle: h, status: statusesByUser[h] }))
+          .filter((entry) => entry.status && (entry.status.text || entry.status.mediaDataUrl))
+          .sort((a, b) => (b.status.updatedAt || 0) - (a.status.updatedAt || 0));
+
         let html = `
           <button class="status-chip" id="addStatusChip" type="button">
             <div class="status-ring add-ring">+</div>
-            <span>My Status</span>
+            <span class="status-label">Your Status</span>
+            <span class="status-age">27h story</span>
           </button>
         `;
-        Object.keys(statusesByUser).forEach((uHandle) => {
-          const st = statusesByUser[uHandle];
-          if (!st || (!st.text && !st.mediaDataUrl)) return;
-          const label = uHandle === meH ? "You" : "@" + uHandle;
+
+        storyList.forEach((entry, idx) => {
+          const uHandle = entry.handle;
+          const st = entry.status;
+          const label = uHandle === meH ? "You" : (users[uHandle] && users[uHandle].displayName) || ("@" + uHandle);
           const thumbHtml = st.mediaType === "image" && st.mediaDataUrl && C.isSafeMediaUrl(st.mediaDataUrl)
-            ? `<img src="${escapeHtml(st.mediaDataUrl)}" alt="${label}" />`
+            ? `<img src="${escapeHtml(st.mediaDataUrl)}" alt="${escapeHtml(label)}" />`
             : uHandle.slice(0, 2).toUpperCase();
           html += `
-            <button class="status-chip view-status-chip" data-handle="${uHandle}" type="button">
+            <button class="status-chip view-status-chip" data-idx="${idx}" type="button">
               <div class="status-ring">
                 <div class="status-inner">${thumbHtml}</div>
               </div>
-              <span>${label}</span>
+              <span class="status-label">${escapeHtml(label)}</span>
+              <span class="status-age">${formatRelativeAge(st.updatedAt || st.createdAt)}</span>
             </button>
           `;
         });
@@ -2262,31 +2468,8 @@
 
         el.statusStrip.querySelectorAll(".view-status-chip").forEach((btn) => {
           btn.addEventListener("click", () => {
-            const h = btn.getAttribute("data-handle");
-            const st = statusesByUser[h];
-            document.getElementById("statusModalTitle").textContent = "@" + h + " Status";
-            const bodyEl = document.getElementById("statusModalBody");
-            bodyEl.innerHTML = "";
-            if (st) {
-              if (st.mediaType === "video" && st.mediaDataUrl && C.isSafeMediaUrl(st.mediaDataUrl)) {
-                const vid = document.createElement("video");
-                vid.src = st.mediaDataUrl;
-                vid.controls = true;
-                vid.autoplay = true;
-                vid.playsInline = true;
-                vid.style.cssText = "width:100%;max-height:280px;border-radius:10px;margin-bottom:8px;background:#000;";
-                bodyEl.appendChild(vid);
-              } else if (st.mediaType === "image" && st.mediaDataUrl && C.isSafeMediaUrl(st.mediaDataUrl)) {
-                const img = document.createElement("img");
-                img.src = st.mediaDataUrl;
-                img.alt = "@" + h + " status";
-                img.style.cssText = "width:100%;max-height:280px;border-radius:10px;margin-bottom:8px;object-fit:contain;";
-                bodyEl.appendChild(img);
-              }
-              const cap = document.createElement("div");
-              cap.textContent = st.text || "";
-              bodyEl.appendChild(cap);
-            }
+            const idx = parseInt(btn.getAttribute("data-idx") || "0", 10);
+            renderStoryAtIndex(idx);
             el.statusModal.classList.add("open");
           });
         });
@@ -2310,7 +2493,7 @@
         const isImg = f.type.startsWith("image/");
         const isAllowedVid = ALLOWED_STATUS_VIDEO_TYPES.includes(f.type.toLowerCase()) || /\.(mp4|webm|mov|ogg)$/i.test(f.name);
         if (!isImg && !isAllowedVid) {
-          el.statusPreviewBox.innerHTML = '<div class="msg-warning">Unsupported status file format. Use an image or .mp4, .webm, .mov, .ogg video.</div>';
+          el.statusPreviewBox.innerHTML = '<div class="msg-warning">Unsupported status format. Use an image or .mp4, .webm, .mov, .ogg video.</div>';
           el.statusMediaInput.value = "";
           return;
         }
@@ -2333,7 +2516,7 @@
       });
 
       function renderThreadList() {
-        const q = el.search.value.trim().toLowerCase();
+        const q = el.search.value.trim().toLowerCase().replace(/^@/, "");
         const me = currentHandle();
         const entries = [];
 
@@ -2363,12 +2546,12 @@
         });
 
         Object.keys(users).forEach((rawHandle) => {
-          const h = C.cleanHandle(rawHandle);
+          const u = users[rawHandle];
+          const h = C.cleanHandle(u.handle || rawHandle);
           if (!h || h === me) return;
           const dmId = "dm_" + [me, h].sort().join("__");
           if (!hasConversatedWith(h) && activeThread !== dmId) return;
 
-          const u = users[rawHandle];
           const isOnline = C.isOnline(u);
           const draft = draftsByThread[dmId];
           const sub = draft
@@ -2377,7 +2560,8 @@
 
           entries.push({
             id: dmId,
-            title: "@" + h,
+            title: formatUserLabel(h, u),
+            searchBlob: `${h} ${u.displayName || ""} ${u.email || ""} ${u.phone || ""} ${sub}`.toLowerCase(),
             type: "direct",
             initials: h.slice(0, 2).toUpperCase(),
             avatarUrl: u && u.avatarUrl ? u.avatarUrl : "",
@@ -2391,12 +2575,13 @@
 
         const visible = entries.filter((item) => {
           if (filter !== "all" && item.type !== filter) return false;
-          if (q && !`${item.title} ${item.sub}`.toLowerCase().includes(q)) return false;
-          return true;
+          if (!q) return true;
+          const hay = item.searchBlob || `${item.title} ${item.sub}`.toLowerCase();
+          return hay.includes(q);
         });
 
         if (!visible.length) {
-          el.list.innerHTML = '<div class="system-banner">No matching conversations. Tap 🔍 to search users by @handle, email, or phone.</div>';
+          el.list.innerHTML = '<div class="system-banner">No matching conversations. Tap 🔍 to search all GOMUTION accounts.</div>';
           return;
         }
 
@@ -2407,14 +2592,14 @@
             ? `<img src="${escapeHtml(item.avatarUrl)}" alt="${item.initials}" onerror="this.style.display='none';this.parentNode.insertAdjacentText('afterbegin','${item.initials}');" />`
             : item.initials;
           return `
-            <div class="chat-item ${isAct ? "active" : ""}" data-id="${item.id}" data-title="${item.title}">
+            <div class="chat-item ${isAct ? "active" : ""}" data-id="${item.id}" data-title="${escapeHtml(item.title)}">
               <div class="avatar" style="background:${item.color}">
                 ${avContent}
                 ${item.online ? '<span class="online-dot"></span>' : ""}
               </div>
               <div class="chat-item-body">
                 <div class="chat-item-top">
-                  <span class="chat-item-name">${item.title}</span>
+                  <span class="chat-item-name">${escapeHtml(item.title)}</span>
                 </div>
                 <div class="chat-item-bottom">
                   <span class="chat-item-preview ${subClass}">${escapeHtml(item.sub)}</span>
@@ -2456,34 +2641,61 @@
 
       function renderEyeDirectoryList() {
         const me = currentHandle();
+        const q = (el.eyeDirectoryFilter ? el.eyeDirectoryFilter.value : "").trim().toLowerCase().replace(/^@/, "");
         const accounts = Object.keys(users)
           .map((k) => {
             const rec = users[k] || {};
             const h = C.cleanHandle(rec.handle || k);
-            return { handle: h, statusLine: rec.statusLine || "GOMUTION Member", online: C.isOnline(rec) };
+            return {
+              handle: h,
+              displayName: rec.displayName || "",
+              email: rec.email || "",
+              phone: rec.phone || "",
+              avatarUrl: rec.avatarUrl || "",
+              statusLine: rec.statusLine || "GOMUTION Member",
+              online: C.isOnline(rec)
+            };
           })
-          .filter((u) => u.handle && u.handle !== me);
+          .filter((u) => {
+            if (!u.handle || u.handle === me) return false;
+            if (!q) return true;
+            return `${u.handle} ${u.displayName} ${u.email} ${u.phone} ${u.statusLine}`.toLowerCase().includes(q);
+          });
 
         if (!accounts.length) {
-          el.eyeDirectoryList.innerHTML = '<div class="system-banner">No other GOMUTION accounts found right now.</div>';
+          el.eyeDirectoryList.innerHTML = '<div class="system-banner">No matching GOMUTION accounts found.</div>';
           return;
         }
 
         el.eyeDirectoryList.innerHTML = accounts.map((u) => {
           const alreadySent = friendRequests[u.handle] && friendRequests[u.handle].status === "pending";
+          const avHtml = u.avatarUrl && C.isSafeMediaUrl(u.avatarUrl)
+            ? `<img src="${escapeHtml(u.avatarUrl)}" alt="${u.handle}" onerror="this.remove();" />`
+            : u.handle.slice(0, 2).toUpperCase();
           return `
-            <div class="chat-item" style="border-radius:10px;">
-              <div class="avatar sm" style="background:linear-gradient(135deg,#2563eb,#06b6d4);">${u.handle.slice(0, 2).toUpperCase()}</div>
+            <div class="chat-item" data-open-handle="${u.handle}" style="border-radius:10px;">
+              <div class="avatar sm" style="background:linear-gradient(135deg,#2563eb,#06b6d4);">${avHtml}</div>
               <div class="chat-item-body">
-                <div class="chat-item-name">@${u.handle}</div>
+                <div class="chat-item-name">${escapeHtml(formatUserLabel(u.handle, u))}</div>
                 <div class="chat-item-preview ${u.online ? "online" : ""}">${escapeHtml(u.statusLine)}</div>
               </div>
               <button class="btn-secondary eye-add-friend-btn" data-handle="${u.handle}" type="button">
-                ${alreadySent ? "Requested" : "Add as Friend"}
+                ${alreadySent ? "Requested" : "Add Friend"}
               </button>
             </div>
           `;
         }).join("");
+
+        el.eyeDirectoryList.querySelectorAll(".chat-item").forEach((row) => {
+          row.addEventListener("click", async () => {
+            const targetH = row.getAttribute("data-open-handle");
+            if (!targetH) return;
+            const dmId = "dm_" + [currentHandle(), targetH].sort().join("__");
+            markConversated(dmId);
+            el.eyeDirectoryModal.classList.remove("open");
+            await selectThread(dmId, formatUserLabel(targetH, users[targetH]));
+          });
+        });
 
         el.eyeDirectoryList.querySelectorAll(".eye-add-friend-btn").forEach((btn) => {
           btn.addEventListener("click", async (ev) => {
@@ -2504,15 +2716,22 @@
             const h = C.cleanHandle(rec.handle || k);
             return {
               handle: h,
+              displayName: rec.displayName || "",
               email: String(rec.email || "").toLowerCase(),
-              phone: String(rec.phone || rec.phoneNumber || rec.contact || "").toLowerCase(),
+              phone: String(rec.phone || "").toLowerCase(),
+              avatarUrl: rec.avatarUrl || "",
               statusLine: rec.statusLine || "GOMUTION Member"
             };
           })
           .filter((u) => {
             if (!u.handle || u.handle === me) return false;
             if (!q) return true;
-            return u.handle.toLowerCase().includes(q) || u.email.includes(q) || u.phone.includes(q);
+            return (
+              u.handle.toLowerCase().includes(q) ||
+              u.displayName.toLowerCase().includes(q) ||
+              u.email.includes(q) ||
+              u.phone.includes(q)
+            );
           });
 
         if (!matches.length) {
@@ -2524,7 +2743,7 @@
           <div class="chat-item" data-handle="${u.handle}">
             <div class="avatar sm" style="background:linear-gradient(135deg,#2563eb,#06b6d4);">${u.handle.slice(0, 2).toUpperCase()}</div>
             <div class="chat-item-body">
-              <div class="chat-item-name">@${u.handle}</div>
+              <div class="chat-item-name">${escapeHtml(formatUserLabel(u.handle, u))}</div>
               <div class="chat-item-preview">${escapeHtml(u.statusLine)}${u.phone ? " • " + escapeHtml(u.phone) : ""}</div>
             </div>
             <span class="btn-secondary">Chat</span>
@@ -2537,7 +2756,7 @@
             const dmId = "dm_" + [currentHandle(), targetH].sort().join("__");
             markConversated(dmId);
             el.globalModal.classList.remove("open");
-            await selectThread(dmId, "@" + targetH);
+            await selectThread(dmId, formatUserLabel(targetH, users[targetH]));
           });
         });
       }
@@ -2562,9 +2781,9 @@
       function buildFormattedTextNode(rawText, msgId) {
         const container = document.createElement("div");
         const str = stripMarkdownFormattingForDisplay(rawText);
-        const isLong = str.length > 180;
+        const isLong = str.length > 220;
         const isExpanded = expandedMsgIds.has(msgId);
-        const shownText = (isLong && !isExpanded) ? str.slice(0, 180) : str;
+        const shownText = (isLong && !isExpanded) ? str.slice(0, 220) : str;
 
         const tokenRegex = /(https?:\/\/[^\s]+|\+?\d[\d\s\-()]{6,}\d)/g;
         let lastIndex = 0;
@@ -2789,7 +3008,7 @@ startxref
           if (!mine) {
             const snd = document.createElement("div");
             snd.className = "msg-sender-label";
-            snd.textContent = isAiBubble ? AI_NAME : "@" + m.sender;
+            snd.textContent = isAiBubble ? AI_NAME : formatUserLabel(m.sender, users[m.sender]);
             bubble.appendChild(snd);
           }
 
@@ -2932,6 +3151,17 @@ startxref
             acts.appendChild(rBtn);
           });
 
+          if (m.canRetry && m.retryPrompt) {
+            const retryBtn = document.createElement("button");
+            retryBtn.type = "button";
+            retryBtn.className = "msg-mini-btn";
+            retryBtn.textContent = "Retry AI";
+            retryBtn.addEventListener("click", async () => {
+              await triggerAiReplyInThread(activeThread, m.retryPrompt, null, m.id);
+            });
+            acts.appendChild(retryBtn);
+          }
+
           if (m.codeBlock) {
             const copyCodeBtn = document.createElement("button");
             copyCodeBtn.type = "button";
@@ -2944,11 +3174,11 @@ startxref
             acts.appendChild(copyCodeBtn);
           }
 
-          if (isAiBubble && m.text) {
+          if (isAiBubble && m.text && !m.canRetry) {
             const pdfBtn = document.createElement("button");
             pdfBtn.type = "button";
             pdfBtn.className = "msg-mini-btn";
-            pdfBtn.textContent = "Download PDF";
+            pdfBtn.textContent = "PDF";
             pdfBtn.addEventListener("click", () => downloadPdfFromText("GOMUTION-AI-Response", m.text));
             acts.appendChild(pdfBtn);
           }
@@ -2966,7 +3196,8 @@ startxref
         updateHeaderControlsForThread();
 
         const peer = getPeerFromDm();
-        const peerAvatar = peer && users[peer] ? users[peer].avatarUrl : "";
+        const peerRec = peer ? users[peer] : null;
+        const peerAvatar = peerRec ? peerRec.avatarUrl : "";
         const initialText = activeThread === "ai" ? "GM" : activeThread === "global" ? "#" : activeTitle.replace(/^@/, "").slice(0, 2).toUpperCase();
         const chosenAvUrl = activeThread === "ai" ? AI_ICON_URL : peerAvatar;
 
@@ -3006,8 +3237,8 @@ startxref
           return;
         }
 
-        el.activeSub.textContent = peer && users[peer]
-          ? C.presenceText(users[peer].lastSeen, users[peer].showOnline)
+        el.activeSub.textContent = peerRec
+          ? C.presenceText(peerRec.lastSeen, peerRec.showOnline)
           : "community room";
 
         const raw = await C.rtdb(`gomution/chats/${activeThread}`, "GET");
@@ -3123,8 +3354,10 @@ startxref
         const target = callMatch[1].toLowerCase();
         const me = currentHandle();
         for (const k of Object.keys(users)) {
-          const h = C.cleanHandle(users[k]?.handle || k).toLowerCase();
-          if (h && h !== me && (h === target || h.includes(target))) {
+          const u = users[k];
+          const h = C.cleanHandle(u?.handle || k).toLowerCase();
+          const disp = String(u?.displayName || "").toLowerCase();
+          if (h && h !== me && (h === target || h.includes(target) || (disp && disp.includes(target)))) {
             return h;
           }
         }
@@ -3141,6 +3374,46 @@ startxref
         return true;
       }
 
+      function extractPuterText(result) {
+        if (!result) return "";
+        if (typeof result === "string") return result;
+        if (typeof result.text === "string") return result.text;
+        if (result.message && typeof result.message.content === "string") return result.message.content;
+        if (Array.isArray(result.message?.content)) {
+          return result.message.content.map((p) => (typeof p === "string" ? p : (p?.text || ""))).join("");
+        }
+        return "";
+      }
+
+      async function callPuterChatWithFallback(messagesPayload, onChunk) {
+        if (!window.puter || !window.puter.ai || typeof window.puter.ai.chat !== "function") {
+          throw new Error("Puter AI SDK is not available yet.");
+        }
+
+        try {
+          const stream = await window.puter.ai.chat(messagesPayload, { model: "gpt-5-nano", stream: true });
+          let full = "";
+          for await (const part of stream) {
+            const delta = part?.text || part?.delta || (typeof part === "string" ? part : "");
+            if (delta) {
+              full += delta;
+              onChunk(full);
+            }
+          }
+          if (full.trim()) return full.trim();
+        } catch (_streamErr) {
+          // Fall back to standard non-streamed chat completion
+        }
+
+        const fallbackRes = await window.puter.ai.chat(messagesPayload, { model: "gpt-5-nano" });
+        const fallbackText = extractPuterText(fallbackRes).trim();
+        if (!fallbackText) {
+          throw new Error("Puter AI returned an empty response.");
+        }
+        onChunk(fallbackText);
+        return fallbackText;
+      }
+
       async function askGomutionAi(promptText, att, onChunk) {
         const cleanPrompt = String(promptText || "").trim();
         const lower = cleanPrompt.toLowerCase();
@@ -3148,8 +3421,9 @@ startxref
         const isSensitive = SENSITIVE_KEYWORDS.some((k) => lower.includes(k));
         if (isSensitive) {
           return {
-            text: "I am not designed to respond to explicit, violent, or harmful requests. Please ask another question.",
-            warningNote: ""
+            text: "I cannot respond to explicit, violent, or harmful requests. Please ask another question.",
+            warningNote: "",
+            canRetry: false
           };
         }
 
@@ -3162,8 +3436,9 @@ startxref
         if (matchedContact) {
           pendingCallContact = matchedContact;
           return {
-            text: `I found @${matchedContact} in GOMUTION. Should I place the call to @${matchedContact} now? Reply "yes" or "call now" to confirm.`,
-            warningNote: ""
+            text: `I found ${formatUserLabel(matchedContact, users[matchedContact])}. Reply "yes" or "call now" to start the call.`,
+            warningNote: "",
+            canRetry: false
           };
         }
 
@@ -3172,11 +3447,12 @@ startxref
           pendingCallContact = null;
           const dmId = "dm_" + [currentHandle(), target].sort().join("__");
           markConversated(dmId);
-          await selectThread(dmId, "@" + target);
+          await selectThread(dmId, formatUserLabel(target, users[target]));
           await startCall(false);
           return {
-            text: `Placing voice call to @${target} now.`,
-            warningNote: ""
+            text: `Placing call to ${formatUserLabel(target, users[target])} now.`,
+            warningNote: "",
+            canRetry: false
           };
         }
 
@@ -3216,7 +3492,7 @@ startxref
           } else {
             offlineReply += `Processed "${cleanPrompt}" locally.`;
           }
-          return { text: offlineReply + streamContext, warningNote: medicalWarning, generatedImageUrl };
+          return { text: offlineReply + streamContext, warningNote: medicalWarning, generatedImageUrl, canRetry: false };
         }
 
         ensurePuterSignInSoftly();
@@ -3224,26 +3500,9 @@ startxref
         const scanMeta = att ? await inspectAttachmentForAi(att) : "";
         const combinedInput = [cleanPrompt, scanMeta, streamContext].filter(Boolean).join("\n");
 
-        if (!window.puter || !window.puter.ai) {
-          return {
-            text: "GOMUTION AI engine is ready. Ask anything about code, electronics, or project planning." + streamContext,
-            warningNote: medicalWarning,
-            generatedImageUrl
-          };
-        }
-
-        aiContext.push({ role: "user", content: combinedInput });
+        const payloadMessages = [...aiContext.slice(-11), { role: "user", content: combinedInput }];
         try {
-          const stream = await window.puter.ai.chat(aiContext.slice(-12), { model: "gpt-5-nano", stream: true });
-          let full = "";
-          for await (const part of stream) {
-            const delta = part?.text || part?.delta || "";
-            if (delta) {
-              full += delta;
-              onChunk(full);
-            }
-          }
-          let finalText = full.trim() || "Response completed.";
+          let finalText = await callPuterChatWithFallback(payloadMessages, onChunk);
           if (wantsVideoLookup && !finalText.includes("stream.html")) {
             finalText += "\nCheck ./stream.html for live & recorded video streams.";
           }
@@ -3254,49 +3513,61 @@ startxref
             codeBlock = codeMatch[1].trim();
           }
 
+          aiContext.push({ role: "user", content: combinedInput });
           aiContext.push({ role: "assistant", content: finalText });
           return {
             text: finalText,
             codeBlock,
             warningNote: medicalWarning,
-            generatedImageUrl
+            generatedImageUrl,
+            canRetry: false
           };
         } catch (err) {
           return {
-            text: "GOMUTION AI response error: " + err.message,
+            text: `Puter AI request could not complete (${err.message || "network/provider error"}). Tap "Retry AI" below to try again.`,
             warningNote: medicalWarning,
-            generatedImageUrl
+            generatedImageUrl,
+            canRetry: true,
+            retryPrompt: cleanPrompt
           };
         }
       }
 
-      async function triggerAiReplyInThread(targetThread, userPrompt, att) {
-        const aiMsg = {
-          id: "ai_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
-          sender: AI_NAME,
-          text: "Thinking...",
-          createdAt: Date.now()
-        };
+      async function triggerAiReplyInThread(targetThread, userPrompt, att, existingMsgId = null) {
+        updateAiReadinessPill();
+        let aiMsg;
 
-        if (targetThread === "ai") {
-          aiHistory.push(aiMsg);
-          if (activeThread === "ai") {
-            threadMsgs = [...aiHistory];
-            renderMessages();
+        if (existingMsgId && targetThread === "ai") {
+          aiMsg = aiHistory.find((m) => m.id === existingMsgId);
+          if (aiMsg) {
+            aiMsg.text = "Retrying via Puter AI...";
+            aiMsg.canRetry = false;
           }
-        } else if (activeThread === targetThread) {
-          threadMsgs.push(aiMsg);
+        }
+
+        if (!aiMsg) {
+          aiMsg = {
+            id: "ai_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+            sender: AI_NAME,
+            text: "Thinking...",
+            createdAt: Date.now()
+          };
+          if (targetThread === "ai") {
+            aiHistory.push(aiMsg);
+          } else if (activeThread === targetThread) {
+            threadMsgs.push(aiMsg);
+          }
+        }
+
+        if (activeThread === targetThread) {
+          if (targetThread === "ai") threadMsgs = [...aiHistory];
           renderMessages();
         }
 
         const res = await askGomutionAi(userPrompt, att, (partial) => {
           aiMsg.text = partial;
-          if (targetThread === "ai") {
-            if (activeThread === "ai") {
-              threadMsgs = [...aiHistory];
-              renderMessages();
-            }
-          } else if (activeThread === targetThread) {
+          if (activeThread === targetThread) {
+            if (targetThread === "ai") threadMsgs = [...aiHistory];
             renderMessages();
           }
         });
@@ -3305,6 +3576,8 @@ startxref
         aiMsg.codeBlock = res.codeBlock || "";
         aiMsg.warningNote = res.warningNote || "";
         aiMsg.generatedImageUrl = res.generatedImageUrl || "";
+        aiMsg.canRetry = Boolean(res.canRetry);
+        aiMsg.retryPrompt = res.retryPrompt || userPrompt;
 
         if (targetThread !== "ai") {
           try {
@@ -3313,9 +3586,7 @@ startxref
         }
 
         if (activeThread === targetThread) {
-          if (targetThread === "ai") {
-            threadMsgs = [...aiHistory];
-          }
+          if (targetThread === "ai") threadMsgs = [...aiHistory];
           renderMessages();
         }
       }
@@ -3940,12 +4211,16 @@ startxref
       });
 
       document.getElementById("floatingEyeBtn").addEventListener("click", () => {
+        if (el.eyeDirectoryFilter) el.eyeDirectoryFilter.value = "";
         renderEyeDirectoryList();
         el.eyeDirectoryModal.classList.add("open");
       });
       document.getElementById("closeEyeDirectoryBtn").addEventListener("click", () => {
         el.eyeDirectoryModal.classList.remove("open");
       });
+      if (el.eyeDirectoryFilter) {
+        el.eyeDirectoryFilter.addEventListener("input", renderEyeDirectoryList);
+      }
 
       document.getElementById("closeBubbleMenuBtn").addEventListener("click", () => {
         el.bubbleMenuModal.classList.remove("open");
@@ -3973,6 +4248,7 @@ startxref
       });
 
       document.getElementById("myProfileStatusTrigger").addEventListener("click", openPostStatusModal);
+      document.getElementById("quickPostStatusBtn").addEventListener("click", openPostStatusModal);
       document.getElementById("closePostStatusModalBtn").addEventListener("click", () => {
         el.postStatusModal.classList.remove("open");
       });
@@ -4012,6 +4288,12 @@ startxref
 
       document.getElementById("closeStatusModalBtn").addEventListener("click", () => {
         el.statusModal.classList.remove("open");
+      });
+      document.getElementById("prevStoryBtn").addEventListener("click", () => {
+        renderStoryAtIndex(storyIndex - 1);
+      });
+      document.getElementById("nextStoryBtn").addEventListener("click", () => {
+        renderStoryAtIndex(storyIndex + 1);
       });
 
       document.getElementById("attachFileBtn").addEventListener("click", () => el.fileInput.click());
@@ -4124,12 +4406,13 @@ startxref
       document.getElementById("hangupCallBtn").addEventListener("click", endCall);
 
       async function syncContactsAndThread() {
+        updateAiReadinessPill();
         const rawUsers = await C.rtdb("users", "GET");
         const next = {};
         if (rawUsers && typeof rawUsers === "object") {
           Object.keys(rawUsers).forEach((k) => {
-            const rec = C.parseRecord(rawUsers[k], k);
-            if (rec) next[C.cleanHandle(rec.handle || k)] = rec;
+            const norm = normalizeUserRecord(k, rawUsers[k]);
+            if (norm) next[norm.handle] = norm;
           });
         }
         users = next;
@@ -4137,8 +4420,8 @@ startxref
         const meRec = users[currentHandle()];
         if (meRec && meRec.avatarUrl && C.isSafeMediaUrl(meRec.avatarUrl)) {
           settings.avatarUrl = meRec.avatarUrl;
-          renderMe();
         }
+        renderMe();
 
         try {
           const stRaw = await C.rtdb("gomution/statuses", "GET");
@@ -4177,7 +4460,7 @@ startxref
       if (dmParam && dmParam !== currentHandle()) {
         const dmId = "dm_" + [currentHandle(), dmParam].sort().join("__");
         markConversated(dmId);
-        await selectThread(dmId, "@" + dmParam);
+        await selectThread(dmId, formatUserLabel(dmParam, users[dmParam]));
       } else {
         await loadThread();
         if (window.innerWidth <= 820) el.shell.classList.remove("chat-open");
