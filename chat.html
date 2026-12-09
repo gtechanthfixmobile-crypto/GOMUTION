@@ -482,7 +482,7 @@
       border-radius: 16px;
       background: var(--glass-bg);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(6, 182, 212, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.38);
       box-shadow: var(--shadow-soft);
       z-index: 25;
     }
@@ -498,7 +498,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: rgba(7, 9, 13, 0.97);
+      background: radial-gradient(circle at 50% 35%, rgba(29, 78, 216, 0.22) 0%, rgba(7, 9, 13, 0.98) 72%);
     }
 
     .call-hud-top {
@@ -510,12 +510,72 @@
       flex-wrap: wrap;
     }
 
+    /* Classic Blue Gemini Live SVG Water-Drop & Ripple Orb */
+    .gemini-blue-orb-wrap {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 4px 0 8px;
+    }
+
+    .gemini-blue-orb-wrap.active {
+      display: flex;
+    }
+
+    .blue-water-svg {
+      width: 118px;
+      height: 118px;
+      overflow: visible;
+    }
+
+    .blue-ripple-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      fill: none;
+      stroke: #38bdf8;
+      stroke-width: 2.2;
+      animation: blueWaterRipple 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    .blue-ripple-ring.ring-2 {
+      stroke: #60a5fa;
+      animation-delay: 0.6s;
+    }
+
+    .blue-drop-core {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blueDropPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes blueWaterRipple {
+      0% {
+        transform: scale(0.45);
+        opacity: 0.9;
+      }
+      100% {
+        transform: scale(1.42);
+        opacity: 0;
+      }
+    }
+
+    @keyframes blueDropPulse {
+      0%, 100% {
+        transform: scale(0.95);
+      }
+      50% {
+        transform: scale(1.08);
+      }
+    }
+
     .wave-canvas-wrap {
       width: 100%;
       margin-bottom: 8px;
       border-radius: 10px;
       overflow: hidden;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       background: #05070a;
     }
 
@@ -1100,7 +1160,7 @@
       <div class="call-hud" id="callHud">
         <div class="call-hud-top">
           <div>
-            <strong id="callHudTitle" style="color:var(--accent-cyan);">GOMUTION Live &amp; Call HUD</strong>
+            <strong id="callHudTitle" style="color:#38bdf8;">GOMUTION Live &amp; Call HUD</strong>
             <span id="callTimer" style="margin-left:8px; font-size:0.78rem; color:var(--accent-emerald); font-weight:700;">00:00</span>
           </div>
           <div style="display:flex; gap:6px; align-items:center;">
@@ -1108,6 +1168,25 @@
             <button class="call-pill-btn" id="toggleTranscriptBtn" type="button">📝 Transcript</button>
             <button class="call-pill-btn" id="toggleFullscreenHudBtn" type="button">⛶ Full</button>
           </div>
+        </div>
+
+        <!-- Classic Blue Gemini Live SVG Water-Drop & Ripple Indicator -->
+        <div class="gemini-blue-orb-wrap" id="geminiBlueOrbWrap">
+          <svg class="blue-water-svg" viewBox="0 0 120 120" aria-label="GOMUTION Blue Live Water Pulse">
+            <defs>
+              <radialGradient id="classicBlueDropGrad" cx="38%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#bae6fd" />
+                <stop offset="45%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#1d4ed8" />
+              </radialGradient>
+            </defs>
+            <circle class="blue-ripple-ring" cx="60" cy="60" r="34" />
+            <circle class="blue-ripple-ring ring-2" cx="60" cy="60" r="34" />
+            <g class="blue-drop-core">
+              <circle cx="60" cy="60" r="24" fill="url(#classicBlueDropGrad)" />
+              <ellipse cx="52" cy="50" rx="6" ry="3.5" transform="rotate(-25 52 50)" fill="rgba(255,255,255,0.5)" />
+            </g>
+          </svg>
         </div>
 
         <div class="wave-canvas-wrap">
@@ -1197,6 +1276,9 @@
       </form>
     </main>
   </div>
+
+  <!-- Entry Audio Asset from GitHub asset/goto_ai_live_sound.aac -->
+  <audio id="gotoAiLiveSound" src="./asset/goto_ai_live_sound.aac" preload="auto"></audio>
 
   <!-- Global User Search Modal -->
   <div class="modal-backdrop" id="globalSearchModal">
@@ -1361,6 +1443,39 @@
         { urls: "stun:stun1.l.google.com:19302" }
       ];
 
+      /**
+       * Reads GOMUTION_ElevenLab_Vioce_Config (JSON string or object)
+       * containing { evenlab_apikey, Adam_vioce_id }
+       */
+      function readElevenLabConfig() {
+        const raw =
+          window.GOMUTION_ElevenLab_Vioce_Config ||
+          document.querySelector('meta[name="GOMUTION_ElevenLab_Vioce_Config"]')?.content ||
+          localStorage.getItem("GOMUTION_ElevenLab_Vioce_Config") ||
+          "";
+
+        if (!raw) {
+          return { evenlab_apikey: "", Adam_vioce_id: "" };
+        }
+
+        if (typeof raw === "object") {
+          return {
+            evenlab_apikey: String(raw.evenlab_apikey || "").trim(),
+            Adam_vioce_id: String(raw.Adam_vioce_id || "").trim()
+          };
+        }
+
+        try {
+          const parsed = JSON.parse(String(raw));
+          return {
+            evenlab_apikey: String(parsed.evenlab_apikey || "").trim(),
+            Adam_vioce_id: String(parsed.Adam_vioce_id || "").trim()
+          };
+        } catch (_e) {
+          return { evenlab_apikey: "", Adam_vioce_id: "" };
+        }
+      }
+
       const KEYWORD_MAP = {
         "hello": ["👋", "😊", "✨"],
         "hi": ["👋", "😄"],
@@ -1468,6 +1583,8 @@
         attachName: document.getElementById("attachBannerName"),
         attachMeta: document.getElementById("attachBannerMeta"),
         liveAiBtn: document.getElementById("liveAiBtn"),
+        liveChimeAudio: document.getElementById("gotoAiLiveSound"),
+        geminiBlueOrbWrap: document.getElementById("geminiBlueOrbWrap"),
         voiceBtn: document.getElementById("voiceCallBtn"),
         videoBtn: document.getElementById("videoCallBtn"),
         recordOfflineVideoBtn: document.getElementById("recordOfflineVideoBtn"),
@@ -1632,7 +1749,6 @@
         el.unlockModal.classList.add("open");
       }
 
-      // Prevent accidental pull-to-refresh or reload inside active chat view
       let touchStartY = 0;
       el.stream.addEventListener("touchstart", (e) => {
         if (e.touches && e.touches.length) touchStartY = e.touches[0].clientY;
@@ -1654,7 +1770,6 @@
         }
       });
 
-      // Custom FM-modulated JavaScript sound synthesizer
       function playFmLiveTone(mode = "start") {
         try {
           const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -1700,7 +1815,105 @@
         } catch (_e) {}
       }
 
-      // Live animated wave pattern canvas
+      /**
+       * Plays ./asset/goto_ai_live_sound.aac and resolves once playback completes.
+       */
+      function playGotoAiLiveSound() {
+        return new Promise((resolve) => {
+          const audioEl = el.liveChimeAudio;
+          if (!audioEl) {
+            playFmLiveTone("start");
+            resolve();
+            return;
+          }
+
+          let done = false;
+          const finish = () => {
+            if (done) return;
+            done = true;
+            audioEl.removeEventListener("ended", onEnded);
+            audioEl.removeEventListener("error", onError);
+            resolve();
+          };
+
+          const onEnded = () => finish();
+          const onError = () => {
+            playFmLiveTone("start");
+            setTimeout(finish, 350);
+          };
+
+          audioEl.addEventListener("ended", onEnded);
+          audioEl.addEventListener("error", onError);
+
+          try {
+            audioEl.currentTime = 0;
+            const p = audioEl.play();
+            if (p && typeof p.catch === "function") {
+              p.catch(() => {
+                playFmLiveTone("start");
+                setTimeout(finish, 400);
+              });
+            }
+          } catch (_e) {
+            playFmLiveTone("start");
+            setTimeout(finish, 400);
+          }
+        });
+      }
+
+      /**
+       * Speaks AI reply using ElevenLabs (Adam_vioce_id & evenlab_apikey from GOMUTION_ElevenLab_Vioce_Config),
+       * with browser speechSynthesis fallback.
+       */
+      async function speakAiResponseWithElevenLabs(spokenText) {
+        const cleanText = String(spokenText || "").replace(/```[\s\S]*?```/g, "").trim();
+        if (!cleanText) return;
+
+        const cfg = readElevenLabConfig();
+        if (cfg.evenlab_apikey && cfg.Adam_vioce_id && navigator.onLine && !settings.dataSaver) {
+          try {
+            const resp = await fetch(
+              `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(cfg.Adam_vioce_id)}`,
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "xi-api-key": cfg.evenlab_apikey
+                },
+                body: JSON.stringify({
+                  text: cleanText.slice(0, 900),
+                  model_id: "eleven_multilingual_v2"
+                })
+              }
+            );
+
+            if (resp.ok) {
+              const blob = await resp.blob();
+              const objUrl = URL.createObjectURL(blob);
+              await new Promise((resolve) => {
+                const voicePlayer = new Audio(objUrl);
+                voicePlayer.onended = () => {
+                  URL.revokeObjectURL(objUrl);
+                  resolve();
+                };
+                voicePlayer.onerror = () => {
+                  URL.revokeObjectURL(objUrl);
+                  resolve();
+                };
+                voicePlayer.play().catch(resolve);
+              });
+              return;
+            }
+          } catch (_e) {}
+        }
+
+        if ("speechSynthesis" in window) {
+          const utter = new SpeechSynthesisUtterance(cleanText.slice(0, 420));
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(utter);
+        }
+      }
+
       function startWaveVisualizer() {
         stopWaveVisualizer();
         const canvas = el.waveCanvas;
@@ -1718,8 +1931,8 @@
           const active = isLiveAiSession || Boolean(activeCallId);
           const amp = active ? 16 : 4;
 
-          ctx.lineWidth = 2.2;
-          ctx.strokeStyle = "#06b6d4";
+          ctx.lineWidth = 2.4;
+          ctx.strokeStyle = "#38bdf8";
           ctx.beginPath();
           for (let x = 0; x <= w; x += 6) {
             const norm = x / w;
@@ -1730,8 +1943,8 @@
           }
           ctx.stroke();
 
-          ctx.lineWidth = 1.5;
-          ctx.strokeStyle = "#10b981";
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = "#60a5fa";
           ctx.beginPath();
           for (let x = 0; x <= w; x += 6) {
             const norm = x / w;
@@ -1756,7 +1969,6 @@
         }
       }
 
-      // Dynamic emoji learning based on conversation words
       function harvestEmojisFromText(text) {
         if (!text) return;
         const words = text.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
@@ -2127,11 +2339,11 @@ endstream endobj
 xref
 0 6
 0000000000 65535 f 
-0000000009 00000 n 
-0000000058 00000 n 
-0000000115 00000 n 
-0000000241 00000 n 
-0000000340 00000 n 
+0000000009 0000 n 
+0000000058 0000 n 
+0000000115 0000 n 
+0000000241 0000 n 
+0000000340 0000 n 
 trailer << /Size 6 /Root 1 0 R >>
 startxref
 410
@@ -2692,7 +2904,6 @@ startxref
         saveDraftForThread(activeThread, el.input.value);
       });
 
-      // Offline video note recording
       let mediaRec = null;
       let recChunks = [];
       let recordingActive = false;
@@ -2748,7 +2959,6 @@ startxref
         }
       });
 
-      // WebRTC Calls & Live AI Mode
       function roomFor(a, b) {
         return "call_" + [a, b].sort().join("__");
       }
@@ -2797,11 +3007,7 @@ startxref
           el.callBadge.textContent = `Heard: "${spoken.slice(0, 32)}"`;
           const res = await askGomutionAi(spoken, null, () => {});
           appendTranscriptLine(AI_NAME, res.text);
-          if (res.text && "speechSynthesis" in window) {
-            const utter = new SpeechSynthesisUtterance(res.text.slice(0, 420));
-            window.speechSynthesis.cancel();
-            window.speechSynthesis.speak(utter);
-          }
+          await speakAiResponseWithElevenLabs(res.text);
           if (activeThread === "ai") {
             aiHistory.push({
               id: "live_u_" + Date.now(),
@@ -2831,13 +3037,18 @@ startxref
       async function goLiveWithAi() {
         await endCall();
         isLiveAiSession = true;
-        playFmLiveTone("start");
-        startWaveVisualizer();
         el.remotePeerLabel.textContent = AI_NAME + " (Live)";
         el.callHudTitle.textContent = "GOMUTION AI Live Session";
-        el.callBadge.textContent = settings.voiceLock ? "Voice Lock Active • Listening" : "Live AI Active • Listening";
+        el.callBadge.textContent = "Playing live chime...";
         el.transcriptBox.textContent = "";
+        el.geminiBlueOrbWrap.classList.add("active");
         el.callHud.classList.add("active", "fullscreen-mode");
+        startWaveVisualizer();
+
+        await playGotoAiLiveSound();
+        if (!isLiveAiSession) return;
+
+        el.callBadge.textContent = settings.voiceLock ? "Voice Lock Active • Listening" : "Live AI Active • Listening";
 
         try {
           if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
@@ -2857,6 +3068,7 @@ startxref
         isLiveAiSession = false;
         stopSpeechListener();
         stopWaveVisualizer();
+        el.geminiBlueOrbWrap.classList.remove("active");
         if ("speechSynthesis" in window) {
           try { window.speechSynthesis.cancel(); } catch (_e) {}
         }
@@ -3060,7 +3272,6 @@ startxref
         } catch (_e) {}
       });
 
-      // Biometric WebAuthn helper
       async function runBiometricPrompt(enroll = false) {
         if (!window.PublicKeyCredential || !navigator.credentials) {
           return false;
@@ -3111,7 +3322,6 @@ startxref
         }
       });
 
-      // Workspace drawer (scratchpad + expense split + split game)
       const GAME_PROMPTS = [
         { q: "What is the voltage drop across a 1kΩ resistor with 5mA current (in V)?", a: "5" },
         { q: "Which component stores energy in a magnetic field: capacitor or inductor?", a: "inductor" },
@@ -3176,7 +3386,6 @@ startxref
         if (lastSplitText) await sendMessage(lastSplitText);
       });
 
-      // Modals & settings wiring
       document.getElementById("openGlobalSearchBtn").addEventListener("click", () => {
         el.globalQuery.value = "";
         renderGlobalUserResults();
