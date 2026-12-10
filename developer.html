@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <link rel="icon" type="image/png" href="/167.png" />
+  <link rel="icon" type="image/png" href="./167.png" />
   <title>GOMUTION Command Deck — Developer Control</title>
   <link rel="stylesheet" href="./css/global.css" />
   <style>
@@ -182,10 +182,9 @@
       border-color: rgba(245, 158, 11, 0.35);
     }
 
-    /* Telemetry Strip */
     .telemetry-strip {
       display: none;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 10px;
       margin-bottom: 14px;
     }
@@ -221,9 +220,8 @@
       color: var(--emerald);
     }
 
-    /* Auth Gate */
     .auth-box {
-      max-width: 520px;
+      max-width: 540px;
       margin: 22px auto;
       background: var(--panel);
       backdrop-filter: blur(14px);
@@ -235,7 +233,7 @@
 
     .auth-grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 10px;
     }
 
@@ -424,7 +422,6 @@
 
     .list-item:last-child { border-bottom: none; }
 
-    /* Command Palette Modal */
     .cmd-backdrop {
       position: fixed;
       inset: 0;
@@ -464,6 +461,7 @@
       justify-content: space-between;
     }
 
+    .cmd-item.hidden-cmd { display: none; }
     .cmd-item:hover { background: var(--card-hover); }
 
     .toast {
@@ -516,7 +514,7 @@
       </div>
     </header>
 
-    <!-- Feature 31: Live Telemetry Strip -->
+    <!-- Live Telemetry & Latency Strip -->
     <section class="telemetry-strip" id="telemetryStrip">
       <div class="kpi-card">
         <span class="kpi-label">Active Switches</span>
@@ -538,51 +536,87 @@
         <span class="kpi-value" id="kpiLogCount">0</span>
         <span class="kpi-sub">Recorded in RTDB</span>
       </div>
+      <div class="kpi-card">
+        <span class="kpi-label">RTDB Ping</span>
+        <span class="kpi-value" id="kpiLatency">-- ms</span>
+        <button class="btn" id="pingDbBtn" type="button" style="margin-top:4px; padding:4px 8px; font-size:0.7rem; align-self:flex-start;">↻ Ping</button>
+      </div>
     </section>
 
-    <!-- Authentication Gate -->
+    <!-- Developer Identity & Biometric Gate -->
     <section class="auth-box" id="authGate">
-      <h2 style="font-size:1.12rem; font-weight:850; margin-bottom:6px;">Developer Identity &amp; Device Lock Gate</h2>
+      <h2 style="font-size:1.12rem; font-weight:850; margin-bottom:6px;">Developer Identity &amp; Biometric Gate</h2>
       <p style="font-size:0.78rem; color:var(--muted); margin-bottom:14px;">
-        Verified against your Firebase <code>developer</code> JSON record, an identity signature digest, and your device passcode/biometric.
+        Matches your <code>developer</code> JSON record (<code>name</code>, <code>password</code>, <code>DOB</code>, <code>gender</code>, <code>statues: "approved"</code>) with one-tap biometric sign-in after enrollment.
       </p>
 
       <form id="devLoginForm">
         <div class="auth-grid-2">
           <div class="field">
             <label for="devName">Developer Name</label>
-            <input type="text" id="devName" required placeholder="Stored developer name" />
+            <input type="text" id="devName" required placeholder="Stored developer name" autocomplete="username" />
           </div>
 
           <div class="field">
-            <label for="devPassword">Password</label>
-            <input type="password" id="devPassword" required placeholder="Stored password" />
+            <label for="devPassword">Password (Optional for enrolled Biometric)</label>
+            <div style="position: relative; display: flex; align-items: center;">
+              <input
+                type="password"
+                id="devPassword"
+                placeholder="Stored password"
+                autocomplete="current-password"
+                style="padding-right: 40px;"
+              />
+              <button
+                type="button"
+                id="togglePassBtn"
+                aria-label="Toggle password visibility"
+                style="position:absolute; right:8px; background:none; border:none; color:var(--muted); cursor:pointer; padding:4px; display:flex; align-items:center;"
+              >
+                <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg id="eyeOffIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+                  <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68" />
+                  <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                  <line x1="2" y1="2" x2="22" y2="22" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
 
         <div class="auth-grid-2">
           <div class="field">
-            <label for="devDob">Date of Birth (dd-mm-yy)</label>
-            <input type="text" id="devDob" required placeholder="e.g. 23-02-08" />
+            <label for="devDob">Date of Birth (dd-mm-yyyy)</label>
+            <input type="text" id="devDob" required placeholder="e.g. 23-02-2008" autocomplete="bday" />
           </div>
 
           <div class="field">
             <label for="devGender">Gender</label>
-            <input type="text" id="devGender" required placeholder="Stored gender" />
+            <input type="text" id="devGender" required placeholder="Stored gender" autocomplete="sex" />
           </div>
         </div>
 
         <div class="field">
-          <label for="devDevicePasscode">Device Passcode / Lock PIN (Identity-Linked)</label>
-          <input type="password" id="devDevicePasscode" required placeholder="Enter device passcode or PIN" />
+          <label for="devDevicePasscode">Device Passcode / Lock PIN (For Enrollment &amp; PIN Sign-In)</label>
+          <input type="password" id="devDevicePasscode" placeholder="Enter device passcode or PIN (min 4 chars)" autocomplete="off" />
         </div>
 
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn" id="enrollBioBtn" type="button">👆 Enroll Biometric</button>
-          <button class="btn" id="verifyBioBtn" type="button">✓ Verify Biometric</button>
+          <button class="btn btn-emerald" id="bioQuickLoginBtn" type="button">👆 Use Biometric Sign-In</button>
+          <button class="btn" id="enrollBioBtn" type="button">+ Enroll Biometric</button>
           <button class="btn btn-cyan" type="submit" style="flex:1;">Unlock Command Deck</button>
         </div>
-        <div class="status-msg" id="authStatus"></div>
+
+        <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span id="bioEnrollmentBadge" style="font-size:0.72rem; color:var(--dim);">Biometric status: Checking...</span>
+          <button class="btn btn-amber" id="rebindSigBtn" type="button" style="padding:5px 10px; font-size:0.72rem;">🔑 Re-bind Passcode Signature</button>
+        </div>
+
+        <div class="status-msg" id="authStatus" role="status" aria-live="polite"></div>
       </form>
     </section>
 
@@ -638,7 +672,6 @@
                   <option value="alert">Alert (Red)</option>
                 </select>
               </div>
-              <!-- Feature 33: Banner Duration / Expiry -->
               <div class="field">
                 <label for="ctrlBannerTtlMins">Banner Auto-Clear (Minutes)</label>
                 <select id="ctrlBannerTtlMins">
@@ -657,7 +690,10 @@
               <label for="ctrlFooterNote">Footer Status Note</label>
               <input type="text" id="ctrlFooterNote" placeholder="GOMUTION • gomution.pages.dev" />
             </div>
-            <button class="btn btn-emerald" id="saveOverviewBtn" type="button">Push index.html Controls</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-emerald" id="saveOverviewBtn" type="button">Push index.html Controls</button>
+              <button class="btn" id="undoSnapshotBtn" type="button" style="display:none;">↩ Undo Last Push</button>
+            </div>
           </div>
         </div>
       </div>
@@ -696,7 +732,10 @@
           </div>
 
           <div class="card">
-            <div class="card-title">Global Chat Broadcast &amp; Thread Purge</div>
+            <div class="card-title">
+              <span>Global Chat Broadcast &amp; Thread Purge</span>
+              <button class="btn" id="refreshThreadsBtn" type="button" style="padding:5px 10px; font-size:0.74rem;">↻ Threads</button>
+            </div>
             <div class="field">
               <label for="broadcastMsgInput">Broadcast System Notice to Global Lounge</label>
               <input type="text" id="broadcastMsgInput" placeholder="Type announcement for chat.html..." />
@@ -751,7 +790,6 @@
               <span>Streams in Firebase (gomution/streams)</span>
               <button class="btn" id="refreshStreamsBtn" type="button" style="padding:5px 10px; font-size:0.74rem;">↻ Refresh</button>
             </div>
-            <!-- Feature 34: Quick Stream Filter -->
             <div class="field">
               <input type="search" id="streamFilterInput" placeholder="Filter streams by title or ID..." />
             </div>
@@ -785,7 +823,6 @@
               <span>Registered Users (users)</span>
               <button class="btn" id="refreshUsersBtn" type="button" style="padding:5px 10px; font-size:0.74rem;">↻ Refresh</button>
             </div>
-            <!-- Feature 34: Quick User Filter -->
             <div class="field">
               <input type="search" id="userFilterInput" placeholder="Filter users by @handle..." />
             </div>
@@ -812,7 +849,10 @@
           <div class="card">
             <div class="card-title">
               <span>Audit Log (gomution/auditLogs)</span>
-              <button class="btn" id="refreshLogsBtn" type="button" style="padding:5px 10px; font-size:0.74rem;">↻ Refresh</button>
+              <div style="display:flex; gap:6px;">
+                <button class="btn" id="refreshLogsBtn" type="button" style="padding:5px 10px; font-size:0.74rem;">↻ Refresh</button>
+                <button class="btn btn-red" id="clearLogsBtn" type="button" style="padding:5px 10px; font-size:0.74rem;">Clear</button>
+              </div>
             </div>
             <div class="list-box" id="auditLogsBox">No logs loaded yet.</div>
           </div>
@@ -821,20 +861,26 @@
     </section>
   </div>
 
-  <!-- Feature 35: Command Palette Modal -->
+  <!-- Command Palette Modal -->
   <div class="cmd-backdrop" id="cmdBackdrop">
     <div class="cmd-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <strong style="font-size:0.86rem; color:var(--cyan);">⚡ Quick Command Palette</strong>
         <button class="btn" id="closeCmdBtn" type="button" style="padding:4px 9px; font-size:0.74rem;">Esc</button>
       </div>
-      <button class="cmd-item" data-cmd-tab="overview" type="button"><span>🌐 Switch to Global &amp; index.html</span><span style="color:var(--dim);">Tab 1</span></button>
-      <button class="cmd-item" data-cmd-tab="chat" type="button"><span>💬 Switch to chat.html &amp; AI</span><span style="color:var(--dim);">Tab 2</span></button>
-      <button class="cmd-item" data-cmd-tab="stream" type="button"><span>📡 Switch to stream.html</span><span style="color:var(--dim);">Tab 3</span></button>
-      <button class="cmd-item" data-cmd-tab="authUsers" type="button"><span>🔐 Switch to auth.html &amp; Users</span><span style="color:var(--dim);">Tab 4</span></button>
-      <button class="cmd-item" data-cmd-tab="jsonLogs" type="button"><span>🧾 Switch to JSON &amp; Audit Logs</span><span style="color:var(--dim);">Tab 5</span></button>
-      <button class="cmd-item" id="cmdSaveAllBtn" type="button"><span style="color:var(--emerald);">💾 Push All Controls to Firebase</span><span style="color:var(--dim);">Ctrl+S</span></button>
-      <button class="cmd-item" id="cmdLockNowBtn" type="button"><span style="color:var(--red);">🔒 Lock Command Deck Now</span><span style="color:var(--dim);">Lock</span></button>
+      <div class="field" style="margin-bottom:8px;">
+        <input type="search" id="cmdSearchInput" placeholder="Search commands or tabs..." autocomplete="off" />
+      </div>
+      <div id="cmdList">
+        <button class="cmd-item" data-cmd-tab="overview" type="button"><span>🌐 Switch to Global &amp; index.html</span><span style="color:var(--dim);">Tab 1</span></button>
+        <button class="cmd-item" data-cmd-tab="chat" type="button"><span>💬 Switch to chat.html &amp; AI</span><span style="color:var(--dim);">Tab 2</span></button>
+        <button class="cmd-item" data-cmd-tab="stream" type="button"><span>📡 Switch to stream.html</span><span style="color:var(--dim);">Tab 3</span></button>
+        <button class="cmd-item" data-cmd-tab="authUsers" type="button"><span>🔐 Switch to auth.html &amp; Users</span><span style="color:var(--dim);">Tab 4</span></button>
+        <button class="cmd-item" data-cmd-tab="jsonLogs" type="button"><span>🧾 Switch to JSON &amp; Audit Logs</span><span style="color:var(--dim);">Tab 5</span></button>
+        <button class="cmd-item" id="cmdPingBtn" type="button"><span style="color:var(--cyan);">📡 Measure RTDB Latency</span><span style="color:var(--dim);">Ping</span></button>
+        <button class="cmd-item" id="cmdSaveAllBtn" type="button"><span style="color:var(--emerald);">💾 Push All Controls to Firebase</span><span style="color:var(--dim);">Ctrl+S</span></button>
+        <button class="cmd-item" id="cmdLockNowBtn" type="button"><span style="color:var(--red);">🔒 Lock Command Deck Now</span><span style="color:var(--dim);">Lock</span></button>
+      </div>
     </div>
   </div>
 
@@ -845,6 +891,9 @@
     (function () {
       const C = window.GomutionCore;
       const FALLBACK_DB_URL = "https://gomution-default-rtdb.firebaseio.com";
+      const BIO_CRED_KEY = "gomution_dev_bio_id";
+      const BIO_OWNER_KEY = "gomution_dev_bio_owner";
+      const DEV_SIG_KEY = "gomution_dev_identity_sig";
 
       const DEFAULT_CONTROLS = {
         maintenanceMode: false,
@@ -873,6 +922,7 @@
       };
 
       let controls = { ...DEFAULT_CONTROLS };
+      let previousSnapshot = null;
       let cachedStreams = [];
       let cachedUsers = [];
       let authenticated = false;
@@ -904,6 +954,16 @@
         return String(v || "").trim().toLowerCase().replace(/\s+/g, " ");
       }
 
+      function normalizeDob(v) {
+        const raw = String(v || "").trim().replace(/\s+/g, "");
+        const m = raw.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2}|\d{4})$/);
+        if (!m) return raw.toLowerCase();
+        const dd = m[1].padStart(2, "0");
+        const mm = m[2].padStart(2, "0");
+        const yyyy = m[3].length === 2 ? `20${m[3]}` : m[3];
+        return `${dd}-${mm}-${yyyy}`;
+      }
+
       async function sha256Hex(text) {
         const buf = new TextEncoder().encode(String(text));
         const hashBuf = await crypto.subtle.digest("SHA-256", buf);
@@ -912,197 +972,141 @@
           .join("");
       }
 
-      async function buildIdentitySignature(devObj, devicePasscode) {
-        const canonical = [
-          normalizeStr(devObj.name),
-          normalizeStr(devObj.DOB || devObj.dob),
-          normalizeStr(devObj.gender),
-          normalizeStr(devObj.statues || devObj.status),
-          normalizeStr(devicePasscode)
-        ].join("|");
-        return sha256Hex("gomution_dev_sig::" + canonical);
+      function unwrapDeveloperRecord(raw) {
+        if (!raw) return null;
+        if (typeof raw === "string") {
+          try {
+            raw = JSON.parse(raw);
+          } catch (_e) {
+            return null;
+          }
+        }
+        if (typeof raw !== "object") return null;
+        return raw.developer && typeof raw.developer === "object" ? raw.developer : raw;
       }
 
-      async function fetchDeveloperRecord() {
+      async function getApprovedDeveloperRecord() {
+        const injected = window.__GOMUTION_DEV_ENV__ || window.GOMUTION_DEV_CONFIG || null;
+        const fromEnv = unwrapDeveloperRecord(injected);
+        if (fromEnv && (fromEnv.name || fromEnv.password || fromEnv.DOB || fromEnv.dob)) {
+          return fromEnv;
+        }
+
         const paths = ["gomution/developerAuth/developer", "gomution/developerAuth", "developer"];
         for (const p of paths) {
           try {
             const data = await dbOp(p, "GET");
-            if (data && typeof data === "object") {
-              return data.developer && typeof data.developer === "object" ? data.developer : data;
+            const dev = unwrapDeveloperRecord(data);
+            if (dev && (dev.name || dev.password || dev.DOB || dev.dob)) {
+              return dev;
             }
           } catch (_e) {}
         }
         return null;
       }
 
-      async function biometricCeremony(mode = "get") {
+      function validateIdentityFields(dev, name, dob, gender) {
+        if (!dev || typeof dev !== "object") {
+          return { ok: false, reason: "Developer JSON record not found." };
+        }
+        const statusOk = normalizeStr(dev.statues || dev.status) === "approved";
+        if (!statusOk) {
+          return { ok: false, reason: 'Developer "statues" must be "approved".' };
+        }
+        const nameOk = normalizeStr(dev.name) === normalizeStr(name);
+        const dobOk = normalizeDob(dev.DOB || dev.dob) === normalizeDob(dob);
+        const genderOk = normalizeStr(dev.gender) === normalizeStr(gender);
+        if (!nameOk || !dobOk || !genderOk) {
+          return { ok: false, reason: "Developer name, DOB, or gender does not match." };
+        }
+        return { ok: true };
+      }
+
+      async function buildOwnerFingerprint(dev) {
+        return sha256Hex([
+          normalizeStr(dev.name),
+          normalizeDob(dev.DOB || dev.dob),
+          normalizeStr(dev.gender)
+        ].join("|"));
+      }
+
+      async function buildPasscodeSignature(dev, passcode) {
+        return sha256Hex([
+          normalizeStr(dev.name),
+          normalizeDob(dev.DOB || dev.dob),
+          normalizeStr(dev.gender),
+          normalizeStr(passcode)
+        ].join("::gomution_pin::"));
+      }
+
+      function updateBioBadge() {
+        const badge = document.getElementById("bioEnrollmentBadge");
+        if (!badge) return;
+        const enrolled = Boolean(localStorage.getItem(BIO_CRED_KEY));
+        badge.textContent = enrolled
+          ? "Biometric status: Enrolled on this device"
+          : "Biometric status: Not enrolled yet";
+        badge.style.color = enrolled ? "var(--emerald)" : "var(--dim)";
+      }
+
+      async function runWebAuthn(mode = "get", labelName = "Developer") {
         if (!window.PublicKeyCredential || !navigator.credentials || !window.isSecureContext) {
           return { ok: false, reason: "Biometrics require HTTPS and a supported device." };
         }
         try {
           const challenge = new Uint8Array(16);
           crypto.getRandomValues(challenge);
+
           if (mode === "create") {
-            const userId = new TextEncoder().encode("gomution-master-dev");
+            const userId = new TextEncoder().encode("gomution-single-owner-dev");
             const cred = await navigator.credentials.create({
               publicKey: {
                 challenge,
                 rp: { name: "GOMUTION Command Deck" },
-                user: { id: userId, name: "developer", displayName: "GOMUTION Developer" },
-                pubKeyCredParams: [{ alg: -7, type: "public-key" }, { alg: -257, type: "public-key" }],
+                user: {
+                  id: userId,
+                  name: "developer@gomution",
+                  displayName: labelName || "GOMUTION Developer"
+                },
+                pubKeyCredParams: [
+                  { alg: -7, type: "public-key" },
+                  { alg: -257, type: "public-key" }
+                ],
                 authenticatorSelection: { userVerification: "required" },
                 timeout: 45000
               }
             });
-            if (cred && cred.rawId) {
-              const idB64 = btoa(String.fromCharCode(...new Uint8Array(cred.rawId)));
-              localStorage.setItem("gomution_dev_bio_id", idB64);
-              return { ok: true, reason: "Biometric credential enrolled." };
+            if (!cred || !cred.rawId) {
+              return { ok: false, reason: "Biometric enrollment cancelled." };
             }
-            return { ok: false, reason: "Biometric enrollment cancelled." };
-          } else {
-            const storedId = localStorage.getItem("gomution_dev_bio_id");
-            const allowCredentials = storedId
-              ? [{
-                  type: "public-key",
-                  id: Uint8Array.from(atob(storedId), (ch) => ch.charCodeAt(0))
-                }]
-              : [];
-            const assertion = await navigator.credentials.get({
-              publicKey: {
-                challenge,
-                allowCredentials,
-                userVerification: "required",
-                timeout: 45000
-              }
-            });
-            return { ok: Boolean(assertion), reason: assertion ? "Biometric verified." : "Biometric check failed." };
+            const rawBytes = new Uint8Array(cred.rawId);
+            let bin = "";
+            rawBytes.forEach((b) => { bin += String.fromCharCode(b); });
+            localStorage.setItem(BIO_CRED_KEY, btoa(bin));
+            updateBioBadge();
+            return { ok: true, reason: "Biometric enrolled! Next time just enter your details and tap Use Biometric Sign-In." };
           }
+
+          const storedB64 = localStorage.getItem(BIO_CRED_KEY);
+          if (!storedB64) {
+            return { ok: false, reason: "No biometric enrolled yet. Enroll first using your credentials." };
+          }
+          const credBytes = Uint8Array.from(atob(storedB64), (ch) => ch.charCodeAt(0));
+          const assertion = await navigator.credentials.get({
+            publicKey: {
+              challenge,
+              allowCredentials: [{ type: "public-key", id: credBytes }],
+              userVerification: "required",
+              timeout: 45000
+            }
+          });
+          return assertion
+            ? { ok: true, reason: "Biometric verified." }
+            : { ok: false, reason: "Biometric verification failed." };
         } catch (err) {
           return { ok: false, reason: err && err.message ? err.message : "Biometric prompt dismissed." };
         }
       }
-
-      document.getElementById("enrollBioBtn").addEventListener("click", async () => {
-        const res = await biometricCeremony("create");
-        document.getElementById("authStatus").textContent = res.reason;
-      });
-
-      document.getElementById("verifyBioBtn").addEventListener("click", async () => {
-        const res = await biometricCeremony("get");
-        document.getElementById("authStatus").textContent = res.reason;
-      });
-
-      document.getElementById("devLoginForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const statusEl = document.getElementById("authStatus");
-        statusEl.textContent = "Verifying Firebase JSON credentials & identity...";
-
-        const inputName = document.getElementById("devName").value;
-        const inputPass = document.getElementById("devPassword").value;
-        const inputDob = document.getElementById("devDob").value;
-        const inputGender = document.getElementById("devGender").value;
-        const inputPasscode = document.getElementById("devDevicePasscode").value;
-
-        if (!inputPasscode || inputPasscode.trim().length < 4) {
-          statusEl.textContent = "Enter your device passcode / PIN (at least 4 characters).";
-          return;
-        }
-
-        const storedDev = await fetchDeveloperRecord();
-        if (!storedDev) {
-          statusEl.textContent = "Could not read developer JSON from Firebase Realtime Database.";
-          return;
-        }
-
-        const statusVal = normalizeStr(storedDev.statues || storedDev.status);
-        const nameMatch = normalizeStr(storedDev.name) === normalizeStr(inputName);
-        const passMatch = String(storedDev.password || "") === String(inputPass);
-        const dobMatch = normalizeStr(storedDev.DOB || storedDev.dob) === normalizeStr(inputDob);
-        const genderMatch = normalizeStr(storedDev.gender) === normalizeStr(inputGender);
-        const approved = statusVal === "approved";
-
-        if (!approved) {
-          statusEl.textContent = "Developer status is not 'approved' in Firebase.";
-          return;
-        }
-
-        if (!nameMatch || !passMatch || !dobMatch || !genderMatch) {
-          statusEl.textContent = "Stored developer JSON credentials did not match.";
-          return;
-        }
-
-        const computedSig = await buildIdentitySignature(storedDev, inputPasscode);
-        const savedSig = localStorage.getItem("gomution_dev_identity_sig");
-        if (!savedSig) {
-          localStorage.setItem("gomution_dev_identity_sig", computedSig);
-        } else if (savedSig !== computedSig) {
-          statusEl.textContent = "Identity signature mismatch for this device passcode.";
-          return;
-        }
-
-        if (localStorage.getItem("gomution_dev_bio_id")) {
-          const bio = await biometricCeremony("get");
-          if (!bio.ok) {
-            statusEl.textContent = "Biometric verification required: " + bio.reason;
-            return;
-          }
-        }
-
-        authenticated = true;
-        statusEl.textContent = "";
-        document.getElementById("authGate").style.display = "none";
-        document.getElementById("devDashboard").classList.add("active");
-        document.getElementById("telemetryStrip").classList.add("active");
-        document.getElementById("lockConsoleBtn").style.display = "inline-flex";
-        document.getElementById("panicLockdownBtn").style.display = "inline-flex";
-        const badge = document.getElementById("sessionLockBadge");
-        badge.textContent = "UNLOCKED";
-        badge.className = "pill ok";
-
-        await writeAuditLog("Developer unlocked GOMUTION Command Deck");
-        await loadAllDashboardData();
-        resetIdleLock();
-      });
-
-      function lockConsole() {
-        authenticated = false;
-        if (idleTimer) clearTimeout(idleTimer);
-        document.getElementById("devDashboard").classList.remove("active");
-        document.getElementById("telemetryStrip").classList.remove("active");
-        document.getElementById("authGate").style.display = "block";
-        document.getElementById("lockConsoleBtn").style.display = "none";
-        document.getElementById("panicLockdownBtn").style.display = "none";
-        document.getElementById("cmdBackdrop").classList.remove("open");
-        const badge = document.getElementById("sessionLockBadge");
-        badge.textContent = "LOCKED";
-        badge.className = "pill warn";
-      }
-
-      function resetIdleLock() {
-        if (!authenticated) return;
-        if (idleTimer) clearTimeout(idleTimer);
-        idleTimer = setTimeout(lockConsole, 15 * 60 * 1000);
-      }
-
-      // Feature 32: Emergency Lockdown
-      document.getElementById("panicLockdownBtn").addEventListener("click", async () => {
-        if (!authenticated) return;
-        controls.maintenanceMode = true;
-        controls.chatReadOnly = true;
-        controls.streamUploadsEnabled = false;
-        syncUiFromControls();
-        await dbOp("gomution/siteControls", "PUT", controls);
-        updateTelemetry();
-        await writeAuditLog("EMERGENCY LOCKDOWN activated (maintenance + read-only chat + uploads paused)");
-        showToast("🚨 Emergency Lockdown Active");
-      });
-
-      document.getElementById("lockConsoleBtn").addEventListener("click", lockConsole);
-      ["click", "keydown", "touchstart"].forEach((ev) => {
-        window.addEventListener(ev, resetIdleLock, { passive: true });
-      });
 
       async function writeAuditLog(action) {
         try {
@@ -1113,6 +1117,19 @@
             ts: Date.now()
           });
         } catch (_e) {}
+      }
+
+      async function measurePing() {
+        const start = performance.now();
+        try {
+          await dbOp("gomution/siteControls/footerNote", "GET");
+          const ms = Math.max(1, Math.round(performance.now() - start));
+          document.getElementById("kpiLatency").textContent = `${ms} ms`;
+          return ms;
+        } catch (_e) {
+          document.getElementById("kpiLatency").textContent = "ERR";
+          return null;
+        }
       }
 
       function updateTelemetry() {
@@ -1170,6 +1187,8 @@
       }
 
       async function saveControlsToFirebase(reason = "Updated platform controls") {
+        previousSnapshot = JSON.parse(JSON.stringify(controls));
+        document.getElementById("undoSnapshotBtn").style.display = "inline-flex";
         collectUiIntoControls();
         document.getElementById("rawJsonEditor").value = JSON.stringify(controls, null, 2);
         await dbOp("gomution/siteControls", "PUT", controls);
@@ -1178,69 +1197,20 @@
         showToast("Synced to Firebase RTDB");
       }
 
-      document.getElementById("saveOverviewBtn").addEventListener("click", () => saveControlsToFirebase("Updated index.html & global controls"));
-      document.getElementById("saveChatCtrlBtn").addEventListener("click", () => saveControlsToFirebase("Updated chat.html & AI controls"));
-      document.getElementById("saveStreamCtrlBtn").addEventListener("click", () => saveControlsToFirebase("Updated stream.html controls"));
-      document.getElementById("saveAuthCtrlBtn").addEventListener("click", () => saveControlsToFirebase("Updated auth.html controls"));
-
-      document.querySelectorAll("[data-ctrl]").forEach((sw) => {
-        sw.addEventListener("change", () => {
-          if (authenticated) saveControlsToFirebase("Toggled " + sw.getAttribute("data-ctrl"));
-        });
-      });
-
-      document.getElementById("sendBroadcastBtn").addEventListener("click", async () => {
-        const text = document.getElementById("broadcastMsgInput").value.trim();
-        if (!text) return;
-        const id = "bcast_" + Date.now();
-        await dbOp(`gomution/chats/global/${id}`, "PUT", {
-          id,
-          sender: "GOMUTION_DEV",
-          text: "[DEV NOTICE] " + text,
-          createdAt: Date.now()
-        });
-        document.getElementById("broadcastMsgInput").value = "";
-        await writeAuditLog("Sent global chat broadcast");
-        showToast("Broadcast sent");
-      });
-
-      document.getElementById("purgeThreadBtn").addEventListener("click", async () => {
-        const threadKey = document.getElementById("purgeThreadSelect").value || "global";
-        await dbOp(`gomution/chats/${threadKey}`, "DELETE");
-        await writeAuditLog("Purged thread " + threadKey);
-        showToast("Thread purged");
-      });
-
-      document.getElementById("applyRawJsonBtn").addEventListener("click", async () => {
+      async function loadChatThreads() {
+        const sel = document.getElementById("purgeThreadSelect");
         try {
-          const parsed = JSON.parse(document.getElementById("rawJsonEditor").value);
-          controls = { ...DEFAULT_CONTROLS, ...parsed };
-          syncUiFromControls();
-          await dbOp("gomution/siteControls", "PUT", controls);
-          await writeAuditLog("Applied custom siteControls JSON");
-          showToast("Raw JSON saved");
-        } catch (err) {
-          showToast("Invalid JSON: " + err.message);
+          const data = await dbOp("gomution/chats", "GET");
+          const keys = data && typeof data === "object" ? Object.keys(data) : ["global"];
+          if (!keys.includes("global")) keys.unshift("global");
+          sel.innerHTML = keys.map((k) => {
+            const count = data && data[k] && typeof data[k] === "object" ? Object.keys(data[k]).length : 0;
+            return `<option value="${k}">gomution/chats/${k} (${count})</option>`;
+          }).join("");
+        } catch (_e) {
+          sel.innerHTML = `<option value="global">gomution/chats/global</option>`;
         }
-      });
-
-      document.getElementById("exportJsonBtn").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify(controls, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "gomution-site-controls.json";
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      });
-
-      document.getElementById("resetDefaultsBtn").addEventListener("click", async () => {
-        controls = { ...DEFAULT_CONTROLS };
-        syncUiFromControls();
-        await dbOp("gomution/siteControls", "PUT", controls);
-        await writeAuditLog("Reset siteControls to defaults");
-        showToast("Defaults restored");
-      });
+      }
 
       function renderFilteredStreams() {
         const box = document.getElementById("streamsListBox");
@@ -1360,8 +1330,330 @@
           }
         } catch (_e) {}
         syncUiFromControls();
-        await Promise.all([loadStreams(), loadUsers(), loadAuditLogs()]);
+        await Promise.all([loadStreams(), loadUsers(), loadAuditLogs(), loadChatThreads(), measurePing()]);
       }
+
+      function lockConsole() {
+        authenticated = false;
+        if (idleTimer) clearTimeout(idleTimer);
+        document.getElementById("devDashboard").classList.remove("active");
+        document.getElementById("telemetryStrip").classList.remove("active");
+        document.getElementById("authGate").style.display = "block";
+        document.getElementById("lockConsoleBtn").style.display = "none";
+        document.getElementById("panicLockdownBtn").style.display = "none";
+        document.getElementById("cmdBackdrop").classList.remove("open");
+        const badge = document.getElementById("sessionLockBadge");
+        badge.textContent = "LOCKED";
+        badge.className = "pill warn";
+      }
+
+      function resetIdleLock() {
+        if (!authenticated) return;
+        if (idleTimer) clearTimeout(idleTimer);
+        idleTimer = setTimeout(lockConsole, 15 * 60 * 1000);
+      }
+
+      async function grantCommandDeckAccess(statusEl, methodLabel) {
+        authenticated = true;
+        statusEl.textContent = "";
+        document.getElementById("authGate").style.display = "none";
+        document.getElementById("devDashboard").classList.add("active");
+        document.getElementById("telemetryStrip").classList.add("active");
+        document.getElementById("lockConsoleBtn").style.display = "inline-flex";
+        document.getElementById("panicLockdownBtn").style.display = "inline-flex";
+        const badge = document.getElementById("sessionLockBadge");
+        badge.textContent = "UNLOCKED";
+        badge.className = "pill ok";
+
+        resetIdleLock();
+        await writeAuditLog(`Developer unlocked Command Deck via ${methodLabel}`);
+        await loadAllDashboardData();
+        showToast("Command Deck Unlocked");
+      }
+
+      // Password visibility toggle
+      const passInput = document.getElementById("devPassword");
+      const toggleBtn = document.getElementById("togglePassBtn");
+      toggleBtn.addEventListener("click", () => {
+        const show = passInput.type === "password";
+        passInput.type = show ? "text" : "password";
+        document.getElementById("eyeIcon").style.display = show ? "none" : "block";
+        document.getElementById("eyeOffIcon").style.display = show ? "block" : "none";
+      });
+
+      // Enroll biometric once using full credentials + device PIN
+      document.getElementById("enrollBioBtn").addEventListener("click", async () => {
+        const statusEl = document.getElementById("authStatus");
+        const name = document.getElementById("devName").value.trim();
+        const pass = document.getElementById("devPassword").value;
+        const dob = document.getElementById("devDob").value.trim();
+        const gender = document.getElementById("devGender").value.trim();
+        const pin = document.getElementById("devDevicePasscode").value.trim();
+
+        if (!name || !pass || !dob || !gender) {
+          statusEl.textContent = "Enter Developer Name, Password, DOB (23-02-2008), and Gender to enroll.";
+          return;
+        }
+        if (!pin || pin.length < 4) {
+          statusEl.textContent = "Enter a Device Passcode / PIN (at least 4 characters).";
+          return;
+        }
+
+        statusEl.textContent = "Verifying developer JSON record...";
+        const dev = await getApprovedDeveloperRecord();
+        const check = validateIdentityFields(dev, name, dob, gender);
+        if (!check.ok) {
+          statusEl.textContent = check.reason;
+          return;
+        }
+        if (String(dev.password || "") !== String(pass)) {
+          statusEl.textContent = "Password does not match stored developer record.";
+          return;
+        }
+
+        const bio = await runWebAuthn("create", name);
+        if (!bio.ok) {
+          statusEl.textContent = bio.reason;
+          return;
+        }
+
+        localStorage.setItem(BIO_OWNER_KEY, await buildOwnerFingerprint(dev));
+        localStorage.setItem(DEV_SIG_KEY, await buildPasscodeSignature(dev, pin));
+        statusEl.textContent = bio.reason;
+        updateBioBadge();
+      });
+
+      // Quick Biometric Sign-In (name + DOB + gender + fingerprint; no password re-entry needed)
+      document.getElementById("bioQuickLoginBtn").addEventListener("click", async () => {
+        const statusEl = document.getElementById("authStatus");
+        const name = document.getElementById("devName").value.trim();
+        const dob = document.getElementById("devDob").value.trim();
+        const gender = document.getElementById("devGender").value.trim();
+
+        if (!name || !dob || !gender) {
+          statusEl.textContent = "Enter your Developer Name, DOB (23-02-2008), and Gender first.";
+          return;
+        }
+
+        statusEl.textContent = "Checking developer details & fingerprint...";
+        const dev = await getApprovedDeveloperRecord();
+        const check = validateIdentityFields(dev, name, dob, gender);
+        if (!check.ok) {
+          statusEl.textContent = check.reason;
+          return;
+        }
+
+        const currentOwner = await buildOwnerFingerprint(dev);
+        const boundOwner = localStorage.getItem(BIO_OWNER_KEY);
+        if (boundOwner && boundOwner !== currentOwner) {
+          statusEl.textContent = "Enrolled biometric does not match this developer identity.";
+          return;
+        }
+
+        const bio = await runWebAuthn("get", name);
+        if (!bio.ok) {
+          statusEl.textContent = bio.reason;
+          return;
+        }
+
+        if (!boundOwner) {
+          localStorage.setItem(BIO_OWNER_KEY, currentOwner);
+        }
+
+        await grantCommandDeckAccess(statusEl, "Biometric");
+      });
+
+      // Re-bind device passcode signature
+      document.getElementById("rebindSigBtn").addEventListener("click", async () => {
+        const statusEl = document.getElementById("authStatus");
+        const name = document.getElementById("devName").value.trim();
+        const pass = document.getElementById("devPassword").value;
+        const dob = document.getElementById("devDob").value.trim();
+        const gender = document.getElementById("devGender").value.trim();
+        const pin = document.getElementById("devDevicePasscode").value.trim();
+
+        if (!pin || pin.length < 4) {
+          statusEl.textContent = "Enter a Device Passcode / PIN (at least 4 characters).";
+          return;
+        }
+
+        const dev = await getApprovedDeveloperRecord();
+        const check = validateIdentityFields(dev, name, dob, gender);
+        if (!check.ok || String(dev.password || "") !== String(pass)) {
+          statusEl.textContent = "Verify your approved Name, Password, DOB, and Gender first.";
+          return;
+        }
+
+        localStorage.setItem(DEV_SIG_KEY, await buildPasscodeSignature(dev, pin));
+        localStorage.setItem(BIO_OWNER_KEY, await buildOwnerFingerprint(dev));
+        statusEl.textContent = "Device passcode signature re-bound.";
+      });
+
+      // Full credential login form submit
+      document.getElementById("devLoginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const statusEl = document.getElementById("authStatus");
+        const name = document.getElementById("devName").value.trim();
+        const pass = document.getElementById("devPassword").value;
+        const dob = document.getElementById("devDob").value.trim();
+        const gender = document.getElementById("devGender").value.trim();
+        const pin = document.getElementById("devDevicePasscode").value.trim();
+
+        if (!pass) {
+          statusEl.textContent = "Enter your Password or tap Use Biometric Sign-In.";
+          return;
+        }
+
+        statusEl.textContent = "Authenticating developer JSON credentials...";
+        const dev = await getApprovedDeveloperRecord();
+        const check = validateIdentityFields(dev, name, dob, gender);
+        if (!check.ok) {
+          statusEl.textContent = check.reason;
+          return;
+        }
+
+        if (String(dev.password || "") !== String(pass)) {
+          statusEl.textContent = "Invalid developer password.";
+          return;
+        }
+
+        const savedSig = localStorage.getItem(DEV_SIG_KEY);
+        if (savedSig) {
+          if (!pin || pin.length < 4) {
+            statusEl.textContent = "Enter your Device Passcode / PIN for this device.";
+            return;
+          }
+          const computedSig = await buildPasscodeSignature(dev, pin);
+          if (savedSig !== computedSig) {
+            statusEl.textContent = "Device passcode mismatch.";
+            return;
+          }
+        } else if (pin && pin.length >= 4) {
+          localStorage.setItem(DEV_SIG_KEY, await buildPasscodeSignature(dev, pin));
+        }
+
+        localStorage.setItem(BIO_OWNER_KEY, await buildOwnerFingerprint(dev));
+        await grantCommandDeckAccess(statusEl, "Credentials");
+      });
+
+      // Dashboard controls & events
+      document.getElementById("panicLockdownBtn").addEventListener("click", async () => {
+        if (!authenticated) return;
+        previousSnapshot = JSON.parse(JSON.stringify(controls));
+        document.getElementById("undoSnapshotBtn").style.display = "inline-flex";
+        controls.maintenanceMode = true;
+        controls.chatReadOnly = true;
+        controls.streamUploadsEnabled = false;
+        syncUiFromControls();
+        await dbOp("gomution/siteControls", "PUT", controls);
+        updateTelemetry();
+        await writeAuditLog("EMERGENCY LOCKDOWN activated");
+        showToast("🚨 Emergency Lockdown Active");
+      });
+
+      document.getElementById("undoSnapshotBtn").addEventListener("click", async () => {
+        if (!previousSnapshot) return;
+        controls = JSON.parse(JSON.stringify(previousSnapshot));
+        previousSnapshot = null;
+        document.getElementById("undoSnapshotBtn").style.display = "none";
+        syncUiFromControls();
+        await dbOp("gomution/siteControls", "PUT", controls);
+        await writeAuditLog("Reverted siteControls to previous snapshot");
+        showToast("↩ Previous snapshot restored");
+      });
+
+      document.getElementById("lockConsoleBtn").addEventListener("click", lockConsole);
+      ["click", "keydown", "touchstart"].forEach((ev) => {
+        window.addEventListener(ev, resetIdleLock, { passive: true });
+      });
+
+      document.getElementById("saveOverviewBtn").addEventListener("click", () => saveControlsToFirebase("Updated index.html & global controls"));
+      document.getElementById("saveChatCtrlBtn").addEventListener("click", () => saveControlsToFirebase("Updated chat.html & AI controls"));
+      document.getElementById("saveStreamCtrlBtn").addEventListener("click", () => saveControlsToFirebase("Updated stream.html controls"));
+      document.getElementById("saveAuthCtrlBtn").addEventListener("click", () => saveControlsToFirebase("Updated auth.html controls"));
+
+      document.querySelectorAll("[data-ctrl]").forEach((sw) => {
+        sw.addEventListener("change", () => {
+          if (authenticated) saveControlsToFirebase("Toggled " + sw.getAttribute("data-ctrl"));
+        });
+      });
+
+      document.getElementById("refreshThreadsBtn").addEventListener("click", loadChatThreads);
+
+      document.getElementById("sendBroadcastBtn").addEventListener("click", async () => {
+        const text = document.getElementById("broadcastMsgInput").value.trim();
+        if (!text) return;
+        const id = "bcast_" + Date.now();
+        await dbOp(`gomution/chats/global/${id}`, "PUT", {
+          id,
+          sender: "GOMUTION_DEV",
+          text: "[DEV NOTICE] " + text,
+          createdAt: Date.now()
+        });
+        document.getElementById("broadcastMsgInput").value = "";
+        await writeAuditLog("Sent global chat broadcast");
+        await loadChatThreads();
+        showToast("Broadcast sent");
+      });
+
+      document.getElementById("purgeThreadBtn").addEventListener("click", async () => {
+        const threadKey = document.getElementById("purgeThreadSelect").value || "global";
+        await dbOp(`gomution/chats/${threadKey}`, "DELETE");
+        await writeAuditLog("Purged thread " + threadKey);
+        await loadChatThreads();
+        showToast("Thread purged");
+      });
+
+      document.getElementById("applyRawJsonBtn").addEventListener("click", async () => {
+        try {
+          previousSnapshot = JSON.parse(JSON.stringify(controls));
+          document.getElementById("undoSnapshotBtn").style.display = "inline-flex";
+          const parsed = JSON.parse(document.getElementById("rawJsonEditor").value);
+          controls = { ...DEFAULT_CONTROLS, ...parsed };
+          syncUiFromControls();
+          await dbOp("gomution/siteControls", "PUT", controls);
+          await writeAuditLog("Applied custom siteControls JSON");
+          showToast("Raw JSON saved");
+        } catch (err) {
+          showToast("Invalid JSON: " + err.message);
+        }
+      });
+
+      document.getElementById("exportJsonBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(controls, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "gomution-site-controls.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      document.getElementById("resetDefaultsBtn").addEventListener("click", async () => {
+        previousSnapshot = JSON.parse(JSON.stringify(controls));
+        document.getElementById("undoSnapshotBtn").style.display = "inline-flex";
+        controls = { ...DEFAULT_CONTROLS };
+        syncUiFromControls();
+        await dbOp("gomution/siteControls", "PUT", controls);
+        await writeAuditLog("Reset siteControls to defaults");
+        showToast("Defaults restored");
+      });
+
+      document.getElementById("clearLogsBtn").addEventListener("click", async () => {
+        await dbOp("gomution/auditLogs", "DELETE");
+        await loadAuditLogs();
+        showToast("Audit logs cleared");
+      });
+
+      document.getElementById("streamFilterInput").addEventListener("input", renderFilteredStreams);
+      document.getElementById("userFilterInput").addEventListener("input", renderFilteredUsers);
+      document.getElementById("refreshStreamsBtn").addEventListener("click", loadStreams);
+      document.getElementById("refreshUsersBtn").addEventListener("click", loadUsers);
+      document.getElementById("refreshLogsBtn").addEventListener("click", loadAuditLogs);
+      document.getElementById("pingDbBtn").addEventListener("click", async () => {
+        const ms = await measurePing();
+        if (ms !== null) showToast(`RTDB Ping: ${ms} ms`);
+      });
 
       function switchTab(tabName) {
         document.querySelectorAll(".tab-btn").forEach((b) => {
@@ -1372,24 +1664,31 @@
         });
       }
 
-      document.getElementById("streamFilterInput").addEventListener("input", renderFilteredStreams);
-      document.getElementById("userFilterInput").addEventListener("input", renderFilteredUsers);
-      document.getElementById("refreshStreamsBtn").addEventListener("click", loadStreams);
-      document.getElementById("refreshUsersBtn").addEventListener("click", loadUsers);
-      document.getElementById("refreshLogsBtn").addEventListener("click", loadAuditLogs);
-
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
       });
 
-      // Command Palette & Keyboard Shortcuts
       const cmdBackdrop = document.getElementById("cmdBackdrop");
+      const cmdSearchInput = document.getElementById("cmdSearchInput");
+
       function openCmd() {
-        if (authenticated) cmdBackdrop.classList.add("open");
+        if (!authenticated) return;
+        cmdBackdrop.classList.add("open");
+        cmdSearchInput.value = "";
+        document.querySelectorAll(".cmd-item").forEach((i) => i.classList.remove("hidden-cmd"));
+        setTimeout(() => cmdSearchInput.focus(), 60);
       }
+
       function closeCmd() {
         cmdBackdrop.classList.remove("open");
       }
+
+      cmdSearchInput.addEventListener("input", (e) => {
+        const q = String(e.target.value || "").trim().toLowerCase();
+        document.querySelectorAll(".cmd-item").forEach((item) => {
+          item.classList.toggle("hidden-cmd", Boolean(q && !item.textContent.toLowerCase().includes(q)));
+        });
+      });
 
       document.getElementById("openCmdBtn").addEventListener("click", openCmd);
       document.getElementById("closeCmdBtn").addEventListener("click", closeCmd);
@@ -1402,6 +1701,12 @@
           switchTab(btn.getAttribute("data-cmd-tab"));
           closeCmd();
         });
+      });
+
+      document.getElementById("cmdPingBtn").addEventListener("click", async () => {
+        closeCmd();
+        const ms = await measurePing();
+        if (ms !== null) showToast(`RTDB Ping: ${ms} ms`);
       });
 
       document.getElementById("cmdSaveAllBtn").addEventListener("click", async () => {
@@ -1427,6 +1732,7 @@
         }
       });
 
+      updateBioBadge();
       (async () => {
         try {
           await dbOp("gomution/siteControls", "GET");
