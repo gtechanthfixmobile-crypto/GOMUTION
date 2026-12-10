@@ -3,52 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <link rel="icon" type="image/png" href="/167.png" />
-  <title>Settings &amp; Profile — GOMUTION</title>
+  <link rel="icon" type="image/png" href="./167.png" />
+  <title>Settings — GOMUTION</title>
   <link rel="stylesheet" href="./css/global.css" />
   <style>
     :root {
-      --bg-app: #07090d;
-      --bg-sidebar: #0c1017;
-      --bg-chat: #090d14;
-      --bg-surface: #121824;
-      --bg-surface-hover: #1a2233;
-      --border-subtle: rgba(148, 163, 184, 0.14);
-      --glass-bg: rgba(18, 24, 36, 0.88);
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --accent-red: #ef4444;
-      --accent-red-soft: rgba(239, 68, 68, 0.15);
-      --accent-cyan: #06b6d4;
-      --accent-cyan-soft: rgba(6, 182, 212, 0.14);
-      --accent-emerald: #10b981;
-      --accent-emerald-soft: rgba(16, 185, 129, 0.16);
-      --accent-amber: #f59e0b;
-      --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.42);
-      --grid-line: rgba(6, 182, 212, 0.045);
+      --wa-bg: #0b141a;
+      --wa-surface: #111b21;
+      --wa-elevated: #18252e;
+      --wa-hover: #1f2c34;
+      --wa-promo-bg: #113425;
+      --wa-promo-border: rgba(37, 211, 102, 0.28);
+      --wa-green: #25d366;
+      --wa-green-dark: #00a884;
+      --wa-cyan: #53bdeb;
+      --wa-amber: #fbbf24;
+      --wa-red: #f15c6d;
+      --wa-text: #e9edef;
+      --wa-subtext: #8696a0;
+      --wa-divider: rgba(134, 150, 160, 0.14);
+      --wa-chip-bg: #202c33;
+      --wa-pattern: rgba(255, 255, 255, 0.035);
+      --ease-wa: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     [data-theme="light"] {
-      --bg-app: #e8eef5;
-      --bg-sidebar: #f8fafc;
-      --bg-chat: #eef3f8;
-      --bg-surface: #ffffff;
-      --bg-surface-hover: #e2e8f0;
-      --border-subtle: rgba(15, 23, 42, 0.12);
-      --glass-bg: rgba(255, 255, 255, 0.92);
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --accent-red: #dc2626;
-      --accent-red-soft: rgba(220, 38, 38, 0.12);
-      --accent-cyan: #0284c7;
-      --accent-cyan-soft: rgba(2, 132, 199, 0.12);
-      --accent-emerald: #059669;
-      --accent-emerald-soft: rgba(5, 150, 105, 0.14);
-      --accent-amber: #d97706;
-      --shadow-soft: 0 10px 28px rgba(15, 23, 42, 0.08);
-      --grid-line: rgba(2, 132, 199, 0.05);
+      --wa-bg: #f0f2f5;
+      --wa-surface: #ffffff;
+      --wa-elevated: #f7f8fa;
+      --wa-hover: #eef1f4;
+      --wa-promo-bg: #dcf8c6;
+      --wa-promo-border: rgba(0, 168, 132, 0.28);
+      --wa-green: #00a884;
+      --wa-green-dark: #008069;
+      --wa-cyan: #0284c7;
+      --wa-amber: #d97706;
+      --wa-red: #dc2626;
+      --wa-text: #111b21;
+      --wa-subtext: #54656f;
+      --wa-divider: rgba(17, 27, 33, 0.1);
+      --wa-chip-bg: #e9edef;
+      --wa-pattern: rgba(17, 27, 33, 0.04);
     }
 
     * {
@@ -61,16 +57,14 @@
     html, body {
       min-height: 100%;
       width: 100%;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-chat);
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 28px 28px;
-      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--wa-bg);
+      color: var(--wa-text);
+      line-height: 1.4;
+      overflow-x: hidden;
     }
 
-    button, input, textarea, select {
+    button, input, select {
       font-family: inherit;
       color: inherit;
     }
@@ -81,399 +75,661 @@
       background: transparent;
     }
 
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--glass-bg);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 10px 16px;
+    @keyframes waSlideIn {
+      0% {
+        opacity: 0;
+        transform: translateX(18px) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes waPopUp {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .wa-shell {
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--wa-bg);
+      position: relative;
+      padding-bottom: 88px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Patterned WhatsApp-style Hero Header */
+    .wa-hero {
+      position: relative;
+      padding: 12px 16px 22px;
+      background-color: var(--wa-surface);
+      background-image:
+        radial-gradient(circle at 20% 25%, var(--wa-pattern) 2px, transparent 2.5px),
+        radial-gradient(circle at 75% 65%, var(--wa-pattern) 2px, transparent 2.5px),
+        linear-gradient(180deg, rgba(0, 168, 132, 0.1), transparent 85%);
+      background-size: 34px 34px, 42px 42px, 100% 100%;
+      border-bottom: 1px solid var(--wa-divider);
+    }
+
+    .wa-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .wa-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--wa-text);
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 600;
+      transition: background 0.18s, transform 0.18s var(--ease-pop);
+    }
+
+    .wa-icon-btn:hover {
+      background: var(--wa-hover);
+    }
+
+    .wa-icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .wa-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .wa-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--wa-elevated);
+      border: 1px solid var(--wa-divider);
+      color: var(--wa-subtext);
+    }
+
+    .wa-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--wa-green);
+    }
+
+    .wa-live-dot.dirty {
+      background: var(--wa-amber);
+    }
+
+    /* Thought / Status Bubble above Avatar */
+    .wa-bubble-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: -6px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .wa-thought-bubble {
+      background: var(--wa-chip-bg);
+      color: var(--wa-text);
+      border: 1px solid var(--wa-divider);
+      border-radius: 16px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      max-width: 280px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      position: relative;
+      transition: transform 0.2s var(--ease-pop);
+    }
+
+    .wa-thought-bubble:hover {
+      transform: translateY(-2px);
+    }
+
+    .wa-thought-bubble::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      width: 10px;
+      height: 10px;
+      margin-left: -5px;
+      background: var(--wa-chip-bg);
+      border-right: 1px solid var(--wa-divider);
+      border-bottom: 1px solid var(--wa-divider);
+      transform: rotate(45deg);
+    }
+
+    /* Centered Circular Avatar */
+    .wa-avatar-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .wa-avatar-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00a884, #0284c7);
+      color: #fff;
+      font-size: 2rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 3px solid var(--wa-surface);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.22s var(--ease-pop);
+    }
+
+    .wa-avatar-circle:hover {
+      transform: scale(1.03);
+    }
+
+    .wa-avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .wa-name-trigger {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.22rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      padding: 4px 10px;
+      border-radius: 10px;
+      transition: background 0.16s;
+    }
+
+    .wa-name-trigger:hover {
+      background: var(--wa-hover);
+    }
+
+    .wa-handle-sub {
+      font-size: 0.84rem;
+      color: var(--wa-subtext);
+      margin-top: 2px;
+    }
+
+    /* Account Switcher Drawer Strip */
+    .wa-switcher-drawer {
+      display: none;
+      margin: 12px auto 0;
+      max-width: 420px;
+      background: var(--wa-elevated);
+      border: 1px solid var(--wa-divider);
+      border-radius: 14px;
+      padding: 10px 12px;
+      animation: waPopUp 0.22s var(--ease-wa);
+    }
+
+    .wa-switcher-drawer.open {
+      display: block;
+    }
+
+    .wa-switcher-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      font-size: 0.84rem;
     }
 
-    .topbar-left {
+    .wa-switcher-row a {
+      color: var(--wa-green);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Toast Banner */
+    .wa-toast {
+      display: none;
+      margin: 12px 16px 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--wa-elevated);
+      border: 1px solid var(--wa-divider);
+    }
+
+    .wa-toast.show {
+      display: block;
+      animation: waPopUp 0.22s var(--ease-wa);
+    }
+
+    .wa-toast.ok {
+      background: rgba(37, 211, 102, 0.14);
+      border-color: rgba(37, 211, 102, 0.35);
+      color: var(--wa-green);
+    }
+
+    .wa-toast.err {
+      background: rgba(241, 92, 109, 0.14);
+      border-color: rgba(241, 92, 109, 0.35);
+      color: var(--wa-red);
+    }
+
+    /* Quick Filter Bar (Hidden unless toggled via search icon) */
+    .wa-filter-bar {
+      display: none;
+      margin: 12px 16px 0;
+    }
+
+    .wa-filter-bar.open {
+      display: block;
+      animation: waPopUp 0.2s var(--ease-wa);
+    }
+
+    /* Green Highlight Card */
+    .wa-promo-card {
+      margin: 14px 14px 10px;
+      background: var(--wa-promo-bg);
+      border: 1px solid var(--wa-promo-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s var(--ease-pop);
+    }
+
+    .wa-promo-card.hidden-card {
+      display: none;
+    }
+
+    .wa-promo-card:hover {
+      transform: translateY(-1px);
+    }
+
+    .wa-promo-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .wa-promo-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--wa-green);
+      color: var(--wa-green);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .wa-promo-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--wa-text);
+    }
+
+    .wa-promo-desc {
+      font-size: 0.84rem;
+      color: var(--wa-subtext);
+      margin-top: 3px;
+    }
+
+    .wa-promo-link {
+      color: var(--wa-green);
+      font-weight: 700;
+      text-decoration: none;
+      margin-left: 3px;
+    }
+
+    .wa-promo-close {
+      color: var(--wa-subtext);
+      font-size: 1.05rem;
+      padding: 4px 6px;
+      border-radius: 8px;
+    }
+
+    .wa-promo-close:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--wa-text);
+    }
+
+    /* Main Menu List */
+    .wa-menu-list {
+      padding: 4px 0 12px;
+    }
+
+    .wa-menu-row {
+      width: 100%;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 18px;
+      padding: 15px 20px;
+      text-align: left;
+      transition: background 0.16s ease, transform 0.16s var(--ease-pop);
+    }
+
+    .wa-menu-row.filtered-out {
+      display: none;
+    }
+
+    .wa-menu-row:hover {
+      background: var(--wa-hover);
+    }
+
+    .wa-menu-row:active {
+      transform: scale(0.99);
+    }
+
+    .wa-row-icon {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      color: var(--wa-subtext);
+      flex-shrink: 0;
+    }
+
+    .wa-row-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .wa-row-text {
+      flex: 1;
       min-width: 0;
     }
 
-    .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      color: var(--text-secondary);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      text-decoration: none;
-      font-size: 0.95rem;
-      flex-shrink: 0;
-      transition: background 0.15s, color 0.15s;
+    .wa-row-title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--wa-text);
     }
 
-    .icon-btn:hover {
-      background: var(--bg-surface-hover);
-      color: var(--text-primary);
-    }
-
-    .brand-tag {
-      font-size: 0.66rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-red);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .mode-pill {
-      background: var(--accent-emerald-soft);
-      color: var(--accent-emerald);
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 0.58rem;
-      font-weight: 800;
-    }
-
-    .page-title {
-      font-size: 0.98rem;
-      font-weight: 700;
+    .wa-row-sub {
+      font-size: 0.84rem;
+      color: var(--wa-subtext);
+      margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .wa-row-arrow {
+      color: var(--wa-subtext);
+      font-size: 1rem;
+      opacity: 0.7;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #2563eb, #06b6d4);
-      color: #fff;
+    .wa-section-label {
+      padding: 14px 20px 6px;
+      font-size: 0.76rem;
       font-weight: 700;
-      font-size: 0.82rem;
-      padding: 8px 14px;
-      border-radius: 10px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: 0 4px 14px rgba(6, 182, 212, 0.25);
-    }
-
-    .btn-secondary {
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-      font-weight: 600;
-      font-size: 0.82rem;
-      padding: 8px 13px;
-      border-radius: 10px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn-secondary:hover {
-      background: var(--bg-surface-hover);
-    }
-
-    .btn-danger {
-      background: var(--accent-red-soft);
-      color: var(--accent-red);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 8px 13px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .settings-shell {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 18px 16px 96px;
-      display: grid;
-      grid-template-columns: 260px minmax(0, 1fr);
-      gap: 18px;
-      align-items: start;
-    }
-
-    .nav-rail {
-      background: var(--bg-sidebar);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 12px;
-      position: sticky;
-      top: 68px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .rail-item {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 11px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      text-align: left;
-      margin-bottom: 4px;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .rail-item:hover {
-      background: var(--bg-surface);
-      color: var(--text-primary);
-    }
-
-    .rail-item.active {
-      background: var(--accent-cyan-soft);
-      color: var(--accent-cyan);
-      border: 1px solid rgba(6, 182, 212, 0.28);
-    }
-
-    .rail-divider {
-      height: 1px;
-      background: var(--border-subtle);
-      margin: 10px 0;
-    }
-
-    .rail-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      text-decoration: none;
-      margin-bottom: 4px;
-    }
-
-    .rail-link:hover {
-      background: var(--bg-surface);
-      color: var(--text-primary);
-    }
-
-    .content-col {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .hero-card {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(6, 182, 212, 0.14));
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .hero-profile {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: #fff;
-      position: relative;
-      flex-shrink: 0;
-      background: linear-gradient(135deg, #2563eb, #06b6d4);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
-      overflow: visible;
-    }
-
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-
-    .online-dot {
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
-      border: 2px solid var(--bg-sidebar);
-      position: absolute;
-      bottom: 0;
-      right: 0;
-    }
-
-    .hero-handle {
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-
-    .hero-meta {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .banner-msg {
-      display: none;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-    }
-
-    .banner-msg.show {
-      display: block;
-    }
-
-    .banner-msg.success {
-      background: var(--accent-emerald-soft);
-      color: var(--accent-emerald);
-      border-color: rgba(16, 185, 129, 0.35);
-    }
-
-    .banner-msg.error {
-      background: var(--accent-red-soft);
-      color: var(--accent-red);
-      border-color: rgba(239, 68, 68, 0.35);
-    }
-
-    .group-card {
-      background: var(--bg-sidebar);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .group-title {
-      font-size: 0.75rem;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--accent-cyan);
-      font-weight: 800;
-      margin-bottom: 12px;
+      color: var(--wa-subtext);
+    }
+
+    /* Focused Sub-Area View */
+    .wa-subview {
+      display: none;
+      padding: 14px 16px 24px;
+    }
+
+    .wa-subview.active {
+      display: block;
+      animation: waSlideIn 0.28s var(--ease-wa);
+    }
+
+    .wa-sub-head {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--wa-divider);
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+    .wa-sub-title {
+      font-size: 1.08rem;
+      font-weight: 700;
     }
 
-    .field-row {
+    .wa-card {
+      background: var(--wa-surface);
+      border: 1px solid var(--wa-divider);
+      border-radius: 16px;
+      padding: 14px;
       margin-bottom: 12px;
-      font-size: 0.84rem;
     }
 
-    .field-row:last-child {
+    .wa-field {
+      margin-bottom: 12px;
+    }
+
+    .wa-field:last-child {
       margin-bottom: 0;
     }
 
-    .field-row label {
+    .wa-label {
       display: block;
-      color: var(--text-secondary);
-      margin-bottom: 5px;
+      font-size: 0.8rem;
       font-weight: 600;
-      font-size: 0.8rem;
+      color: var(--wa-subtext);
+      margin-bottom: 6px;
     }
 
-    .field-row input[type="text"],
-    .field-row input[type="password"],
-    .field-row select,
-    .field-row textarea {
+    .wa-input,
+    .wa-select {
       width: 100%;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 0.85rem;
+      background: var(--wa-elevated);
+      border: 1px solid var(--wa-divider);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
       outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
     }
 
-    .field-row input:focus,
-    .field-row select:focus,
-    .field-row textarea:focus {
-      border-color: var(--accent-cyan);
+    .wa-input:focus,
+    .wa-select:focus {
+      border-color: var(--wa-green);
+      box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.14);
     }
 
-    .field-row input[type="file"] {
-      width: 100%;
+    .wa-meta-hint {
+      font-size: 0.75rem;
+      color: var(--wa-subtext);
+      margin-top: 5px;
+    }
+
+    .wa-meta-hint.ok {
+      color: var(--wa-green);
+    }
+
+    .wa-meta-hint.warn {
+      color: var(--wa-amber);
+    }
+
+    .wa-preset-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .wa-preset-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--wa-chip-bg);
+      border: 1px solid var(--wa-divider);
+      color: var(--wa-text);
+      transition: transform 0.16s var(--ease-pop), border-color 0.16s;
+    }
+
+    .wa-preset-chip:hover {
+      border-color: var(--wa-green);
+      transform: translateY(-1px);
+    }
+
+    .wa-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .wa-input-row .wa-input {
+      flex: 1;
+    }
+
+    /* Custom Styled File Upload Card */
+    .wa-file-card {
+      background: var(--wa-elevated);
+      border: 1.5px dashed var(--wa-divider);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.18s, background 0.18s, transform 0.18s var(--ease-pop);
+    }
+
+    .wa-file-card:hover {
+      border-color: var(--wa-green);
+      background: var(--wa-hover);
+      transform: translateY(-1px);
+    }
+
+    .wa-file-meta {
+      min-width: 0;
+    }
+
+    .wa-file-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wa-file-hint {
+      font-size: 0.75rem;
+      color: var(--wa-subtext);
+      margin-top: 2px;
+    }
+
+    .wa-hidden-file {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Backdrop Mood Chips & Live Image Wallpaper Preview */
+    .wa-mood-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .wa-mood-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      transition: transform 0.18s var(--ease-pop), border-color 0.18s;
+    }
+
+    .wa-mood-dot:hover {
+      transform: scale(1.12);
+    }
+
+    .wa-mood-dot.active {
+      border-color: var(--wa-green);
+      transform: scale(1.08);
+    }
+
+    .wa-wallpaper-preview {
+      height: 68px;
+      border-radius: 12px;
+      border: 1px solid var(--wa-divider);
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       font-size: 0.8rem;
-      color: var(--text-secondary);
-      padding: 6px 0;
+      font-weight: 600;
     }
 
-    .field-row input[type="color"] {
-      width: 100%;
-      height: 40px;
-      padding: 3px;
-      border-radius: 10px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .toggle-row {
+    /* Switch Row */
+    .wa-toggle-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: 0.84rem;
+      padding: 11px 0;
+      border-top: 1px solid var(--wa-divider);
     }
 
-    .toggle-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
+    .wa-toggle-item:first-child {
+      border-top: none;
+      padding-top: 0;
     }
 
-    .toggle-desc {
-      font-size: 0.74rem;
-      color: var(--text-muted);
+    .wa-toggle-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .wa-toggle-sub {
+      font-size: 0.77rem;
+      color: var(--wa-subtext);
       margin-top: 2px;
     }
 
-    .switch {
+    .wa-switch {
       position: relative;
       display: inline-block;
       width: 44px;
@@ -481,324 +737,509 @@
       flex-shrink: 0;
     }
 
-    .switch input {
+    .wa-switch input {
       opacity: 0;
       width: 0;
       height: 0;
     }
 
-    .slider {
+    .wa-slider {
       position: absolute;
       inset: 0;
-      background: var(--bg-surface-hover);
-      border: 1px solid var(--border-subtle);
+      background: var(--wa-chip-bg);
+      border: 1px solid var(--wa-divider);
       border-radius: 999px;
-      transition: 0.2s;
+      transition: background 0.2s, border-color 0.2s;
     }
 
-    .slider:before {
+    .wa-slider::before {
       content: "";
       position: absolute;
-      height: 16px;
       width: 16px;
+      height: 16px;
       left: 3px;
       bottom: 3px;
-      background: var(--text-primary);
       border-radius: 50%;
-      transition: 0.2s;
+      background: var(--wa-text);
+      transition: transform 0.22s var(--ease-pop);
     }
 
-    .switch input:checked + .slider {
-      background: var(--accent-emerald);
-      border-color: var(--accent-emerald);
+    .wa-switch input:checked + .wa-slider {
+      background: var(--wa-green);
+      border-color: var(--wa-green);
     }
 
-    .switch input:checked + .slider:before {
+    .wa-switch input:checked + .wa-slider::before {
       transform: translateX(20px);
-      background: #052017;
+      background: #062112;
     }
 
-    .sticky-footer {
+    /* Fingerprint Confirmation Box */
+    .wa-bio-confirm {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--wa-divider);
+    }
+
+    .wa-bio-confirm.open {
+      display: block;
+      animation: waPopUp 0.22s var(--ease-wa);
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.18s var(--ease-pop), background 0.18s;
+    }
+
+    .wa-btn:active {
+      transform: scale(0.95);
+    }
+
+    .wa-btn-green {
+      background: var(--wa-green);
+      color: #062112;
+    }
+
+    .wa-btn-chip {
+      background: var(--wa-chip-bg);
+      color: var(--wa-text);
+      border: 1px solid var(--wa-divider);
+    }
+
+    .wa-btn-chip:hover {
+      background: var(--wa-hover);
+    }
+
+    .wa-btn-danger {
+      background: rgba(241, 92, 109, 0.15);
+      color: var(--wa-red);
+      border: 1px solid rgba(241, 92, 109, 0.35);
+    }
+
+    /* Bottom Save Dock */
+    .wa-bottom-dock {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: var(--glass-bg);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border-subtle);
+      z-index: 35;
+      background: rgba(17, 27, 33, 0.92);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--wa-divider);
       padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-      z-index: 25;
     }
 
-    .sticky-footer-inner {
-      max-width: 1080px;
+    [data-theme="light"] .wa-bottom-dock {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .wa-dock-inner {
+      max-width: 560px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
     }
 
-    .footer-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    @media (max-width: 820px) {
-      .settings-shell {
-        grid-template-columns: 1fr;
-        padding-top: 12px;
-      }
-
-      .nav-rail {
-        position: static;
-        display: flex;
-        overflow-x: auto;
-        gap: 6px;
-        padding: 8px;
-      }
-
-      .rail-item {
-        width: auto;
-        white-space: nowrap;
-        margin-bottom: 0;
-      }
-
-      .rail-divider,
-      .rail-link {
-        display: none;
-      }
-
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
+    .wa-dock-text {
+      font-size: 0.78rem;
+      color: var(--wa-subtext);
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-left">
-      <a class="icon-btn" href="./chat.html" title="Back to Chats" aria-label="Back to Chats">←</a>
-      <div>
-        <div class="brand-tag">
-          <span>GOMUTION</span>
-          <span class="mode-pill">SETTINGS</span>
+  <div class="wa-shell">
+    <!-- Top Header & Centered Profile Hero -->
+    <header class="wa-hero">
+      <div class="wa-top-bar">
+        <a class="wa-icon-btn" href="./chat.html" title="Back" aria-label="Back">←</a>
+        <span class="wa-live-pill" id="syncPill">
+          <span class="wa-live-dot" id="syncDot"></span>
+          <span id="syncPillText">Synced</span>
+        </span>
+        <div class="wa-top-actions">
+          <button class="wa-icon-btn" id="topSearchBtn" type="button" title="Filter settings" aria-label="Filter settings">🔍</button>
+          <a class="wa-icon-btn" href="./index.html" title="Home" aria-label="Home">⊞</a>
+          <button class="wa-icon-btn" id="quickThemeBtn" type="button" title="Switch theme" aria-label="Switch theme">◐</button>
         </div>
-        <div class="page-title">Account, Workspace &amp; Security</div>
       </div>
-    </div>
 
-    <div class="topbar-actions">
-      <a class="btn-secondary" href="./chat.html">Chats</a>
-      <button class="btn-primary" id="topSaveBtn" type="button">Save Changes</button>
-    </div>
-  </header>
-
-  <main class="settings-shell">
-    <nav class="nav-rail" aria-label="Settings Sections">
-      <button class="rail-item active" data-target="sec-profile" type="button">
-        <span>👤 Profile &amp; Appearance</span>
-      </button>
-      <button class="rail-item" data-target="sec-messaging" type="button">
-        <span>💬 Messaging &amp; Status</span>
-      </button>
-      <button class="rail-item" data-target="sec-security" type="button">
-        <span>🔒 Security &amp; Voice</span>
-      </button>
-      <button class="rail-item" data-target="sec-data" type="button">
-        <span>💾 Data &amp; Session</span>
-      </button>
-
-      <div class="rail-divider"></div>
-      <a class="rail-link" href="./chat.html">
-        <span>💬 GOMUTION AI &amp; Chats</span>
-        <span>→</span>
-      </a>
-      <a class="rail-link" href="./stream.html">
-        <span>🎬 Video Streams</span>
-        <span>→</span>
-      </a>
-      <a class="rail-link" href="./auth.html">
-        <span>🔑 Account Switch</span>
-        <span>→</span>
-      </a>
-    </nav>
-
-    <div class="content-col">
-      <div class="banner-msg" id="statusBanner" role="status" aria-live="polite"></div>
-
-      <section class="hero-card">
-        <div class="hero-profile">
-          <div class="avatar" id="heroAvatar">
-            <span id="heroInitials">GM</span>
-            <span class="online-dot"></span>
-          </div>
-          <div>
-            <div class="hero-handle" id="heroHandle">@member</div>
-            <div class="hero-meta" id="heroMeta">gomution.pages.dev • Synced preferences</div>
-          </div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn-secondary" id="quickThemeToggleBtn" type="button">🌓 Toggle Theme</button>
-          <a class="btn-secondary" href="./chat.html">Open Chat</a>
-        </div>
-      </section>
-
-      <section class="group-card" id="sec-profile">
-        <div class="group-title">
-          <span>Profile &amp; Appearance</span>
-          <span style="font-size:0.7rem; color:var(--text-muted); text-transform:none; letter-spacing:0;">Synced to RTDB &amp; device</span>
-        </div>
-
-        <div class="grid-2">
-          <div class="field-row">
-            <label for="settingUsername">Username (@handle)</label>
-            <input type="text" id="settingUsername" placeholder="Enter your username" autocomplete="off" />
-          </div>
-
-          <div class="field-row">
-            <label for="settingThemeSelect">App Theme</label>
-            <select id="settingThemeSelect">
-              <option value="dark">Dark Mode</option>
-              <option value="light">Light Mode</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="field-row">
-            <label for="settingProfileAvatarFile">Profile Picture</label>
-            <input type="file" id="settingProfileAvatarFile" accept="image/*" />
-          </div>
-
-          <div class="field-row">
-            <label for="settingChatBg">Default Chat Wallpaper Color</label>
-            <input type="color" id="settingChatBg" value="#090d14" />
-          </div>
-        </div>
-      </section>
-
-      <section class="group-card" id="sec-messaging">
-        <div class="group-title">
-          <span>Messaging &amp; Status</span>
-          <span style="font-size:0.7rem; color:var(--text-muted); text-transform:none; letter-spacing:0;">27h status expiry</span>
-        </div>
-
-        <div class="grid-2">
-          <div class="field-row">
-            <label for="settingDisappearSec">Disappearing Messages Timer</label>
-            <select id="settingDisappearSec">
-              <option value="0">Off</option>
-              <option value="30">30 Seconds</option>
-              <option value="300">5 Minutes</option>
-              <option value="3600">1 Hour</option>
-            </select>
-          </div>
-
-          <div class="field-row">
-            <label for="settingStatusText">Your Status Caption (27h Expiry)</label>
-            <input type="text" id="settingStatusText" placeholder="Share a quick status update..." />
-          </div>
-        </div>
-
-        <div class="toggle-row">
-          <div>
-            <div>Enable Split-Challenge Game in Drawer</div>
-            <div class="toggle-desc">Shows engineering &amp; logic mini-challenges inside the chat workspace drawer.</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="settingGameEnabled" checked />
-            <span class="slider"></span>
-          </label>
-        </div>
-      </section>
-
-      <section class="group-card" id="sec-security">
-        <div class="group-title">
-          <span>Security, Voice &amp; Data</span>
-          <span style="font-size:0.7rem; color:var(--text-muted); text-transform:none; letter-spacing:0;">Local &amp; WebAuthn</span>
-        </div>
-
-        <div class="toggle-row">
-          <div>
-            <div>Data Saver Mode</div>
-            <div class="toggle-desc">Prefers local/offline processing and reduces background network usage when enabled.</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="settingDataSaver" />
-            <span class="slider"></span>
-          </label>
-        </div>
-
-        <div class="toggle-row">
-          <div>
-            <div>Voice Lock (Focus on Your Voice in Live AI)</div>
-            <div class="toggle-desc">Prioritizes your voice input during GOMUTION AI live voice sessions.</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="settingVoiceLock" />
-            <span class="slider"></span>
-          </label>
-        </div>
-
-        <div class="toggle-row">
-          <div>
-            <div>Enable App Lock (Security Question)</div>
-            <div class="toggle-desc">Prompts for your security answer or fingerprint when opening chat.</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="settingLockEnabled" />
-            <span class="slider"></span>
-          </label>
-        </div>
-
-        <div class="grid-2" style="margin-top:12px;">
-          <div class="field-row">
-            <label for="settingSecQuestion">Security Question</label>
-            <input type="text" id="settingSecQuestion" placeholder="e.g. What is my favorite engineering project?" />
-          </div>
-
-          <div class="field-row">
-            <label for="settingSecAnswer">Security Answer</label>
-            <input type="password" id="settingSecAnswer" placeholder="Secret answer for recovery" autocomplete="off" />
-          </div>
-        </div>
-
-        <div class="toggle-row" style="margin-top:6px;">
-          <div>
-            <div>Biometric Fingerprint Unlock (WebAuthn)</div>
-            <div class="toggle-desc" id="biometricStatusDesc">Not enrolled on this device yet.</div>
-          </div>
-          <button class="btn-secondary" id="registerBiometricBtn" type="button">Enroll Fingerprint</button>
-        </div>
-      </section>
-
-      <section class="group-card" id="sec-data">
-        <div class="group-title">
-          <span>Data Export &amp; Session</span>
-          <span style="font-size:0.7rem; color:var(--text-muted); text-transform:none; letter-spacing:0;">JSON &amp; Account</span>
-        </div>
-
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn-secondary" id="exportSettingsBtn" type="button">⬇️ Export Settings JSON</button>
-          <button class="btn-secondary" id="resetSettingsBtn" type="button">↺ Reset Defaults</button>
-          <button class="btn-danger" id="signOutBtn" type="button">🚪 Sign Out</button>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <footer class="sticky-footer">
-    <div class="sticky-footer-inner">
-      <span style="font-size:0.78rem; color:var(--text-secondary);" id="saveHintText">Unsaved changes are not applied until saved.</span>
-      <div class="footer-actions">
-        <a class="btn-secondary" href="./chat.html">Cancel</a>
-        <button class="btn-primary" id="saveSettingsBtn" type="button">Save Settings</button>
+      <div class="wa-bubble-wrap">
+        <button class="wa-thought-bubble" id="heroBubbleBtn" type="button" title="Tap to edit status note">
+          <span id="heroBubbleText">Building with GOMUTION</span>
+        </button>
       </div>
+
+      <div class="wa-avatar-stage">
+        <button class="wa-avatar-circle" id="heroAvatarBtn" type="button" title="Edit profile photo">
+          <span id="heroInitials">GM</span>
+        </button>
+        <button class="wa-name-trigger" id="heroNameTrigger" type="button" title="Account options">
+          <span id="heroDisplayName">GOMUTION MEMBER</span>
+          <span style="font-size:0.9rem; color:var(--wa-subtext);">⌄</span>
+        </button>
+        <div class="wa-handle-sub" id="heroHandleSub">@member</div>
+
+        <div class="wa-switcher-drawer" id="accountDrawer">
+          <div class="wa-switcher-row">
+            <span id="drawerAccountLabel">Signed in as @member</span>
+            <a href="./auth.html">Switch account →</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="wa-toast" id="waToast" role="status" aria-live="polite"></div>
+
+    <!-- MAIN SETTINGS LIST -->
+    <div id="mainMenuView">
+      <div class="wa-filter-bar" id="filterBar">
+        <input class="wa-input" type="search" id="filterSettingsInput" placeholder="Filter settings options..." autocomplete="off" />
+      </div>
+
+      <div class="wa-promo-card" id="promoCard">
+        <div class="wa-promo-left">
+          <div class="wa-promo-icon">+</div>
+          <div>
+            <div class="wa-promo-title">Add an account</div>
+            <div class="wa-promo-desc">
+              Switch between GOMUTION profiles with a tap.
+              <a class="wa-promo-link" href="./auth.html">Add account</a>
+            </div>
+          </div>
+        </div>
+        <button class="wa-promo-close" id="closePromoBtn" type="button" aria-label="Dismiss">✕</button>
+      </div>
+
+      <nav class="wa-menu-list" aria-label="Settings Categories">
+        <button class="wa-menu-row" data-view="profile" type="button">
+          <span class="wa-row-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
+          </span>
+          <span class="wa-row-text">
+            <div class="wa-row-title">Profile</div>
+            <div class="wa-row-sub" id="summaryProfile">Display name, @username, profile photo</div>
+          </span>
+          <span class="wa-row-arrow">›</span>
+        </button>
+
+        <button class="wa-menu-row" data-view="chats" type="button">
+          <span class="wa-row-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 12c0 4.4-4 8-9 8-1.3 0-2.6-.2-3.7-.7L3 21l1.6-4.3C3.6 15.3 3 13.7 3 12c0-4.4 4-8 9-8s9 3.6 9 8z"/></svg>
+          </span>
+          <span class="wa-row-text">
+            <div class="wa-row-title">Chats</div>
+            <div class="wa-row-sub" id="summaryChats">Wallpaper image, disappearing messages, status note</div>
+          </span>
+          <span class="wa-row-arrow">›</span>
+        </button>
+
+        <button class="wa-menu-row" data-view="privacy" type="button">
+          <span class="wa-row-icon">
+            <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </span>
+          <span class="wa-row-text">
+            <div class="wa-row-title">Privacy</div>
+            <div class="wa-row-sub" id="summaryPrivacy">App lock, fingerprint unlock, secret vault</div>
+          </span>
+          <span class="wa-row-arrow">›</span>
+        </button>
+
+        <button class="wa-menu-row" data-view="appearance" type="button">
+          <span class="wa-row-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="wa-row-text">
+            <div class="wa-row-title">Appearance &amp; Data</div>
+            <div class="wa-row-sub" id="summaryAppearance">Dark or light theme, save mobile data</div>
+          </span>
+          <span class="wa-row-arrow">›</span>
+        </button>
+
+        <button class="wa-menu-row" data-view="backup" type="button">
+          <span class="wa-row-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </span>
+          <span class="wa-row-text">
+            <div class="wa-row-title">Backup &amp; Account</div>
+            <div class="wa-row-sub">Download backup, restore, reset, sign out</div>
+          </span>
+          <span class="wa-row-arrow">›</span>
+        </button>
+
+        <div class="wa-section-label">GOMUTION Spaces</div>
+
+        <a class="wa-menu-row" href="./chat.html" style="text-decoration:none;">
+          <span class="wa-row-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          </span>
+          <span class="wa-row-text">
+            <div class="wa-row-title">Open Chats &amp; AI</div>
+            <div class="wa-row-sub">Jump back to your messages and status updates</div>
+          </span>
+          <span class="wa-row-arrow">›</span>
+        </a>
+
+        <a class="wa-menu-row" href="./stream.html" style="text-decoration:none;">
+          <span class="wa-row-icon">
+            <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </span>
+          <span class="wa-row-text">
+            <div class="wa-row-title">Streams</div>
+            <div class="wa-row-sub">Watch live &amp; video feeds on GOMUTION</div>
+          </span>
+          <span class="wa-row-arrow">›</span>
+        </a>
+      </nav>
     </div>
-  </footer>
+
+    <!-- FOCUSED SUB-VIEW 1: PROFILE (#profile) -->
+    <section class="wa-subview" id="view-profile" data-title="Profile">
+      <div class="wa-sub-head">
+        <button class="wa-icon-btn" type="button" data-back-menu aria-label="Back to settings">←</button>
+        <h2 class="wa-sub-title">Profile</h2>
+      </div>
+
+      <div class="wa-card">
+        <div class="wa-field">
+          <label class="wa-label" for="inpDisplayName">Display Name</label>
+          <input class="wa-input" type="text" id="inpDisplayName" maxlength="60" placeholder="What people see on your profile" />
+        </div>
+
+        <div class="wa-field">
+          <label class="wa-label" for="inpUsername">Username (@handle)</label>
+          <input class="wa-input" type="text" id="inpUsername" maxlength="28" placeholder="your_handle" autocomplete="off" />
+          <div class="wa-meta-hint" id="handleCheckHint">Letters, numbers, and underscores only.</div>
+        </div>
+
+        <div class="wa-field">
+          <span class="wa-label">Profile Photo</span>
+          <div class="wa-file-card" id="avatarPickerCard" role="button" tabindex="0">
+            <div class="wa-file-meta">
+              <div class="wa-file-name" id="avatarPickerLabel">Choose profile photo</div>
+              <div class="wa-file-hint">PNG or JPEG • Updates your circle avatar</div>
+            </div>
+            <span class="wa-btn wa-btn-chip">Choose</span>
+          </div>
+          <input class="wa-hidden-file" type="file" id="avatarFileInput" accept="image/*" />
+        </div>
+      </div>
+    </section>
+
+    <!-- FOCUSED SUB-VIEW 2: CHATS (#chats) -->
+    <section class="wa-subview" id="view-chats" data-title="Chats">
+      <div class="wa-sub-head">
+        <button class="wa-icon-btn" type="button" data-back-menu aria-label="Back to settings">←</button>
+        <h2 class="wa-sub-title">Chats</h2>
+      </div>
+
+      <div class="wa-card">
+        <div class="wa-field">
+          <label class="wa-label" for="inpStatusNote">Status Note (27 Hours)</label>
+          <input class="wa-input" type="text" id="inpStatusNote" maxlength="120" placeholder="Share a quick status note..." />
+          <div class="wa-preset-row" id="statusPresets">
+            <button class="wa-preset-chip" type="button" data-preset="Building with GOMUTION">Building with GOMUTION</button>
+            <button class="wa-preset-chip" type="button" data-preset="In the lab right now">In the lab right now</button>
+            <button class="wa-preset-chip" type="button" data-preset="Available to chat">Available to chat</button>
+            <button class="wa-preset-chip" type="button" data-preset="Focused — back soon">Focused — back soon</button>
+          </div>
+        </div>
+
+        <div class="wa-field">
+          <label class="wa-label" for="selDisappear">Disappearing Messages</label>
+          <select class="wa-select" id="selDisappear">
+            <option value="0">Off — Keep messages</option>
+            <option value="30">Delete after 30 seconds</option>
+            <option value="300">Delete after 5 minutes</option>
+            <option value="3600">Delete after 1 hour</option>
+          </select>
+        </div>
+
+        <div class="wa-field">
+          <span class="wa-label">Chat Wallpaper Image</span>
+          <div class="wa-file-card" id="wallpaperPickerCard" role="button" tabindex="0">
+            <div class="wa-file-meta">
+              <div class="wa-file-name" id="wallpaperPickerLabel">Pick an image for your chat wallpaper</div>
+              <div class="wa-file-hint">Shows behind your messages in chat</div>
+            </div>
+            <span class="wa-btn wa-btn-chip">Pick Image</span>
+          </div>
+          <input class="wa-hidden-file" type="file" id="wallpaperFileInput" accept="image/*" />
+        </div>
+
+        <div class="wa-field">
+          <span class="wa-label">Backdrop Tone &amp; Live Preview</span>
+          <div class="wa-mood-row">
+            <button class="wa-mood-dot active" data-bg="#0b141a" style="background:#0b141a;" title="Deep Slate" type="button"></button>
+            <button class="wa-mood-dot" data-bg="#0d221c" style="background:#0d221c;" title="Emerald Night" type="button"></button>
+            <button class="wa-mood-dot" data-bg="#122133" style="background:#122133;" title="Night Blue" type="button"></button>
+            <button class="wa-mood-dot" data-bg="#22131b" style="background:#22131b;" title="Berry Dusk" type="button"></button>
+            <button class="wa-mood-dot" data-bg="#efeae2" style="background:#efeae2;" title="Warm Light" type="button"></button>
+          </div>
+          <div class="wa-wallpaper-preview" id="wallpaperPreviewBox">
+            <span id="wallpaperPreviewText">Chat Wallpaper Preview</span>
+            <button class="wa-btn wa-btn-chip" id="clearWallpaperBtn" type="button">Remove Image</button>
+          </div>
+        </div>
+
+        <div class="wa-toggle-item">
+          <div>
+            <div class="wa-toggle-title">Interactive Challenges</div>
+            <div class="wa-toggle-sub">Show quick mini-games inside the chat panel.</div>
+          </div>
+          <label class="wa-switch">
+            <input type="checkbox" id="chkGame" checked />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOCUSED SUB-VIEW 3: PRIVACY (#privacy) -->
+    <section class="wa-subview" id="view-privacy" data-title="Privacy">
+      <div class="wa-sub-head">
+        <button class="wa-icon-btn" type="button" data-back-menu aria-label="Back to settings">←</button>
+        <h2 class="wa-sub-title">Privacy</h2>
+      </div>
+
+      <div class="wa-card">
+        <div class="wa-toggle-item">
+          <div>
+            <div class="wa-toggle-title">App Lock</div>
+            <div class="wa-toggle-sub">Require verification before opening chats.</div>
+          </div>
+          <label class="wa-switch">
+            <input type="checkbox" id="chkAppLock" />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+
+        <div class="wa-toggle-item">
+          <div>
+            <div class="wa-toggle-title">Secret Vault Protection</div>
+            <div class="wa-toggle-sub">Keeps your recovery details and backups scrambled safely.</div>
+          </div>
+          <label class="wa-switch">
+            <input type="checkbox" id="chkVault" checked />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+
+        <div class="wa-field" style="margin-top:12px;">
+          <label class="wa-label" for="inpSecQuestion">Recovery Question</label>
+          <input class="wa-input" type="text" id="inpSecQuestion" placeholder="e.g. What was my first project?" />
+        </div>
+
+        <div class="wa-field">
+          <label class="wa-label" for="inpSecAnswer">Secret Answer</label>
+          <div class="wa-input-row">
+            <input class="wa-input" type="password" id="inpSecAnswer" placeholder="Your secret answer" autocomplete="off" />
+            <button class="wa-btn wa-btn-chip" id="toggleAnswerBtn" type="button">Show</button>
+            <button class="wa-btn wa-btn-chip" id="rotateVaultBtn" type="button">New Key</button>
+          </div>
+        </div>
+
+        <div class="wa-toggle-item">
+          <div>
+            <div class="wa-toggle-title">Fingerprint Unlock</div>
+            <div class="wa-toggle-sub" id="bioStatusText">Not set up on this device yet.</div>
+          </div>
+          <button class="wa-btn wa-btn-chip" id="startBioBtn" type="button">Set Up</button>
+        </div>
+
+        <div class="wa-bio-confirm" id="bioConfirmBox">
+          <div class="wa-toggle-title" style="margin-bottom:4px;">Confirm Fingerprint</div>
+          <p class="wa-toggle-sub" style="margin-bottom:10px;">
+            Tap Confirm below to link your device fingerprint or passkey.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="wa-btn wa-btn-green" id="confirmBioBtn" type="button">Confirm Fingerprint</button>
+            <button class="wa-btn wa-btn-chip" id="cancelBioBtn" type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOCUSED SUB-VIEW 4: APPEARANCE & DATA (#appearance) -->
+    <section class="wa-subview" id="view-appearance" data-title="Appearance & Data">
+      <div class="wa-sub-head">
+        <button class="wa-icon-btn" type="button" data-back-menu aria-label="Back to settings">←</button>
+        <h2 class="wa-sub-title">Appearance &amp; Data</h2>
+      </div>
+
+      <div class="wa-card">
+        <div class="wa-field">
+          <label class="wa-label" for="selTheme">Theme</label>
+          <select class="wa-select" id="selTheme">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+          </select>
+        </div>
+
+        <div class="wa-toggle-item">
+          <div>
+            <div class="wa-toggle-title">Save Mobile Data</div>
+            <div class="wa-toggle-sub">Reduce extra background activity when on mobile data.</div>
+          </div>
+          <label class="wa-switch">
+            <input type="checkbox" id="chkDataSaver" />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+
+        <div class="wa-toggle-item">
+          <div>
+            <div class="wa-toggle-title">Live Voice Focus</div>
+            <div class="wa-toggle-sub">Keep voice chat tuned cleanly to your voice.</div>
+          </div>
+          <label class="wa-switch">
+            <input type="checkbox" id="chkVoiceLock" />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOCUSED SUB-VIEW 5: BACKUP & ACCOUNT (#backup) -->
+    <section class="wa-subview" id="view-backup" data-title="Backup & Account">
+      <div class="wa-sub-head">
+        <button class="wa-icon-btn" type="button" data-back-menu aria-label="Back to settings">←</button>
+        <h2 class="wa-sub-title">Backup &amp; Account</h2>
+      </div>
+
+      <div class="wa-card">
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="wa-btn wa-btn-chip" id="exportBackupBtn" type="button">Download Backup</button>
+          <button class="wa-btn wa-btn-chip" id="importBackupBtn" type="button">Restore Backup</button>
+          <input class="wa-hidden-file" type="file" id="backupFileInput" accept="application/json,.json" />
+          <button class="wa-btn wa-btn-chip" id="resetDefaultsBtn" type="button">Reset Defaults</button>
+          <button class="wa-btn wa-btn-danger" id="signOutBtn" type="button">Sign Out</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Sticky Save Bar -->
+    <footer class="wa-bottom-dock">
+      <div class="wa-dock-inner">
+        <span class="wa-dock-text" id="dockStatus">Tap Save when you make changes</span>
+        <div style="display:flex; gap:8px;">
+          <button class="wa-btn wa-btn-chip" id="dockMenuBtn" type="button">All Settings</button>
+          <button class="wa-btn wa-btn-green" id="dockSaveBtn" type="button">Save</button>
+        </div>
+      </div>
+    </footer>
+  </div>
 
   <script src="./js/core.js"></script>
   <script>
@@ -810,147 +1251,409 @@
       const session = await C.requireSession("./auth.html");
       if (!session) return;
 
+      const SUBVIEWS = ["profile", "chats", "privacy", "appearance", "backup"];
       const TWENTY_SEVEN_HOURS_MS = 27 * 60 * 60 * 1000;
 
-      let pendingAvatarDataUrl = "";
-      let settings = {
+      let currentView = "menu";
+      let pendingAvatarUrl = "";
+      let pendingWallpaperUrl = "";
+      let hasUnsavedChanges = false;
+      let handleCheckTimer = null;
+
+      let cfg = {
         username: C.cleanHandle(session.handle) || "member",
+        displayName: session.displayName || session.name || "",
         avatarUrl: "",
         theme: "dark",
         disappearSec: 0,
         statusText: "Building with GOMUTION",
         dataSaver: false,
         lockEnabled: false,
+        strongCrypto: true,
         secQuestion: "",
         secAnswer: "",
+        encryptedVault: null,
+        vaultKeySalt: "",
         biometricEnabled: false,
         voiceLock: false,
         gameEnabled: true,
-        defaultChatBg: "#090d14"
+        defaultChatBg: "#0b141a",
+        wallpaperImageUrl: ""
       };
 
       const el = {
-        banner: document.getElementById("statusBanner"),
-        heroAvatar: document.getElementById("heroAvatar"),
+        toast: document.getElementById("waToast"),
+        syncDot: document.getElementById("syncDot"),
+        syncPillText: document.getElementById("syncPillText"),
+        filterBar: document.getElementById("filterBar"),
+        filterInput: document.getElementById("filterSettingsInput"),
+        mainMenuView: document.getElementById("mainMenuView"),
+        promoCard: document.getElementById("promoCard"),
+        accountDrawer: document.getElementById("accountDrawer"),
+        drawerAccountLabel: document.getElementById("drawerAccountLabel"),
+        heroBubbleText: document.getElementById("heroBubbleText"),
+        heroAvatarBtn: document.getElementById("heroAvatarBtn"),
         heroInitials: document.getElementById("heroInitials"),
-        heroHandle: document.getElementById("heroHandle"),
-        heroMeta: document.getElementById("heroMeta"),
-        username: document.getElementById("settingUsername"),
-        themeSelect: document.getElementById("settingThemeSelect"),
-        avatarFile: document.getElementById("settingProfileAvatarFile"),
-        chatBg: document.getElementById("settingChatBg"),
-        disappearSec: document.getElementById("settingDisappearSec"),
-        statusText: document.getElementById("settingStatusText"),
-        gameEnabled: document.getElementById("settingGameEnabled"),
-        dataSaver: document.getElementById("settingDataSaver"),
-        voiceLock: document.getElementById("settingVoiceLock"),
-        lockEnabled: document.getElementById("settingLockEnabled"),
-        secQuestion: document.getElementById("settingSecQuestion"),
-        secAnswer: document.getElementById("settingSecAnswer"),
-        biometricBtn: document.getElementById("registerBiometricBtn"),
-        biometricDesc: document.getElementById("biometricStatusDesc"),
-        saveHint: document.getElementById("saveHintText")
+        heroDisplayName: document.getElementById("heroDisplayName"),
+        heroHandleSub: document.getElementById("heroHandleSub"),
+        summaryProfile: document.getElementById("summaryProfile"),
+        summaryChats: document.getElementById("summaryChats"),
+        summaryPrivacy: document.getElementById("summaryPrivacy"),
+        summaryAppearance: document.getElementById("summaryAppearance"),
+        displayName: document.getElementById("inpDisplayName"),
+        username: document.getElementById("inpUsername"),
+        handleCheckHint: document.getElementById("handleCheckHint"),
+        avatarPickerCard: document.getElementById("avatarPickerCard"),
+        avatarFileInput: document.getElementById("avatarFileInput"),
+        avatarPickerLabel: document.getElementById("avatarPickerLabel"),
+        statusNote: document.getElementById("inpStatusNote"),
+        disappear: document.getElementById("selDisappear"),
+        wallpaperPickerCard: document.getElementById("wallpaperPickerCard"),
+        wallpaperFileInput: document.getElementById("wallpaperFileInput"),
+        wallpaperPickerLabel: document.getElementById("wallpaperPickerLabel"),
+        wallpaperPreviewBox: document.getElementById("wallpaperPreviewBox"),
+        wallpaperPreviewText: document.getElementById("wallpaperPreviewText"),
+        game: document.getElementById("chkGame"),
+        appLock: document.getElementById("chkAppLock"),
+        vault: document.getElementById("chkVault"),
+        secQuestion: document.getElementById("inpSecQuestion"),
+        secAnswer: document.getElementById("inpSecAnswer"),
+        toggleAnswerBtn: document.getElementById("toggleAnswerBtn"),
+        rotateVaultBtn: document.getElementById("rotateVaultBtn"),
+        bioStatusText: document.getElementById("bioStatusText"),
+        startBioBtn: document.getElementById("startBioBtn"),
+        bioConfirmBox: document.getElementById("bioConfirmBox"),
+        confirmBioBtn: document.getElementById("confirmBioBtn"),
+        cancelBioBtn: document.getElementById("cancelBioBtn"),
+        theme: document.getElementById("selTheme"),
+        dataSaver: document.getElementById("chkDataSaver"),
+        voiceLock: document.getElementById("chkVoiceLock"),
+        dockStatus: document.getElementById("dockStatus")
       };
 
-      function currentHandle() {
-        return C.cleanHandle(el.username ? el.username.value : settings.username) || C.cleanHandle(session.handle) || "member";
+      function getHandle() {
+        return C.cleanHandle(el.username ? el.username.value : cfg.username) || C.cleanHandle(session.handle) || "member";
       }
 
-      function showBanner(msg, type = "success") {
-        el.banner.textContent = msg;
-        el.banner.className = `banner-msg show ${type}`;
+      function markDirty(message = "Unsaved changes — tap Save") {
+        hasUnsavedChanges = true;
+        el.syncDot.classList.add("dirty");
+        el.syncPillText.textContent = "Unsaved";
+        el.dockStatus.textContent = message;
       }
 
-      function applyTheme() {
-        const mode = settings.theme === "light" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", mode);
-        if (el.themeSelect) el.themeSelect.value = mode;
+      function markClean(message = "All changes saved") {
+        hasUnsavedChanges = false;
+        el.syncDot.classList.remove("dirty");
+        el.syncPillText.textContent = "Synced";
+        el.dockStatus.textContent = message;
       }
 
-      function renderAvatarInto(container, initials, avatarUrl) {
-        const existingImg = container.querySelector("img");
-        if (existingImg) existingImg.remove();
-        const span = container.querySelector("span:not(.online-dot)");
-        if (avatarUrl && C.isSafeMediaUrl(avatarUrl)) {
-          const img = document.createElement("img");
-          img.src = avatarUrl;
-          img.alt = initials;
-          img.onerror = () => {
-            img.remove();
-            if (span) {
-              span.textContent = initials;
-              span.style.display = "";
-            }
-          };
-          container.insertBefore(img, container.firstChild);
-          if (span) span.style.display = "none";
-        } else if (span) {
-          span.textContent = initials;
-          span.style.display = "";
+      function showToast(msg, type = "ok") {
+        el.toast.textContent = msg;
+        el.toast.className = `wa-toast show ${type}`;
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.toast.classList.remove("show"), 3800);
+      }
+
+      function showView(viewName, updateHash = true) {
+        if (viewName === "menu" || !SUBVIEWS.includes(viewName)) {
+          currentView = "menu";
+          el.mainMenuView.style.display = "block";
+          document.querySelectorAll(".wa-subview").forEach((v) => v.classList.remove("active"));
+          if (updateHash) {
+            try { history.replaceState(null, "", "#menu"); } catch (_e) {}
+          }
+          return;
+        }
+
+        currentView = viewName;
+        el.mainMenuView.style.display = "none";
+        el.filterBar.classList.remove("open");
+        document.querySelectorAll(".wa-subview").forEach((v) => {
+          v.classList.toggle("active", v.id === `view-${viewName}`);
+        });
+        if (updateHash) {
+          try { history.replaceState(null, "", `#${viewName}`); } catch (_e) {}
         }
       }
 
-      function syncHeroAndForm() {
-        const h = C.cleanHandle(settings.username || session.handle) || "member";
-        el.heroHandle.textContent = "@" + h;
-        el.heroInitials.textContent = h.slice(0, 2).toUpperCase();
-        renderAvatarInto(el.heroAvatar, h.slice(0, 2).toUpperCase(), pendingAvatarDataUrl || settings.avatarUrl);
-        el.heroMeta.textContent = `${settings.statusText || "Active on GOMUTION"} • gomution.pages.dev`;
-
-        el.username.value = h;
-        el.themeSelect.value = settings.theme === "light" ? "light" : "dark";
-        el.chatBg.value = settings.defaultChatBg || (settings.theme === "light" ? "#eef3f8" : "#090d14");
-        el.disappearSec.value = String(settings.disappearSec || 0);
-        el.statusText.value = settings.statusText || "";
-        el.gameEnabled.checked = settings.gameEnabled !== false;
-        el.dataSaver.checked = Boolean(settings.dataSaver);
-        el.voiceLock.checked = Boolean(settings.voiceLock);
-        el.lockEnabled.checked = Boolean(settings.lockEnabled);
-        el.secQuestion.value = settings.secQuestion || "";
-        el.secAnswer.value = settings.secAnswer || "";
-        el.biometricDesc.textContent = settings.biometricEnabled
-          ? "Fingerprint enrolled for @" + h
-          : "Not enrolled on this device yet.";
-        el.biometricBtn.textContent = settings.biometricEnabled ? "✓ Enrolled" : "Enroll Fingerprint";
+      function bytesToB64(bytes) {
+        let out = "";
+        for (let i = 0; i < bytes.length; i++) out += String.fromCharCode(bytes[i]);
+        return btoa(out);
       }
 
-      async function loadPersistedSettings() {
-        const baseHandle = C.cleanHandle(session.handle) || "member";
+      function b64ToBytes(b64) {
+        const bin = atob(b64);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      async function ensureSalt(handle) {
+        const clean = C.cleanHandle(handle) || "member";
+        const key = `gomution_salt_v3_${clean}`;
+        let b64 = cfg.vaultKeySalt || "";
+        if (!b64) {
+          try { b64 = localStorage.getItem(key) || ""; } catch (_e) {}
+        }
+        if (!b64) {
+          const rand = new Uint8Array(16);
+          crypto.getRandomValues(rand);
+          b64 = bytesToB64(rand);
+        }
+        cfg.vaultKeySalt = b64;
+        try { localStorage.setItem(key, b64); } catch (_e) {}
+        return b64ToBytes(b64);
+      }
+
+      async function deriveVaultKey(handle, saltBytes) {
+        const seed = `${C.cleanHandle(handle)}::GOMUTION_STRONG_VAULT::${session.uid || session.email || "user"}`;
+        const base = await crypto.subtle.importKey(
+          "raw",
+          new TextEncoder().encode(seed),
+          "PBKDF2",
+          false,
+          ["deriveKey"]
+        );
+        return crypto.subtle.deriveKey(
+          {
+            name: "PBKDF2",
+            salt: saltBytes,
+            iterations: 250000,
+            hash: "SHA-256"
+          },
+          base,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["encrypt", "decrypt"]
+        );
+      }
+
+      async function sealVault(handle, payload) {
+        const clean = C.cleanHandle(handle) || "member";
+        const salt = await ensureSalt(clean);
+        const key = await deriveVaultKey(clean, salt);
+        const iv = new Uint8Array(12);
+        crypto.getRandomValues(iv);
+        const aad = new TextEncoder().encode(`gomution:vault:${clean}`);
+        const cipher = await crypto.subtle.encrypt(
+          { name: "AES-GCM", iv, additionalData: aad },
+          key,
+          new TextEncoder().encode(JSON.stringify(payload))
+        );
+        return {
+          v: 3,
+          salt: bytesToB64(salt),
+          iv: bytesToB64(iv),
+          ct: bytesToB64(new Uint8Array(cipher)),
+          ts: Date.now()
+        };
+      }
+
+      async function unsealVault(handle, vault) {
+        if (!vault || !vault.ct || !vault.iv || !vault.salt) return null;
         try {
-          const localAv = localStorage.getItem(`gomution_avatar_${baseHandle}`);
-          if (localAv) settings.avatarUrl = localAv;
+          const clean = C.cleanHandle(handle) || "member";
+          const key = await deriveVaultKey(clean, b64ToBytes(vault.salt));
+          const aad = new TextEncoder().encode(`gomution:vault:${clean}`);
+          const plain = await crypto.subtle.decrypt(
+            { name: "AES-GCM", iv: b64ToBytes(vault.iv), additionalData: aad },
+            key,
+            b64ToBytes(vault.ct)
+          );
+          return JSON.parse(new TextDecoder().decode(plain));
+        } catch (_e) {
+          return null;
+        }
+      }
+
+      function applyThemeAndWallpaper() {
+        const mode = cfg.theme === "light" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", mode);
+        if (el.theme) el.theme.value = mode;
+
+        const imgUrl = pendingWallpaperUrl || cfg.wallpaperImageUrl || "";
+        const tone = cfg.defaultChatBg || (mode === "light" ? "#efeae2" : "#0b141a");
+
+        try {
+          localStorage.setItem("gomution_theme", mode);
+          localStorage.setItem("gomution_chat_bg", tone);
+        } catch (_e) {}
+
+        el.wallpaperPreviewBox.style.backgroundColor = tone;
+        if (imgUrl && C.isSafeMediaUrl(imgUrl)) {
+          el.wallpaperPreviewBox.style.backgroundImage = `url('${imgUrl}')`;
+          el.wallpaperPreviewBox.style.backgroundSize = "cover";
+          el.wallpaperPreviewBox.style.backgroundPosition = "center";
+          el.wallpaperPreviewText.textContent = "Custom Wallpaper Image Active";
+        } else {
+          el.wallpaperPreviewBox.style.backgroundImage = "none";
+          el.wallpaperPreviewText.textContent = "Chat Wallpaper Preview";
+        }
+
+        document.querySelectorAll(".wa-mood-dot").forEach((dot) => {
+          dot.classList.toggle("active", !imgUrl && dot.getAttribute("data-bg") === tone);
+        });
+      }
+
+      function paintAvatar(container, initials, src) {
+        const existing = container.querySelector("img");
+        if (existing) existing.remove();
+        const label = container.querySelector("span");
+        if (src && C.isSafeMediaUrl(src)) {
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = initials;
+          img.onerror = () => {
+            img.remove();
+            if (label) {
+              label.textContent = initials;
+              label.style.display = "";
+            }
+          };
+          container.appendChild(img);
+          if (label) label.style.display = "none";
+        } else if (label) {
+          label.textContent = initials;
+          label.style.display = "";
+        }
+      }
+
+      function syncUI() {
+        const h = C.cleanHandle(cfg.username || session.handle) || "member";
+        const dn = String(cfg.displayName || "").trim();
+        const status = cfg.statusText || "Building with GOMUTION";
+
+        el.heroBubbleText.textContent = status;
+        el.heroInitials.textContent = h.slice(0, 2).toUpperCase();
+        paintAvatar(el.heroAvatarBtn, h.slice(0, 2).toUpperCase(), pendingAvatarUrl || cfg.avatarUrl);
+        el.heroDisplayName.textContent = dn ? dn.toUpperCase() : `@${h.toUpperCase()}`;
+        el.heroHandleSub.textContent = `@${h}`;
+        el.drawerAccountLabel.textContent = `Signed in as @${h}`;
+
+        el.summaryProfile.textContent = dn ? `${dn} • @${h}` : `@${h}`;
+        el.summaryChats.textContent = (pendingWallpaperUrl || cfg.wallpaperImageUrl)
+          ? `Custom wallpaper • ${status}`
+          : status;
+        el.summaryPrivacy.textContent = cfg.biometricEnabled
+          ? "Fingerprint active • Secret vault on"
+          : "App lock, fingerprint, secret vault";
+        el.summaryAppearance.textContent = `${cfg.theme === "light" ? "Light" : "Dark"} mode${cfg.dataSaver ? " • Data saver on" : ""}`;
+
+        el.displayName.value = dn;
+        el.username.value = h;
+        el.avatarPickerLabel.textContent = (pendingAvatarUrl || cfg.avatarUrl) ? "Profile photo selected" : "Choose profile photo";
+
+        el.statusNote.value = status;
+        el.disappear.value = String(cfg.disappearSec || 0);
+        el.wallpaperPickerLabel.textContent = (pendingWallpaperUrl || cfg.wallpaperImageUrl)
+          ? "Wallpaper image selected"
+          : "Pick an image for your chat wallpaper";
+        el.game.checked = cfg.gameEnabled !== false;
+
+        el.appLock.checked = Boolean(cfg.lockEnabled);
+        el.vault.checked = cfg.strongCrypto !== false;
+        el.secQuestion.value = cfg.secQuestion || "";
+        el.secAnswer.value = cfg.secAnswer || "";
+        el.bioStatusText.textContent = cfg.biometricEnabled
+          ? `Fingerprint unlock is active for @${h}`
+          : "Not set up on this device yet.";
+        el.startBioBtn.textContent = cfg.biometricEnabled ? "Active ✓" : "Set Up";
+
+        el.theme.value = cfg.theme === "light" ? "light" : "dark";
+        el.dataSaver.checked = Boolean(cfg.dataSaver);
+        el.voiceLock.checked = Boolean(cfg.voiceLock);
+
+        applyThemeAndWallpaper();
+      }
+
+      async function checkHandleAvailability(rawVal) {
+        const clean = C.cleanHandle(rawVal);
+        if (!clean || clean.length < 2) {
+          el.handleCheckHint.textContent = "Handle should be at least 2 characters.";
+          el.handleCheckHint.className = "wa-meta-hint warn";
+          return;
+        }
+        const currentOwned = C.cleanHandle(cfg.username || session.handle);
+        if (clean === currentOwned) {
+          el.handleCheckHint.textContent = `Your active handle (@${clean})`;
+          el.handleCheckHint.className = "wa-meta-hint ok";
+          return;
+        }
+        try {
+          const existing = await C.rtdb(`users/${clean}`, "GET");
+          if (existing && (existing.handle || existing.uid || existing.email)) {
+            el.handleCheckHint.textContent = `@${clean} is already in use by another account.`;
+            el.handleCheckHint.className = "wa-meta-hint warn";
+          } else {
+            el.handleCheckHint.textContent = `@${clean} looks available.`;
+            el.handleCheckHint.className = "wa-meta-hint ok";
+          }
+        } catch (_e) {
+          el.handleCheckHint.textContent = `Formatted as @${clean}`;
+          el.handleCheckHint.className = "wa-meta-hint";
+        }
+      }
+
+      async function loadState() {
+        const base = C.cleanHandle(session.handle) || "member";
+        try {
+          const av = localStorage.getItem(`gomution_avatar_${base}`);
+          if (av) cfg.avatarUrl = av;
+          const wp = localStorage.getItem(`gomution_wallpaper_${base}`);
+          if (wp) cfg.wallpaperImageUrl = wp;
         } catch (_e) {}
 
         try {
-          const saved = await C.rtdb(`gomution/userSettings/${baseHandle}`, "GET");
-          if (saved && typeof saved === "object") {
-            settings = { ...settings, ...saved };
+          const remote = await C.rtdb(`gomution/userSettings/${base}`, "GET");
+          if (remote && typeof remote === "object") {
+            cfg = { ...cfg, ...remote };
           }
         } catch (_e) {}
 
+        const active = C.cleanHandle(cfg.username) || base;
         try {
-          const activeH = C.cleanHandle(settings.username) || baseHandle;
-          const localAv2 = localStorage.getItem(`gomution_avatar_${activeH}`);
-          if (localAv2) settings.avatarUrl = localAv2;
+          const av2 = localStorage.getItem(`gomution_avatar_${active}`);
+          if (av2) cfg.avatarUrl = av2;
+          const wp2 = localStorage.getItem(`gomution_wallpaper_${active}`);
+          if (wp2 && !cfg.wallpaperImageUrl) cfg.wallpaperImageUrl = wp2;
         } catch (_e) {}
 
-        applyTheme();
-        syncHeroAndForm();
+        if (cfg.encryptedVault && cfg.encryptedVault.ct) {
+          const unsealed = await unsealVault(active, cfg.encryptedVault);
+          if (unsealed && typeof unsealed === "object") {
+            cfg.secQuestion = unsealed.secQuestion || cfg.secQuestion || "";
+            cfg.secAnswer = unsealed.secAnswer || cfg.secAnswer || "";
+          }
+        }
+
+        syncUI();
+        markClean("All changes saved");
       }
 
-      async function compressAvatarToDataUrl(file) {
+      async function scaleImage(file, maxEdge) {
         if (!file) return "";
         return new Promise((resolve) => {
           const reader = new FileReader();
           reader.onload = () => {
             const img = new Image();
             img.onload = () => {
+              let w = img.width;
+              let h = img.height;
+              if (w > h && w > maxEdge) {
+                h = Math.round((h * maxEdge) / w);
+                w = maxEdge;
+              } else if (h >= w && h > maxEdge) {
+                w = Math.round((w * maxEdge) / h);
+                h = maxEdge;
+              }
               const canvas = document.createElement("canvas");
-              canvas.width = 96;
-              canvas.height = 96;
-              const ctx = canvas.getContext("2d");
-              ctx.drawImage(img, 0, 0, 96, 96);
-              resolve(canvas.toDataURL("image/jpeg", 0.72));
+              canvas.width = Math.max(1, w);
+              canvas.height = Math.max(1, h);
+              canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL("image/jpeg", 0.82));
             };
             img.onerror = () => resolve("");
             img.src = String(reader.result || "");
@@ -960,20 +1663,20 @@
         });
       }
 
-      async function runBiometricEnroll() {
+      async function verifyFingerprint() {
         if (!window.PublicKeyCredential || !navigator.credentials) {
-          showBanner("Biometric passkeys/WebAuthn are not supported on this browser.", "error");
+          showToast("Fingerprint unlock isn't supported in this browser.", "err");
           return false;
         }
         try {
           const challenge = new Uint8Array(16);
           crypto.getRandomValues(challenge);
-          const userId = new TextEncoder().encode(currentHandle());
+          const uid = new TextEncoder().encode(getHandle());
           await navigator.credentials.create({
             publicKey: {
               challenge,
               rp: { name: "GOMUTION" },
-              user: { id: userId, name: currentHandle(), displayName: "@" + currentHandle() },
+              user: { id: uid, name: getHandle(), displayName: "@" + getHandle() },
               pubKeyCredParams: [{ alg: -7, type: "public-key" }, { alg: -257, type: "public-key" }],
               authenticatorSelection: { userVerification: "required" },
               timeout: 45000
@@ -981,153 +1684,409 @@
           });
           return true;
         } catch (_e) {
-          showBanner("Fingerprint enrollment cancelled or unavailable.", "error");
+          showToast("Fingerprint confirmation was cancelled.", "err");
           return false;
         }
       }
 
-      async function saveSettings() {
-        const nextHandle = currentHandle();
-        settings.username = nextHandle;
-        settings.theme = el.themeSelect.value === "light" ? "light" : "dark";
-        settings.defaultChatBg = el.chatBg.value || "#090d14";
-        settings.disappearSec = parseInt(el.disappearSec.value, 10) || 0;
-        settings.statusText = el.statusText.value.trim() || "Building with GOMUTION";
-        settings.gameEnabled = Boolean(el.gameEnabled.checked);
-        settings.dataSaver = Boolean(el.dataSaver.checked);
-        settings.voiceLock = Boolean(el.voiceLock.checked);
-        settings.lockEnabled = Boolean(el.lockEnabled.checked);
-        settings.secQuestion = el.secQuestion.value.trim();
-        settings.secAnswer = el.secAnswer.value.trim();
+      async function saveAll() {
+        const nextH = getHandle();
+        cfg.username = nextH;
+        cfg.displayName = el.displayName.value.trim();
+        cfg.statusText = el.statusNote.value.trim() || "Building with GOMUTION";
+        cfg.disappearSec = parseInt(el.disappear.value, 10) || 0;
+        cfg.gameEnabled = Boolean(el.game.checked);
+        cfg.lockEnabled = Boolean(el.appLock.checked);
+        cfg.strongCrypto = Boolean(el.vault.checked);
+        cfg.secQuestion = el.secQuestion.value.trim();
+        cfg.secAnswer = el.secAnswer.value.trim();
+        cfg.theme = el.theme.value === "light" ? "light" : "dark";
+        cfg.dataSaver = Boolean(el.dataSaver.checked);
+        cfg.voiceLock = Boolean(el.voiceLock.checked);
 
-        if (pendingAvatarDataUrl) {
-          settings.avatarUrl = pendingAvatarDataUrl;
-          pendingAvatarDataUrl = "";
-          try {
-            localStorage.setItem(`gomution_avatar_${nextHandle}`, settings.avatarUrl);
-          } catch (_e) {}
+        if (pendingAvatarUrl) {
+          cfg.avatarUrl = pendingAvatarUrl;
+          pendingAvatarUrl = "";
+          try { localStorage.setItem(`gomution_avatar_${nextH}`, cfg.avatarUrl); } catch (_e) {}
+        }
+        if (pendingWallpaperUrl) {
+          cfg.wallpaperImageUrl = pendingWallpaperUrl;
+          pendingWallpaperUrl = "";
+        }
+        try {
+          if (cfg.wallpaperImageUrl) {
+            localStorage.setItem(`gomution_wallpaper_${nextH}`, cfg.wallpaperImageUrl);
+          } else {
+            localStorage.removeItem(`gomution_wallpaper_${nextH}`);
+          }
+        } catch (_e) {}
+
+        if (cfg.strongCrypto) {
+          cfg.encryptedVault = await sealVault(nextH, {
+            secQuestion: cfg.secQuestion,
+            secAnswer: cfg.secAnswer
+          });
+        } else {
+          cfg.encryptedVault = null;
         }
 
-        applyTheme();
-        syncHeroAndForm();
+        const synced = {
+          ...cfg,
+          secAnswer: cfg.strongCrypto ? "" : cfg.secAnswer
+        };
+
+        syncUI();
 
         try {
-          await C.rtdb(`gomution/userSettings/${nextHandle}`, "PUT", settings);
-          await C.rtdb(`users/${nextHandle}/handle`, "PUT", nextHandle);
-          await C.rtdb(`users/${nextHandle}/statusLine`, "PUT", settings.statusText);
-          if (settings.avatarUrl) {
-            await C.rtdb(`users/${nextHandle}/avatarUrl`, "PUT", settings.avatarUrl);
+          await C.rtdb(`gomution/userSettings/${nextH}`, "PUT", synced);
+          await C.rtdb(`users/${nextH}/handle`, "PUT", nextH);
+          await C.rtdb(`users/${nextH}/displayName`, "PUT", cfg.displayName);
+          await C.rtdb(`users/${nextH}/statusLine`, "PUT", cfg.statusText);
+          if (cfg.avatarUrl) {
+            await C.rtdb(`users/${nextH}/avatarUrl`, "PUT", cfg.avatarUrl);
           }
           const now = Date.now();
-          await C.rtdb(`gomution/statuses/${nextHandle}`, "PUT", {
-            handle: nextHandle,
-            text: settings.statusText,
+          await C.rtdb(`gomution/statuses/${nextH}`, "PUT", {
+            handle: nextH,
+            displayName: cfg.displayName,
+            text: cfg.statusText,
             mediaType: "text",
             mediaDataUrl: "",
             fileName: "",
             updatedAt: now,
             expiresAt: now + TWENTY_SEVEN_HOURS_MS
           });
-          el.saveHint.textContent = "Saved to GOMUTION at " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-          showBanner("Settings saved and synced to GOMUTION.", "success");
+          markClean("Saved at " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
+          showToast("Your settings are saved.", "ok");
         } catch (err) {
-          showBanner("Saved locally; cloud sync error: " + (err && err.message ? err.message : "network issue"), "error");
+          markDirty("Saved on device — retry sync");
+          showToast("Saved on device; sync issue: " + (err && err.message ? err.message : "check connection"), "err");
         }
       }
 
-      el.avatarFile.addEventListener("change", async (e) => {
+      // Navigation & Search Filter
+      document.querySelectorAll(".wa-menu-row[data-view]").forEach((row) => {
+        row.addEventListener("click", () => showView(row.getAttribute("data-view")));
+      });
+
+      document.querySelectorAll("[data-back-menu]").forEach((btn) => {
+        btn.addEventListener("click", () => showView("menu"));
+      });
+
+      document.getElementById("dockMenuBtn").addEventListener("click", () => showView("menu"));
+
+      document.getElementById("topSearchBtn").addEventListener("click", () => {
+        if (currentView !== "menu") showView("menu");
+        const isOpen = el.filterBar.classList.toggle("open");
+        if (isOpen) {
+          setTimeout(() => el.filterInput.focus(), 80);
+        } else {
+          el.filterInput.value = "";
+          document.querySelectorAll(".wa-menu-row").forEach((r) => r.classList.remove("filtered-out"));
+        }
+      });
+
+      el.filterInput.addEventListener("input", (e) => {
+        const q = String(e.target.value || "").trim().toLowerCase();
+        document.querySelectorAll(".wa-menu-row").forEach((row) => {
+          const match = !q || row.textContent.toLowerCase().includes(q);
+          row.classList.toggle("filtered-out", !match);
+        });
+      });
+
+      // Live Dirty Tracking & Bubble Preview
+      [el.displayName, el.statusNote, el.secQuestion, el.secAnswer].forEach((inp) => {
+        inp.addEventListener("input", () => {
+          if (inp === el.statusNote) {
+            el.heroBubbleText.textContent = el.statusNote.value.trim() || "Building with GOMUTION";
+          }
+          markDirty();
+        });
+      });
+
+      [el.disappear, el.game, el.appLock, el.vault, el.dataSaver, el.voiceLock].forEach((ctrl) => {
+        ctrl.addEventListener("change", () => markDirty());
+      });
+
+      el.username.addEventListener("input", (e) => {
+        const cleaned = C.cleanHandle(e.target.value);
+        if (e.target.value !== cleaned) e.target.value = cleaned;
+        el.heroHandleSub.textContent = `@${cleaned || "member"}`;
+        markDirty();
+        clearTimeout(handleCheckTimer);
+        handleCheckTimer = setTimeout(() => checkHandleAvailability(cleaned), 350);
+      });
+
+      document.querySelectorAll("#statusPresets .wa-preset-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const val = chip.getAttribute("data-preset") || "";
+          el.statusNote.value = val;
+          el.heroBubbleText.textContent = val;
+          markDirty();
+        });
+      });
+
+      // Header Actions
+      el.heroNameTrigger.addEventListener("click", () => {
+        el.accountDrawer.classList.toggle("open");
+      });
+
+      el.heroBubbleBtn.addEventListener("click", () => {
+        showView("chats");
+        setTimeout(() => el.statusNote && el.statusNote.focus(), 120);
+      });
+
+      el.heroAvatarBtn.addEventListener("click", () => {
+        showView("profile");
+        setTimeout(() => el.avatarFileInput && el.avatarFileInput.click(), 120);
+      });
+
+      document.getElementById("closePromoBtn").addEventListener("click", () => {
+        el.promoCard.classList.add("hidden-card");
+      });
+
+      // Custom Image Pickers
+      el.avatarPickerCard.addEventListener("click", () => el.avatarFileInput.click());
+      el.avatarPickerCard.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.avatarFileInput.click(); }
+      });
+      el.avatarFileInput.addEventListener("change", async (e) => {
         const f = e.target.files && e.target.files[0];
         if (!f) return;
-        pendingAvatarDataUrl = await compressAvatarToDataUrl(f);
-        if (pendingAvatarDataUrl) {
-          renderAvatarInto(el.heroAvatar, currentHandle().slice(0, 2).toUpperCase(), pendingAvatarDataUrl);
-          el.saveHint.textContent = "New profile picture ready — click Save Settings to apply.";
+        pendingAvatarUrl = await scaleImage(f, 160);
+        if (pendingAvatarUrl) {
+          el.avatarPickerLabel.textContent = f.name;
+          paintAvatar(el.heroAvatarBtn, getHandle().slice(0, 2).toUpperCase(), pendingAvatarUrl);
+          markDirty("New photo ready — tap Save");
         }
+        el.avatarFileInput.value = "";
       });
 
-      el.themeSelect.addEventListener("change", () => {
-        settings.theme = el.themeSelect.value;
-        applyTheme();
+      el.wallpaperPickerCard.addEventListener("click", () => el.wallpaperFileInput.click());
+      el.wallpaperPickerCard.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.wallpaperFileInput.click(); }
+      });
+      el.wallpaperFileInput.addEventListener("change", async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        pendingWallpaperUrl = await scaleImage(f, 720);
+        if (pendingWallpaperUrl) {
+          el.wallpaperPickerLabel.textContent = f.name;
+          applyThemeAndWallpaper();
+          markDirty("Wallpaper image ready — tap Save");
+        }
+        el.wallpaperFileInput.value = "";
       });
 
-      document.getElementById("quickThemeToggleBtn").addEventListener("click", () => {
-        settings.theme = settings.theme === "dark" ? "light" : "dark";
-        applyTheme();
+      document.querySelectorAll(".wa-mood-dot[data-bg]").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          pendingWallpaperUrl = "";
+          cfg.wallpaperImageUrl = "";
+          cfg.defaultChatBg = dot.getAttribute("data-bg");
+          el.wallpaperPickerLabel.textContent = "Pick an image for your chat wallpaper";
+          applyThemeAndWallpaper();
+          markDirty();
+        });
       });
 
-      el.biometricBtn.addEventListener("click", async () => {
-        const ok = await runBiometricEnroll();
+      document.getElementById("clearWallpaperBtn").addEventListener("click", () => {
+        pendingWallpaperUrl = "";
+        cfg.wallpaperImageUrl = "";
+        el.wallpaperPickerLabel.textContent = "Pick an image for your chat wallpaper";
+        applyThemeAndWallpaper();
+        markDirty();
+      });
+
+      // Theme Switchers
+      el.theme.addEventListener("change", () => {
+        cfg.theme = el.theme.value;
+        applyThemeAndWallpaper();
+        markDirty();
+      });
+
+      document.getElementById("quickThemeBtn").addEventListener("click", () => {
+        cfg.theme = cfg.theme === "dark" ? "light" : "dark";
+        applyThemeAndWallpaper();
+        markDirty();
+      });
+
+      // Privacy & Fingerprint
+      el.toggleAnswerBtn.addEventListener("click", () => {
+        const hidden = el.secAnswer.type === "password";
+        el.secAnswer.type = hidden ? "text" : "password";
+        el.toggleAnswerBtn.textContent = hidden ? "Hide" : "Show";
+      });
+
+      el.rotateVaultBtn.addEventListener("click", async () => {
+        const fresh = new Uint8Array(16);
+        crypto.getRandomValues(fresh);
+        const h = getHandle();
+        cfg.vaultKeySalt = bytesToB64(fresh);
+        try { localStorage.setItem(`gomution_salt_v3_${h}`, cfg.vaultKeySalt); } catch (_e) {}
+        cfg.encryptedVault = await sealVault(h, {
+          secQuestion: el.secQuestion.value.trim(),
+          secAnswer: el.secAnswer.value.trim()
+        });
+        markDirty("New vault key generated — tap Save");
+        showToast("Generated a fresh vault key.", "ok");
+      });
+
+      el.startBioBtn.addEventListener("click", () => {
+        el.bioConfirmBox.classList.toggle("open");
+      });
+
+      el.cancelBioBtn.addEventListener("click", () => {
+        el.bioConfirmBox.classList.remove("open");
+      });
+
+      el.confirmBioBtn.addEventListener("click", async () => {
+        const ok = await verifyFingerprint();
         if (ok) {
-          settings.biometricEnabled = true;
-          el.biometricBtn.textContent = "✓ Enrolled";
-          el.biometricDesc.textContent = "Fingerprint enrolled for @" + currentHandle();
-          showBanner("Fingerprint biometric unlock enrolled.", "success");
+          cfg.biometricEnabled = true;
+          el.bioConfirmBox.classList.remove("open");
+          syncUI();
+          markDirty("Fingerprint linked — tap Save");
+          showToast("Fingerprint unlock is active.", "ok");
         }
       });
 
-      document.getElementById("exportSettingsBtn").addEventListener("click", () => {
-        const payload = JSON.stringify({ ...settings, handle: currentHandle() }, null, 2);
-        const blob = new Blob([payload], { type: "application/json;charset=utf-8" });
+      // Backup, Restore, Reset & Sign Out
+      document.getElementById("exportBackupBtn").addEventListener("click", async () => {
+        const h = getHandle();
+        const sealed = await sealVault(h, {
+          secQuestion: el.secQuestion.value.trim(),
+          secAnswer: el.secAnswer.value.trim(),
+          exportedAt: Date.now()
+        });
+        const pack = {
+          app: "GOMUTION",
+          handle: h,
+          displayName: el.displayName.value.trim(),
+          theme: el.theme.value,
+          defaultChatBg: cfg.defaultChatBg,
+          wallpaperImageUrl: pendingWallpaperUrl || cfg.wallpaperImageUrl || "",
+          disappearSec: parseInt(el.disappear.value, 10) || 0,
+          statusText: el.statusNote.value.trim(),
+          gameEnabled: Boolean(el.game.checked),
+          voiceLock: Boolean(el.voiceLock.checked),
+          strongCrypto: Boolean(el.vault.checked),
+          lockEnabled: Boolean(el.appLock.checked),
+          biometricEnabled: Boolean(cfg.biometricEnabled),
+          dataSaver: Boolean(el.dataSaver.checked),
+          sealedVault: sealed
+        };
+        const blob = new Blob([JSON.stringify(pack, null, 2)], { type: "application/json;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `gomution-settings-${currentHandle()}.json`;
+        a.download = `gomution-backup-${h}.json`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1500);
-        showBanner("Exported settings JSON.", "success");
+        showToast("Backup downloaded.", "ok");
       });
 
-      document.getElementById("resetSettingsBtn").addEventListener("click", () => {
-        const h = currentHandle();
-        settings = {
+      const backupInput = document.getElementById("backupFileInput");
+      document.getElementById("importBackupBtn").addEventListener("click", () => backupInput.click());
+      backupInput.addEventListener("change", async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        try {
+          const data = JSON.parse(await f.text());
+          const h = C.cleanHandle(data.handle || getHandle()) || getHandle();
+          cfg = {
+            ...cfg,
+            username: h,
+            displayName: data.displayName ?? cfg.displayName,
+            theme: data.theme === "light" ? "light" : "dark",
+            defaultChatBg: data.defaultChatBg || "#0b141a",
+            wallpaperImageUrl: data.wallpaperImageUrl || "",
+            disappearSec: parseInt(data.disappearSec, 10) || 0,
+            statusText: data.statusText ?? cfg.statusText,
+            gameEnabled: data.gameEnabled !== false,
+            voiceLock: Boolean(data.voiceLock),
+            strongCrypto: data.strongCrypto !== false,
+            lockEnabled: Boolean(data.lockEnabled),
+            biometricEnabled: Boolean(data.biometricEnabled),
+            dataSaver: Boolean(data.dataSaver)
+          };
+          pendingWallpaperUrl = "";
+          if (data.sealedVault && data.sealedVault.ct) {
+            cfg.encryptedVault = data.sealedVault;
+            if (data.sealedVault.salt) cfg.vaultKeySalt = data.sealedVault.salt;
+            const dec = await unsealVault(h, data.sealedVault);
+            if (dec) {
+              cfg.secQuestion = dec.secQuestion || "";
+              cfg.secAnswer = dec.secAnswer || "";
+            }
+          }
+          syncUI();
+          markDirty("Backup loaded — tap Save");
+          showToast("Backup restored. Tap Save to apply.", "ok");
+        } catch (_e) {
+          showToast("Could not read that backup file.", "err");
+        }
+        backupInput.value = "";
+      });
+
+      document.getElementById("resetDefaultsBtn").addEventListener("click", () => {
+        const h = getHandle();
+        cfg = {
           username: h,
-          avatarUrl: settings.avatarUrl || "",
+          displayName: "",
+          avatarUrl: cfg.avatarUrl || "",
           theme: "dark",
           disappearSec: 0,
           statusText: "Building with GOMUTION",
           dataSaver: false,
           lockEnabled: false,
+          strongCrypto: true,
           secQuestion: "",
           secAnswer: "",
+          encryptedVault: null,
+          vaultKeySalt: cfg.vaultKeySalt || "",
           biometricEnabled: false,
           voiceLock: false,
           gameEnabled: true,
-          defaultChatBg: "#090d14"
+          defaultChatBg: "#0b141a",
+          wallpaperImageUrl: ""
         };
-        pendingAvatarDataUrl = "";
-        applyTheme();
-        syncHeroAndForm();
-        showBanner("Reset form to defaults. Click Save Settings to persist.", "success");
+        pendingAvatarUrl = "";
+        pendingWallpaperUrl = "";
+        syncUI();
+        markDirty("Defaults restored — tap Save");
+        showToast("Defaults restored. Tap Save to keep them.", "ok");
       });
 
       document.getElementById("signOutBtn").addEventListener("click", async () => {
         try {
-          if (typeof C.signOut === "function") {
-            await C.signOut();
-          } else {
-            localStorage.clear();
-            sessionStorage.clear();
-          }
+          if (typeof C.signOut === "function") await C.signOut();
+          else { localStorage.clear(); sessionStorage.clear(); }
         } catch (_e) {}
         window.location.href = "./auth.html";
       });
 
-      document.querySelectorAll(".rail-item[data-target]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".rail-item[data-target]").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          const targetId = btn.getAttribute("data-target");
-          const sec = document.getElementById(targetId);
-          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
+      document.getElementById("dockSaveBtn").addEventListener("click", saveAll);
+
+      window.addEventListener("beforeunload", (e) => {
+        if (hasUnsavedChanges) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
       });
 
-      document.getElementById("saveSettingsBtn").addEventListener("click", saveSettings);
-      document.getElementById("topSaveBtn").addEventListener("click", saveSettings);
+      window.addEventListener("hashchange", () => {
+        const h = window.location.hash.replace(/^#/, "");
+        showView(SUBVIEWS.includes(h) ? h : "menu", false);
+      });
 
-      await loadPersistedSettings();
+      await loadState();
+      const initial = window.location.hash.replace(/^#/, "");
+      if (SUBVIEWS.includes(initial)) {
+        showView(initial, false);
+      }
+
       if (typeof C.startHeartbeat === "function") {
-        C.startHeartbeat(currentHandle());
+        C.startHeartbeat(getHandle());
       }
     })();
   </script>
