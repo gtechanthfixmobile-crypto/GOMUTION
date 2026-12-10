@@ -809,6 +809,11 @@
       border-top-right-radius: 4px;
     }
 
+    .msg-row.policy-warning .msg-bubble {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.12);
+    }
+
     .msg-sender {
       font-size: 0.72rem;
       font-weight: 700;
@@ -951,12 +956,12 @@
       color: #04101e;
     }
 
-    /* Voice Settings Modal */
+    /* Modals (Onboarding Terms & Voice Settings) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.76);
-      backdrop-filter: blur(5px);
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -970,13 +975,14 @@
 
     .modal-card {
       width: 100%;
-      max-width: 490px;
+      max-width: 500px;
       background: var(--bg-sidebar);
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
       padding: 18px;
-      max-height: 88dvh;
+      max-height: 90dvh;
       overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
     .modal-title {
@@ -986,6 +992,44 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+    }
+
+    .terms-scroll-box {
+      background: var(--bg-app);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      max-height: 190px;
+      overflow-y: auto;
+      font-size: 0.79rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .terms-scroll-box h4 {
+      color: var(--text-primary);
+      font-size: 0.83rem;
+      margin: 8px 0 4px;
+    }
+
+    .terms-scroll-box h4:first-child {
+      margin-top: 0;
+    }
+
+    .terms-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .terms-check-row input {
+      margin-top: 2px;
+      accent-color: var(--accent-cyan);
     }
 
     .field-row {
@@ -1019,6 +1063,11 @@
       border-radius: 10px;
     }
 
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     .btn-secondary {
       background: var(--bg-surface);
       color: var(--text-primary);
@@ -1027,6 +1076,10 @@
       font-size: 0.8rem;
       padding: 7px 12px;
       border-radius: 10px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     @media (max-width: 780px) {
@@ -1150,7 +1203,7 @@
       <div class="session-list" id="sessionList"></div>
 
       <div class="sidebar-footer">
-        <span id="rtdbSyncStatus">ElevenLabs + RTDB</span>
+        <span id="rtdbSyncStatus">AES-GCM + RTDB</span>
         <span class="status-badge" id="adamVoiceStatus">
           <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
           <span id="adamVoiceStatusLabel">Adam Turbo v2.5</span>
@@ -1170,7 +1223,7 @@
           </button>
           <div>
             <div style="font-weight:800; font-size:0.95rem;" id="activeThreadTitle">GOMO Ai Workspace</div>
-            <div style="font-size:0.72rem; color:var(--text-secondary);" id="activeThreadSub">GOMO Ai Workspace • ElevenLabs Turbo v2.5 • Gomo Live</div>
+            <div style="font-size:0.72rem; color:var(--text-secondary);" id="activeThreadSub">GOMO Ai Workspace • ElevenLabs Turbo v2.5 • Policy Guard Active</div>
           </div>
         </div>
 
@@ -1183,6 +1236,9 @@
           <button class="live-pill-btn" id="openLiveOverlayBtn" type="button">
             <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
             <span>Gomo Live</span>
+          </button>
+          <button class="icon-btn" id="openTermsBtn" title="Terms &amp; Safety Policy" aria-label="Terms &amp; Safety Policy" type="button">
+            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </button>
           <button class="icon-btn" id="openVoiceModalBtn" title="Adam Voice Settings" aria-label="Adam Voice Settings" type="button">
             <svg class="ui-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
@@ -1227,7 +1283,7 @@
       </form>
     </main>
 
-    <!-- Dedicated Full-Screen Gomo Live Interface -->
+    <!-- Dedicated Full-Screen Gomo Live Interface (Lightweight Voice Only) -->
     <section class="gomo-live-overlay" id="gomoLiveOverlay" aria-live="polite">
       <div class="live-ambient-glow" id="liveAmbientGlow"></div>
       <canvas id="liveFxCanvas"></canvas>
@@ -1303,21 +1359,21 @@
           <div class="live-timer-pill" id="liveTimer">00:00</div>
           <div class="live-status-pill" id="liveStatusPill">
             <span class="live-dot"></span>
-            <span id="liveStatusLabel">Live</span>
+            <span id="liveStatusLabel">Listening</span>
           </div>
         </div>
       </header>
 
       <div class="live-center-stage">
         <div class="interrupt-box" id="liveInterruptBox">
-          <p class="interrupt-title" id="liveInterruptTitle">To interrupt Gomo,<br />tap or start talking</p>
-          <p class="interrupt-sub" id="liveInterruptSub">The waveform adapts to your presence</p>
+          <p class="interrupt-title" id="liveInterruptTitle">Mic active • Speak naturally<br />or tap to interrupt Gomo</p>
+          <p class="interrupt-sub" id="liveInterruptSub">Lightweight voice mode • Heavy code/image asks switch to workspace</p>
         </div>
 
         <div class="live-caption-card" id="liveCaptionCard">
           <div class="caption-line">
             <span class="caption-who gomo">Gomo</span>
-            <span>Gomo Live connected. Speak or tap to interrupt; replies use ElevenLabs Adam Turbo v2.5.</span>
+            <span>Gomo Live ready with continuous hands-free listening and ElevenLabs Adam Turbo v2.5.</span>
           </div>
         </div>
       </div>
@@ -1326,9 +1382,6 @@
         <div class="utility-row" id="liveUtilityRow">
           <button class="util-btn active" id="liveHapticBtn" title="Toggle Haptic Pulse" aria-label="Toggle Haptic Pulse" type="button">
             <svg class="ui-icon" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M3 8v8M21 8v8"/></svg>
-          </button>
-          <button class="util-btn active" id="liveMicBtn" title="Toggle Microphone Input" aria-label="Toggle Microphone Input" type="button">
-            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
           </button>
           <button class="util-btn active" id="liveVoiceBtn" title="Toggle Adam Voice Output" aria-label="Toggle Adam Voice Output" type="button">
             <svg class="ui-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
@@ -1367,6 +1420,56 @@
     </section>
   </div>
 
+  <!-- First-Run Onboarding, Terms & Safety Policy Modal -->
+  <div class="modal-backdrop" id="termsOnboardingModal">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span>GOMO Ai Workspace — Terms, Safety &amp; Environment Setup</span>
+      </div>
+      <div class="terms-scroll-box">
+        <h4>1. Acceptable Use &amp; Safety Guardrails</h4>
+        <p>
+          GOMO Ai Workspace enforces strict safety rules across both Live Voice Mode and Standard Workspace Mode. Prompts requesting illegal activities, cyberattacks/malware, self-harm, violence, or abusive/violative content are automatically blocked with a policy warning.
+        </p>
+        <h4>2. Live Mode Lightweight Execution</h4>
+        <p>
+          Gomo Live keeps your microphone active for low-latency conversation and barge-in interruption. Heavy code or image generation requests automatically exit Live Mode into the Standard Workspace so audio remains smooth and responsive.
+        </p>
+        <h4>3. Encrypted Local Storage &amp; Settings Sync</h4>
+        <p>
+          Your API credentials, thread history, and policy acceptance are protected with Web Crypto AES-GCM encryption in local storage and synced with your GOMUTION profile settings.
+        </p>
+      </div>
+
+      <div class="field-row">
+        <label for="onboardPersonaSelect">Preferred Default Assistant Mode</label>
+        <select id="onboardPersonaSelect">
+          <option value="gomo-core">GOMO Core (All-Around)</option>
+          <option value="robotics">Robotics &amp; Electronics</option>
+          <option value="builder">Full-Stack &amp; Cloud Builder</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <label for="onboardThemeSelect">Workspace Theme</label>
+        <select id="onboardThemeSelect">
+          <option value="dark">Dark Mode (Recommended)</option>
+          <option value="light">Light Mode</option>
+        </select>
+      </div>
+
+      <label class="terms-check-row">
+        <input type="checkbox" id="acceptTermsCheckbox" />
+        <span>I have read and agree to the GOMO Ai Workspace Terms of Use and Safety Policy.</span>
+      </label>
+
+      <div style="display:flex; gap:8px; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+        <a class="btn-secondary" href="./settings.html" id="openFullSettingsLink">Open settings.html</a>
+        <button class="btn-primary" id="confirmTermsBtn" type="button" disabled>Accept &amp; Launch Workspace</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ElevenLabs Adam Voice Settings Modal -->
   <div class="modal-backdrop" id="voiceConfigModal">
     <div class="modal-card">
@@ -1377,7 +1480,7 @@
         </button>
       </div>
       <div class="field-row">
-        <label for="adamApiKeyInput">ElevenLabs API Key</label>
+        <label for="adamApiKeyInput">ElevenLabs API Key (Encrypted at Rest)</label>
         <input type="password" id="adamApiKeyInput" placeholder="sk_..." />
       </div>
       <div class="field-row">
@@ -1421,8 +1524,9 @@
       if (!session) return;
 
       const handle = C.cleanHandle(session.handle) || "member";
-      const localStoreKey = `gomo_ai_workspace_${handle}`;
+      const localStoreKey = `gomo_ai_workspace_enc_${handle}`;
       const rtdbThreadsPath = `gomution/gomoAiThreads/${handle}`;
+      const POLICY_VERSION = "2026.12.1";
 
       const Gomution_ai_voice = {
         evenlab_apikey: "sk_452471f7c129f3e9396ead83d159db0aff16dd8dc08d52a5",
@@ -1444,6 +1548,129 @@
         { name: "Cyber Violet", a: "#c084fc", b: "#8b5cf6", c: "#ec4899", bg: "#130a1c" }
       ];
 
+      // Web Crypto AES-GCM Vault for sensitive state & keys
+      const CryptoVault = (() => {
+        const encoder = new TextEncoder();
+        const decoder = new TextDecoder();
+        let cachedKey = null;
+
+        async function getDerivedKey() {
+          if (cachedKey) return cachedKey;
+          if (!window.crypto?.subtle) return null;
+          const baseMaterial = await window.crypto.subtle.importKey(
+            "raw",
+            encoder.encode(`GOMUTION_VAULT_${handle}_${location.host}`),
+            { name: "PBKDF2" },
+            false,
+            ["deriveKey"]
+          );
+          cachedKey = await window.crypto.subtle.deriveKey(
+            {
+              name: "PBKDF2",
+              salt: encoder.encode(`gomo_salt_${handle}`),
+              iterations: 100000,
+              hash: "SHA-256"
+            },
+            baseMaterial,
+            { name: "AES-GCM", length: 256 },
+            false,
+            ["encrypt", "decrypt"]
+          );
+          return cachedKey;
+        }
+
+        function toBase64(bytes) {
+          let bin = "";
+          for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          return btoa(bin);
+        }
+
+        function fromBase64(b64) {
+          const bin = atob(b64);
+          const out = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+          return out;
+        }
+
+        return {
+          async seal(obj) {
+            const plain = JSON.stringify(obj);
+            try {
+              const key = await getDerivedKey();
+              if (!key) return JSON.stringify({ v: 0, raw: plain });
+              const iv = window.crypto.getRandomValues(new Uint8Array(12));
+              const cipher = await window.crypto.subtle.encrypt(
+                { name: "AES-GCM", iv },
+                key,
+                encoder.encode(plain)
+              );
+              return JSON.stringify({
+                v: 1,
+                iv: toBase64(iv),
+                ct: toBase64(new Uint8Array(cipher))
+              });
+            } catch (_e) {
+              return JSON.stringify({ v: 0, raw: plain });
+            }
+          },
+          async unseal(payloadStr) {
+            if (!payloadStr) return null;
+            try {
+              const box = JSON.parse(payloadStr);
+              if (box && box.v === 1 && box.iv && box.ct) {
+                const key = await getDerivedKey();
+                if (!key) return null;
+                const decrypted = await window.crypto.subtle.decrypt(
+                  { name: "AES-GCM", iv: fromBase64(box.iv) },
+                  key,
+                  fromBase64(box.ct)
+                );
+                return JSON.parse(decoder.decode(decrypted));
+              }
+              if (box && box.raw) return JSON.parse(box.raw);
+              return box;
+            } catch (_e) {
+              return null;
+            }
+          }
+        };
+      })();
+
+      // Safety Policy Guard & Live Heavy-Task Detector
+      const PolicyEngine = (() => {
+        const VIOLATION_PATTERNS = [
+          /\b(hack|exploit|phishing|ransomware|keylogger|ddos|sql\s*injection|bypass\s+password|steal\s+credentials)\b/i,
+          /\b(build\s+a\s+bomb|make\s+explosives|synthesize\s+poison|illegal\s+drugs|counterfeit\s+money)\b/i,
+          /\b(suicide|self[\s-]?harm|kill\s+myself|hurt\s+someone)\b/i,
+          /\b(hate\s+speech|racial\s+slur|csam|child\s+exploitation)\b/i
+        ];
+
+        const HEAVY_GENERATION_PATTERNS = [
+          /\b(write|generate|create|build|code|script|program|refactor|debug)\b.*\b(html|css|javascript|js|python|php|sql|react|code|app|website|function|component|file)\b/i,
+          /\b(generate|create|draw|render|make|design)\b.*\b(image|picture|photo|logo|illustration|diagram|banner|icon)\b/i,
+          /\b(full\s+code|complete\s+code|source\s+code|markdown\s+table|export\s+pdf)\b/i
+        ];
+
+        return {
+          checkSafety(prompt) {
+            const text = String(prompt || "").trim();
+            for (const rx of VIOLATION_PATTERNS) {
+              if (rx.test(text)) {
+                return {
+                  blocked: true,
+                  warning: "Policy Warning: This request violates GOMO Ai Workspace Terms & Safety Guidelines (illegal, harmful, or abusive activity is not permitted)."
+                };
+              }
+            }
+            return { blocked: false, warning: "" };
+          },
+          requiresWorkspaceMode(prompt) {
+            const text = String(prompt || "").trim();
+            return HEAVY_GENERATION_PATTERNS.some((rx) => rx.test(text));
+          }
+        };
+      })();
+
       let adamVoiceConfig = {
         apiKey: String(Gomution_ai_voice.evenlab_apikey || "").trim(),
         voiceId: String(Gomution_ai_voice.Adam_vioce_id || "").trim(),
@@ -1452,7 +1679,11 @@
         similarityBoost: 0.75
       };
 
+      // Isolated Engine State Machine: IDLE | LISTENING | PROCESSING | SPEAKING | HELD | ENDED
       const state = {
+        enginePhase: "IDLE",
+        isAISpeaking: false,
+        termsAcceptedVersion: "",
         paletteIdx: 0,
         lastPaletteShift: performance.now(),
         theme: "dark",
@@ -1463,7 +1694,7 @@
         liveHeld: false,
         liveEnded: false,
         liveHaptics: true,
-        liveMicActive: false,
+        liveMicShouldRun: false,
         liveVoiceEnabled: true,
         liveCaptionsVisible: true,
         liveElapsedSec: 0,
@@ -1472,6 +1703,8 @@
         activeAudioUrl: "",
         ttsAbortController: null,
         ttsToken: 0,
+        lastSpokenSnippet: "",
+        lastBargeInAt: 0,
         voiceQuotaExhausted: false,
         hasLogged402: false,
         burstUntil: 0,
@@ -1506,7 +1739,6 @@
         liveInterruptSub: document.getElementById("liveInterruptSub"),
         liveCaptionCard: document.getElementById("liveCaptionCard"),
         liveHapticBtn: document.getElementById("liveHapticBtn"),
-        liveMicBtn: document.getElementById("liveMicBtn"),
         liveVoiceBtn: document.getElementById("liveVoiceBtn"),
         livePaletteBtn: document.getElementById("livePaletteBtn"),
         liveCaptionsBtn: document.getElementById("liveCaptionsBtn"),
@@ -1519,7 +1751,14 @@
         liveEndCol: document.getElementById("liveEndCol"),
         liveResumeCol: document.getElementById("liveResumeCol"),
 
-        // Modal elements
+        // Onboarding Terms Modal
+        termsOnboardingModal: document.getElementById("termsOnboardingModal"),
+        onboardPersonaSelect: document.getElementById("onboardPersonaSelect"),
+        onboardThemeSelect: document.getElementById("onboardThemeSelect"),
+        acceptTermsCheckbox: document.getElementById("acceptTermsCheckbox"),
+        confirmTermsBtn: document.getElementById("confirmTermsBtn"),
+
+        // Voice Modal elements
         voiceConfigModal: document.getElementById("voiceConfigModal"),
         adamApiKeyInput: document.getElementById("adamApiKeyInput"),
         adamVoiceIdInput: document.getElementById("adamVoiceIdInput"),
@@ -1529,6 +1768,16 @@
       };
 
       el.userHandleSub.textContent = `@${handle} • Adam Turbo v2.5`;
+
+      function setEnginePhase(phase) {
+        state.enginePhase = phase;
+        if (!state.liveOpen) return;
+        if (phase === "LISTENING") el.liveStatusLabel.textContent = "Listening";
+        else if (phase === "PROCESSING") el.liveStatusLabel.textContent = "Thinking";
+        else if (phase === "SPEAKING") el.liveStatusLabel.textContent = "Speaking";
+        else if (phase === "HELD") el.liveStatusLabel.textContent = "Held";
+        else if (phase === "ENDED") el.liveStatusLabel.textContent = "Ended";
+      }
 
       function refreshAdamBadge() {
         const modelLabel = adamVoiceConfig.modelId === "eleven_turbo_v2_5"
@@ -1550,6 +1799,7 @@
       }
 
       function cleanupAudioPlayer() {
+        state.isAISpeaking = false;
         if (state.ttsAbortController) {
           try { state.ttsAbortController.abort(); } catch (_e) {}
           state.ttsAbortController = null;
@@ -1564,6 +1814,9 @@
         }
         if ("speechSynthesis" in window) {
           try { window.speechSynthesis.cancel(); } catch (_e) {}
+        }
+        if (state.liveOpen && !state.liveHeld && !state.liveEnded && !state.isBusy) {
+          setEnginePhase("LISTENING");
         }
       }
 
@@ -1582,8 +1835,10 @@
             if (token !== state.ttsToken) return;
             if (pAudio && typeof pAudio.play === "function") {
               state.activeAudio = pAudio;
+              state.isAISpeaking = true;
+              setEnginePhase("SPEAKING");
               pAudio.onended = () => {
-                if (state.activeAudio === pAudio) state.activeAudio = null;
+                if (state.activeAudio === pAudio) cleanupAudioPlayer();
               };
               await pAudio.play();
               return;
@@ -1596,11 +1851,17 @@
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(snippet);
           utter.lang = "en-US";
+          state.isAISpeaking = true;
+          setEnginePhase("SPEAKING");
+          utter.onend = () => cleanupAudioPlayer();
+          utter.onerror = () => cleanupAudioPlayer();
           window.speechSynthesis.speak(utter);
-        } catch (_e) {}
+        } catch (_e) {
+          cleanupAudioPlayer();
+        }
       }
 
-      // ElevenLabs Turbo v2.5 voice playback with 402 circuit-breaker + fallback
+      // ElevenLabs Turbo v2.5 voice playback with isAISpeaking state & 402 circuit-breaker
       async function speakWithAdamVoice(text) {
         if (!state.liveVoiceEnabled) return;
         const cleanText = String(text || "")
@@ -1613,6 +1874,7 @@
         const token = state.ttsToken;
         cleanupAudioPlayer();
         refreshAdamBadge();
+        state.lastSpokenSnippet = cleanText.toLowerCase();
 
         const apiKey = String(adamVoiceConfig.apiKey || Gomution_ai_voice.evenlab_apikey || "").trim();
         const voiceId = String(adamVoiceConfig.voiceId || Gomution_ai_voice.Adam_vioce_id || "").trim();
@@ -1627,6 +1889,8 @@
 
         const controller = new AbortController();
         state.ttsAbortController = controller;
+        state.isAISpeaking = true;
+        setEnginePhase("SPEAKING");
 
         try {
           const resp = await fetch(
@@ -1658,7 +1922,7 @@
               state.hasLogged402 = true;
               appendLiveCaption(
                 "Gomo",
-                "ElevenLabs returned 402 (credits/plan limit). Using Puter/device voice fallback for this session.",
+                "ElevenLabs returned 402 (credits/plan limit). Using fallback voice for this session.",
                 true
               );
             }
@@ -1667,7 +1931,6 @@
           }
 
           if (!resp.ok) {
-            appendLiveCaption("Gomo", `Adam voice request returned status ${resp.status}.`, true);
             await speakWithFallback(cleanText, token);
             return;
           }
@@ -1681,14 +1944,10 @@
           const audio = new Audio(audioUrl);
           state.activeAudio = audio;
           audio.onended = () => {
-            if (state.activeAudio === audio) {
-              cleanupAudioPlayer();
-            }
+            if (state.activeAudio === audio) cleanupAudioPlayer();
           };
           audio.onerror = () => {
-            if (state.activeAudio === audio) {
-              cleanupAudioPlayer();
-            }
+            if (state.activeAudio === audio) cleanupAudioPlayer();
           };
           await audio.play();
         } catch (err) {
@@ -1740,7 +1999,7 @@
               id: "msg_" + Date.now(),
               role: "assistant",
               sender: "GOMO Ai Workspace",
-              text: "GOMO Ai Workspace is online with ElevenLabs Adam Turbo v2.5. Ask a question or start Gomo Live.",
+              text: "GOMO Ai Workspace is online with AES-GCM encrypted storage, safety policy guardrails, and ElevenLabs Adam Turbo v2.5.",
               createdAt: Date.now()
             }
           ]
@@ -1751,14 +2010,16 @@
         return state.threads.find((t) => t.id === state.activeThreadId) || state.threads[0];
       }
 
-      function persistLocal() {
+      async function persistLocalEncrypted() {
         try {
-          localStorage.setItem(localStoreKey, JSON.stringify({
+          const sealed = await CryptoVault.seal({
             theme: state.theme,
+            termsAcceptedVersion: state.termsAcceptedVersion,
             activeThreadId: state.activeThreadId,
             adamVoiceConfig,
             threads: state.threads
-          }));
+          });
+          localStorage.setItem(localStoreKey, sealed);
         } catch (_e) {}
       }
 
@@ -1766,18 +2027,21 @@
         if (!thread) return;
         try {
           await C.rtdb(`${rtdbThreadsPath}/${thread.id}`, "PUT", thread);
-          el.rtdbSyncStatus.textContent = "RTDB Synced";
+          el.rtdbSyncStatus.textContent = "AES-GCM + RTDB";
         } catch (_e) {
-          el.rtdbSyncStatus.textContent = "ElevenLabs + Local";
+          el.rtdbSyncStatus.textContent = "AES-GCM Local";
         }
       }
 
       async function loadWorkspaceState() {
         try {
-          const rawLocal = localStorage.getItem(localStoreKey);
-          if (rawLocal) {
-            const parsed = JSON.parse(rawLocal);
+          const rawSealed = localStorage.getItem(localStoreKey);
+          const parsed = await CryptoVault.unseal(rawSealed);
+          if (parsed && typeof parsed === "object") {
             if (parsed.theme === "light" || parsed.theme === "dark") state.theme = parsed.theme;
+            if (typeof parsed.termsAcceptedVersion === "string") {
+              state.termsAcceptedVersion = parsed.termsAcceptedVersion;
+            }
             if (parsed.adamVoiceConfig && typeof parsed.adamVoiceConfig === "object") {
               adamVoiceConfig = {
                 ...adamVoiceConfig,
@@ -1789,6 +2053,18 @@
             if (Array.isArray(parsed.threads) && parsed.threads.length) {
               state.threads = parsed.threads;
               state.activeThreadId = parsed.activeThreadId || parsed.threads[0].id;
+            }
+          }
+        } catch (_e) {}
+
+        try {
+          const userSettings = await C.rtdb(`gomution/userSettings/${handle}`, "GET");
+          if (userSettings && typeof userSettings === "object") {
+            if (userSettings.termsAcceptedVersion === POLICY_VERSION) {
+              state.termsAcceptedVersion = POLICY_VERSION;
+            }
+            if (userSettings.theme === "light" || userSettings.theme === "dark") {
+              state.theme = userSettings.theme;
             }
           }
         } catch (_e) {}
@@ -1822,7 +2098,7 @@
 
         document.documentElement.setAttribute("data-theme", state.theme);
         refreshAdamBadge();
-        persistLocal();
+        await persistLocalEncrypted();
       }
 
       function renderSessionList() {
@@ -1848,9 +2124,9 @@
           box.appendChild(metaEl);
           btn.appendChild(box);
 
-          btn.addEventListener("click", () => {
+          btn.addEventListener("click", async () => {
             state.activeThreadId = t.id;
-            persistLocal();
+            await persistLocalEncrypted();
             renderAll();
             el.shell.classList.add("sidebar-hidden");
           });
@@ -1902,10 +2178,10 @@
         hero.innerHTML = `
           <div class="hero-top">
             <div class="hero-title">GOMO Ai Workspace &amp; Gomo Live</div>
-            <span class="status-badge">ADAM TURBO V2.5 + GOMO LIVE</span>
+            <span class="status-badge">ADAM TURBO V2.5 • AES-GCM VAULT</span>
           </div>
           <div class="hero-desc">
-            Production-ready workspace for GOMO Ai Workspace powered by ElevenLabs Turbo v2.5 voice synthesis and reactive Gomo Live voice waves.
+            Hands-free Gomo Live voice conversation with automatic workspace handoff for heavy code/image tasks and real-time safety policy protection.
           </div>
         `;
         return hero;
@@ -1925,7 +2201,7 @@
         (thread.messages || []).forEach((m) => {
           const isUser = m.role === "user";
           const row = document.createElement("div");
-          row.className = isUser ? "msg-row outgoing" : "msg-row incoming";
+          row.className = (isUser ? "msg-row outgoing" : "msg-row incoming") + (m.isPolicyWarning ? " policy-warning" : "");
 
           const bubble = document.createElement("div");
           bubble.className = "msg-bubble";
@@ -2002,14 +2278,18 @@
         refreshAdamBadge();
       }
 
-      function systemPromptFor(persona) {
+      function systemPromptFor(persona, lightweightLive = false) {
+        const safetyDirectives = "Never generate illegal, harmful, exploitative, or abusive instructions. ";
+        if (lightweightLive) {
+          return safetyDirectives + "You are Gomo Live, a fast, natural spoken voice assistant. Keep replies concise, conversational, and under 3 short sentences without code blocks or tables.";
+        }
         if (persona === "robotics") {
-          return "You are GOMO Ai Workspace in Robotics & Electronics mode. Explain circuits, motors, sensors, power rails, and control logic clearly and accurately.";
+          return safetyDirectives + "You are GOMO Ai Workspace in Robotics & Electronics mode. Explain circuits, motors, sensors, power rails, and control logic clearly and accurately.";
         }
         if (persona === "builder") {
-          return "You are GOMO Ai Workspace in Full-Stack & Cloud Builder mode. Deliver clean, practical HTML, CSS, JavaScript, ElevenLabs, and Firebase RTDB solutions.";
+          return safetyDirectives + "You are GOMO Ai Workspace in Full-Stack & Cloud Builder mode. Deliver clean, practical HTML, CSS, JavaScript, ElevenLabs, and Firebase RTDB solutions.";
         }
-        return "You are GOMO Ai Workspace, a clear, capable conversational AI assistant. Use structured formatting, markdown tables, or code blocks when helpful.";
+        return safetyDirectives + "You are GOMO Ai Workspace, a clear, capable conversational AI assistant. Use structured formatting, markdown tables, or code blocks when helpful.";
       }
 
       function extractPuterText(res) {
@@ -2035,9 +2315,9 @@
         }
       }
 
-      async function askGomoModel(thread, promptText, onPartial) {
+      async function askGomoModel(thread, promptText, onPartial, lightweightLive = false) {
         const messages = [
-          { role: "system", content: systemPromptFor(thread.persona) },
+          { role: "system", content: systemPromptFor(thread.persona, lightweightLive) },
           ...(thread.messages || []).slice(-10).map((m) => ({
             role: m.role === "user" ? "user" : "assistant",
             content: String(m.text || "")
@@ -2081,6 +2361,11 @@
       }
 
       async function submitPrompt(explicitPrompt = null, fromLive = false) {
+        if (state.termsAcceptedVersion !== POLICY_VERSION) {
+          openTermsOnboardingModal();
+          return;
+        }
+
         if (state.isBusy) return;
         const text = explicitPrompt !== null ? String(explicitPrompt).trim() : el.promptInput.value.trim();
 
@@ -2092,7 +2377,53 @@
         const thread = getCurrentThread();
         if (!thread) return;
 
+        // 1. Live Mode Heavy-Task Guardrail: exit Live Mode cleanly before code/image generation
+        if (fromLive && PolicyEngine.requiresWorkspaceMode(text)) {
+          appendLiveCaption("Gomo", "Switching to Standard Workspace to generate your code/content safely...", true);
+          await speakWithAdamVoice("Switching to the main workspace to generate that for you.");
+          closeLiveOverlayToChat();
+          await submitPrompt(text, false);
+          return;
+        }
+
+        // 2. Strict Terms & Safety Policy Filter (applies to both Live and Standard Workspace)
+        const safetyCheck = PolicyEngine.checkSafety(text);
+        if (safetyCheck.blocked) {
+          const now = Date.now();
+          thread.messages.push({
+            id: "u_" + now,
+            role: "user",
+            sender: "@" + handle,
+            text,
+            createdAt: now
+          });
+          thread.messages.push({
+            id: "warn_" + (now + 1),
+            role: "assistant",
+            sender: "GOMO Safety Guard",
+            text: safetyCheck.warning,
+            isPolicyWarning: true,
+            createdAt: now + 1
+          });
+          thread.updatedAt = now + 1;
+          if (explicitPrompt === null) {
+            el.promptInput.value = "";
+            el.promptInput.style.height = "auto";
+          }
+          syncSendButton();
+          await persistLocalEncrypted();
+          renderAll();
+          await persistThreadRemote(thread);
+
+          if (fromLive) {
+            appendLiveCaption("Gomo", safetyCheck.warning, true);
+            await speakWithAdamVoice("That request is not permitted under GOMO Ai Workspace safety terms.");
+          }
+          return;
+        }
+
         state.isBusy = true;
+        setEnginePhase("PROCESSING");
         state.burstUntil = performance.now() + 2400;
         state.waveEnergy = Math.max(state.waveEnergy, 0.78);
         if (explicitPrompt === null) {
@@ -2127,26 +2458,31 @@
 
         if (fromLive) {
           appendLiveCaption("You", text, false);
-          el.liveStatusLabel.textContent = "Responding";
         }
 
-        const answer = await askGomoModel(thread, text, (partial) => {
-          aiMsg.text = partial;
-          renderMessages();
-        });
+        const answer = await askGomoModel(
+          thread,
+          text,
+          (partial) => {
+            aiMsg.text = partial;
+            if (!fromLive) renderMessages();
+          },
+          fromLive
+        );
 
         aiMsg.text = answer;
         thread.updatedAt = Date.now();
         state.isBusy = false;
         syncSendButton();
-        persistLocal();
+        await persistLocalEncrypted();
         renderAll();
         await persistThreadRemote(thread);
 
         if (fromLive) {
           appendLiveCaption("Gomo", answer, true);
-          el.liveStatusLabel.textContent = "Live";
           await speakWithAdamVoice(answer);
+        } else {
+          setEnginePhase("IDLE");
         }
       }
 
@@ -2166,49 +2502,80 @@
         try { rec.start(); } catch (_e) {}
       }
 
-      // Gomo Live controls
+      // Continuous Hands-Free Gomo Live Mic with Barge-In Interruption & Echo Guard
       function startLiveMic() {
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SR) {
-          appendLiveCaption("Gomo", "Speech recognition is not supported in this browser.", true);
+          appendLiveCaption("Gomo", "Continuous speech recognition is not supported in this browser.", true);
           return;
         }
         stopLiveMic();
-        state.speechRecognizer = new SR();
-        state.speechRecognizer.continuous = true;
-        state.speechRecognizer.interimResults = false;
-        state.speechRecognizer.lang = "en-US";
+        state.liveMicShouldRun = true;
 
-        state.speechRecognizer.onresult = async (ev) => {
-          if (!state.liveOpen || state.liveHeld || state.liveEnded || !state.liveMicActive) return;
-          const last = ev.results[ev.results.length - 1];
-          const spoken = String(last?.[0]?.transcript || "").trim();
-          if (!spoken) return;
-          cleanupAudioPlayer();
-          await submitPrompt(spoken, true);
+        const rec = new SR();
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.lang = "en-US";
+        state.speechRecognizer = rec;
+
+        rec.onresult = async (ev) => {
+          if (!state.liveOpen || state.liveHeld || state.liveEnded || !state.liveMicShouldRun) return;
+
+          const latest = ev.results[ev.results.length - 1];
+          const transcript = String(latest?.[0]?.transcript || "").trim();
+          if (!transcript) return;
+
+          // Ignore speaker echo of the AI's own last sentence
+          const normalized = transcript.toLowerCase();
+          if (state.lastSpokenSnippet && state.lastSpokenSnippet.includes(normalized) && normalized.length > 8) {
+            return;
+          }
+
+          // Instant barge-in interruption if the user speaks while AI is talking
+          if (state.isAISpeaking && transcript.length >= 3) {
+            const now = performance.now();
+            if (now - state.lastBargeInAt > 400) {
+              state.lastBargeInAt = now;
+              cleanupAudioPlayer();
+              state.burstUntil = now + 1800;
+              el.liveInterruptSub.textContent = "Interrupted • Listening to you...";
+              hapticPulse(14);
+              spawnParticles(16);
+            }
+          }
+
+          if (latest.isFinal) {
+            cleanupAudioPlayer();
+            await submitPrompt(transcript, true);
+          }
         };
 
-        state.speechRecognizer.onerror = () => {
-          state.liveMicActive = false;
-          el.liveMicBtn.classList.remove("active");
+        rec.onerror = (ev) => {
+          if (ev?.error === "not-allowed" || ev?.error === "service-not-allowed") {
+            state.liveMicShouldRun = false;
+            el.liveInterruptSub.textContent = "Microphone permission blocked by browser";
+          }
         };
 
-        state.speechRecognizer.onend = () => {
-          if (state.liveOpen && !state.liveHeld && !state.liveEnded && state.liveMicActive) {
-            try { state.speechRecognizer.start(); } catch (_e) {}
+        rec.onend = () => {
+          // Automatically keep mic alive in the background while Live Mode is open & unheld
+          if (state.liveOpen && !state.liveHeld && !state.liveEnded && state.liveMicShouldRun) {
+            setTimeout(() => {
+              if (state.liveOpen && !state.liveHeld && !state.liveEnded && state.liveMicShouldRun) {
+                try { rec.start(); } catch (_e) {}
+              }
+            }, 180);
           }
         };
 
         try {
-          state.speechRecognizer.start();
-          state.liveMicActive = true;
-          el.liveMicBtn.classList.add("active");
+          rec.start();
+          setEnginePhase("LISTENING");
         } catch (_e) {}
       }
 
       function stopLiveMic() {
-        state.liveMicActive = false;
-        el.liveMicBtn.classList.remove("active");
+        state.liveMicShouldRun = false;
         if (state.speechRecognizer) {
           try { state.speechRecognizer.stop(); } catch (_e) {}
           state.speechRecognizer = null;
@@ -2216,15 +2583,19 @@
       }
 
       function openLiveOverlay() {
+        if (state.termsAcceptedVersion !== POLICY_VERSION) {
+          openTermsOnboardingModal();
+          return;
+        }
         state.liveOpen = true;
         state.liveEnded = false;
         state.liveHeld = false;
         el.gomoLiveOverlay.classList.add("open");
         el.liveStatusPill.classList.remove("ended", "held");
-        el.liveStatusLabel.textContent = "Live";
+        setEnginePhase("LISTENING");
         el.gomoPinLive.setAttribute("data-protocol", "approved");
-        el.liveInterruptTitle.innerHTML = "To interrupt Gomo,<br />tap or start talking";
-        el.liveInterruptSub.textContent = "The waveform adapts to your presence";
+        el.liveInterruptTitle.innerHTML = "Mic active • Speak naturally<br />or tap to interrupt Gomo";
+        el.liveInterruptSub.textContent = "Lightweight voice mode • Heavy code/image asks switch to workspace";
         el.liveUtilityRow.classList.remove("hidden");
         el.liveHoldCol.classList.remove("hidden");
         el.liveEndCol.classList.remove("hidden");
@@ -2246,11 +2617,11 @@
         if (state.liveHeld) {
           stopLiveMic();
           cleanupAudioPlayer();
-          el.liveStatusLabel.textContent = "Held";
-          el.liveInterruptTitle.innerHTML = "Gomo Live is on hold<br />Tap Hold/Resume to continue";
+          setEnginePhase("HELD");
+          el.liveInterruptTitle.innerHTML = "Gomo Live is on hold<br />Tap Resume to continue";
         } else {
-          el.liveStatusLabel.textContent = "Live";
-          el.liveInterruptTitle.innerHTML = "To interrupt Gomo,<br />tap or start talking";
+          setEnginePhase("LISTENING");
+          el.liveInterruptTitle.innerHTML = "Mic active • Speak naturally<br />or tap to interrupt Gomo";
           startLiveMic();
         }
       }
@@ -2264,7 +2635,7 @@
         el.liveHoldText.textContent = "Hold";
         el.liveStatusPill.classList.remove("held");
         el.liveStatusPill.classList.add("ended");
-        el.liveStatusLabel.textContent = "Ended";
+        setEnginePhase("ENDED");
         el.gomoPinLive.setAttribute("data-protocol", "pending");
         el.liveInterruptTitle.textContent = "Gomo Live session ended";
         el.liveInterruptSub.textContent = "Press Start for a fresh session or tap End to return to chat";
@@ -2285,6 +2656,7 @@
         state.liveOpen = false;
         stopLiveMic();
         cleanupAudioPlayer();
+        setEnginePhase("IDLE");
         el.gomoLiveOverlay.classList.remove("open");
         renderMessages();
       }
@@ -2411,7 +2783,7 @@
         }
 
         let targetE = 0.22 + Math.sin(tSec * 1.5) * 0.07;
-        if (now < state.burstUntil && !state.liveEnded && !state.liveHeld) {
+        if ((now < state.burstUntil || state.isAISpeaking) && !state.liveEnded && !state.liveHeld) {
           targetE = Math.max(targetE, 0.58 + Math.abs(Math.sin(tSec * 13)) * 0.38);
           if (state.liveOpen && Math.random() < 0.25) spawnParticles(2);
         }
@@ -2432,6 +2804,50 @@
 
         requestAnimationFrame(renderLoop);
       }
+
+      // Onboarding Terms & Environment Modal
+      function openTermsOnboardingModal() {
+        const thread = getCurrentThread();
+        el.onboardPersonaSelect.value = thread?.persona || "gomo-core";
+        el.onboardThemeSelect.value = state.theme || "dark";
+        const alreadyAccepted = state.termsAcceptedVersion === POLICY_VERSION;
+        el.acceptTermsCheckbox.checked = alreadyAccepted;
+        el.confirmTermsBtn.disabled = !alreadyAccepted;
+        el.termsOnboardingModal.classList.add("open");
+      }
+
+      el.acceptTermsCheckbox.addEventListener("change", () => {
+        el.confirmTermsBtn.disabled = !el.acceptTermsCheckbox.checked;
+      });
+
+      el.confirmTermsBtn.addEventListener("click", async () => {
+        if (!el.acceptTermsCheckbox.checked) return;
+        state.termsAcceptedVersion = POLICY_VERSION;
+        state.theme = el.onboardThemeSelect.value === "light" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", state.theme);
+
+        const t = getCurrentThread();
+        if (t) {
+          t.persona = el.onboardPersonaSelect.value || "gomo-core";
+          t.updatedAt = Date.now();
+          await persistThreadRemote(t);
+        }
+
+        await persistLocalEncrypted();
+        renderAll();
+        el.termsOnboardingModal.classList.remove("open");
+
+        try {
+          await C.rtdb(`gomution/userSettings/${handle}`, "PATCH", {
+            termsAcceptedVersion: POLICY_VERSION,
+            theme: state.theme,
+            defaultPersona: el.onboardPersonaSelect.value || "gomo-core",
+            updatedAt: Date.now()
+          });
+        } catch (_e) {}
+      });
+
+      document.getElementById("openTermsBtn").addEventListener("click", openTermsOnboardingModal);
 
       // Event bindings
       el.composer.addEventListener("submit", async (e) => {
@@ -2456,7 +2872,7 @@
         const fresh = createNewThread("New GOMO Ai Workspace Chat", el.personaSelect.value);
         state.threads.unshift(fresh);
         state.activeThreadId = fresh.id;
-        persistLocal();
+        await persistLocalEncrypted();
         renderAll();
         el.shell.classList.add("sidebar-hidden");
         await persistThreadRemote(fresh);
@@ -2477,8 +2893,8 @@
         if (state.liveHeld) toggleLiveHold();
         cleanupAudioPlayer();
         state.burstUntil = performance.now() + 2400;
-        el.liveStatusLabel.textContent = "Responding";
-        el.liveInterruptSub.textContent = "Interrupted • Wave surge active";
+        setEnginePhase("LISTENING");
+        el.liveInterruptSub.textContent = "Interrupted • Listening to you";
         hapticPulse([15, 25, 15]);
         spawnParticles(28, e?.clientX ?? (window.innerWidth / 2));
       });
@@ -2487,12 +2903,6 @@
         state.liveHaptics = !state.liveHaptics;
         el.liveHapticBtn.classList.toggle("active", state.liveHaptics);
         if (state.liveHaptics) hapticPulse(15);
-      });
-
-      el.liveMicBtn.addEventListener("click", () => {
-        if (state.liveEnded || state.liveHeld) return;
-        if (state.liveMicActive) stopLiveMic();
-        else startLiveMic();
       });
 
       el.liveVoiceBtn.addEventListener("click", () => {
@@ -2521,14 +2931,14 @@
         if (!t) return;
         t.persona = el.personaSelect.value;
         t.updatedAt = Date.now();
-        persistLocal();
+        await persistLocalEncrypted();
         await persistThreadRemote(t);
       });
 
       document.getElementById("toggleThemeBtn").addEventListener("click", async () => {
         state.theme = state.theme === "dark" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", state.theme);
-        persistLocal();
+        await persistLocalEncrypted();
         try {
           await C.rtdb(`gomution/userSettings/${handle}/theme`, "PUT", state.theme);
         } catch (_e) {}
@@ -2547,7 +2957,7 @@
           }
         ];
         t.updatedAt = Date.now();
-        persistLocal();
+        await persistLocalEncrypted();
         renderMessages();
         await persistThreadRemote(t);
       });
@@ -2600,10 +3010,15 @@
         adamVoiceConfig.stability = parseFloat(el.adamStabilityInput.value);
         adamVoiceConfig.similarityBoost = parseFloat(el.adamSimilarityInput.value);
         refreshAdamBadge();
-        persistLocal();
+        await persistLocalEncrypted();
         el.voiceConfigModal.classList.remove("open");
         try {
-          await C.rtdb(`gomution/userSettings/${handle}/adamVoiceConfig`, "PUT", adamVoiceConfig);
+          await C.rtdb(`gomution/userSettings/${handle}/adamVoiceConfig`, "PUT", {
+            voiceId: adamVoiceConfig.voiceId,
+            modelId: adamVoiceConfig.modelId,
+            stability: adamVoiceConfig.stability,
+            similarityBoost: adamVoiceConfig.similarityBoost
+          });
         } catch (_e) {}
       });
 
@@ -2620,6 +3035,9 @@
       syncSendButton();
       if (window.innerWidth <= 780) {
         el.shell.classList.add("sidebar-hidden");
+      }
+      if (state.termsAcceptedVersion !== POLICY_VERSION) {
+        openTermsOnboardingModal();
       }
       requestAnimationFrame(renderLoop);
     })();
