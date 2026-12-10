@@ -5,18 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://*.googleapis.com https://*.youtube.com https://*.ytimg.com https://www.tiktok.com https://*.pages.dev; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';" />
   <link rel="icon" type="image/png" href="/167.png" />
-  <title>GOMUTION — Dynamic Creator Stream &amp; Inventions</title>
+  <title>GOMUTION — Stream</title>
   <script>
-    /* Immediate Synchronous Auth Gate: Redirects unauthenticated visitors to auth.html before any UI renders */
     (function enforceImmediateAuthGate() {
       try {
         var valid = false;
         var timedRaw = window.localStorage.getItem("gomution_timed_auth");
         if (timedRaw) {
           var timed = JSON.parse(timedRaw);
-          if (timed && timed.email && Number(timed.expiresAt) > Date.now()) {
-            valid = true;
-          }
+          if (timed && timed.email && Number(timed.expiresAt) > Date.now()) valid = true;
         }
         if (!valid) {
           var sessRaw = window.localStorage.getItem("gomution_device_session") || window.sessionStorage.getItem("gomution_device_session");
@@ -36,20 +33,14 @@
   <link rel="stylesheet" href="./css/global.css" />
   <style>
     :root {
-      --st-bg: #050912;
-      --st-surface: rgba(13, 20, 36, 0.84);
-      --st-surface-elevated: rgba(18, 28, 50, 0.94);
-      --st-border: rgba(148, 163, 184, 0.16);
-      --st-border-glow: rgba(16, 185, 129, 0.38);
-      --st-text: #f8fafc;
-      --st-secondary: #cbd5e1;
-      --st-muted: #94a3b8;
-      --st-emerald: #10b981;
-      --st-cyan: #06b6d4;
-      --st-violet: #8b5cf6;
-      --st-yt-red: #ef4444;
-      --st-radius-lg: 18px;
-      --st-radius-md: 12px;
+      --bg: #07090d;
+      --line: #1e2533;
+      --line-bright: #3b475e;
+      --fg: #f1f5f9;
+      --muted: #8b96ab;
+      --accent: #10b981;
+      --accent-alt: #06b6d4;
+      --danger: #ef4444;
     }
 
     * {
@@ -60,1611 +51,833 @@
 
     html, body {
       min-height: 100dvh;
-      background-color: var(--st-bg);
-      color: var(--st-text);
+      background: var(--bg);
+      color: var(--fg);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-      display: flex;
-      flex-direction: column;
+      line-height: 1.5;
       overflow-x: hidden;
     }
 
-    /* Deeply Blurred Cover Wallpaper Synced from User Profile */
-    .cover-wallpaper-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .cover-wallpaper-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: blur(52px) saturate(1.35) brightness(0.26);
-      transform: scale(1.18);
-      opacity: 0;
-      transition: opacity 0.45s ease;
-    }
-
-    .cover-wallpaper-img.loaded {
-      opacity: 1;
-    }
-
-    .cover-wallpaper-scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(6, 182, 212, 0.15), transparent 44%),
-        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.14), transparent 42%),
-        linear-gradient(180deg, rgba(5, 9, 18, 0.58) 0%, rgba(5, 9, 18, 0.97) 100%);
-    }
-
-    /* Glassmorphic Sticky Top Bar */
-    .st-header {
+    /* Flat Top Bar */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      background: rgba(5, 9, 18, 0.85);
-      border-bottom: 1px solid var(--st-border);
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
     }
 
-    .st-header-inner {
-      max-width: 1180px;
+    .topbar-inner {
+      max-width: 1280px;
       margin: 0 auto;
       padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-slot {
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
 
-    .header-left-group,
-    .header-right-group {
+    .brand-slot img {
+      width: 24px;
+      height: 24px;
+      object-fit: cover;
+    }
+
+    .brand-wordmark {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .net-state {
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+
+    .net-state.offline {
+      color: #f59e0b;
+    }
+
+    .top-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .nav-action-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.83rem;
-      font-weight: 750;
-      color: var(--st-secondary);
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--st-border);
-      background: rgba(15, 23, 42, 0.82);
+    /* Minimal Underline Input */
+    .flat-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line-bright);
+      color: var(--fg);
+      padding: 6px 4px;
+      font-size: 0.88rem;
+      outline: none;
+      min-width: 200px;
+    }
+
+    .flat-input:focus {
+      border-bottom-color: var(--accent);
+    }
+
+    /* Flat Buttons & Toggle Buttons */
+    .flat-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--fg);
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
       text-decoration: none;
-    }
-
-    .nav-action-btn:hover {
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.45);
-      background: rgba(16, 185, 129, 0.14);
-    }
-
-    .nav-action-btn.publish-accent {
-      background: linear-gradient(135deg, var(--st-emerald), #059669);
-      color: #041309;
-      border-color: rgba(110, 231, 183, 0.5);
-      font-weight: 850;
-    }
-
-    .nav-action-btn.publish-accent:hover {
-      background: #34d399;
-      color: #041309;
-      transform: translateY(-1px);
-    }
-
-    .brand-center {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      font-size: 1rem;
-      color: var(--st-text);
-    }
-
-    .brand-center img {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 1px solid rgba(16, 185, 129, 0.45);
-    }
-
-    .sync-health-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
-    .sync-health-pill.offline {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.4);
+    .flat-btn:hover {
+      border-color: var(--line-bright);
     }
 
-    /* Main Workspace */
-    .st-main {
-      position: relative;
-      z-index: 10;
-      flex: 1 0 auto;
-      width: 100%;
-      max-width: 1180px;
+    .flat-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #05110b;
+      font-weight: 700;
+    }
+
+    .toggle-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toggle-btn.active {
+      border-color: var(--accent);
+      color: var(--fg);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .toggle-btn.shorts-toggle.active {
+      border-color: var(--accent-alt);
+      background: rgba(6, 182, 212, 0.08);
+    }
+
+    /* Creator Strip */
+    .creator-strip {
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 20px 18px 72px;
-    }
-
-    /* Live Community Notice Strip */
-    .community-notice-bar {
-      display: none;
-      margin-bottom: 18px;
-      padding: 11px 16px;
-      border-radius: 14px;
-      border-left: 3px solid var(--st-cyan);
-      background: rgba(6, 182, 212, 0.12);
-      backdrop-filter: blur(12px);
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
     }
 
-    .community-notice-bar.visible {
-      display: flex;
-    }
-
-    .notice-tag {
-      font-size: 0.72rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(6, 182, 212, 0.22);
-      color: #67e8f9;
-      margin-right: 8px;
-    }
-
-    /* Creator Hub Hero Command Strip */
-    .hub-command-banner {
+    .creator-identity {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 18px 22px;
-      margin-bottom: 20px;
-      border-radius: var(--st-radius-lg);
-      background: linear-gradient(135deg, rgba(13, 20, 36, 0.92), rgba(16, 185, 129, 0.08));
-      border: 1px solid var(--st-border);
-      backdrop-filter: blur(16px);
+      gap: 10px;
     }
 
-    .hub-welcome-block {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .hub-user-avatar {
-      width: 48px;
-      height: 48px;
+    .avatar-slot {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--st-emerald), var(--st-cyan));
-      color: #041309;
-      font-weight: 950;
-      font-size: 1.05rem;
+      border: 1px solid var(--line-bright);
+      background: #111622;
+      color: var(--fg);
+      font-size: 0.82rem;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
-      border: 2px solid rgba(110, 231, 183, 0.45);
     }
 
-    .hub-user-avatar img {
+    .avatar-slot img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: none;
     }
 
-    .hub-quick-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .creator-name {
+      font-size: 0.9rem;
+      font-weight: 700;
     }
 
-    /* Dynamic Multi-Toggle Filter & Search Deck (Replaces Static Single-Row Tabs) */
-    .dynamic-control-deck {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 24px;
-      padding: 16px 18px;
-      border-radius: var(--st-radius-lg);
-      background: var(--st-surface);
-      border: 1px solid var(--st-border);
-      backdrop-filter: blur(14px);
+    .creator-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
     }
 
-    .deck-top-row {
+    /* Toggle Bar */
+    .toggle-bar {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .deck-label {
-      font-size: 0.76rem;
-      font-weight: 850;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--st-muted);
+    .toggle-group {
       display: flex;
       align-items: center;
       gap: 8px;
-    }
-
-    .dynamic-toggle-cluster {
-      display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
     }
 
-    .dyn-toggle-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 15px;
-      border-radius: 999px;
-      border: 1px solid var(--st-border);
-      background: rgba(9, 14, 28, 0.85);
-      color: var(--st-secondary);
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-      user-select: none;
-    }
-
-    .dyn-toggle-chip .chip-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(148, 163, 184, 0.4);
-      transition: background 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .dyn-toggle-chip.active {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(16, 185, 129, 0.55);
-      color: #6ee7b7;
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.16);
-    }
-
-    .dyn-toggle-chip.active .chip-dot {
-      background: var(--st-emerald);
-      box-shadow: 0 0 8px var(--st-emerald);
-    }
-
-    .dyn-toggle-chip.shorts-chip.active {
-      background: rgba(6, 182, 212, 0.16);
-      border-color: rgba(6, 182, 212, 0.55);
-      color: #67e8f9;
-      box-shadow: 0 4px 16px rgba(6, 182, 212, 0.16);
-    }
-
-    .dyn-toggle-chip.shorts-chip.active .chip-dot {
-      background: var(--st-cyan);
-      box-shadow: 0 0 8px var(--st-cyan);
-    }
-
-    .chip-count-badge {
-      font-size: 0.71rem;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--st-text);
-    }
-
-    .stream-search {
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--st-border);
-      background: rgba(8, 13, 26, 0.92);
-      color: var(--st-text);
-      font-size: 0.85rem;
-      min-width: 250px;
-      flex: 1;
-      max-width: 380px;
-      outline: none;
-      transition: border-color 0.16s ease;
-    }
-
-    .stream-search:focus {
-      border-color: var(--st-cyan);
-    }
-
-    /* Dynamic Adaptive Workspace Stack (Sections Reorder Dynamically by Interaction Score) */
-    .dynamic-workspace-stack {
+    /* Dynamic Flow Stack */
+    .stream-flow {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 18px 64px;
       display: flex;
       flex-direction: column;
-      gap: 30px;
     }
 
-    .dynamic-section-block {
-      background: var(--st-surface);
-      border: 1px solid var(--st-border);
-      border-radius: var(--st-radius-lg);
-      padding: 20px;
-      backdrop-filter: blur(14px);
-      transition: transform 0.25s ease, border-color 0.25s ease;
-      animation: sectionReveal 0.24s ease;
+    .stream-block {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
     }
 
-    .dynamic-section-block.hidden-module {
+    .stream-block.off {
       display: none;
     }
 
-    @keyframes sectionReveal {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .section-block-header {
+    .block-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--st-border);
     }
 
-    .section-block-title {
-      font-size: 1.08rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .priority-rank-tag {
-      font-size: 0.7rem;
-      font-weight: 850;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: rgba(6, 182, 212, 0.15);
-      color: #67e8f9;
-      border: 1px solid rgba(6, 182, 212, 0.3);
-    }
-
-    .empty-stream-state {
-      padding: 38px 18px;
-      text-align: center;
-      border-radius: 14px;
-      background: rgba(7, 12, 23, 0.55);
-      border: 1px dashed var(--st-border);
-    }
-
-    .empty-stream-state h3 {
-      font-size: 1.04rem;
-      font-weight: 850;
-      margin-bottom: 6px;
-    }
-
-    .empty-stream-state p {
-      font-size: 0.85rem;
-      color: var(--st-muted);
-      max-width: 480px;
-      margin: 0 auto;
-    }
-
-    /* VIDEO TUBE & ADAPTIVE CARDS */
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 22px;
-    }
-
-    .video-card-open {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 16px;
-      background: rgba(8, 13, 26, 0.76);
-      border: 1px solid var(--st-border);
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    .video-card-open:hover {
-      transform: translateY(-2px);
-      border-color: rgba(16, 185, 129, 0.42);
-    }
-
-    .custom-player-shell {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #070c17;
-      border: 1px solid var(--st-border);
-      cursor: pointer;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    .custom-player-shell.is-short-aspect {
-      aspect-ratio: 9 / 14;
-      max-height: 360px;
-    }
-
-    .custom-player-shell video,
-    .custom-player-shell iframe,
-    .custom-player-shell img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border: none;
-      display: block;
-    }
-
-    /* TIKTOK-STYLE VERTICAL SHORTS STRIP & SNAP REEL */
-    .shorts-reel-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 16px;
-    }
-
-    .short-vertical-card {
-      position: relative;
-      aspect-ratio: 9 / 16;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #070c17;
-      border: 1px solid var(--st-border);
-      cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    .short-vertical-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--st-cyan);
-    }
-
-    .short-vertical-card video,
-    .short-vertical-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .short-card-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(5, 9, 18, 0.25) 0%, transparent 45%, rgba(5, 9, 18, 0.94) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 12px;
-    }
-
-    .short-badge-pill {
-      align-self: flex-start;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(6, 182, 212, 0.88);
-      color: #041309;
-      font-size: 0.7rem;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-    }
-
-    /* FULL-SCREEN TIKTOK-STYLE VERTICAL SHORTS SWIPE VIEWER */
-    .shorts-theater-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 95;
-      background: #03060d;
-      flex-direction: column;
-    }
-
-    .shorts-theater-modal.open {
-      display: flex;
-    }
-
-    .shorts-theater-topbar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 10;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: linear-gradient(180deg, rgba(3, 6, 13, 0.88), transparent);
-    }
-
-    .shorts-snap-feed {
-      flex: 1;
-      height: 100dvh;
-      overflow-y: scroll;
-      scroll-snap-type: y mandatory;
-      scroll-behavior: smooth;
-    }
-
-    .shorts-snap-slide {
-      position: relative;
-      width: 100%;
-      height: 100dvh;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #03060d;
-    }
-
-    .shorts-snap-frame {
-      position: relative;
-      width: 100%;
-      max-width: 440px;
-      height: 100dvh;
-      background: #070c17;
-      overflow: hidden;
-    }
-
-    .shorts-snap-frame video,
-    .shorts-snap-frame iframe,
-    .shorts-snap-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border: none;
-      display: block;
-    }
-
-    .shorts-right-rail {
-      position: absolute;
-      right: 14px;
-      bottom: 110px;
-      z-index: 8;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      align-items: center;
-    }
-
-    .short-rail-btn {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(5, 9, 18, 0.74);
-      backdrop-filter: blur(10px);
-      color: #ffffff;
-      font-size: 1.05rem;
-      font-weight: 850;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .short-rail-btn:hover,
-    .short-rail-btn.active {
-      background: rgba(16, 185, 129, 0.85);
-      color: #041309;
-      transform: scale(1.06);
-    }
-
-    .short-rail-label {
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: #f8fafc;
-      margin-top: 2px;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
-    }
-
-    .shorts-bottom-meta {
-      position: absolute;
-      left: 0;
-      right: 68px;
-      bottom: 0;
-      z-index: 7;
-      padding: 28px 16px 22px;
-      background: linear-gradient(180deg, transparent, rgba(3, 6, 13, 0.94));
-    }
-
-    /* Long-Press 2x Fast-Forward Pill Badge */
-    .fast-forward-badge {
-      position: absolute;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(5, 9, 18, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 850;
-      letter-spacing: 0.03em;
-      display: none;
-      align-items: center;
-      gap: 6px;
-      z-index: 6;
-      pointer-events: none;
-    }
-
-    .fast-forward-badge.active {
-      display: inline-flex;
-    }
-
-    .resume-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.92);
-      color: #041309;
-      font-size: 0.72rem;
-      font-weight: 900;
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    /* Custom Controls & Red Scrubber Line Over White Track */
-    .player-hud {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 24px 12px 10px;
-      background: linear-gradient(180deg, transparent, rgba(3, 6, 12, 0.94));
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      z-index: 5;
-    }
-
-    .scrubber-track {
-      position: relative;
-      width: 100%;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.36);
-      cursor: pointer;
-      transition: height 0.14s ease;
-    }
-
-    .scrubber-track:hover {
-      height: 6px;
-    }
-
-    .scrubber-red-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: var(--st-yt-red);
-      position: relative;
-    }
-
-    .scrubber-red-fill::after {
-      content: "";
-      position: absolute;
-      right: -5px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--st-yt-red);
-    }
-
-    .player-btn-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.76rem;
-      color: #f8fafc;
-    }
-
-    .player-ctrl-group {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .p-ctrl-btn {
-      background: rgba(255, 255, 255, 0.16);
-      border: none;
-      color: #ffffff;
-      padding: 4px 9px;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .p-ctrl-btn:hover {
-      background: rgba(255, 255, 255, 0.28);
-    }
-
-    .video-meta-title {
+    .block-title {
       font-size: 1rem;
-      font-weight: 850;
-      color: var(--st-text);
-      cursor: pointer;
-    }
-
-    .video-meta-title:hover {
-      color: #6ee7b7;
-    }
-
-    .video-meta-desc {
-      font-size: 0.82rem;
-      color: var(--st-muted);
-    }
-
-    .video-engagement-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      margin-top: auto;
-    }
-
-    .pill-chip-btn {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--st-border);
-      background: rgba(15, 23, 42, 0.85);
-      color: var(--st-secondary);
-      font-size: 0.77rem;
-      font-weight: 750;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s ease;
-    }
-
-    .pill-chip-btn:hover,
-    .pill-chip-btn.active {
-      border-color: rgba(16, 185, 129, 0.55);
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.12);
-    }
-
-    .pill-chip-btn.ai-chip {
-      border-color: rgba(6, 182, 212, 0.42);
-      color: #67e8f9;
-    }
-
-    .pill-chip-btn.ai-chip:hover {
-      background: rgba(6, 182, 212, 0.16);
-    }
-
-    .primary-cta-btn {
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(110, 231, 183, 0.45);
-      background: var(--st-emerald);
-      color: #041309;
-      font-size: 0.84rem;
-      font-weight: 850;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-
-    .primary-cta-btn:hover {
-      background: #34d399;
-      transform: translateY(-1px);
-    }
-
-    /* DEDICATED FULL-SCREEN SUBPAGES (Watch View, Publish View) */
-    .dedicated-subpage {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: #050912;
-      overflow-y: auto;
-      padding: 20px 18px 64px;
-    }
-
-    .dedicated-subpage.open {
-      display: block;
-    }
-
-    .subpage-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-    }
-
-    .subpage-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 16px;
-      margin-bottom: 22px;
-      border-bottom: 1px solid var(--st-border);
-    }
-
-    .watch-layout-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    @media (max-width: 860px) {
-      .watch-layout-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Bill of Materials / Parts Checklist Card inside Watch View */
-    .bom-parts-card {
-      padding: 15px 18px;
-      border-radius: 14px;
-      background: rgba(13, 20, 36, 0.88);
-      border: 1px solid var(--st-border);
-      margin-top: 14px;
-    }
-
-    .bom-parts-card h4 {
-      font-size: 0.9rem;
-      font-weight: 850;
-      color: #6ee7b7;
-      margin-bottom: 8px;
-    }
-
-    .bom-check-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.84rem;
-      color: var(--st-secondary);
-    }
-
-    .bom-check-list li {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Dual AI Destination Handoff Card (chat.html OR gomo_ai.html) */
-    .ai-handoff-card {
-      padding: 18px;
-      border-radius: 14px;
-      background: rgba(13, 20, 36, 0.94);
-      border: 1px solid rgba(6, 182, 212, 0.38);
-      margin-top: 16px;
-    }
-
-    .ai-handoff-card h4 {
-      font-size: 0.96rem;
-      font-weight: 850;
-      color: #67e8f9;
-      margin-bottom: 6px;
-    }
-
-    .ai-destination-selector {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 10px 0;
-    }
-
-    .ai-dest-pill {
-      padding: 6px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--st-border);
-      background: rgba(8, 13, 26, 0.9);
-      color: var(--st-secondary);
-      font-size: 0.78rem;
       font-weight: 800;
-      cursor: pointer;
+      letter-spacing: 0.02em;
     }
 
-    .ai-dest-pill.active {
-      background: rgba(6, 182, 212, 0.2);
-      border-color: var(--st-cyan);
-      color: #67e8f9;
+    .block-rank {
+      font-size: 0.74rem;
+      color: var(--muted);
     }
 
-    .ai-handoff-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-
-    .ai-handoff-row input {
-      flex: 1;
-      min-width: 200px;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--st-border);
-      background: #080d1a;
-      color: var(--st-text);
-      font-size: 0.85rem;
-      outline: none;
-    }
-
-    /* CODE & CIRCUIT REPOSITORY TREE */
-    .repo-split {
+    /* Grids */
+    .tube-grid {
       display: grid;
-      grid-template-columns: 260px 1fr;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 20px;
     }
 
-    @media (max-width: 780px) {
-      .repo-split {
+    .shorts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 16px;
+    }
+
+    .video-entry {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .media-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0d111a;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .short-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #0d111a;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .media-frame video,
+    .media-frame img,
+    .short-frame video,
+    .short-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ff-tag {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg);
+      border: 1px solid var(--line-bright);
+      color: var(--fg);
+      padding: 2px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: none;
+      z-index: 4;
+    }
+
+    .ff-tag.on {
+      display: block;
+    }
+
+    .hud-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(7, 9, 13, 0.9);
+      border-top: 1px solid var(--line);
+      padding: 6px 8px;
+      z-index: 4;
+    }
+
+    .scrub-rail {
+      width: 100%;
+      height: 3px;
+      background: #2b3446;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+
+    .scrub-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--danger);
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--fg);
+      padding: 2px 7px;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    .entry-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .entry-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .entry-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Repo Tree */
+    .repo-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .repo-layout {
         grid-template-columns: 1fr;
       }
     }
 
-    .repo-sidebar {
-      border-right: 1px solid var(--st-border);
-      padding-right: 14px;
+    .repo-files {
+      list-style: none;
+      border-right: 1px solid var(--line);
+      padding-right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    @media (max-width: 780px) {
-      .repo-sidebar {
+    @media (max-width: 760px) {
+      .repo-files {
         border-right: none;
-        border-bottom: 1px solid var(--st-border);
+        border-bottom: 1px solid var(--line);
         padding-right: 0;
-        padding-bottom: 14px;
+        padding-bottom: 12px;
       }
     }
 
-    .repo-tree-ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .repo-item-btn {
+    .repo-file-btn {
       width: 100%;
       text-align: left;
-      padding: 8px 11px;
-      border-radius: 9px;
-      border: none;
       background: transparent;
-      color: var(--st-secondary);
-      font-size: 0.84rem;
-      font-weight: 650;
+      border: none;
+      color: var(--muted);
+      padding: 6px 8px;
+      font-size: 0.82rem;
       cursor: pointer;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
     }
 
-    .repo-item-btn.active {
-      background: rgba(16, 185, 129, 0.16);
-      color: #34d399;
-      font-weight: 800;
+    .repo-file-btn.active {
+      color: var(--fg);
+      border-left: 2px solid var(--accent);
+      font-weight: 700;
     }
 
-    .code-display-box {
-      background: rgba(7, 12, 23, 0.94);
-      border: 1px solid var(--st-border);
-      border-radius: 12px;
-      padding: 16px;
+    .code-sheet {
+      background: #0b0e14;
+      border: 1px solid var(--line);
+      padding: 14px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.83rem;
-      color: #e2e8f0;
+      font-size: 0.8rem;
+      color: var(--fg);
       overflow-x: auto;
       white-space: pre;
     }
 
-    /* MY STUDIO / OWN UPLOADS */
-    .my-studio-item {
+    .empty-note {
+      padding: 20px 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Full-Screen Drawers for Watch, Shorts Swipe, and Publish */
+    .full-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--bg);
+      overflow-y: auto;
+      padding: 18px;
+    }
+
+    .full-drawer.open {
+      display: block;
+    }
+
+    .drawer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .drawer-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--st-border);
-      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
     }
 
-    /* Stylized Upload Dropzones */
-    .stylized-upload-zone {
-      border: 2px dashed rgba(6, 182, 212, 0.42);
-      border-radius: 14px;
-      padding: 18px 14px;
-      text-align: center;
-      background: rgba(6, 182, 212, 0.05);
-      cursor: pointer;
-      transition: all 0.16s ease;
+    .watch-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 840px) {
+      .watch-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ai-box {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      margin-top: 16px;
+    }
+
+    .form-row {
       margin-bottom: 14px;
     }
 
-    .stylized-upload-zone:hover {
-      border-color: var(--st-emerald);
-      background: rgba(16, 185, 129, 0.09);
-    }
-
-    .upload-zone-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--st-text);
-    }
-
-    .upload-zone-sub {
-      font-size: 0.77rem;
-      color: var(--st-muted);
-      margin-top: 3px;
-    }
-
-    .upload-badge-selected {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 3px 11px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      background: rgba(16, 185, 129, 0.18);
-      color: #34d399;
-    }
-
-    .form-field {
-      margin-bottom: 14px;
-    }
-
-    .form-field label {
+    .form-row label {
       display: block;
-      font-size: 0.81rem;
-      font-weight: 750;
-      color: var(--st-secondary);
-      margin-bottom: 5px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
     }
 
-    .form-field input,
-    .form-field select,
-    .form-field textarea {
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
       width: 100%;
-      padding: 10px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--st-border);
-      background: #09101f;
-      color: var(--st-text);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line-bright);
+      color: var(--fg);
+      padding: 8px 4px;
       font-size: 0.9rem;
       outline: none;
     }
 
-    .form-field input:focus,
-    .form-field select:focus,
-    .form-field textarea:focus {
-      border-color: var(--st-cyan);
+    .form-row textarea {
+      border: 1px solid var(--line);
+      padding: 8px;
     }
 
-    /* Full-Screen Blurred GOMUTION Loading Spinner Overlay */
-    .gomution-sync-overlay {
+    /* Shorts Snap Viewer */
+    .snap-viewer {
+      height: calc(100dvh - 76px);
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+    }
+
+    .snap-item {
+      height: calc(100dvh - 76px);
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0;
+    }
+
+    .snap-stage {
+      position: relative;
+      height: 100%;
+      aspect-ratio: 9 / 16;
+      max-width: 100%;
+      border: 1px solid var(--line);
+      background: #0d111a;
+      overflow: hidden;
+    }
+
+    .snap-stage video,
+    .snap-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .snap-rail {
+      position: absolute;
+      right: 10px;
+      bottom: 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 4;
+    }
+
+    .snap-caption {
+      position: absolute;
+      left: 0;
+      right: 60px;
+      bottom: 0;
+      background: rgba(7, 9, 13, 0.88);
+      border-top: 1px solid var(--line);
+      padding: 10px 12px;
+      z-index: 4;
+    }
+
+    .sync-banner {
       display: none;
       position: fixed;
       inset: 0;
-      z-index: 200;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      background: rgba(4, 8, 16, 0.78);
-      flex-direction: column;
+      z-index: 120;
+      background: rgba(7, 9, 13, 0.88);
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      text-align: center;
-      padding: 20px;
+      font-size: 0.9rem;
+      font-weight: 700;
     }
 
-    .gomution-sync-overlay.active {
+    .sync-banner.on {
       display: flex;
-    }
-
-    .gm-spinner-ring {
-      position: relative;
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      border: 3px solid rgba(16, 185, 129, 0.2);
-      border-top-color: var(--st-emerald);
-      border-right-color: var(--st-cyan);
-      animation: gmSpin 0.9s linear infinite;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .gm-spinner-core {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: #080e1c;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 950;
-      font-size: 1.05rem;
-      letter-spacing: 0.04em;
-      color: #34d399;
-      animation: gmCounterSpin 0.9s linear infinite;
-    }
-
-    @keyframes gmSpin {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes gmCounterSpin {
-      to { transform: rotate(-360deg); }
-    }
-
-    .st-footer {
-      position: relative;
-      z-index: 10;
-      border-top: 1px solid var(--st-border);
-      background: rgba(5, 9, 18, 0.95);
-      padding: 18px 20px;
-      color: var(--st-muted);
-      font-size: 0.82rem;
-    }
-
-    .st-footer-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
     }
   </style>
 </head>
 <body>
-  <!-- Deeply Blurred Cover Photo Wallpaper Synced from User Profile -->
-  <div class="cover-wallpaper-layer" aria-hidden="true">
-    <img id="blurredCoverImg" class="cover-wallpaper-img" src="" alt="" />
-    <div class="cover-wallpaper-scrim"></div>
-  </div>
+  <div id="syncBanner" class="sync-banner">Working...</div>
 
-  <!-- Full-Screen Blurred GOMUTION Loading Spinner Overlay -->
-  <div id="gomutionSyncOverlay" class="gomution-sync-overlay" role="status" aria-live="assertive">
-    <div class="gm-spinner-ring">
-      <div class="gm-spinner-core">GM</div>
-    </div>
-    <div id="syncOverlayText" style="font-size:0.96rem; font-weight:800; color:var(--st-text);">
-      GOMUTION is syncing your workspace...
-    </div>
-  </div>
-
-  <!-- Glassmorphic Top Header -->
-  <header class="st-header">
-    <div class="st-header-inner">
-      <div class="header-left-group">
-        <button type="button" class="nav-action-btn" id="backNavBtn" aria-label="Go back">
-          &larr; Back
-        </button>
-      </div>
-
-      <div class="brand-center">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-slot">
+        <button type="button" class="flat-btn" id="backBtn">&larr; Back</button>
         <img src="./167.png" alt="GOMUTION" onerror="this.style.display='none'" />
-        <span>GOMUTION</span>
-        <span id="syncHealthPill" class="sync-health-pill" title="Cloud connection status">Synced</span>
+        <span class="brand-wordmark">GOMUTION</span>
+        <span id="netStatus" class="net-state">Live</span>
       </div>
 
-      <div class="header-right-group">
-        <button type="button" class="nav-action-btn publish-accent" id="headerPublishBtn" aria-label="Publish invention or short">
-          + Publish
-        </button>
-        <!-- Deep-links directly to unified settings.html?section=stream -->
-        <a href="./settings.html?section=stream&from=stream.html" class="nav-action-btn" id="openUnifiedSettingsLink" aria-label="Open unified settings">
-          &#9881; Settings
-        </a>
+      <div class="top-controls">
+        <input id="searchInput" class="flat-input" type="search" placeholder="Search builds, shorts, code..." />
+        <button type="button" class="flat-btn primary" id="openPublishBtn">+ Upload</button>
+        <a href="./gomoai.html?from=stream.html" class="flat-btn">Gomo AI</a>
+        <a href="./chat.html?from=stream.html" class="flat-btn">Chat</a>
+        <a href="./settings.html?section=stream&from=stream.html" class="flat-btn">Settings</a>
       </div>
     </div>
   </header>
 
-  <main class="st-main">
-    <!-- Live Community Notice Strip -->
-    <section id="communityNoticeBar" class="community-notice-bar" aria-live="polite">
+  <section class="creator-strip">
+    <div class="creator-identity">
+      <div class="avatar-slot" id="userAvatarSlot">
+        <img id="userAvatarImg" src="" alt="Profile" />
+        <span id="userAvatarInitials">GM</span>
+      </div>
       <div>
-        <span class="notice-tag" id="noticeTag">Update</span>
-        <span id="noticeMessage" style="font-size:0.86rem; font-weight:600;"></span>
+        <div class="creator-name" id="creatorDisplayName">Creator</div>
+        <div class="creator-sub" id="creatorStorageInfo">50 MB quota</div>
       </div>
-      <a id="noticeLink" href="./chat.html" style="color:#67e8f9; font-size:0.82rem; font-weight:800; text-decoration:none;">Open Chat &rarr;</a>
-    </section>
-
-    <!-- Creator Hub Hero Strip: Personalized Status, Direct AI & Chat Entry Points -->
-    <section class="hub-command-banner" aria-label="Creator command strip">
-      <div class="hub-welcome-block">
-        <div class="hub-user-avatar" id="hubUserAvatar">
-          <img id="hubUserAvatarImg" src="" alt="Creator Avatar" />
-          <span id="hubUserInitials">GM</span>
-        </div>
-        <div>
-          <div style="font-size:0.98rem; font-weight:900;" id="hubWelcomeName">GOMUTION Creator Hub</div>
-          <div style="font-size:0.8rem; color:var(--st-muted);" id="hubQuotaBadge">
-            Explore community builds, vertical shorts &amp; source schematics
-          </div>
-        </div>
-      </div>
-
-      <div class="hub-quick-actions">
-        <button type="button" class="pill-chip-btn ai-chip" id="openShortsTheaterBtn">
-          &#9654; Shorts Reel
-        </button>
-        <a href="./gomo_ai.html?from=stream.html" class="pill-chip-btn ai-chip">
-          &#10024; Gomo AI
-        </a>
-        <a href="./chat.html?mode=ai&from=stream.html" class="pill-chip-btn">
-          &#128172; Creator Chat
-        </a>
-        <a href="./settings.html?section=storage&from=stream.html" class="pill-chip-btn" id="hubStorageLink">
-          500 MB Plan
-        </a>
-      </div>
-    </section>
-
-    <!-- DYNAMIC MULTI-TOGGLE CONTROL DECK (Toggle Multiple Modules On/Off Simultaneously + Auto-Reorder by Interaction) -->
-    <section class="dynamic-control-deck" aria-label="Dynamic workspace controls">
-      <div class="deck-top-row">
-        <div class="deck-label">
-          <span>Active Workspace Modules</span>
-          <span style="font-size:0.72rem; font-weight:650; text-transform:none; letter-spacing:0; color:#6ee7b7;">
-            (Tap to toggle modules &bull; Auto-prioritizes by your activity)
-          </span>
-        </div>
-
-        <input id="globalSearchInput" class="stream-search" type="search" placeholder="Search inventions, shorts, circuits, creators..." aria-label="Search community inventions" />
-      </div>
-
-      <div class="dynamic-toggle-cluster" id="moduleToggleCluster">
-        <button type="button" class="dyn-toggle-chip shorts-chip active" data-toggle-module="shortsReel">
-          <span class="chip-dot"></span>
-          <span>Shorts Reel</span>
-          <span class="chip-count-badge" id="countShorts">0</span>
-        </button>
-
-        <button type="button" class="dyn-toggle-chip active" data-toggle-module="videoTube">
-          <span class="chip-dot"></span>
-          <span>Video Tube</span>
-          <span class="chip-count-badge" id="countVideos">0</span>
-        </button>
-
-        <button type="button" class="dyn-toggle-chip active" data-toggle-module="recommendedFeed">
-          <span class="chip-dot"></span>
-          <span>Recommended Builds</span>
-          <span class="chip-count-badge" id="countRecommended">0</span>
-        </button>
-
-        <button type="button" class="dyn-toggle-chip active" data-toggle-module="repoTree">
-          <span class="chip-dot"></span>
-          <span>Code &amp; Circuit Tree</span>
-          <span class="chip-count-badge" id="countRepos">0</span>
-        </button>
-
-        <button type="button" class="dyn-toggle-chip active" data-toggle-module="followingFeed">
-          <span class="chip-dot"></span>
-          <span>Following Creators</span>
-          <span class="chip-count-badge" id="countFollowing">0</span>
-        </button>
-
-        <button type="button" class="dyn-toggle-chip" data-toggle-module="myStudio">
-          <span class="chip-dot"></span>
-          <span>My Studio</span>
-          <span class="chip-count-badge" id="countMyStudio">0</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- DYNAMIC ADAPTIVE WORKSPACE STACK (Ordered Dynamically by Interaction Score) -->
-    <div id="dynamicWorkspaceStack" class="dynamic-workspace-stack">
-
-      <!-- MODULE A: TIKTOK-STYLE VERTICAL SHORTS REEL -->
-      <section id="module-shortsReel" class="dynamic-section-block" data-module-key="shortsReel">
-        <div class="section-block-header">
-          <div class="section-block-title">
-            <span>Vertical Invention Shorts</span>
-            <span class="priority-rank-tag" id="rank-shortsReel">Live Reel</span>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="pill-chip-btn ai-chip" id="launchFullShortsBtn">Open Full-Screen Swipe Feed</button>
-            <button type="button" class="pill-chip-btn" data-quick-publish="short">+ Upload Short</button>
-          </div>
-        </div>
-        <div id="shortsReelGrid" class="shorts-reel-strip"></div>
-        <div id="shortsReelEmpty" class="empty-stream-state" style="display:none;">
-          <h3>No Vertical Invention Shorts Yet</h3>
-          <p>Quick 15–60 second hardware demos and circuit tests published as Shorts will appear here for vertical swipe viewing.</p>
-        </div>
-      </section>
-
-      <!-- MODULE B: VIDEO TUBE (Full-Length Community Builds) -->
-      <section id="module-videoTube" class="dynamic-section-block" data-module-key="videoTube">
-        <div class="section-block-header">
-          <div class="section-block-title">
-            <span>Community Video Tube</span>
-            <span class="priority-rank-tag" id="rank-videoTube">Active</span>
-          </div>
-          <button type="button" class="pill-chip-btn" data-quick-publish="video">+ Publish Video</button>
-        </div>
-        <div id="videoTubeGrid" class="video-grid"></div>
-        <div id="videoTubeEmpty" class="empty-stream-state" style="display:none;">
-          <h3>No Community Invention Videos Available Yet</h3>
-          <p>Videos published by creators on GOMUTION will appear here automatically.</p>
-        </div>
-      </section>
-
-      <!-- MODULE C: RECOMMENDED BUILDS -->
-      <section id="module-recommendedFeed" class="dynamic-section-block" data-module-key="recommendedFeed">
-        <div class="section-block-header">
-          <div class="section-block-title">
-            <span>Recommended Builds For You</span>
-            <span class="priority-rank-tag" id="rank-recommendedFeed">Smart Match</span>
-          </div>
-        </div>
-        <div id="recommendedList" class="video-grid"></div>
-        <div id="recommendedEmpty" class="empty-stream-state" style="display:none;">
-          <h3>No Recommendations Yet</h3>
-          <p>Watch or search a few invention builds to personalize your recommended feed.</p>
-        </div>
-      </section>
-
-      <!-- MODULE D: CODE & CIRCUIT REPOSITORY TREE -->
-      <section id="module-repoTree" class="dynamic-section-block" data-module-key="repoTree">
-        <div class="section-block-header">
-          <div class="section-block-title">
-            <span>Code &amp; Circuit Repository Tree</span>
-            <span class="priority-rank-tag" id="rank-repoTree">Schematics &amp; Source</span>
-          </div>
-          <button type="button" class="pill-chip-btn" data-quick-publish="code">+ Share Code / Schematic</button>
-        </div>
-
-        <div id="repoSplitView" class="repo-split" style="display:none;">
-          <aside class="repo-sidebar">
-            <div style="font-size:0.74rem; font-weight:900; text-transform:uppercase; letter-spacing:0.07em; color:var(--st-muted); margin-bottom:8px;">
-              Project Files
-            </div>
-            <ul id="repoTreeList" class="repo-tree-ul"></ul>
-          </aside>
-
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-              <div>
-                <strong id="repoActiveFilename" style="font-size:1rem;"></strong>
-                <div id="repoActiveMeta" style="font-size:0.79rem; color:var(--st-muted);"></div>
-              </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="pill-chip-btn ai-chip" id="askGomoAiRepoBtn">Ask Gomo AI</button>
-                <button type="button" class="pill-chip-btn" id="askChatAiRepoBtn">Ask in Chat AI</button>
-                <button type="button" class="pill-chip-btn" id="chatRepoAuthorBtn">Message Creator</button>
-                <button type="button" class="pill-chip-btn" id="copyRepoCodeBtn">Copy Content</button>
-              </div>
-            </div>
-            <pre id="repoCodeDisplay" class="code-display-box"></pre>
-          </div>
-        </div>
-
-        <div id="repoEmptyState" class="empty-stream-state">
-          <h3>No Community Code or Circuit Files Yet</h3>
-          <p>Source code and circuit schematics shared by creators will appear here once published.</p>
-        </div>
-      </section>
-
-      <!-- MODULE E: FOLLOWING CREATORS -->
-      <section id="module-followingFeed" class="dynamic-section-block" data-module-key="followingFeed">
-        <div class="section-block-header">
-          <div class="section-block-title">
-            <span>Following Creators</span>
-            <span class="priority-rank-tag" id="rank-followingFeed">Subscribed</span>
-          </div>
-        </div>
-        <div id="followingList" class="video-grid"></div>
-        <div id="followingEmpty" class="empty-stream-state">
-          <h3>You Aren't Following Any Creators Yet</h3>
-          <p>Tap "Follow Creator" on any video or short to gather all builds from your favorite inventors here.</p>
-        </div>
-      </section>
-
-      <!-- MODULE F: MY STUDIO (User's Own Uploads & Quick Management) -->
-      <section id="module-myStudio" class="dynamic-section-block hidden-module" data-module-key="myStudio">
-        <div class="section-block-header">
-          <div class="section-block-title">
-            <span>My Published Studio</span>
-            <span class="priority-rank-tag" id="rank-myStudio">Your Builds</span>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a href="./settings.html?section=watchHistory&from=stream.html" class="pill-chip-btn">Watch History</a>
-            <button type="button" class="primary-cta-btn" id="studioPublishBtn">+ Publish New</button>
-          </div>
-        </div>
-        <div id="myOwnProjectsList"></div>
-      </section>
-
     </div>
-  </main>
 
-  <!-- FULL-SCREEN TIKTOK-STYLE VERTICAL SHORTS SWIPE VIEWER -->
-  <section id="shortsTheaterModal" class="shorts-theater-modal" role="dialog" aria-modal="true" aria-label="Vertical Shorts Swipe Feed">
-    <div class="shorts-theater-topbar">
-      <button type="button" class="nav-action-btn" id="closeShortsTheaterBtn">&larr; Exit Shorts</button>
-      <span style="font-size:0.82rem; font-weight:850; color:#67e8f9; letter-spacing:0.05em;">GOMUTION SHORTS</span>
-      <button type="button" class="nav-action-btn publish-accent" id="shortsTheaterUploadBtn">+ Short</button>
+    <div class="toggle-group">
+      <button type="button" class="toggle-btn shorts-toggle" id="openShortsSwipeBtn">Shorts Swipe View</button>
+      <a href="./settings.html?section=watchHistory&from=stream.html" class="flat-btn">Watch History</a>
+      <a href="./settings.html?section=storage&from=stream.html" class="flat-btn">500 MB Storage</a>
     </div>
-    <div id="shortsSnapFeed" class="shorts-snap-feed"></div>
   </section>
 
-  <!-- FULL-PAGE DEDICATED YOUTUBE-STYLE WATCH VIEW -->
-  <section id="watchVideoSubpage" class="dedicated-subpage" role="dialog" aria-modal="true" aria-labelledby="watchPageTitle">
-    <div class="subpage-inner">
-      <div class="subpage-header">
-        <button type="button" class="nav-action-btn" id="closeWatchPageBtn">&larr; Back to Stream</button>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="pill-chip-btn" id="watchFollowCreatorBtn">+ Follow Creator</button>
-          <button type="button" class="pill-chip-btn" id="watchCreatorChatBtn">Chat With Creator</button>
+  <!-- Toggle Controls for Every Section -->
+  <section class="toggle-bar" aria-label="Section toggles">
+    <div class="toggle-group">
+      <button type="button" class="toggle-btn shorts-toggle active" data-sec="shorts">Shorts</button>
+      <button type="button" class="toggle-btn active" data-sec="videos">Video Tube</button>
+      <button type="button" class="toggle-btn active" data-sec="recommended">Recommended Builds</button>
+      <button type="button" class="toggle-btn active" data-sec="repos">Code &amp; Circuit Tree</button>
+      <button type="button" class="toggle-btn active" data-sec="following">Following Creators</button>
+      <button type="button" class="toggle-btn" data-sec="mine">My Uploads</button>
+    </div>
+    <span class="creator-sub" id="flowHint">Ordered dynamically by your activity</span>
+  </section>
+
+  <main id="dynamicFlow" class="stream-flow">
+    <!-- Shorts -->
+    <section class="stream-block" id="block-shorts" data-block="shorts">
+      <div class="block-head">
+        <h2 class="block-title">Shorts (<span id="cnt-shorts">0</span>)</h2>
+        <span class="block-rank" id="rank-shorts">Flow 1</span>
+      </div>
+      <div id="shortsGrid" class="shorts-grid"></div>
+      <div id="shortsEmpty" class="empty-note" style="display:none;">No shorts available yet.</div>
+    </section>
+
+    <!-- Video Tube -->
+    <section class="stream-block" id="block-videos" data-block="videos">
+      <div class="block-head">
+        <h2 class="block-title">Video Tube (<span id="cnt-videos">0</span>)</h2>
+        <span class="block-rank" id="rank-videos">Flow 2</span>
+      </div>
+      <div id="videosGrid" class="tube-grid"></div>
+      <div id="videosEmpty" class="empty-note" style="display:none;">No videos available yet.</div>
+    </section>
+
+    <!-- Recommended Builds -->
+    <section class="stream-block" id="block-recommended" data-block="recommended">
+      <div class="block-head">
+        <h2 class="block-title">Recommended Builds (<span id="cnt-recommended">0</span>)</h2>
+        <span class="block-rank" id="rank-recommended">Flow 3</span>
+      </div>
+      <div id="recommendedGrid" class="tube-grid"></div>
+      <div id="recommendedEmpty" class="empty-note" style="display:none;">No recommended builds yet.</div>
+    </section>
+
+    <!-- Code & Circuit Tree -->
+    <section class="stream-block" id="block-repos" data-block="repos">
+      <div class="block-head">
+        <h2 class="block-title">Code &amp; Circuit Tree (<span id="cnt-repos">0</span>)</h2>
+        <span class="block-rank" id="rank-repos">Flow 4</span>
+      </div>
+      <div id="repoLayout" class="repo-layout" style="display:none;">
+        <ul id="repoFileList" class="repo-files"></ul>
+        <div>
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <div>
+              <strong id="repoFileName" style="font-size:0.9rem;"></strong>
+              <div id="repoFileAuthor" class="entry-meta"></div>
+            </div>
+            <div class="entry-actions">
+              <button type="button" class="flat-btn" id="repoAskGomoAi">Ask Gomo AI</button>
+              <button type="button" class="flat-btn" id="repoAskChatAi">Ask Chat AI</button>
+              <button type="button" class="flat-btn" id="repoMessageCreator">Message Creator</button>
+              <button type="button" class="flat-btn" id="repoCopy">Copy</button>
+            </div>
+          </div>
+          <pre id="repoCodeOut" class="code-sheet"></pre>
+        </div>
+      </div>
+      <div id="repoEmpty" class="empty-note">No code or circuit files shared yet.</div>
+    </section>
+
+    <!-- Following Creators -->
+    <section class="stream-block" id="block-following" data-block="following">
+      <div class="block-head">
+        <h2 class="block-title">Following Creators (<span id="cnt-following">0</span>)</h2>
+        <span class="block-rank" id="rank-following">Flow 5</span>
+      </div>
+      <div id="followingGrid" class="tube-grid"></div>
+      <div id="followingEmpty" class="empty-note">Not following any creators yet.</div>
+    </section>
+
+    <!-- My Uploads -->
+    <section class="stream-block off" id="block-mine" data-block="mine">
+      <div class="block-head">
+        <h2 class="block-title">My Uploads (<span id="cnt-mine">0</span>)</h2>
+        <span class="block-rank" id="rank-mine">Flow 6</span>
+      </div>
+      <div id="mineList"></div>
+    </section>
+  </main>
+
+  <!-- Watch Drawer -->
+  <section id="watchDrawer" class="full-drawer" role="dialog" aria-modal="true">
+    <div class="drawer-inner">
+      <div class="drawer-head">
+        <button type="button" class="flat-btn" id="closeWatchBtn">&larr; Back</button>
+        <div class="entry-actions">
+          <button type="button" class="flat-btn" id="watchFollowBtn">Follow Creator</button>
+          <button type="button" class="flat-btn" id="watchChatBtn">Chat Creator</button>
         </div>
       </div>
 
-      <div class="watch-layout-grid">
+      <div class="watch-grid">
         <div>
-          <div id="watchPlayerMount" class="custom-player-shell" style="cursor:default;"></div>
-          <h1 id="watchPageTitle" style="font-size:1.25rem; font-weight:900; margin-top:14px;"></h1>
-          <div id="watchPageCreator" style="font-size:0.84rem; color:#6ee7b7; font-weight:750; margin-top:4px;"></div>
-          <p id="watchPageSummary" style="font-size:0.88rem; color:var(--st-secondary); margin-top:8px;"></p>
+          <div id="watchMount" class="media-frame" style="cursor:default;"></div>
+          <h1 id="watchTitle" style="font-size:1.15rem; font-weight:800; margin-top:12px;"></h1>
+          <div id="watchMeta" class="entry-meta" style="margin-top:4px;"></div>
+          <p id="watchDesc" style="font-size:0.86rem; color:var(--muted); margin-top:8px;"></p>
 
-          <!-- Bill of Materials / Components Checklist -->
-          <div id="watchBomCard" class="bom-parts-card" style="display:none;">
-            <h4>Components &amp; Parts Checklist</h4>
-            <ul id="watchBomList" class="bom-check-list"></ul>
-          </div>
+          <ul id="watchBom" style="list-style:none; margin-top:12px; font-size:0.82rem;"></ul>
 
-          <!-- Dual AI Handoff Card: Route Directly to gomo_ai.html OR chat.html -->
-          <div class="ai-handoff-card">
-            <h4>Ask GOMUTION AI About This Build</h4>
-            <p style="font-size:0.81rem; color:var(--st-muted);">
-              Choose your preferred AI workspace below—your question and this video's technical context will carry over automatically.
-            </p>
-
-            <div class="ai-destination-selector" id="aiDestSelector">
-              <button type="button" class="ai-dest-pill active" data-ai-target="gomo_ai">
-                &#10024; Gomo AI Studio (gomo_ai.html)
-              </button>
-              <button type="button" class="ai-dest-pill" data-ai-target="chat">
-                &#128172; Creator Chat AI (chat.html)
-              </button>
+          <div class="ai-box">
+            <div style="font-size:0.86rem; font-weight:700; margin-bottom:8px;">Ask AI About This Build</div>
+            <div class="entry-actions" style="margin-bottom:8px;">
+              <button type="button" class="toggle-btn active" id="pickGomoAi">gomoai.html</button>
+              <button type="button" class="toggle-btn" id="pickChatAi">chat.html</button>
             </div>
-
-            <div style="display:flex; gap:7px; flex-wrap:wrap; margin-top:8px;">
-              <button type="button" class="pill-chip-btn" data-quick-ai="How does this invention work step by step?">How does this work?</button>
-              <button type="button" class="pill-chip-btn" data-quick-ai="What components or tools do I need to build this?">Components needed</button>
-              <button type="button" class="pill-chip-btn" data-quick-ai="What safety checks should I run before powering this on?">Safety checks</button>
+            <div class="entry-actions" style="margin-bottom:8px;">
+              <button type="button" class="mini-btn" data-q="How does this work step by step?">How it works</button>
+              <button type="button" class="mini-btn" data-q="What parts are needed?">Parts needed</button>
+              <button type="button" class="mini-btn" data-q="What safety checks apply?">Safety checks</button>
             </div>
-
-            <form id="handoffToAiForm" class="ai-handoff-row">
-              <input id="handoffAiQuestionInput" type="text" placeholder="Ask a question about this video..." required />
-              <button type="submit" class="primary-cta-btn" id="handoffSubmitBtn">Ask Gomo AI &rarr;</button>
+            <form id="watchAiForm" style="display:flex; gap:8px;">
+              <input id="watchAiInput" class="flat-input" type="text" placeholder="Ask a question..." required style="flex:1;" />
+              <button type="submit" class="flat-btn primary" id="watchAiSubmit">Ask Gomo AI</button>
             </form>
           </div>
         </div>
 
-        <!-- Related & Other Videos Published by This Creator -->
         <div>
-          <h3 id="watchRelatedHeading" style="font-size:0.95rem; font-weight:850; margin-bottom:12px;">More From This Creator &amp; Related</h3>
-          <div id="watchRelatedList" style="display:flex; flex-direction:column; gap:14px;"></div>
+          <h3 style="font-size:0.9rem; font-weight:800; margin-bottom:10px;" id="watchRelatedTitle">More From Creator</h3>
+          <div id="watchRelatedList" style="display:flex; flex-direction:column; gap:12px;"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- DEDICATED PUBLISH INVENTION / SHORT / CODE PAGE -->
-  <section id="publishSubpage" class="dedicated-subpage" role="dialog" aria-modal="true" aria-labelledby="pubPageHeading">
-    <div class="subpage-inner" style="max-width:680px;">
-      <div class="subpage-header">
-        <h2 id="pubPageHeading" style="font-size:1.22rem; font-weight:900;">Publish Invention, Short, or Code</h2>
-        <button type="button" class="nav-action-btn" id="closePublishPageBtn">&larr; Back to Stream</button>
+  <!-- Full-Screen Shorts Snap Drawer -->
+  <section id="shortsDrawer" class="full-drawer" style="padding:0;" role="dialog" aria-modal="true">
+    <div class="drawer-head" style="padding:12px 18px; margin:0;">
+      <button type="button" class="flat-btn" id="closeShortsDrawerBtn">&larr; Back</button>
+      <span style="font-size:0.85rem; font-weight:800;">SHORTS</span>
+      <button type="button" class="flat-btn primary" id="shortsDrawerUploadBtn">+ Short</button>
+    </div>
+    <div id="snapFeed" class="snap-viewer"></div>
+  </section>
+
+  <!-- Publish Drawer -->
+  <section id="publishDrawer" class="full-drawer" role="dialog" aria-modal="true">
+    <div class="drawer-inner" style="max-width:620px;">
+      <div class="drawer-head">
+        <h2 style="font-size:1.05rem; font-weight:800;">Upload Build</h2>
+        <button type="button" class="flat-btn" id="closePublishBtn">&larr; Back</button>
       </div>
 
-      <form id="publishInventionForm">
-        <div class="form-field">
-          <label for="pubFormatMode">Format &amp; Feed Placement</label>
-          <select id="pubFormatMode">
-            <option value="video">Standard Invention Video (16:9 Video Tube)</option>
-            <option value="short">Vertical Short Clip (9:16 TikTok-Style Shorts Reel)</option>
-            <option value="code">Code, Schematic, or Circuit File (Code &amp; Circuit Tree)</option>
+      <form id="publishForm">
+        <div class="form-row">
+          <label for="pubType">Type</label>
+          <select id="pubType">
+            <option value="video">Video</option>
+            <option value="short">Short</option>
+            <option value="code">Code / Circuit File</option>
           </select>
         </div>
 
-        <div class="form-field">
-          <label>Choose File From Your Device</label>
-          <div class="stylized-upload-zone" id="fileDropZone">
-            <input type="file" id="inventionFileInput" style="display:none;" />
-            <div class="upload-zone-title">Tap to select a video, short clip, code file, or schematic</div>
-            <div class="upload-zone-sub">Automatic format detection &amp; frame preview capture for MP4, WebM, JS, HTML, Python, C++, INO, PDF, TXT</div>
-            <div id="detectedFormatPill" class="upload-badge-selected" style="display:none;"></div>
-          </div>
+        <div class="form-row">
+          <label for="pubFile">File</label>
+          <input id="pubFile" type="file" />
+          <div id="pubFileInfo" class="entry-meta" style="margin-top:4px;"></div>
         </div>
 
-        <div class="form-field">
-          <label for="youtubeImportInput">Or Paste a YouTube Link (Standard Video or YouTube Short)</label>
+        <div class="form-row">
+          <label for="pubYtUrl">YouTube Link</label>
           <div style="display:flex; gap:8px;">
-            <input id="youtubeImportInput" type="url" placeholder="https://www.youtube.com/watch?v=... or /shorts/..." />
-            <button type="button" class="pill-chip-btn" id="fetchYoutubeBtn" style="white-space:nowrap;">Fetch Video</button>
+            <input id="pubYtUrl" type="url" placeholder="https://www.youtube.com/watch?v=... or /shorts/..." />
+            <button type="button" class="flat-btn" id="fetchYtBtn">Fetch</button>
           </div>
-          <div id="ytFetchPreview" style="font-size:0.8rem; color:#6ee7b7; margin-top:6px; display:none;"></div>
+          <div id="pubYtStatus" class="entry-meta" style="margin-top:4px;"></div>
         </div>
 
-        <div class="form-field">
-          <label for="pubProjectTitle">Project Title</label>
-          <input id="pubProjectTitle" type="text" placeholder="Enter your invention title" required />
+        <div class="form-row">
+          <label for="pubTitle">Title</label>
+          <input id="pubTitle" type="text" required />
         </div>
 
-        <div class="form-field">
-          <label for="pubProjectCategory">Category</label>
-          <input id="pubProjectCategory" type="text" placeholder="e.g. Robotics, Audio Amplifier, Solar Power, Software" required />
+        <div class="form-row">
+          <label for="pubCategory">Category</label>
+          <input id="pubCategory" type="text" placeholder="Robotics, Circuits, Software..." required />
         </div>
 
-        <div class="form-field">
-          <label for="pubProjectBom">Components &amp; Parts Used (Optional, comma-separated)</label>
-          <input id="pubProjectBom" type="text" placeholder="e.g. 12V DC Motor, 18650 Battery, NPN Transistor, 10k Resistor" />
+        <div class="form-row">
+          <label for="pubParts">Parts (comma-separated)</label>
+          <input id="pubParts" type="text" />
         </div>
 
-        <div class="form-field">
-          <label for="pubProjectSummary">Description</label>
-          <textarea id="pubProjectSummary" rows="4" placeholder="Explain how your project works..." required></textarea>
+        <div class="form-row">
+          <label for="pubSummary">Notes</label>
+          <textarea id="pubSummary" rows="4" required></textarea>
         </div>
 
-        <button type="submit" class="primary-cta-btn" style="width:100%; padding:13px; font-size:0.95rem;">
-          Publish &amp; Sync Project
-        </button>
+        <button type="submit" class="flat-btn primary" style="width:100%; justify-content:center;">Publish</button>
       </form>
     </div>
   </section>
-
-  <footer class="st-footer">
-    <div class="st-footer-inner">
-      <div>&copy; <span id="stYear">2026</span> GOMUTION. All rights reserved.</div>
-      <div>Dynamic Creator Stream &bull; Shorts Reel &bull; Video Tube &bull; Code &amp; Circuit Repositories</div>
-    </div>
-  </footer>
 
   <script src="./js/core.js"></script>
   <script>
@@ -1672,42 +885,12 @@
       "use strict";
 
       const C = window.GomutionCore;
-      const yearEl = document.getElementById("stYear");
-      if (yearEl) yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
-
       if (C && typeof C.ensureBrandAssets === "function") {
         try { C.ensureBrandAssets(); } catch (_e) {}
       }
 
-      /* ---------- 1. Cryptographic Integrity & UI Overlay Helpers ---------- */
-      async function computeIntegritySignature(payloadText) {
-        const encoder = new TextEncoder();
-        const data = encoder.encode("GOMUTION_STREAM_V5::" + payloadText);
-        if (window.crypto && window.crypto.subtle) {
-          const digest = await window.crypto.subtle.digest("SHA-256", data);
-          return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
-        }
-        return "sig_" + Date.now().toString(36);
-      }
-
-      function generateSubmissionNonce() {
-        if (window.crypto && window.crypto.getRandomValues) {
-          const arr = new Uint8Array(16);
-          window.crypto.getRandomValues(arr);
-          return Array.from(arr).map((b) => b.toString(16).padStart(2, "0")).join("");
-        }
-        return "nonce_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
-      }
-
-      function setSyncSpinner(visible, message) {
-        const overlay = document.getElementById("gomutionSyncOverlay");
-        const label = document.getElementById("syncOverlayText");
-        if (message && label) label.textContent = message;
-        if (overlay) overlay.classList.toggle("active", Boolean(visible));
-      }
-
-      function escapeHtml(str) {
-        return String(str || "")
+      function esc(v) {
+        return String(v || "")
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
@@ -1715,27 +898,35 @@
           .replace(/'/g, "&#39;");
       }
 
-      /* ---------- 2. Offline / Online Sync Resilience ---------- */
-      function updateNetworkPill() {
-        const pill = document.getElementById("syncHealthPill");
-        if (!pill) return;
+      function setBusy(on, text) {
+        const el = document.getElementById("syncBanner");
+        if (text) el.textContent = text;
+        el.classList.toggle("on", Boolean(on));
+      }
+
+      function fmtTime(s) {
+        if (!isFinite(s) || s < 0) return "0:00";
+        const m = Math.floor(s / 60);
+        const sec = Math.floor(s % 60);
+        return m + ":" + String(sec).padStart(2, "0");
+      }
+
+      function updateNet() {
+        const el = document.getElementById("netStatus");
+        if (!el) return;
         if (navigator.onLine) {
-          pill.textContent = "Synced";
-          pill.classList.remove("offline");
+          el.textContent = "Live";
+          el.classList.remove("offline");
         } else {
-          pill.textContent = "Offline Queue";
-          pill.classList.add("offline");
+          el.textContent = "Queued";
+          el.classList.add("offline");
         }
       }
-      window.addEventListener("online", () => {
-        updateNetworkPill();
-        flushOfflineQueue();
-      });
-      window.addEventListener("offline", updateNetworkPill);
-      updateNetworkPill();
+      window.addEventListener("online", () => { updateNet(); flushQueue(); });
+      window.addEventListener("offline", updateNet);
+      updateNet();
 
-      /* ---------- 3. Authenticated User Resolution ---------- */
-      let userState = {
+      let user = {
         storageKey: "",
         email: "",
         firstName: "",
@@ -1747,1368 +938,1006 @@
         usedMb: 0
       };
 
-      function resolveAuthenticatedUserOrRedirect() {
+      (function resolveSession() {
         try {
           if (C && typeof C.getDeviceSession === "function") {
-            const sess = C.getDeviceSession();
-            if (sess && sess.email) {
-              userState.storageKey = sess.storageKey || ("usr_" + sess.email.toLowerCase().replace(/[^a-z0-9]/g, "_"));
-              userState.email = sess.email;
-              userState.fullName = sess.fullName || "";
+            const s = C.getDeviceSession();
+            if (s && s.email) {
+              user.storageKey = s.storageKey || ("usr_" + s.email.toLowerCase().replace(/[^a-z0-9]/g, "_"));
+              user.email = s.email;
+              user.fullName = s.fullName || "";
             }
           }
-          const timedRaw = window.localStorage.getItem("gomution_timed_auth");
-          if (timedRaw) {
-            const timed = JSON.parse(timedRaw);
-            if (timed && timed.email && Number(timed.expiresAt) > Date.now()) {
-              userState.storageKey = timed.storageKey || userState.storageKey;
-              userState.email = timed.email;
-              userState.fullName = timed.fullName || userState.fullName;
+          const tr = window.localStorage.getItem("gomution_timed_auth");
+          if (tr) {
+            const t = JSON.parse(tr);
+            if (t && t.email && Number(t.expiresAt) > Date.now()) {
+              user.storageKey = t.storageKey || user.storageKey;
+              user.email = t.email;
+              user.fullName = t.fullName || user.fullName;
             }
           }
         } catch (_e) {}
 
-        if (!userState.email || !userState.storageKey) {
+        if (!user.email || !user.storageKey) {
           window.location.replace("./auth.html?mode=signin&next=stream.html");
-          return false;
         }
-        return true;
-      }
+      })();
 
-      if (!resolveAuthenticatedUserOrRedirect()) return;
+      let videos = [];
+      let repos = [];
+      let selectedRepoId = null;
+      let currentWatch = null;
+      let aiTarget = window.localStorage.getItem("gm_ai_target_" + user.storageKey) || "gomoai";
 
-      /* ---------- 4. Dynamic Workspace State & Interaction Affinity Engine ---------- */
-      let allVideos = [];
-      let allRepos = [];
-      let activeRepoId = null;
-      let activeWatchVideo = null;
-      let preferredAiTarget = window.localStorage.getItem(`gomution_ai_pref_${userState.storageKey}`) || "gomo_ai";
-      let pendingPublishNonce = "";
+      const likesSet = new Set(JSON.parse(window.localStorage.getItem("gm_likes_" + user.storageKey) || "[]"));
+      const followSet = new Set(JSON.parse(window.localStorage.getItem("gm_follow_" + user.storageKey) || "[]"));
+      let historyList = JSON.parse(window.localStorage.getItem("gm_hist_" + user.storageKey) || "[]");
+      let resumeMap = JSON.parse(window.localStorage.getItem("gm_res_" + user.storageKey) || "{}");
+      let interestList = JSON.parse(window.localStorage.getItem("gm_int_" + user.storageKey) || "[]");
 
-      const likedVideoIds = new Set(JSON.parse(window.localStorage.getItem(`gomution_likes_${userState.storageKey}`) || "[]"));
-      const followedCreators = new Set(JSON.parse(window.localStorage.getItem(`gomution_follows_${userState.storageKey}`) || "[]"));
-      let watchHistory = JSON.parse(window.localStorage.getItem(`gomution_history_${userState.storageKey}`) || "[]");
-      let playbackPositions = JSON.parse(window.localStorage.getItem(`gomution_resume_${userState.storageKey}`) || "{}");
-      let searchInterests = JSON.parse(window.localStorage.getItem(`gomution_interests_${userState.storageKey}`) || "[]");
-
-      // Dynamic Module Visibility & Interaction Scores
-      const DEFAULT_MODULE_STATE = {
-        visible: {
-          shortsReel: true,
-          videoTube: true,
-          recommendedFeed: true,
-          repoTree: true,
-          followingFeed: true,
-          myStudio: false
+      const DEFAULT_FLOW = {
+        enabled: {
+          shorts: true,
+          videos: true,
+          recommended: true,
+          repos: true,
+          following: true,
+          mine: false
         },
-        scores: {
-          shortsReel: 50,
-          videoTube: 45,
-          recommendedFeed: 35,
-          repoTree: 30,
-          followingFeed: 20,
-          myStudio: 10
+        activity: {
+          shorts: 20,
+          videos: 15,
+          recommended: 10,
+          repos: 10,
+          following: 5,
+          mine: 1
         }
       };
 
-      let layoutState = (() => {
+      let flowState = (() => {
         try {
-          const saved = JSON.parse(window.localStorage.getItem(`gomution_stream_layout_${userState.storageKey}`) || "null");
-          if (saved && saved.visible && saved.scores) return saved;
+          const raw = JSON.parse(window.localStorage.getItem("gm_flow_" + user.storageKey) || "null");
+          if (raw && raw.enabled && raw.activity) return raw;
         } catch (_e) {}
-        return JSON.parse(JSON.stringify(DEFAULT_MODULE_STATE));
+        return JSON.parse(JSON.stringify(DEFAULT_FLOW));
       })();
 
-      function saveLayoutState() {
+      function saveFlow() {
         try {
-          window.localStorage.setItem(`gomution_stream_layout_${userState.storageKey}`, JSON.stringify(layoutState));
+          window.localStorage.setItem("gm_flow_" + user.storageKey, JSON.stringify(flowState));
         } catch (_e) {}
       }
 
-      function recordModuleInteraction(moduleKey, weight) {
-        if (!layoutState.scores[moduleKey] && layoutState.scores[moduleKey] !== 0) return;
-        layoutState.scores[moduleKey] += (weight || 5);
-        saveLayoutState();
-        applyDynamicWorkspaceLayout();
+      function bumpActivity(sec, pts) {
+        if (!(sec in flowState.activity)) return;
+        flowState.activity[sec] += (pts || 4);
+        saveFlow();
+        applyFlowOrder();
       }
 
-      function applyDynamicWorkspaceLayout() {
-        const stack = document.getElementById("dynamicWorkspaceStack");
-        const moduleKeys = Object.keys(layoutState.visible);
+      function applyFlowOrder() {
+        const container = document.getElementById("dynamicFlow");
+        const keys = Object.keys(flowState.enabled);
+        const sorted = [...keys].sort((a, b) => (flowState.activity[b] || 0) - (flowState.activity[a] || 0));
 
-        // Sort module keys descending by user interaction score
-        const orderedKeys = [...moduleKeys].sort((a, b) => (layoutState.scores[b] || 0) - (layoutState.scores[a] || 0));
+        sorted.forEach((key, idx) => {
+          const btn = document.querySelector('[data-sec="' + key + '"]');
+          const block = document.getElementById("block-" + key);
+          const rank = document.getElementById("rank-" + key);
+          const isOn = Boolean(flowState.enabled[key]);
 
-        orderedKeys.forEach((key, index) => {
-          const sectionEl = document.getElementById(`module-${key}`);
-          const chipEl = document.querySelector(`[data-toggle-module="${key}"]`);
-          const isVisible = Boolean(layoutState.visible[key]);
-
-          if (chipEl) {
-            chipEl.classList.toggle("active", isVisible);
+          if (btn) btn.classList.toggle("active", isOn);
+          if (block) {
+            block.classList.toggle("off", !isOn);
+            container.appendChild(block);
           }
-          if (sectionEl) {
-            sectionEl.classList.toggle("hidden-module", !isVisible);
-            stack.appendChild(sectionEl);
-            const rankBadge = document.getElementById(`rank-${key}`);
-            if (rankBadge && index === 0 && isVisible) {
-              rankBadge.textContent = "Top Priority";
-            }
-          }
+          if (rank) rank.textContent = "Flow " + (idx + 1);
         });
       }
 
-      document.querySelectorAll("[data-toggle-module]").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          const key = chip.getAttribute("data-toggle-module");
-          const nextState = !layoutState.visible[key];
-          layoutState.visible[key] = nextState;
-          if (nextState) {
-            layoutState.scores[key] = (layoutState.scores[key] || 10) + 8;
-          }
-          saveLayoutState();
-          applyDynamicWorkspaceLayout();
+      document.querySelectorAll("[data-sec]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-sec");
+          const next = !flowState.enabled[key];
+          flowState.enabled[key] = next;
+          if (next) flowState.activity[key] = (flowState.activity[key] || 0) + 6;
+          saveFlow();
+          applyFlowOrder();
         });
       });
 
-      function queueOfflineAction(action) {
+      function queueOp(op) {
         try {
-          const key = `gomution_offline_queue_${userState.storageKey}`;
-          const existing = JSON.parse(window.localStorage.getItem(key) || "[]");
-          existing.push(action);
-          window.localStorage.setItem(key, JSON.stringify(existing));
+          const k = "gm_q_" + user.storageKey;
+          const arr = JSON.parse(window.localStorage.getItem(k) || "[]");
+          arr.push(op);
+          window.localStorage.setItem(k, JSON.stringify(arr));
         } catch (_e) {}
       }
 
-      async function flushOfflineQueue() {
+      async function flushQueue() {
         if (!navigator.onLine || !C || typeof C.rtdb !== "function") return;
-        const key = `gomution_offline_queue_${userState.storageKey}`;
-        let queue = [];
-        try { queue = JSON.parse(window.localStorage.getItem(key) || "[]"); } catch (_e) {}
-        if (!queue.length) return;
-        window.localStorage.removeItem(key);
-        for (const item of queue) {
-          try {
-            await C.rtdb(item.path, item.method, item.payload);
-          } catch (_e) {
-            queueOfflineAction(item);
-          }
+        const k = "gm_q_" + user.storageKey;
+        let arr = [];
+        try { arr = JSON.parse(window.localStorage.getItem(k) || "[]"); } catch (_e) {}
+        if (!arr.length) return;
+        window.localStorage.removeItem(k);
+        for (const item of arr) {
+          try { await C.rtdb(item.path, item.method, item.payload); } catch (_e) { queueOp(item); }
         }
       }
 
-      function isCurrentUserOwner(item) {
+      function isMine(item) {
         if (!item) return false;
-        if (item.ownerKey && item.ownerKey === userState.storageKey) return true;
-        if (item.creatorEmail && item.creatorEmail.toLowerCase() === userState.email.toLowerCase()) return true;
+        if (item.ownerKey && item.ownerKey === user.storageKey) return true;
+        if (item.creatorEmail && item.creatorEmail.toLowerCase() === user.email.toLowerCase()) return true;
         return false;
       }
 
-      function computeInitials(first, last, full) {
-        const f = String(first || "").trim();
-        const l = String(last || "").trim();
-        if (f && l) return f.charAt(0).toUpperCase() + l.charAt(0).toLowerCase();
-        const parts = String(full || userState.email || "GM").trim().split(/\s+/);
-        if (parts.length >= 2) return parts[0].charAt(0).toUpperCase() + parts[1].charAt(0).toLowerCase();
-        return parts[0].slice(0, 2).toUpperCase();
+      function initialsFor(f, l, full) {
+        const a = String(f || "").trim();
+        const b = String(l || "").trim();
+        if (a && b) return (a[0] + b[0]).toUpperCase();
+        const parts = String(full || user.email || "GM").trim().split(/\s+/);
+        return parts.length > 1 ? (parts[0][0] + parts[1][0]).toUpperCase() : parts[0].slice(0, 2).toUpperCase();
       }
 
-      /* ---------- 5. Automated Canvas Video Snapshot & Aspect Detection ---------- */
-      function analyzeVideoFile(videoFile) {
-        return new Promise((resolve) => {
-          if (!videoFile || !videoFile.type.startsWith("video/")) {
-            return resolve({ poster: "", isVertical: false });
-          }
-          const tempUrl = URL.createObjectURL(videoFile);
-          const tempVid = document.createElement("video");
-          tempVid.muted = true;
-          tempVid.playsInline = true;
-          tempVid.preload = "metadata";
-          tempVid.src = tempUrl;
+      function renderIdentity() {
+        document.getElementById("creatorDisplayName").textContent = user.fullName || user.email;
+        document.getElementById("creatorStorageInfo").textContent = user.usedMb.toFixed(1) + " / " + user.quotaMb + " MB";
 
-          let isVertical = false;
-          const cleanup = (poster) => {
-            URL.revokeObjectURL(tempUrl);
-            resolve({ poster, isVertical });
-          };
-
-          tempVid.onloadeddata = () => {
-            isVertical = (tempVid.videoHeight || 0) > (tempVid.videoWidth || 1);
-            tempVid.currentTime = Math.min(1.2, (tempVid.duration || 1) * 0.25);
-          };
-
-          tempVid.onseeked = () => {
-            try {
-              const canvas = document.createElement("canvas");
-              canvas.width = isVertical ? 270 : 480;
-              canvas.height = isVertical ? 480 : 270;
-              const ctx = canvas.getContext("2d");
-              ctx.drawImage(tempVid, 0, 0, canvas.width, canvas.height);
-              cleanup(canvas.toDataURL("image/jpeg", 0.78));
-            } catch (_e) {
-              cleanup("");
-            }
-          };
-
-          tempVid.onerror = () => cleanup("");
-          setTimeout(() => cleanup(""), 3500);
-        });
-      }
-
-      /* ---------- 6. Load Database & Sync User Visuals ---------- */
-      async function loadWorkspaceFromDatabase() {
-        await flushOfflineQueue();
-
-        if (!C || typeof C.rtdb !== "function") {
-          renderAllViews();
-          return;
-        }
-
-        try {
-          const profile = await C.rtdb(`users/${userState.storageKey}`, "GET");
-          if (!profile || typeof profile !== "object") {
-            window.location.replace("./auth.html?mode=signup&next=stream.html");
-            return;
-          }
-
-          userState.firstName = profile.firstName || (profile.fullName || "").split(" ")[0] || "";
-          userState.lastName = profile.lastName || (profile.fullName || "").split(" ").slice(1).join(" ") || "";
-          userState.fullName = profile.fullName || `${userState.firstName} ${userState.lastName}`.trim();
-          if (!userState.fullName) {
-            window.location.replace("./auth.html?mode=signup&next=stream.html");
-            return;
-          }
-
-          userState.avatarUrl = profile.avatarUrl || profile.photoUrl || "";
-          userState.coverUrl = profile.coverUrl || profile.bannerUrl || "";
-          userState.quotaMb = Number(profile.storageQuotaMb) || 50;
-          userState.usedMb = Number(profile.storageUsedMb) || 0;
-
-          try {
-            window.localStorage.setItem(`gomution_profile_visuals_${userState.storageKey}`, JSON.stringify({
-              avatarUrl: userState.avatarUrl,
-              coverUrl: userState.coverUrl,
-              fullName: userState.fullName
-            }));
-          } catch (_e) {}
-
-          const videosNode = await C.rtdb("gomution/streamVideos", "GET");
-          if (videosNode && typeof videosNode === "object") {
-            allVideos = Object.keys(videosNode)
-              .map((k) => ({ id: k, ...videosNode[k] }))
-              .filter((v) => v && v.title)
-              .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
-          } else {
-            allVideos = [];
-          }
-
-          const reposNode = await C.rtdb("gomution/streamRepos", "GET");
-          if (reposNode && typeof reposNode === "object") {
-            allRepos = Object.keys(reposNode)
-              .map((k) => ({ id: k, ...reposNode[k] }))
-              .filter((r) => r && r.filename)
-              .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
-          } else {
-            allRepos = [];
-          }
-
-          const controlNode = await C.rtdb("gomution/developerControl", "GET");
-          if (controlNode && typeof controlNode === "object") {
-            if (controlNode.announcement && controlNode.announcement.active && controlNode.announcement.message) {
-              document.getElementById("noticeTag").textContent = controlNode.announcement.tag || "Update";
-              document.getElementById("noticeMessage").textContent = controlNode.announcement.message;
-              if (controlNode.announcement.link) {
-                document.getElementById("noticeLink").href = controlNode.announcement.link;
-              }
-              document.getElementById("communityNoticeBar").classList.add("visible");
-            }
-          }
-        } catch (_e) {}
-
-        renderAllViews();
-      }
-
-      function renderHubIdentity() {
-        document.getElementById("hubWelcomeName").textContent = `Welcome, ${userState.fullName}`;
-        document.getElementById("hubQuotaBadge").textContent = `Storage: ${userState.usedMb.toFixed(1)} MB / ${userState.quotaMb} MB • Community Stream`;
-
-        const initials = computeInitials(userState.firstName, userState.lastName, userState.fullName);
-        const initEl = document.getElementById("hubUserInitials");
-        const avImg = document.getElementById("hubUserAvatarImg");
-
-        if (userState.avatarUrl) {
-          avImg.src = userState.avatarUrl;
+        const initSpan = document.getElementById("userAvatarInitials");
+        const avImg = document.getElementById("userAvatarImg");
+        if (user.avatarUrl) {
+          avImg.src = user.avatarUrl;
           avImg.style.display = "block";
-          initEl.style.display = "none";
+          initSpan.style.display = "none";
         } else {
-          initEl.textContent = initials;
-          initEl.style.display = "block";
+          initSpan.textContent = initialsFor(user.firstName, user.lastName, user.fullName);
+          initSpan.style.display = "block";
           avImg.style.display = "none";
         }
+      }
 
-        const bgBlurImg = document.getElementById("blurredCoverImg");
-        if (userState.coverUrl) {
-          bgBlurImg.src = userState.coverUrl;
-          bgBlurImg.classList.add("loaded");
-        } else {
-          bgBlurImg.classList.remove("loaded");
+      async function loadData() {
+        await flushQueue();
+        if (!C || typeof C.rtdb !== "function") {
+          renderAll();
+          return;
         }
+        try {
+          const prof = await C.rtdb("users/" + user.storageKey, "GET");
+          if (!prof || typeof prof !== "object") {
+            window.location.replace("./auth.html?mode=signup&next=stream.html");
+            return;
+          }
+          user.firstName = prof.firstName || "";
+          user.lastName = prof.lastName || "";
+          user.fullName = prof.fullName || (user.firstName + " " + user.lastName).trim();
+          user.avatarUrl = prof.avatarUrl || prof.photoUrl || "";
+          user.coverUrl = prof.coverUrl || prof.bannerUrl || "";
+          user.quotaMb = Number(prof.storageQuotaMb) || 50;
+          user.usedMb = Number(prof.storageUsedMb) || 0;
+
+          const vNode = await C.rtdb("gomution/streamVideos", "GET");
+          videos = vNode && typeof vNode === "object"
+            ? Object.keys(vNode).map((k) => ({ id: k, ...vNode[k] })).filter((x) => x && x.title).sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
+            : [];
+
+          const rNode = await C.rtdb("gomution/streamRepos", "GET");
+          repos = rNode && typeof rNode === "object"
+            ? Object.keys(rNode).map((k) => ({ id: k, ...rNode[k] })).filter((x) => x && x.filename).sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
+            : [];
+        } catch (_e) {}
+
+        renderAll();
       }
 
-      /* ---------- 7. Render Vertical Shorts Reel & Full-Screen Swipe Theater ---------- */
-      function formatSeconds(sec) {
-        if (!isFinite(sec) || sec < 0) return "0:00";
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        return `${m}:${String(s).padStart(2, "0")}`;
+      function isShort(v) {
+        return Boolean(v && (v.isShort === true || String(v.fileFormat || "").toLowerCase() === "short"));
       }
 
-      function getVideoPreviewImage(v) {
+      function thumbOf(v) {
         if (v.poster && v.poster !== "./167.png") return v.poster;
-        if (v.youtubeId) return `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`;
+        if (v.youtubeId) return "https://i.ytimg.com/vi/" + v.youtubeId + "/hqdefault.jpg";
         return "./167.png";
       }
 
-      function isShortItem(v) {
-        return v && (v.isShort === true || String(v.fileFormat || "").toLowerCase().includes("short"));
-      }
+      function renderShorts(q) {
+        const grid = document.getElementById("shortsGrid");
+        const empty = document.getElementById("shortsEmpty");
+        const ql = String(q || "").trim().toLowerCase();
+        const list = videos.filter((v) => isShort(v) && (!ql || String(v.title || "").toLowerCase().includes(ql) || String(v.category || "").toLowerCase().includes(ql)));
+        document.getElementById("cnt-shorts").textContent = String(list.length);
 
-      function renderShortsReel(query) {
-        const grid = document.getElementById("shortsReelGrid");
-        const emptyEl = document.getElementById("shortsReelEmpty");
-        const q = String(query || "").trim().toLowerCase();
-
-        const shortsPool = allVideos.filter((v) => isShortItem(v) && (
-          !q ||
-          String(v.title || "").toLowerCase().includes(q) ||
-          String(v.category || "").toLowerCase().includes(q) ||
-          String(v.creator || "").toLowerCase().includes(q)
-        ));
-
-        document.getElementById("countShorts").textContent = String(shortsPool.length);
-
-        if (!shortsPool.length) {
+        if (!list.length) {
           grid.innerHTML = "";
-          emptyEl.style.display = "block";
+          empty.style.display = "block";
           return;
         }
-
-        emptyEl.style.display = "none";
-        grid.innerHTML = shortsPool.map((s) => `
-          <div class="short-vertical-card" data-open-short-id="${escapeHtml(s.id)}">
+        empty.style.display = "none";
+        grid.innerHTML = list.map((s) => `
+          <div class="short-frame" data-snap-start="${esc(s.id)}">
             ${s.videoUrl && !s.youtubeId
-              ? `<video src="${escapeHtml(s.videoUrl)}" poster="${escapeHtml(getVideoPreviewImage(s))}" muted loop playsinline preload="metadata"></video>`
-              : `<img src="${escapeHtml(getVideoPreviewImage(s))}" alt="${escapeHtml(s.title)}" />`
+              ? `<video src="${esc(s.videoUrl)}" poster="${esc(thumbOf(s))}" muted loop playsinline preload="metadata"></video>`
+              : `<img src="${esc(thumbOf(s))}" alt="${esc(s.title)}" />`
             }
-            <div class="short-card-overlay">
-              <span class="short-badge-pill">SHORT</span>
-              <div>
-                <strong style="font-size:0.9rem; display:block; line-height:1.25; color:#fff;">${escapeHtml(s.title)}</strong>
-                <span style="font-size:0.75rem; color:#cbd5e1;">@${escapeHtml(s.creator || "Creator")}</span>
-              </div>
-            </div>
           </div>
         `).join("");
 
-        grid.querySelectorAll("[data-open-short-id]").forEach((card) => {
-          card.addEventListener("click", () => {
-            recordModuleInteraction("shortsReel", 10);
-            openShortsSwipeTheater(card.getAttribute("data-open-short-id"));
+        grid.querySelectorAll("[data-snap-start]").forEach((el) => {
+          el.addEventListener("click", () => {
+            bumpActivity("shorts", 8);
+            openShortsSwipe(el.getAttribute("data-snap-start"));
           });
         });
       }
 
-      function openShortsSwipeTheater(startId) {
-        const modal = document.getElementById("shortsTheaterModal");
-        const feed = document.getElementById("shortsSnapFeed");
-        const shortsPool = allVideos.filter((v) => isShortItem(v));
-        const activeList = shortsPool.length ? shortsPool : allVideos;
+      function videoCardHtml(v, secKey) {
+        const liked = likesSet.has(v.id);
+        const likes = Number(v.likes || 0) + (liked ? 1 : 0);
+        const cid = v.ownerKey || v.creatorEmail || v.creator || "";
+        const following = followSet.has(cid);
+        const direct = Boolean(v.videoUrl && !v.youtubeId);
 
-        if (!activeList.length) {
-          openPublishModal("short");
+        return `
+          <article class="video-entry" data-vcard="${esc(v.id)}">
+            <div class="media-frame" data-open-w="${esc(v.id)}" data-from-sec="${esc(secKey)}">
+              <div class="ff-tag" id="ff_${esc(v.id)}">2x</div>
+              ${direct
+                ? `<video class="auto-vid" src="${esc(v.videoUrl)}" poster="${esc(thumbOf(v))}" muted playsinline preload="metadata"></video>`
+                : `<img src="${esc(thumbOf(v))}" alt="${esc(v.title)}" />`
+              }
+              <div class="hud-bar" onclick="event.stopPropagation()">
+                <div class="scrub-rail" data-scrub="${esc(v.id)}">
+                  <div class="scrub-fill" id="fill_${esc(v.id)}"></div>
+                </div>
+                <div class="hud-row">
+                  <div style="display:flex; gap:5px; align-items:center;">
+                    <button type="button" class="mini-btn" data-play="${esc(v.id)}">Play</button>
+                    <button type="button" class="mini-btn" data-fwd="${esc(v.id)}">+10s</button>
+                    <span id="tm_${esc(v.id)}">0:00</span>
+                  </div>
+                  <span>${esc(v.fileFormat || (v.youtubeId ? "YouTube" : "Video"))}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="entry-title" data-open-w="${esc(v.id)}" data-from-sec="${esc(secKey)}">${esc(v.title)}</div>
+            <div class="entry-meta">${esc(v.creator || "Creator")} &bull; ${esc(v.category || "Build")}</div>
+            <div class="entry-actions">
+              <button type="button" class="flat-btn" data-like="${esc(v.id)}">&#9829; ${likes}</button>
+              <button type="button" class="flat-btn" data-follow="${esc(cid)}">${following ? "Following" : "Follow"}</button>
+              <button type="button" class="flat-btn" data-ai-quick="${esc(v.id)}">Ask Gomo AI</button>
+              <button type="button" class="flat-btn" data-open-w="${esc(v.id)}" data-from-sec="${esc(secKey)}">Watch</button>
+            </div>
+          </article>
+        `;
+      }
+
+      function wireCards(root, secKey) {
+        root.querySelectorAll("[data-vcard]").forEach((card) => {
+          const id = card.getAttribute("data-vcard");
+          const frame = card.querySelector(".media-frame");
+          const vid = card.querySelector("video");
+          const ff = card.querySelector("#ff_" + CSS.escape(id));
+          const fill = card.querySelector("#fill_" + CSS.escape(id));
+          const tm = card.querySelector("#tm_" + CSS.escape(id));
+          const scrub = card.querySelector('[data-scrub="' + CSS.escape(id) + '"]');
+
+          if (vid) {
+            const saved = resumeMap[id];
+            if (saved && saved.seconds > 3) {
+              vid.addEventListener("loadedmetadata", () => {
+                if (saved.seconds < vid.duration - 2) vid.currentTime = saved.seconds;
+              }, { once: true });
+            }
+            vid.addEventListener("timeupdate", () => {
+              if (vid.duration > 0) {
+                const pct = (vid.currentTime / vid.duration) * 100;
+                if (fill) fill.style.width = pct + "%";
+                if (tm) tm.textContent = fmtTime(vid.currentTime) + " / " + fmtTime(vid.duration);
+                resumeMap[id] = { seconds: vid.currentTime, percent: Math.round(pct) };
+                window.localStorage.setItem("gm_res_" + user.storageKey, JSON.stringify(resumeMap));
+              }
+            });
+            if (scrub) {
+              scrub.addEventListener("click", (e) => {
+                const r = scrub.getBoundingClientRect();
+                const ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+                if (vid.duration > 0) vid.currentTime = ratio * vid.duration;
+              });
+            }
+            const playBtn = card.querySelector('[data-play="' + CSS.escape(id) + '"]');
+            if (playBtn) {
+              playBtn.addEventListener("click", () => {
+                if (vid.paused) { vid.muted = false; vid.play(); playBtn.textContent = "Pause"; }
+                else { vid.pause(); playBtn.textContent = "Play"; }
+              });
+            }
+            const fwdBtn = card.querySelector('[data-fwd="' + CSS.escape(id) + '"]');
+            if (fwdBtn) {
+              fwdBtn.addEventListener("click", () => {
+                if (vid.duration > 0) vid.currentTime = Math.min(vid.duration, vid.currentTime + 10);
+              });
+            }
+
+            let timer = null;
+            let held = false;
+            frame.addEventListener("pointerdown", () => {
+              held = false;
+              timer = setTimeout(() => {
+                held = true;
+                vid.playbackRate = 2.0;
+                if (vid.paused) vid.play().catch(() => {});
+                if (ff) ff.classList.add("on");
+              }, 260);
+            });
+            const release = (e) => {
+              clearTimeout(timer);
+              vid.playbackRate = 1.0;
+              if (ff) ff.classList.remove("on");
+              if (held && e) { e.stopPropagation(); e.preventDefault(); }
+            };
+            frame.addEventListener("pointerup", release);
+            frame.addEventListener("pointerleave", release);
+            frame.addEventListener("pointercancel", release);
+          }
+        });
+
+        root.querySelectorAll("[data-open-w]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const id = el.getAttribute("data-open-w");
+            const s = el.getAttribute("data-from-sec") || secKey;
+            if (s) bumpActivity(s, 6);
+            const item = videos.find((x) => x.id === id);
+            if (item) openWatch(item);
+          });
+        });
+
+        root.querySelectorAll("[data-like]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-like");
+            if (likesSet.has(id)) likesSet.delete(id); else likesSet.add(id);
+            window.localStorage.setItem("gm_likes_" + user.storageKey, JSON.stringify(Array.from(likesSet)));
+            renderAll();
+          });
+        });
+
+        root.querySelectorAll("[data-follow]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const cid = btn.getAttribute("data-follow");
+            if (!cid) return;
+            if (followSet.has(cid)) followSet.delete(cid); else followSet.add(cid);
+            window.localStorage.setItem("gm_follow_" + user.storageKey, JSON.stringify(Array.from(followSet)));
+            bumpActivity("following", 10);
+            renderAll();
+          });
+        });
+
+        root.querySelectorAll("[data-ai-quick]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const item = videos.find((x) => x.id === btn.getAttribute("data-ai-quick"));
+            if (item) sendToAi(item, "Explain how this build works.", "gomoai");
+          });
+        });
+
+        if ("IntersectionObserver" in window) {
+          const obs = new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+              const v = en.target;
+              if (en.isIntersecting && en.intersectionRatio >= 0.7) v.play().catch(() => {});
+              else v.pause();
+            });
+          }, { threshold: [0.25, 0.7] });
+          root.querySelectorAll(".auto-vid").forEach((v) => obs.observe(v));
+        }
+      }
+
+      function renderVideos(q) {
+        const grid = document.getElementById("videosGrid");
+        const empty = document.getElementById("videosEmpty");
+        const ql = String(q || "").trim().toLowerCase();
+        const list = videos.filter((v) => !isMine(v) && !isShort(v) && (!ql || String(v.title || "").toLowerCase().includes(ql) || String(v.category || "").toLowerCase().includes(ql) || String(v.creator || "").toLowerCase().includes(ql)));
+        document.getElementById("cnt-videos").textContent = String(list.length);
+
+        if (!list.length) {
+          grid.innerHTML = "";
+          empty.style.display = "block";
+          return;
+        }
+        empty.style.display = "none";
+        grid.innerHTML = list.map((v) => videoCardHtml(v, "videos")).join("");
+        wireCards(grid, "videos");
+      }
+
+      function renderRecommended() {
+        const grid = document.getElementById("recommendedGrid");
+        const empty = document.getElementById("recommendedEmpty");
+        const pool = videos.filter((v) => !isMine(v));
+        if (!pool.length) {
+          document.getElementById("cnt-recommended").textContent = "0";
+          grid.innerHTML = "";
+          empty.style.display = "block";
+          return;
+        }
+        const matched = interestList.length
+          ? pool.filter((v) => interestList.some((t) => String(v.title || "").toLowerCase().includes(t) || String(v.category || "").toLowerCase().includes(t)))
+          : pool.slice(0, 6);
+        const list = matched.length ? matched : pool.slice(0, 6);
+        document.getElementById("cnt-recommended").textContent = String(list.length);
+        empty.style.display = "none";
+        grid.innerHTML = list.map((v) => videoCardHtml(v, "recommended")).join("");
+        wireCards(grid, "recommended");
+      }
+
+      function renderFollowing() {
+        const grid = document.getElementById("followingGrid");
+        const empty = document.getElementById("followingEmpty");
+        const list = videos.filter((v) => {
+          if (isMine(v)) return false;
+          const cid = v.ownerKey || v.creatorEmail || v.creator || "";
+          return followSet.has(cid);
+        });
+        document.getElementById("cnt-following").textContent = String(list.length);
+        if (!list.length) {
+          grid.innerHTML = "";
+          empty.style.display = "block";
+          return;
+        }
+        empty.style.display = "none";
+        grid.innerHTML = list.map((v) => videoCardHtml(v, "following")).join("");
+        wireCards(grid, "following");
+      }
+
+      function renderRepos(q) {
+        const layout = document.getElementById("repoLayout");
+        const empty = document.getElementById("repoEmpty");
+        const ql = String(q || "").trim().toLowerCase();
+        const list = repos.filter((r) => !isMine(r) && (!ql || String(r.filename || "").toLowerCase().includes(ql) || String(r.category || "").toLowerCase().includes(ql)));
+        document.getElementById("cnt-repos").textContent = String(list.length);
+
+        if (!list.length) {
+          layout.style.display = "none";
+          empty.style.display = "block";
+          return;
+        }
+        layout.style.display = "grid";
+        empty.style.display = "none";
+        if (!list.some((x) => x.id === selectedRepoId)) selectedRepoId = list[0].id;
+
+        const ul = document.getElementById("repoFileList");
+        ul.innerHTML = list.map((f) => `
+          <li>
+            <button type="button" class="repo-file-btn ${f.id === selectedRepoId ? "active" : ""}" data-rselect="${esc(f.id)}">
+              <span>${esc(f.filename)}</span>
+              <span>${esc(f.fileFormat || "FILE")}</span>
+            </button>
+          </li>
+        `).join("");
+
+        const cur = list.find((x) => x.id === selectedRepoId) || list[0];
+        document.getElementById("repoFileName").textContent = cur.filename;
+        document.getElementById("repoFileAuthor").textContent = (cur.author || "Creator") + " • " + (cur.category || "Code");
+        document.getElementById("repoCodeOut").textContent = cur.content || cur.summary || "";
+
+        document.getElementById("repoAskGomoAi").onclick = () => {
+          bumpActivity("repos", 6);
+          sendRawToAi("File " + cur.filename + ": " + String(cur.content || cur.summary || "").slice(0, 400), "gomoai");
+        };
+        document.getElementById("repoAskChatAi").onclick = () => {
+          bumpActivity("repos", 6);
+          sendRawToAi("File " + cur.filename + ": " + String(cur.content || cur.summary || "").slice(0, 400), "chat");
+        };
+        document.getElementById("repoMessageCreator").onclick = () => {
+          window.location.href = "./chat.html?to=" + encodeURIComponent(cur.creatorEmail || cur.ownerKey || "") + "&name=" + encodeURIComponent(cur.author || "Creator");
+        };
+
+        ul.querySelectorAll("[data-rselect]").forEach((b) => {
+          b.addEventListener("click", () => {
+            bumpActivity("repos", 4);
+            selectedRepoId = b.getAttribute("data-rselect");
+            renderRepos(document.getElementById("searchInput").value);
+          });
+        });
+      }
+
+      document.getElementById("repoCopy").addEventListener("click", async () => {
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(document.getElementById("repoCodeOut").textContent);
+        }
+      });
+
+      function renderMine() {
+        const box = document.getElementById("mineList");
+        const myV = videos.filter((v) => isMine(v));
+        const myR = repos.filter((r) => isMine(r));
+        document.getElementById("cnt-mine").textContent = String(myV.length + myR.length);
+
+        if (!myV.length && !myR.length) {
+          box.innerHTML = `<div class="empty-note">No uploads yet.</div>`;
           return;
         }
 
-        feed.innerHTML = activeList.map((v) => {
-          const isLiked = likedVideoIds.has(v.id);
-          const likesCount = Number(v.likes || 0) + (isLiked ? 1 : 0);
-          const creatorId = v.ownerKey || v.creatorEmail || v.creator || "";
-          const isFollowing = followedCreators.has(creatorId);
+        box.innerHTML = [
+          ...myV.map((v) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); gap:10px;">
+              <div><strong>${esc(v.title)}</strong> <span class="entry-meta">(${isShort(v) ? "Short" : "Video"})</span></div>
+              <button type="button" class="flat-btn" data-delv="${esc(v.id)}">Delete</button>
+            </div>
+          `),
+          ...myR.map((r) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); gap:10px;">
+              <div><strong>${esc(r.filename)}</strong> <span class="entry-meta">(${esc(r.fileFormat || "File")})</span></div>
+              <button type="button" class="flat-btn" data-delr="${esc(r.id)}">Delete</button>
+            </div>
+          `)
+        ].join("");
 
+        box.querySelectorAll("[data-delv]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.getAttribute("data-delv");
+            setBusy(true, "Deleting...");
+            try {
+              if (C && typeof C.rtdb === "function") await C.rtdb("gomution/streamVideos/" + id, "DELETE");
+              videos = videos.filter((x) => x.id !== id);
+              renderAll();
+            } finally { setBusy(false); }
+          });
+        });
+
+        box.querySelectorAll("[data-delr]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.getAttribute("data-delr");
+            setBusy(true, "Deleting...");
+            try {
+              if (C && typeof C.rtdb === "function") await C.rtdb("gomution/streamRepos/" + id, "DELETE");
+              repos = repos.filter((x) => x.id !== id);
+              renderAll();
+            } finally { setBusy(false); }
+          });
+        });
+      }
+
+      function recordHistory(v) {
+        const pos = resumeMap[v.id] || { seconds: 0, percent: 15 };
+        historyList = [
+          {
+            id: v.id,
+            title: v.title,
+            creator: v.creator || "Creator",
+            category: v.category || "Build",
+            poster: thumbOf(v),
+            progressPercent: pos.percent || 15,
+            watchedAt: Date.now()
+          },
+          ...historyList.filter((h) => h.id !== v.id)
+        ].slice(0, 60);
+        window.localStorage.setItem("gm_hist_" + user.storageKey, JSON.stringify(historyList));
+
+        if (v.category && !interestList.includes(v.category.toLowerCase())) {
+          interestList.unshift(v.category.toLowerCase());
+          interestList = interestList.slice(0, 15);
+          window.localStorage.setItem("gm_int_" + user.storageKey, JSON.stringify(interestList));
+        }
+        renderRecommended();
+      }
+
+      function sendToAi(v, q, dest) {
+        const ctx = "Build: " + (v ? v.title : "") + " by " + (v ? (v.creator || "Creator") : "");
+        sendRawToAi(ctx + " — " + q, dest || aiTarget, v);
+      }
+
+      function sendRawToAi(promptText, dest, v) {
+        const engine = dest || aiTarget || "gomoai";
+        try {
+          window.localStorage.setItem("gomution_ai_handoff_prompt", JSON.stringify({
+            prompt: promptText,
+            target: engine,
+            videoId: v ? v.id : "",
+            videoTitle: v ? v.title : "",
+            createdAt: Date.now()
+          }));
+          window.sessionStorage.setItem("gomution_ai_handoff_prompt", promptText);
+        } catch (_e) {}
+
+        if (engine === "chat") {
+          window.location.href = "./chat.html?mode=ai&from=stream.html&aiPrompt=" + encodeURIComponent(promptText);
+        } else {
+          window.location.href = "./gomoai.html?from=stream.html&aiPrompt=" + encodeURIComponent(promptText);
+        }
+      }
+
+      function syncAiButtons() {
+        document.getElementById("pickGomoAi").classList.toggle("active", aiTarget === "gomoai");
+        document.getElementById("pickChatAi").classList.toggle("active", aiTarget === "chat");
+        document.getElementById("watchAiSubmit").textContent = aiTarget === "chat" ? "Ask Chat AI" : "Ask Gomo AI";
+      }
+
+      document.getElementById("pickGomoAi").addEventListener("click", () => {
+        aiTarget = "gomoai";
+        window.localStorage.setItem("gm_ai_target_" + user.storageKey, aiTarget);
+        syncAiButtons();
+      });
+
+      document.getElementById("pickChatAi").addEventListener("click", () => {
+        aiTarget = "chat";
+        window.localStorage.setItem("gm_ai_target_" + user.storageKey, aiTarget);
+        syncAiButtons();
+      });
+
+      function openWatch(v) {
+        currentWatch = v;
+        recordHistory(v);
+        syncAiButtons();
+
+        const mount = document.getElementById("watchMount");
+        if (v.youtubeId) {
+          mount.innerHTML = `<iframe style="width:100%;height:100%;border:none;" src="https://www.youtube-nocookie.com/embed/${esc(v.youtubeId)}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        } else if (v.videoUrl) {
+          mount.innerHTML = `<video id="wVid" src="${esc(v.videoUrl)}" poster="${esc(thumbOf(v))}" controls autoplay playsinline></video>`;
+          const wv = document.getElementById("wVid");
+          const saved = resumeMap[v.id];
+          if (wv && saved && saved.seconds > 3) {
+            wv.addEventListener("loadedmetadata", () => {
+              if (saved.seconds < wv.duration - 2) wv.currentTime = saved.seconds;
+            }, { once: true });
+          }
+          if (wv) {
+            wv.addEventListener("timeupdate", () => {
+              if (wv.duration > 0) {
+                const pct = Math.round((wv.currentTime / wv.duration) * 100);
+                resumeMap[v.id] = { seconds: wv.currentTime, percent: pct };
+                window.localStorage.setItem("gm_res_" + user.storageKey, JSON.stringify(resumeMap));
+              }
+            });
+          }
+        } else {
+          mount.innerHTML = `<img src="${esc(thumbOf(v))}" alt="${esc(v.title)}" />`;
+        }
+
+        document.getElementById("watchTitle").textContent = v.title;
+        document.getElementById("watchMeta").textContent = (v.creator || "Creator") + " • " + (v.category || "Build");
+        document.getElementById("watchDesc").textContent = v.summary || "";
+
+        const parts = Array.isArray(v.components) ? v.components : (typeof v.components === "string" ? v.components.split(",").map((s) => s.trim()).filter(Boolean) : []);
+        document.getElementById("watchBom").innerHTML = parts.map((p) => `<li><label><input type="checkbox" /> ${esc(p)}</label></li>`).join("");
+
+        const cid = v.ownerKey || v.creatorEmail || v.creator || "";
+        const fBtn = document.getElementById("watchFollowBtn");
+        fBtn.textContent = followSet.has(cid) ? "Following" : "Follow Creator";
+        fBtn.onclick = () => {
+          if (!cid) return;
+          if (followSet.has(cid)) followSet.delete(cid); else followSet.add(cid);
+          window.localStorage.setItem("gm_follow_" + user.storageKey, JSON.stringify(Array.from(followSet)));
+          fBtn.textContent = followSet.has(cid) ? "Following" : "Follow Creator";
+          renderFollowing();
+        };
+
+        document.getElementById("watchChatBtn").onclick = () => {
+          window.location.href = "./chat.html?to=" + encodeURIComponent(v.creatorEmail || v.ownerKey || "") + "&name=" + encodeURIComponent(v.creator || "Creator");
+        };
+
+        const relPool = videos.filter((x) => !isMine(x) && x.id !== v.id).slice(0, 6);
+        document.getElementById("watchRelatedList").innerHTML = relPool.map((r) => `
+          <div style="display:flex; gap:10px; align-items:center; cursor:pointer;" data-rel="${esc(r.id)}">
+            <img src="${esc(thumbOf(r))}" alt="${esc(r.title)}" style="width:110px; aspect-ratio:16/9; object-fit:cover; border:1px solid var(--line);" />
+            <div>
+              <div style="font-size:0.84rem; font-weight:700;">${esc(r.title)}</div>
+              <div class="entry-meta">${esc(r.creator || "Creator")}</div>
+            </div>
+          </div>
+        `).join("") || `<div class="empty-note">No more builds.</div>`;
+
+        document.querySelectorAll("[data-rel]").forEach((row) => {
+          row.addEventListener("click", () => {
+            const nxt = videos.find((x) => x.id === row.getAttribute("data-rel"));
+            if (nxt) openWatch(nxt);
+          });
+        });
+
+        document.getElementById("watchDrawer").classList.add("open");
+      }
+
+      document.getElementById("closeWatchBtn").addEventListener("click", () => {
+        document.getElementById("watchDrawer").classList.remove("open");
+        document.getElementById("watchMount").innerHTML = "";
+        currentWatch = null;
+      });
+
+      document.getElementById("watchAiForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = document.getElementById("watchAiInput").value.trim();
+        if (q && currentWatch) sendToAi(currentWatch, q, aiTarget);
+      });
+
+      document.querySelectorAll("[data-q]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (currentWatch) sendToAi(currentWatch, btn.getAttribute("data-q"), aiTarget);
+        });
+      });
+
+      /* Shorts Snap Viewer */
+      function openShortsSwipe(startId) {
+        const list = videos.filter((v) => isShort(v));
+        const pool = list.length ? list : videos;
+        if (!pool.length) return openPublish("short");
+
+        const feed = document.getElementById("snapFeed");
+        feed.innerHTML = pool.map((v) => {
+          const liked = likesSet.has(v.id);
+          const cid = v.ownerKey || v.creatorEmail || v.creator || "";
+          const following = followSet.has(cid);
           return `
-            <div class="shorts-snap-slide" data-slide-vid="${escapeHtml(v.id)}">
-              <div class="shorts-snap-frame">
-                ${v.youtubeId
-                  ? `<iframe src="https://www.youtube-nocookie.com/embed/${escapeHtml(v.youtubeId)}?rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`
-                  : (v.videoUrl
-                      ? `<video class="theater-short-video" src="${escapeHtml(v.videoUrl)}" poster="${escapeHtml(getVideoPreviewImage(v))}" loop playsinline controls></video>`
-                      : `<img src="${escapeHtml(getVideoPreviewImage(v))}" alt="${escapeHtml(v.title)}" />`
-                    )
+            <div class="snap-item" data-sitem="${esc(v.id)}">
+              <div class="snap-stage">
+                ${v.videoUrl && !v.youtubeId
+                  ? `<video class="snap-vid" src="${esc(v.videoUrl)}" poster="${esc(thumbOf(v))}" loop playsinline controls></video>`
+                  : `<img src="${esc(thumbOf(v))}" alt="${esc(v.title)}" />`
                 }
-
-                <div class="shorts-right-rail">
-                  <div style="text-align:center;">
-                    <button type="button" class="short-rail-btn ${isLiked ? "active" : ""}" data-short-like="${escapeHtml(v.id)}">&#9829;</button>
-                    <div class="short-rail-label">${likesCount}</div>
-                  </div>
-                  <div style="text-align:center;">
-                    <button type="button" class="short-rail-btn ${isFollowing ? "active" : ""}" data-short-follow="${escapeHtml(creatorId)}">${isFollowing ? "&#10003;" : "+"}</button>
-                    <div class="short-rail-label">${isFollowing ? "Following" : "Follow"}</div>
-                  </div>
-                  <div style="text-align:center;">
-                    <button type="button" class="short-rail-btn" data-short-ask-ai="${escapeHtml(v.id)}">&#10024;</button>
-                    <div class="short-rail-label">Ask AI</div>
-                  </div>
-                  <div style="text-align:center;">
-                    <button type="button" class="short-rail-btn" data-short-chat="${escapeHtml(v.id)}">&#128172;</button>
-                    <div class="short-rail-label">Chat</div>
-                  </div>
+                <div class="snap-rail">
+                  <button type="button" class="flat-btn" data-slike="${esc(v.id)}">&#9829; ${Number(v.likes || 0) + (liked ? 1 : 0)}</button>
+                  <button type="button" class="flat-btn" data-sfol="${esc(cid)}">${following ? "Following" : "Follow"}</button>
+                  <button type="button" class="flat-btn" data-sai="${esc(v.id)}">Gomo AI</button>
                 </div>
-
-                <div class="shorts-bottom-meta">
-                  <div style="font-size:0.84rem; font-weight:850; color:#6ee7b7; margin-bottom:4px;">
-                    @${escapeHtml(v.creator || "Creator")} &bull; ${escapeHtml(v.category || "Invention")}
-                  </div>
-                  <h3 style="font-size:1.05rem; font-weight:900; color:#fff; margin-bottom:4px;">${escapeHtml(v.title)}</h3>
-                  <p style="font-size:0.82rem; color:#cbd5e1; line-height:1.4;">${escapeHtml(v.summary || "")}</p>
+                <div class="snap-caption">
+                  <div style="font-size:0.86rem; font-weight:800;">${esc(v.title)}</div>
+                  <div class="entry-meta">${esc(v.creator || "Creator")} &bull; ${esc(v.category || "Build")}</div>
                 </div>
               </div>
             </div>
           `;
         }).join("");
 
-        modal.classList.add("open");
+        document.getElementById("shortsDrawer").classList.add("open");
 
         if (startId) {
-          const targetSlide = feed.querySelector(`[data-slide-vid="${CSS.escape(startId)}"]`);
-          if (targetSlide) targetSlide.scrollIntoView({ behavior: "instant" });
+          const target = feed.querySelector('[data-sitem="' + CSS.escape(startId) + '"]');
+          if (target) target.scrollIntoView({ behavior: "instant" });
         }
 
-        // Auto-play active snap slide video
         if ("IntersectionObserver" in window) {
-          const snapObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-              const vid = entry.target.querySelector("video");
-              const vidId = entry.target.getAttribute("data-slide-vid");
-              if (entry.isIntersecting && entry.intersectionRatio >= 0.7) {
-                const item = allVideos.find((x) => x.id === vidId);
-                if (item) recordWatchHistory(item);
+          const obs = new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+              const vid = en.target.querySelector("video");
+              const id = en.target.getAttribute("data-sitem");
+              if (en.isIntersecting && en.intersectionRatio >= 0.7) {
+                const item = videos.find((x) => x.id === id);
+                if (item) recordHistory(item);
                 if (vid) vid.play().catch(() => {});
               } else if (vid) {
                 vid.pause();
               }
             });
           }, { root: feed, threshold: 0.7 });
-
-          feed.querySelectorAll(".shorts-snap-slide").forEach((s) => snapObserver.observe(s));
+          feed.querySelectorAll(".snap-item").forEach((el) => obs.observe(el));
         }
 
-        feed.querySelectorAll("[data-short-like]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const vidId = btn.getAttribute("data-short-like");
-            if (likedVideoIds.has(vidId)) likedVideoIds.delete(vidId);
-            else likedVideoIds.add(vidId);
-            window.localStorage.setItem(`gomution_likes_${userState.storageKey}`, JSON.stringify(Array.from(likedVideoIds)));
-            openShortsSwipeTheater(vidId);
-            renderAllViews();
+        feed.querySelectorAll("[data-slike]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const id = b.getAttribute("data-slike");
+            if (likesSet.has(id)) likesSet.delete(id); else likesSet.add(id);
+            window.localStorage.setItem("gm_likes_" + user.storageKey, JSON.stringify(Array.from(likesSet)));
+            openShortsSwipe(id);
+            renderAll();
           });
         });
 
-        feed.querySelectorAll("[data-short-follow]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const cid = btn.getAttribute("data-short-follow");
+        feed.querySelectorAll("[data-sfol]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const cid = b.getAttribute("data-sfol");
             if (!cid) return;
-            if (followedCreators.has(cid)) followedCreators.delete(cid);
-            else followedCreators.add(cid);
-            window.localStorage.setItem(`gomution_follows_${userState.storageKey}`, JSON.stringify(Array.from(followedCreators)));
-            renderAllViews();
+            if (followSet.has(cid)) followSet.delete(cid); else followSet.add(cid);
+            window.localStorage.setItem("gm_follow_" + user.storageKey, JSON.stringify(Array.from(followSet)));
+            renderAll();
           });
         });
 
-        feed.querySelectorAll("[data-short-ask-ai]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const item = allVideos.find((x) => x.id === btn.getAttribute("data-short-ask-ai"));
-            if (!item) return;
-            const ctx = `Regarding the short invention "${item.title}" (${item.category || "Invention"} by ${item.creator || "Creator"})`;
-            routePromptToPreferredAi(ctx, "Explain how this invention works and what parts are used.", item, preferredAiTarget);
-          });
-        });
-
-        feed.querySelectorAll("[data-short-chat]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const item = allVideos.find((x) => x.id === btn.getAttribute("data-short-chat"));
-            if (!item) return;
-            window.location.href = `./chat.html?to=${encodeURIComponent(item.creatorEmail || item.ownerKey || "")}&name=${encodeURIComponent(item.creator || "Creator")}`;
+        feed.querySelectorAll("[data-sai]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const item = videos.find((x) => x.id === b.getAttribute("data-sai"));
+            if (item) sendToAi(item, "Explain this short.", "gomoai");
           });
         });
       }
 
-      document.getElementById("openShortsTheaterBtn").addEventListener("click", () => openShortsSwipeTheater(""));
-      document.getElementById("launchFullShortsBtn").addEventListener("click", () => openShortsSwipeTheater(""));
-      document.getElementById("closeShortsTheaterBtn").addEventListener("click", () => {
-        const modal = document.getElementById("shortsTheaterModal");
-        modal.querySelectorAll("video").forEach((v) => v.pause());
-        modal.classList.remove("open");
+      document.getElementById("openShortsSwipeBtn").addEventListener("click", () => openShortsSwipe(""));
+      document.getElementById("closeShortsDrawerBtn").addEventListener("click", () => {
+        document.getElementById("shortsDrawer").querySelectorAll("video").forEach((v) => v.pause());
+        document.getElementById("shortsDrawer").classList.remove("open");
       });
-      document.getElementById("shortsTheaterUploadBtn").addEventListener("click", () => {
-        document.getElementById("shortsTheaterModal").classList.remove("open");
-        openPublishModal("short");
+      document.getElementById("shortsDrawerUploadBtn").addEventListener("click", () => {
+        document.getElementById("shortsDrawer").classList.remove("open");
+        openPublish("short");
       });
 
-      /* ---------- 8. Render Community Video Tube ---------- */
-      function renderCommunityVideoTube(query) {
-        const grid = document.getElementById("videoTubeGrid");
-        const emptyEl = document.getElementById("videoTubeEmpty");
-        const q = String(query || "").trim().toLowerCase();
+      /* Publish Flow */
+      let filePack = null;
+      let ytPack = null;
 
-        const standardVideos = allVideos.filter((v) => !isCurrentUserOwner(v) && !isShortItem(v));
-        const filtered = standardVideos.filter((v) =>
-          !q ||
-          String(v.title || "").toLowerCase().includes(q) ||
-          String(v.category || "").toLowerCase().includes(q) ||
-          String(v.creator || "").toLowerCase().includes(q)
-        );
-
-        document.getElementById("countVideos").textContent = String(filtered.length);
-
-        if (!filtered.length) {
-          grid.innerHTML = "";
-          emptyEl.style.display = "block";
-          return;
-        }
-
-        emptyEl.style.display = "none";
-        grid.innerHTML = filtered.map((v) => buildVideoCardMarkup(v, "videoTube")).join("");
-        wireCommunityVideoInteractions(grid, "videoTube");
+      function openPublish(mode) {
+        if (mode) document.getElementById("pubType").value = mode;
+        document.getElementById("publishDrawer").classList.add("open");
       }
 
-      function buildVideoCardMarkup(v, sourceModuleKey) {
-        const isLiked = likedVideoIds.has(v.id);
-        const likesCount = Number(v.likes || 0) + (isLiked ? 1 : 0);
-        const hasDirectVideo = Boolean(v.videoUrl && !v.youtubeId);
-        const savedPos = playbackPositions[v.id];
-        const creatorId = v.ownerKey || v.creatorEmail || v.creator || "";
-        const isFollowing = followedCreators.has(creatorId);
-
-        return `
-          <article class="video-card-open" data-vid-card="${escapeHtml(v.id)}">
-            <div class="custom-player-shell ${isShortItem(v) ? "is-short-aspect" : ""}" data-open-watch="${escapeHtml(v.id)}" data-src-mod="${sourceModuleKey}">
-              <div class="fast-forward-badge" id="ffBadge_${escapeHtml(v.id)}">&#9193; 2x Fast Forward</div>
-              ${savedPos && savedPos.seconds > 3 ? `<div class="resume-badge">Resume ${formatSeconds(savedPos.seconds)}</div>` : ""}
-              ${hasDirectVideo
-                ? `<video class="scroll-watch-video" src="${escapeHtml(v.videoUrl)}" poster="${escapeHtml(getVideoPreviewImage(v))}" muted playsinline preload="metadata"></video>`
-                : `<img src="${escapeHtml(getVideoPreviewImage(v))}" alt="${escapeHtml(v.title)}" />`
-              }
-              <div class="player-hud" onclick="event.stopPropagation()">
-                <div class="scrubber-track" data-scrub-for="${escapeHtml(v.id)}">
-                  <div class="scrubber-red-fill" id="redFill_${escapeHtml(v.id)}"></div>
-                </div>
-                <div class="player-btn-row">
-                  <div class="player-ctrl-group">
-                    <button type="button" class="p-ctrl-btn" data-toggle-play="${escapeHtml(v.id)}">Play / Pause</button>
-                    <button type="button" class="p-ctrl-btn" data-skip-forward="${escapeHtml(v.id)}">+10s</button>
-                    <span id="timeLabel_${escapeHtml(v.id)}">0:00</span>
-                  </div>
-                  <span style="color:#67e8f9; font-weight:800;">${escapeHtml(v.fileFormat || (v.youtubeId ? "YouTube" : "Video"))}</span>
-                </div>
-              </div>
-            </div>
-
-            <h3 class="video-meta-title" data-open-watch="${escapeHtml(v.id)}" data-src-mod="${sourceModuleKey}">${escapeHtml(v.title)}</h3>
-            <div class="video-meta-desc">By <strong>${escapeHtml(v.creator || "Creator")}</strong> &bull; ${escapeHtml(v.category || "Invention")} &mdash; ${escapeHtml(v.summary || "")}</div>
-
-            <div class="video-engagement-row">
-              <button type="button" class="pill-chip-btn ${isLiked ? "active" : ""}" data-like-vid="${escapeHtml(v.id)}">
-                &#9829; ${likesCount}
-              </button>
-              <button type="button" class="pill-chip-btn ${isFollowing ? "active" : ""}" data-follow-creator="${escapeHtml(creatorId)}">
-                ${isFollowing ? "&#10003; Following" : "+ Follow"}
-              </button>
-              <button type="button" class="pill-chip-btn ai-chip" data-direct-ai-vid="${escapeHtml(v.id)}">
-                &#10024; Ask AI
-              </button>
-              <button type="button" class="pill-chip-btn" data-open-watch="${escapeHtml(v.id)}" data-src-mod="${sourceModuleKey}">
-                Watch
-              </button>
-            </div>
-          </article>
-        `;
-      }
-
-      function wireCommunityVideoInteractions(scopeEl, sourceModuleKey) {
-        scopeEl.querySelectorAll("[data-vid-card]").forEach((card) => {
-          const id = card.getAttribute("data-vid-card");
-          const shell = card.querySelector(".custom-player-shell");
-          const videoEl = card.querySelector("video");
-          const ffBadge = card.querySelector(`#ffBadge_${CSS.escape(id)}`);
-          const redFill = card.querySelector(`#redFill_${CSS.escape(id)}`);
-          const timeLabel = card.querySelector(`#timeLabel_${CSS.escape(id)}`);
-          const scrubTrack = card.querySelector(`[data-scrub-for="${CSS.escape(id)}"]`);
-
-          if (videoEl) {
-            const saved = playbackPositions[id];
-            if (saved && saved.seconds > 3) {
-              videoEl.addEventListener("loadedmetadata", () => {
-                if (saved.seconds < videoEl.duration - 2) videoEl.currentTime = saved.seconds;
-              }, { once: true });
-            }
-
-            videoEl.addEventListener("timeupdate", () => {
-              if (videoEl.duration > 0) {
-                const pct = (videoEl.currentTime / videoEl.duration) * 100;
-                if (redFill) redFill.style.width = `${pct}%`;
-                if (timeLabel) timeLabel.textContent = `${formatSeconds(videoEl.currentTime)} / ${formatSeconds(videoEl.duration)}`;
-                playbackPositions[id] = { seconds: videoEl.currentTime, percent: Math.round(pct) };
-                window.localStorage.setItem(`gomution_resume_${userState.storageKey}`, JSON.stringify(playbackPositions));
-              }
-            });
-
-            if (scrubTrack) {
-              scrubTrack.addEventListener("click", (e) => {
-                const rect = scrubTrack.getBoundingClientRect();
-                const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-                if (videoEl.duration > 0) videoEl.currentTime = ratio * videoEl.duration;
-              });
-            }
-
-            const toggleBtn = card.querySelector(`[data-toggle-play="${CSS.escape(id)}"]`);
-            if (toggleBtn) {
-              toggleBtn.addEventListener("click", () => {
-                if (videoEl.paused) {
-                  videoEl.muted = false;
-                  videoEl.play();
-                } else {
-                  videoEl.pause();
-                }
-              });
-            }
-
-            const skipBtn = card.querySelector(`[data-skip-forward="${CSS.escape(id)}"]`);
-            if (skipBtn) {
-              skipBtn.addEventListener("click", () => {
-                if (videoEl.duration > 0) videoEl.currentTime = Math.min(videoEl.duration, videoEl.currentTime + 10);
-              });
-            }
-
-            // Hold-to-Fast-Forward (2x Speed + Visual Indicator While Holding)
-            let holdTimer = null;
-            let didHold = false;
-
-            const startHold = () => {
-              didHold = false;
-              holdTimer = setTimeout(() => {
-                didHold = true;
-                videoEl.playbackRate = 2.0;
-                if (videoEl.paused) videoEl.play().catch(() => {});
-                if (ffBadge) ffBadge.classList.add("active");
-              }, 260);
-            };
-
-            const endHold = (e) => {
-              clearTimeout(holdTimer);
-              videoEl.playbackRate = 1.0;
-              if (ffBadge) ffBadge.classList.remove("active");
-              if (didHold && e) {
-                e.stopPropagation();
-                e.preventDefault();
-              }
-            };
-
-            shell.addEventListener("pointerdown", startHold);
-            shell.addEventListener("pointerup", endHold);
-            shell.addEventListener("pointerleave", endHold);
-            shell.addEventListener("pointercancel", endHold);
-          }
-        });
-
-        scopeEl.querySelectorAll("[data-open-watch]").forEach((el) => {
-          el.addEventListener("click", () => {
-            const vidId = el.getAttribute("data-open-watch");
-            const mod = el.getAttribute("data-src-mod") || sourceModuleKey;
-            if (mod) recordModuleInteraction(mod, 8);
-            const item = allVideos.find((x) => x.id === vidId);
-            if (item) openWatchPage(item);
-          });
-        });
-
-        scopeEl.querySelectorAll("[data-direct-ai-vid]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const item = allVideos.find((x) => x.id === btn.getAttribute("data-direct-ai-vid"));
-            if (!item) return;
-            const ctx = `Regarding the video "${item.title}" (${item.category || "Invention"} by ${item.creator || "Creator"})`;
-            routePromptToPreferredAi(ctx, "Explain how this invention works step by step.", item, preferredAiTarget);
-          });
-        });
-
-        scopeEl.querySelectorAll("[data-like-vid]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const vidId = btn.getAttribute("data-like-vid");
-            if (likedVideoIds.has(vidId)) likedVideoIds.delete(vidId);
-            else likedVideoIds.add(vidId);
-            window.localStorage.setItem(`gomution_likes_${userState.storageKey}`, JSON.stringify(Array.from(likedVideoIds)));
-            renderAllViews();
-          });
-        });
-
-        scopeEl.querySelectorAll("[data-follow-creator]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const cId = btn.getAttribute("data-follow-creator");
-            if (!cId) return;
-            if (followedCreators.has(cId)) followedCreators.delete(cId);
-            else followedCreators.add(cId);
-            window.localStorage.setItem(`gomution_follows_${userState.storageKey}`, JSON.stringify(Array.from(followedCreators)));
-            recordModuleInteraction("followingFeed", 12);
-            renderAllViews();
-          });
-        });
-
-        if ("IntersectionObserver" in window) {
-          const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-              const vid = entry.target;
-              if (entry.isIntersecting && entry.intersectionRatio >= 0.72) {
-                vid.play().catch(() => {});
-              } else {
-                vid.pause();
-              }
-            });
-          }, { threshold: [0.25, 0.75] });
-
-          scopeEl.querySelectorAll(".scroll-watch-video").forEach((v) => observer.observe(v));
-        }
-      }
-
-      /* ---------- 9. Watch History, Dedicated Watch Page & Dual AI Routing (gomo_ai.html / chat.html) ---------- */
-      function recordWatchHistory(video) {
-        const posterImg = getVideoPreviewImage(video);
-        const pos = playbackPositions[video.id] || { seconds: 0, percent: 15 };
-        watchHistory = [
-          {
-            id: video.id,
-            title: video.title,
-            creator: video.creator || "Creator",
-            category: video.category || "Invention",
-            poster: posterImg,
-            youtubeId: video.youtubeId || "",
-            videoUrl: video.videoUrl || "",
-            progressPercent: pos.percent || 15,
-            watchedAt: Date.now()
-          },
-          ...watchHistory.filter((h) => h.id !== video.id)
-        ].slice(0, 60);
-        window.localStorage.setItem(`gomution_history_${userState.storageKey}`, JSON.stringify(watchHistory));
-
-        if (video.category && !searchInterests.includes(video.category.toLowerCase())) {
-          searchInterests.unshift(video.category.toLowerCase());
-          searchInterests = searchInterests.slice(0, 15);
-          window.localStorage.setItem(`gomution_interests_${userState.storageKey}`, JSON.stringify(searchInterests));
-        }
-        renderRecommendedBuilds();
-      }
-
-      function syncAiDestinationPills() {
-        document.querySelectorAll("[data-ai-target]").forEach((pill) => {
-          pill.classList.toggle("active", pill.getAttribute("data-ai-target") === preferredAiTarget);
-        });
-        const submitBtn = document.getElementById("handoffSubmitBtn");
-        if (submitBtn) {
-          submitBtn.textContent = preferredAiTarget === "gomo_ai" ? "Ask Gomo AI →" : "Ask in Chat AI →";
-        }
-      }
-
-      document.querySelectorAll("[data-ai-target]").forEach((pill) => {
-        pill.addEventListener("click", () => {
-          preferredAiTarget = pill.getAttribute("data-ai-target");
-          window.localStorage.setItem(`gomution_ai_pref_${userState.storageKey}`, preferredAiTarget);
-          syncAiDestinationPills();
-        });
+      document.getElementById("openPublishBtn").addEventListener("click", () => openPublish("video"));
+      document.getElementById("closePublishBtn").addEventListener("click", () => {
+        document.getElementById("publishDrawer").classList.remove("open");
       });
 
-      function routePromptToPreferredAi(contextLabel, questionText, videoObj, targetEngine) {
-        const engine = targetEngine || preferredAiTarget || "gomo_ai";
-        const fullPrompt = `${contextLabel}: ${questionText}`;
-        const vidRef = videoObj || activeWatchVideo;
-
-        try {
-          window.localStorage.setItem("gomution_ai_handoff_prompt", JSON.stringify({
-            prompt: fullPrompt,
-            question: questionText,
-            context: contextLabel,
-            targetEngine: engine,
-            videoId: vidRef ? vidRef.id : "",
-            videoTitle: vidRef ? vidRef.title : "",
-            createdAt: Date.now()
-          }));
-          window.sessionStorage.setItem("gomution_ai_handoff_prompt", fullPrompt);
-        } catch (_e) {}
-
-        if (engine === "gomo_ai") {
-          window.location.href = `./gomo_ai.html?from=stream.html&aiPrompt=${encodeURIComponent(fullPrompt)}&q=${encodeURIComponent(questionText)}`;
-        } else {
-          window.location.href = `./chat.html?mode=ai&from=stream.html&aiPrompt=${encodeURIComponent(fullPrompt)}&q=${encodeURIComponent(questionText)}`;
-        }
-      }
-
-      function openWatchPage(video) {
-        activeWatchVideo = video;
-        recordWatchHistory(video);
-        syncAiDestinationPills();
-
-        const mount = document.getElementById("watchPlayerMount");
-        if (video.youtubeId) {
-          mount.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${escapeHtml(video.youtubeId)}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
-        } else if (video.videoUrl) {
-          mount.innerHTML = `<video id="activeTheaterVideoEl" src="${escapeHtml(video.videoUrl)}" poster="${escapeHtml(getVideoPreviewImage(video))}" controls autoplay playsinline></video>`;
-          const tVid = document.getElementById("activeTheaterVideoEl");
-          const saved = playbackPositions[video.id];
-          if (tVid && saved && saved.seconds > 3) {
-            tVid.addEventListener("loadedmetadata", () => {
-              if (saved.seconds < tVid.duration - 2) tVid.currentTime = saved.seconds;
-            }, { once: true });
-          }
-          if (tVid) {
-            tVid.addEventListener("timeupdate", () => {
-              if (tVid.duration > 0) {
-                const pct = Math.round((tVid.currentTime / tVid.duration) * 100);
-                playbackPositions[video.id] = { seconds: tVid.currentTime, percent: pct };
-                window.localStorage.setItem(`gomution_resume_${userState.storageKey}`, JSON.stringify(playbackPositions));
-              }
-            });
-          }
-        } else {
-          mount.innerHTML = `<img src="${escapeHtml(getVideoPreviewImage(video))}" alt="${escapeHtml(video.title)}" />`;
-        }
-
-        document.getElementById("watchPageTitle").textContent = video.title;
-        document.getElementById("watchPageCreator").textContent = `Published by ${video.creator || "Creator"} • ${video.category || "Invention"}`;
-        document.getElementById("watchPageSummary").textContent = video.summary || "";
-
-        const bomCard = document.getElementById("watchBomCard");
-        const bomList = document.getElementById("watchBomList");
-        const parts = Array.isArray(video.components)
-          ? video.components
-          : (typeof video.components === "string" && video.components.trim()
-              ? video.components.split(",").map((s) => s.trim()).filter(Boolean)
-              : []);
-
-        if (parts.length) {
-          bomCard.style.display = "block";
-          bomList.innerHTML = parts.map((part) => `
-            <li>
-              <input type="checkbox" />
-              <span>${escapeHtml(part)}</span>
-            </li>
-          `).join("");
-        } else {
-          bomCard.style.display = "none";
-        }
-
-        const creatorId = video.ownerKey || video.creatorEmail || video.creator || "";
-        const followBtn = document.getElementById("watchFollowCreatorBtn");
-        followBtn.textContent = followedCreators.has(creatorId) ? "✓ Following Creator" : "+ Follow Creator";
-        followBtn.onclick = () => {
-          if (!creatorId) return;
-          if (followedCreators.has(creatorId)) followedCreators.delete(creatorId);
-          else followedCreators.add(creatorId);
-          window.localStorage.setItem(`gomution_follows_${userState.storageKey}`, JSON.stringify(Array.from(followedCreators)));
-          followBtn.textContent = followedCreators.has(creatorId) ? "✓ Following Creator" : "+ Follow Creator";
-          renderFollowingCreators();
-        };
-
-        const chatBtn = document.getElementById("watchCreatorChatBtn");
-        chatBtn.onclick = () => {
-          window.location.href = `./chat.html?to=${encodeURIComponent(video.creatorEmail || video.ownerKey || "")}&name=${encodeURIComponent(video.creator || "Creator")}`;
-        };
-
-        const communityPool = allVideos.filter((v) => !isCurrentUserOwner(v) && v.id !== video.id);
-        const bySameCreator = communityPool.filter((v) => String(v.creator || "").toLowerCase() === String(video.creator || "").toLowerCase());
-        const relatedPool = bySameCreator.length ? bySameCreator : communityPool.slice(0, 6);
-
-        document.getElementById("watchRelatedHeading").textContent = bySameCreator.length
-          ? `More Videos Published by ${video.creator}`
-          : "Related Invention Videos";
-
-        const relList = document.getElementById("watchRelatedList");
-        relList.innerHTML = relatedPool.map((r) => `
-          <div style="display:flex; gap:12px; cursor:pointer; align-items:center;" data-switch-watch="${escapeHtml(r.id)}">
-            <img src="${escapeHtml(getVideoPreviewImage(r))}" alt="${escapeHtml(r.title)}" style="width:128px; aspect-ratio:16/9; border-radius:9px; object-fit:cover; flex-shrink:0;" />
-            <div>
-              <strong style="font-size:0.88rem; display:block; line-height:1.3;">${escapeHtml(r.title)}</strong>
-              <span style="font-size:0.77rem; color:var(--st-muted);">${escapeHtml(r.creator || "Creator")}</span>
-            </div>
-          </div>
-        `).join("") || `<p style="font-size:0.83rem; color:var(--st-muted);">No additional videos available yet.</p>`;
-
-        relList.querySelectorAll("[data-switch-watch]").forEach((row) => {
-          row.addEventListener("click", () => {
-            const next = allVideos.find((x) => x.id === row.getAttribute("data-switch-watch"));
-            if (next) openWatchPage(next);
-          });
-        });
-
-        document.getElementById("watchVideoSubpage").classList.add("open");
-      }
-
-      document.getElementById("closeWatchPageBtn").addEventListener("click", () => {
-        document.getElementById("watchVideoSubpage").classList.remove("open");
-        document.getElementById("watchPlayerMount").innerHTML = "";
-        activeWatchVideo = null;
-      });
-
-      document.getElementById("handoffToAiForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const q = document.getElementById("handoffAiQuestionInput").value.trim();
-        if (!q || !activeWatchVideo) return;
-        const ctx = `Regarding the video "${activeWatchVideo.title}" (${activeWatchVideo.category || "Invention"} by ${activeWatchVideo.creator || "Creator"})`;
-        routePromptToPreferredAi(ctx, q, activeWatchVideo, preferredAiTarget);
-      });
-
-      document.querySelectorAll("[data-quick-ai]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          if (!activeWatchVideo) return;
-          const ctx = `Regarding the video "${activeWatchVideo.title}" (${activeWatchVideo.category || "Invention"} by ${activeWatchVideo.creator || "Creator"})`;
-          routePromptToPreferredAi(ctx, btn.getAttribute("data-quick-ai"), activeWatchVideo, preferredAiTarget);
-        });
-      });
-
-      /* ---------- 10. Community Code & Circuit Tree ---------- */
-      function renderCommunityRepoTree(query) {
-        const splitView = document.getElementById("repoSplitView");
-        const emptyEl = document.getElementById("repoEmptyState");
-        const q = String(query || "").trim().toLowerCase();
-
-        const communityRepos = allRepos.filter((r) => !isCurrentUserOwner(r));
-        const filtered = communityRepos.filter((r) =>
-          !q ||
-          String(r.filename || "").toLowerCase().includes(q) ||
-          String(r.category || "").toLowerCase().includes(q)
-        );
-
-        document.getElementById("countRepos").textContent = String(filtered.length);
-
-        if (!filtered.length) {
-          splitView.style.display = "none";
-          emptyEl.style.display = "block";
-          return;
-        }
-
-        splitView.style.display = "grid";
-        emptyEl.style.display = "none";
-        if (!filtered.some((x) => x.id === activeRepoId)) activeRepoId = filtered[0].id;
-
-        const ul = document.getElementById("repoTreeList");
-        ul.innerHTML = filtered.map((f) => `
-          <li>
-            <button type="button" class="repo-item-btn ${f.id === activeRepoId ? "active" : ""}" data-repo-select="${escapeHtml(f.id)}">
-              <span>&#128196; ${escapeHtml(f.filename)}</span>
-              <span style="font-size:0.7rem; color:#67e8f9;">${escapeHtml(f.fileFormat || "FILE")}</span>
-            </button>
-          </li>
-        `).join("");
-
-        const current = filtered.find((x) => x.id === activeRepoId) || filtered[0];
-        document.getElementById("repoActiveFilename").textContent = current.filename;
-        document.getElementById("repoActiveMeta").textContent = `By ${current.author || "Creator"} • ${current.category || "Repository"}`;
-        document.getElementById("repoCodeDisplay").textContent = current.content || current.summary || "";
-
-        document.getElementById("askGomoAiRepoBtn").onclick = () => {
-          recordModuleInteraction("repoTree", 6);
-          const snippet = String(current.content || current.summary || "").slice(0, 500);
-          routePromptToPreferredAi(`Explain this project file "${current.filename}" (${current.category || "Code & Circuit"})`, snippet, null, "gomo_ai");
-        };
-
-        document.getElementById("askChatAiRepoBtn").onclick = () => {
-          recordModuleInteraction("repoTree", 6);
-          const snippet = String(current.content || current.summary || "").slice(0, 500);
-          routePromptToPreferredAi(`Explain this project file "${current.filename}" (${current.category || "Code & Circuit"})`, snippet, null, "chat");
-        };
-
-        document.getElementById("chatRepoAuthorBtn").onclick = () => {
-          window.location.href = `./chat.html?to=${encodeURIComponent(current.creatorEmail || current.ownerKey || "")}&name=${encodeURIComponent(current.author || "Creator")}`;
-        };
-
-        ul.querySelectorAll("[data-repo-select]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            recordModuleInteraction("repoTree", 5);
-            activeRepoId = btn.getAttribute("data-repo-select");
-            renderCommunityRepoTree(document.getElementById("globalSearchInput").value);
-          });
-        });
-      }
-
-      document.getElementById("copyRepoCodeBtn").addEventListener("click", async () => {
-        const text = document.getElementById("repoCodeDisplay").textContent;
-        if (navigator.clipboard) {
-          await navigator.clipboard.writeText(text);
-          const btn = document.getElementById("copyRepoCodeBtn");
-          btn.textContent = "Copied!";
-          setTimeout(() => { btn.textContent = "Copy Content"; }, 1500);
-        }
-      });
-
-      /* ---------- 11. Recommended Builds & Following Creators ---------- */
-      function renderRecommendedBuilds() {
-        const grid = document.getElementById("recommendedList");
-        const emptyEl = document.getElementById("recommendedEmpty");
-        const communityVideos = allVideos.filter((v) => !isCurrentUserOwner(v));
-
-        if (!communityVideos.length) {
-          document.getElementById("countRecommended").textContent = "0";
-          grid.innerHTML = "";
-          emptyEl.style.display = "block";
-          return;
-        }
-
-        const matched = searchInterests.length
-          ? communityVideos.filter((v) =>
-              searchInterests.some((term) =>
-                String(v.title || "").toLowerCase().includes(term) ||
-                String(v.category || "").toLowerCase().includes(term)
-              )
-            )
-          : communityVideos.slice(0, 6);
-
-        const list = matched.length ? matched : communityVideos.slice(0, 6);
-        document.getElementById("countRecommended").textContent = String(list.length);
-        emptyEl.style.display = "none";
-        grid.innerHTML = list.map((v) => buildVideoCardMarkup(v, "recommendedFeed")).join("");
-        wireCommunityVideoInteractions(grid, "recommendedFeed");
-      }
-
-      function renderFollowingCreators() {
-        const grid = document.getElementById("followingList");
-        const emptyEl = document.getElementById("followingEmpty");
-        const communityVideos = allVideos.filter((v) => !isCurrentUserOwner(v));
-        const followedVideos = communityVideos.filter((v) => {
-          const cid = v.ownerKey || v.creatorEmail || v.creator || "";
-          return followedCreators.has(cid);
-        });
-
-        document.getElementById("countFollowing").textContent = String(followedVideos.length);
-
-        if (!followedVideos.length) {
-          grid.innerHTML = "";
-          emptyEl.style.display = "block";
-          return;
-        }
-
-        emptyEl.style.display = "none";
-        grid.innerHTML = followedVideos.map((v) => buildVideoCardMarkup(v, "followingFeed")).join("");
-        wireCommunityVideoInteractions(grid, "followingFeed");
-      }
-
-      /* ---------- 12. My Studio (User's Own Published Builds) ---------- */
-      function renderMyOwnProjects() {
-        const container = document.getElementById("myOwnProjectsList");
-        const myVideos = allVideos.filter((v) => isCurrentUserOwner(v));
-        const myRepos = allRepos.filter((r) => isCurrentUserOwner(r));
-        document.getElementById("countMyStudio").textContent = String(myVideos.length + myRepos.length);
-
-        if (!myVideos.length && !myRepos.length) {
-          container.innerHTML = `<p style="font-size:0.85rem; color:var(--st-muted);">You haven't published any inventions yet. Tap "+ Publish" above to share your first video, short, or circuit file.</p>`;
-          return;
-        }
-
-        container.innerHTML = [
-          ...myVideos.map((v) => `
-            <div class="my-studio-item">
-              <div style="display:flex; align-items:center; gap:12px;">
-                <img src="${escapeHtml(getVideoPreviewImage(v))}" alt="${escapeHtml(v.title)}" style="width:96px; aspect-ratio:16/9; border-radius:8px; object-fit:cover;" />
-                <div>
-                  <span style="font-size:0.72rem; color:#6ee7b7; font-weight:800;">${isShortItem(v) ? "SHORT" : "VIDEO"} &bull; ${escapeHtml(v.category || "Invention")}</span>
-                  <strong style="display:block; font-size:0.94rem;">${escapeHtml(v.title)}</strong>
-                </div>
-              </div>
-              <button type="button" class="pill-chip-btn" style="color:#fca5a5;" data-del-my-vid="${escapeHtml(v.id)}">Remove</button>
-            </div>
-          `),
-          ...myRepos.map((r) => `
-            <div class="my-studio-item">
-              <div>
-                <span style="font-size:0.72rem; color:#67e8f9; font-weight:800;">${escapeHtml(r.fileFormat || "FILE")} &bull; ${escapeHtml(r.category || "Code")}</span>
-                <strong style="display:block; font-size:0.94rem;">${escapeHtml(r.filename)}</strong>
-              </div>
-              <button type="button" class="pill-chip-btn" style="color:#fca5a5;" data-del-my-repo="${escapeHtml(r.id)}">Remove</button>
-            </div>
-          `)
-        ].join("");
-
-        container.querySelectorAll("[data-del-my-vid]").forEach((btn) => {
-          btn.addEventListener("click", async () => {
-            const id = btn.getAttribute("data-del-my-vid");
-            setSyncSpinner(true, "Removing video...");
+      function inspectVideo(file) {
+        return new Promise((res) => {
+          if (!file || !file.type.startsWith("video/")) return res({ poster: "", vertical: false });
+          const u = URL.createObjectURL(file);
+          const v = document.createElement("video");
+          v.muted = true; v.playsInline = true; v.preload = "metadata"; v.src = u;
+          let vertical = false;
+          const done = (poster) => { URL.revokeObjectURL(u); res({ poster, vertical }); };
+          v.onloadeddata = () => {
+            vertical = (v.videoHeight || 0) > (v.videoWidth || 1);
+            v.currentTime = Math.min(1.0, (v.duration || 1) * 0.25);
+          };
+          v.onseeked = () => {
             try {
-              if (C && typeof C.rtdb === "function") await C.rtdb(`gomution/streamVideos/${id}`, "DELETE");
-              allVideos = allVideos.filter((x) => x.id !== id);
-              renderAllViews();
-            } finally {
-              setSyncSpinner(false);
-            }
-          });
-        });
-
-        container.querySelectorAll("[data-del-my-repo]").forEach((btn) => {
-          btn.addEventListener("click", async () => {
-            const id = btn.getAttribute("data-del-my-repo");
-            setSyncSpinner(true, "Removing file...");
-            try {
-              if (C && typeof C.rtdb === "function") await C.rtdb(`gomution/streamRepos/${id}`, "DELETE");
-              allRepos = allRepos.filter((x) => x.id !== id);
-              renderAllViews();
-            } finally {
-              setSyncSpinner(false);
-            }
-          });
+              const c = document.createElement("canvas");
+              c.width = vertical ? 270 : 480;
+              c.height = vertical ? 480 : 270;
+              c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+              done(c.toDataURL("image/jpeg", 0.78));
+            } catch (_e) { done(""); }
+          };
+          v.onerror = () => done("");
+          setTimeout(() => done(""), 3000);
         });
       }
 
-      function renderAllViews() {
-        const q = document.getElementById("globalSearchInput").value;
-        renderHubIdentity();
-        renderShortsReel(q);
-        renderCommunityVideoTube(q);
-        renderCommunityRepoTree(q);
-        renderRecommendedBuilds();
-        renderFollowingCreators();
-        renderMyOwnProjects();
-        applyDynamicWorkspaceLayout();
-      }
-
-      /* ---------- 13. Publish Invention / Short / Code Flow ---------- */
-      let importedFileMeta = null;
-      let importedYoutubeMeta = null;
-
-      function openPublishModal(defaultMode) {
-        pendingPublishNonce = generateSubmissionNonce();
-        if (defaultMode) {
-          document.getElementById("pubFormatMode").value = defaultMode;
+      document.getElementById("pubFile").addEventListener("change", async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const ext = f.name.includes(".") ? f.name.split(".").pop().toUpperCase() : "FILE";
+        document.getElementById("pubFileInfo").textContent = ext + " • " + f.name;
+        if (!document.getElementById("pubTitle").value) {
+          document.getElementById("pubTitle").value = f.name.replace(/\.[^/.]+$/, "");
         }
-        document.getElementById("publishSubpage").classList.add("open");
-      }
-
-      document.getElementById("headerPublishBtn").addEventListener("click", () => openPublishModal("video"));
-      document.getElementById("studioPublishBtn").addEventListener("click", () => openPublishModal("video"));
-      document.querySelectorAll("[data-quick-publish]").forEach((btn) => {
-        btn.addEventListener("click", () => openPublishModal(btn.getAttribute("data-quick-publish")));
-      });
-
-      document.getElementById("closePublishPageBtn").addEventListener("click", () => {
-        document.getElementById("publishSubpage").classList.remove("open");
-      });
-
-      document.getElementById("fileDropZone").addEventListener("click", () => {
-        document.getElementById("inventionFileInput").click();
-      });
-
-      document.getElementById("inventionFileInput").addEventListener("change", async (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-
-        const ext = file.name.includes(".") ? file.name.split(".").pop().toUpperCase() : "FILE";
-        const sizeMb = Math.max(0.1, +(file.size / (1024 * 1024)).toFixed(2));
-        const pill = document.getElementById("detectedFormatPill");
-        pill.style.display = "inline-block";
-        pill.textContent = `Detected Format: ${ext} • ${file.name} (${sizeMb} MB)`;
-
-        if (!document.getElementById("pubProjectTitle").value) {
-          document.getElementById("pubProjectTitle").value = file.name.replace(/\.[^/.]+$/, "");
-        }
-
-        const analysis = await analyzeVideoFile(file);
-        if (file.type.startsWith("video/")) {
-          document.getElementById("pubFormatMode").value = analysis.isVertical ? "short" : "video";
+        const info = await inspectVideo(f);
+        if (f.type.startsWith("video/")) {
+          document.getElementById("pubType").value = info.vertical ? "short" : "video";
         } else {
-          document.getElementById("pubFormatMode").value = "code";
+          document.getElementById("pubType").value = "code";
         }
-
-        const reader = new FileReader();
-        reader.onload = () => {
-          importedFileMeta = {
-            filename: file.name,
+        const rd = new FileReader();
+        rd.onload = () => {
+          filePack = {
+            name: f.name,
             ext,
-            mimeType: file.type || "application/octet-stream",
-            sizeMb,
-            isVertical: analysis.isVertical,
-            posterSnapshot: analysis.poster,
-            dataUrl: typeof reader.result === "string" ? reader.result : ""
+            mime: f.type || "application/octet-stream",
+            vertical: info.vertical,
+            poster: info.poster,
+            data: typeof rd.result === "string" ? rd.result : ""
           };
         };
-        if (file.type.startsWith("text/") || /\.(js|html|css|py|ino|c|cpp|md|txt|json|net)$/i.test(file.name)) {
-          reader.readAsText(file);
-        } else {
-          reader.readAsDataURL(file);
-        }
+        if (f.type.startsWith("text/") || /\.(js|html|css|py|ino|c|cpp|md|txt|json)$/i.test(f.name)) rd.readAsText(f);
+        else rd.readAsDataURL(f);
       });
 
-      function extractYoutubeInfo(url) {
-        const raw = String(url || "");
-        const isShortUrl = /youtube\.com\/shorts\//i.test(raw);
-        const match = raw.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-        return match ? { youtubeId: match[1], isShortUrl } : null;
-      }
-
-      document.getElementById("fetchYoutubeBtn").addEventListener("click", async () => {
-        const urlVal = document.getElementById("youtubeImportInput").value.trim();
-        const ytInfo = extractYoutubeInfo(urlVal);
-        const preview = document.getElementById("ytFetchPreview");
-
-        if (!ytInfo) {
-          preview.style.display = "block";
-          preview.style.color = "#fca5a5";
-          preview.textContent = "Please enter a valid YouTube video or Shorts link.";
-          return;
-        }
-
-        preview.style.display = "block";
-        preview.style.color = "#67e8f9";
-        preview.textContent = "Fetching video details from YouTube...";
-
-        let fetchedTitle = ytInfo.isShortUrl ? "YouTube Invention Short" : "YouTube Invention Demo";
+      document.getElementById("fetchYtBtn").addEventListener("click", async () => {
+        const url = document.getElementById("pubYtUrl").value.trim();
+        const isSh = /youtube\.com\/shorts\//i.test(url);
+        const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        const st = document.getElementById("pubYtStatus");
+        if (!m) { st.textContent = "Invalid YouTube link."; return; }
+        let title = isSh ? "YouTube Short" : "YouTube Video";
         try {
-          const resp = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(urlVal)}&format=json`);
-          if (resp.ok) {
-            const info = await resp.json();
-            if (info && info.title) fetchedTitle = info.title;
-          }
+          const r = await fetch("https://www.youtube.com/oembed?url=" + encodeURIComponent(url) + "&format=json");
+          if (r.ok) { const j = await r.json(); if (j && j.title) title = j.title; }
         } catch (_e) {}
-
-        importedYoutubeMeta = {
-          youtubeId: ytInfo.youtubeId,
-          isShortUrl: ytInfo.isShortUrl,
-          url: urlVal,
-          poster: `https://i.ytimg.com/vi/${ytInfo.youtubeId}/hqdefault.jpg`
-        };
-
-        if (ytInfo.isShortUrl) {
-          document.getElementById("pubFormatMode").value = "short";
-        }
-
-        document.getElementById("pubProjectTitle").value = fetchedTitle;
-        const pill = document.getElementById("detectedFormatPill");
-        pill.style.display = "inline-block";
-        pill.textContent = `Detected Format: ${ytInfo.isShortUrl ? "YOUTUBE SHORT" : "YOUTUBE VIDEO"} (${ytInfo.youtubeId})`;
-        preview.style.color = "#6ee7b7";
-        preview.textContent = `Imported: "${fetchedTitle}"`;
+        ytPack = { id: m[1], isShort: isSh, poster: "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg" };
+        if (isSh) document.getElementById("pubType").value = "short";
+        document.getElementById("pubTitle").value = title;
+        st.textContent = "Fetched: " + title;
       });
 
-      document.getElementById("publishInventionForm").addEventListener("submit", async (e) => {
+      document.getElementById("publishForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        if (!pendingPublishNonce) return;
+        const mode = document.getElementById("pubType").value;
+        const title = document.getElementById("pubTitle").value.trim();
+        const category = document.getElementById("pubCategory").value.trim();
+        const parts = document.getElementById("pubParts").value.split(",").map((s) => s.trim()).filter(Boolean);
+        const summary = document.getElementById("pubSummary").value.trim();
 
-        const formatMode = document.getElementById("pubFormatMode").value;
-        const title = document.getElementById("pubProjectTitle").value.trim();
-        const category = document.getElementById("pubProjectCategory").value.trim();
-        const bomText = document.getElementById("pubProjectBom").value.trim();
-        const summary = document.getElementById("pubProjectSummary").value.trim();
-        const components = bomText ? bomText.split(",").map((s) => s.trim()).filter(Boolean) : [];
-
-        setSyncSpinner(true, "GOMUTION is syncing your project to the cloud...");
-
+        setBusy(true, "Publishing...");
         try {
-          const signature = await computeIntegritySignature(`${pendingPublishNonce}:${title}:${userState.storageKey}`);
-          pendingPublishNonce = "";
-
-          const isVideoOrShort = formatMode === "video" || formatMode === "short" || Boolean(importedYoutubeMeta) || (importedFileMeta && importedFileMeta.mimeType.startsWith("video/"));
-
-          if (isVideoOrShort) {
+          const asMedia = mode === "video" || mode === "short" || Boolean(ytPack) || (filePack && filePack.mime.startsWith("video/"));
+          if (asMedia) {
             const vidId = "vid_" + Date.now();
-            const isShort = formatMode === "short" || (importedYoutubeMeta && importedYoutubeMeta.isShortUrl) || (importedFileMeta && importedFileMeta.isVertical);
-            const resolvedPoster = importedYoutubeMeta
-              ? importedYoutubeMeta.poster
-              : ((importedFileMeta && importedFileMeta.posterSnapshot) || userState.coverUrl || "./167.png");
-
-            const newVid = {
+            const shortFlag = mode === "short" || (ytPack && ytPack.isShort) || (filePack && filePack.vertical);
+            const item = {
               id: vidId,
-              ownerKey: userState.storageKey,
-              creatorEmail: userState.email,
-              creator: userState.fullName,
+              ownerKey: user.storageKey,
+              creatorEmail: user.email,
+              creator: user.fullName || user.email,
               title,
               category,
-              components,
+              components: parts,
               summary,
-              isShort: Boolean(isShort),
-              fileFormat: isShort ? "Short" : (importedYoutubeMeta ? "YouTube Video" : (importedFileMeta ? importedFileMeta.ext : "Video")),
-              youtubeId: importedYoutubeMeta ? importedYoutubeMeta.youtubeId : "",
-              videoUrl: importedFileMeta ? importedFileMeta.dataUrl : "",
-              poster: resolvedPoster,
+              isShort: Boolean(shortFlag),
+              fileFormat: shortFlag ? "Short" : (ytPack ? "YouTube" : (filePack ? filePack.ext : "Video")),
+              youtubeId: ytPack ? ytPack.id : "",
+              videoUrl: filePack ? filePack.data : "",
+              poster: ytPack ? ytPack.poster : ((filePack && filePack.poster) || user.coverUrl || "./167.png"),
               likes: 0,
-              integritySig: signature,
               createdAt: Date.now()
             };
-
-            if (C && typeof C.rtdb === "function" && navigator.onLine) {
-              await C.rtdb(`gomution/streamVideos/${vidId}`, "PUT", newVid);
-            } else {
-              queueOfflineAction({ path: `gomution/streamVideos/${vidId}`, method: "PUT", payload: newVid });
-            }
-            allVideos.unshift(newVid);
+            if (C && typeof C.rtdb === "function" && navigator.onLine) await C.rtdb("gomution/streamVideos/" + vidId, "PUT", item);
+            else queueOp({ path: "gomution/streamVideos/" + vidId, method: "PUT", payload: item });
+            videos.unshift(item);
           } else {
             const repoId = "repo_" + Date.now();
-            const newRepo = {
+            const item = {
               id: repoId,
-              ownerKey: userState.storageKey,
-              creatorEmail: userState.email,
-              author: userState.fullName,
-              filename: importedFileMeta ? importedFileMeta.filename : `${title.toLowerCase().replace(/\s+/g, "_")}.txt`,
+              ownerKey: user.storageKey,
+              creatorEmail: user.email,
+              author: user.fullName || user.email,
+              filename: filePack ? filePack.name : (title.toLowerCase().replace(/\s+/g, "_") + ".txt"),
               category,
-              components,
+              components: parts,
               summary,
-              fileFormat: importedFileMeta ? importedFileMeta.ext : "TEXT",
-              content: importedFileMeta && importedFileMeta.dataUrl && !importedFileMeta.dataUrl.startsWith("data:")
-                ? importedFileMeta.dataUrl
-                : summary,
-              integritySig: signature,
+              fileFormat: filePack ? filePack.ext : "TEXT",
+              content: filePack && filePack.data && !filePack.data.startsWith("data:") ? filePack.data : summary,
               createdAt: Date.now()
             };
-
-            if (C && typeof C.rtdb === "function" && navigator.onLine) {
-              await C.rtdb(`gomution/streamRepos/${repoId}`, "PUT", newRepo);
-            } else {
-              queueOfflineAction({ path: `gomution/streamRepos/${repoId}`, method: "PUT", payload: newRepo });
-            }
-            allRepos.unshift(newRepo);
+            if (C && typeof C.rtdb === "function" && navigator.onLine) await C.rtdb("gomution/streamRepos/" + repoId, "PUT", item);
+            else queueOp({ path: "gomution/streamRepos/" + repoId, method: "PUT", payload: item });
+            repos.unshift(item);
           }
 
-          // Automatically activate My Studio toggle so creator sees their published build immediately
-          layoutState.visible.myStudio = true;
-          saveLayoutState();
-
-          importedFileMeta = null;
-          importedYoutubeMeta = null;
-          document.getElementById("publishInventionForm").reset();
-          document.getElementById("detectedFormatPill").style.display = "none";
-          document.getElementById("ytFetchPreview").style.display = "none";
-          document.getElementById("publishSubpage").classList.remove("open");
-          renderAllViews();
+          flowState.enabled.mine = true;
+          saveFlow();
+          filePack = null;
+          ytPack = null;
+          document.getElementById("publishForm").reset();
+          document.getElementById("pubFileInfo").textContent = "";
+          document.getElementById("pubYtStatus").textContent = "";
+          document.getElementById("publishDrawer").classList.remove("open");
+          renderAll();
         } finally {
-          setSyncSpinner(false);
+          setBusy(false);
         }
       });
 
-      /* ---------- 14. Top Back Button & Live Global Search ---------- */
-      document.getElementById("backNavBtn").addEventListener("click", () => {
-        if (window.history.length > 1) {
-          window.history.back();
-        } else {
-          window.location.href = "./index.html";
-        }
+      document.getElementById("backBtn").addEventListener("click", () => {
+        if (window.history.length > 1) window.history.back();
+        else window.location.href = "./index.html";
       });
 
-      document.getElementById("globalSearchInput").addEventListener("input", (e) => {
+      document.getElementById("searchInput").addEventListener("input", (e) => {
         const val = e.target.value.trim();
-        if (val.length >= 3 && !searchInterests.includes(val.toLowerCase())) {
-          searchInterests.unshift(val.toLowerCase());
-          searchInterests = searchInterests.slice(0, 15);
-          window.localStorage.setItem(`gomution_interests_${userState.storageKey}`, JSON.stringify(searchInterests));
+        if (val.length >= 3 && !interestList.includes(val.toLowerCase())) {
+          interestList.unshift(val.toLowerCase());
+          interestList = interestList.slice(0, 15);
+          window.localStorage.setItem("gm_int_" + user.storageKey, JSON.stringify(interestList));
         }
-        renderShortsReel(val);
-        renderCommunityVideoTube(val);
-        renderCommunityRepoTree(val);
-        renderRecommendedBuilds();
+        renderShorts(val);
+        renderVideos(val);
+        renderRepos(val);
+        renderRecommended();
       });
 
-      /* ---------- 15. Boot Workspace ---------- */
-      applyDynamicWorkspaceLayout();
-      loadWorkspaceFromDatabase();
+      function renderAll() {
+        const q = document.getElementById("searchInput").value;
+        renderIdentity();
+        renderShorts(q);
+        renderVideos(q);
+        renderRecommended();
+        renderRepos(q);
+        renderFollowing();
+        renderMine();
+        applyFlowOrder();
+      }
+
+      applyFlowOrder();
+      loadData();
     })();
   </script>
 </body>
