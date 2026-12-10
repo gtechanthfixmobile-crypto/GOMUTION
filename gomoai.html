@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <link rel="icon" type="image/png" href="/167.png" />
-  <title>Gomotion AI &amp; Gomo Live — GOMUTION</title>
+  <title>GOMO Ai Workspace &amp; Gomo Live — GOMUTION</title>
   <script src="https://js.puter.com/v2/"></script>
   <link rel="stylesheet" href="./css/global.css" />
   <style>
@@ -91,6 +91,29 @@
       background: transparent;
     }
 
+    .ui-icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .ui-icon-sm {
+      width: 13px;
+      height: 13px;
+    }
+
+    .ui-icon-lg {
+      width: 20px;
+      height: 20px;
+    }
+
     .gomo-shell {
       display: flex;
       height: 100dvh;
@@ -151,7 +174,7 @@
     }
 
     .brand-title {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
       letter-spacing: 0.02em;
     }
@@ -171,7 +194,6 @@
       display: grid;
       place-items: center;
       color: var(--text-secondary);
-      font-size: 0.95rem;
       text-decoration: none;
       transition: background 0.15s, color 0.15s, transform 0.12s;
     }
@@ -200,6 +222,10 @@
       color: #ffffff;
       font-weight: 700;
       font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     .btn-live-trigger {
@@ -210,6 +236,10 @@
       border: 1px solid rgba(16, 185, 129, 0.35);
       font-weight: 700;
       font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     .session-list {
@@ -272,9 +302,12 @@
       color: var(--accent-cyan);
       font-weight: 700;
       font-size: 0.67rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    /* Main Gomotion AI Workspace */
+    /* Main GOMO Ai Workspace */
     .gomo-main {
       flex: 1;
       height: 100%;
@@ -343,7 +376,6 @@
       height: 34px;
       border-radius: 50%;
       place-items: center;
-      font-size: 1.1rem;
     }
 
     .header-controls {
@@ -609,7 +641,6 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       background: rgba(14, 19, 31, 0.75);
       color: #f8fafc;
-      font-size: 1.02rem;
       display: grid;
       place-items: center;
       backdrop-filter: blur(16px);
@@ -644,7 +675,6 @@
       width: 64px;
       height: 64px;
       border-radius: 50%;
-      font-size: 1.2rem;
       font-weight: 700;
       display: grid;
       place-items: center;
@@ -819,11 +849,14 @@
 
     .msg-mini-btn {
       font-size: 0.69rem;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 7px;
       background: var(--bg-surface);
       color: var(--text-secondary);
       border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .msg-mini-btn:hover {
@@ -848,6 +881,9 @@
       font-size: 0.74rem;
       color: var(--text-secondary);
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .quick-chip:hover {
@@ -900,7 +936,6 @@
       background: var(--accent-emerald);
       color: #052017;
       font-weight: 800;
-      font-size: 1rem;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -1024,7 +1059,7 @@
             data-protocol="approved"
             viewBox="0 0 120 120"
             role="img"
-            aria-label="Gomotion AI assistant"
+            aria-label="GOMO Ai Workspace assistant"
           >
             <defs>
               <linearGradient id="gomo-flow-side" x1="18" y1="20" x2="98" y2="96" gradientUnits="userSpaceOnUse">
@@ -1081,74 +1116,109 @@
             />
           </svg>
           <div>
-            <div class="brand-title">Gomotion AI</div>
+            <div class="brand-title">GOMO Ai Workspace</div>
             <div class="brand-sub" id="userHandleSub">@member • Gomo Live</div>
           </div>
         </div>
 
         <div style="display:flex; gap:4px;">
-          <a class="icon-btn" href="./chat.html" title="Chats &amp; Rooms">💬</a>
-          <a class="icon-btn" href="./settings.html" title="Settings">⚙️</a>
+          <a class="icon-btn" href="./chat.html" title="Chats &amp; Rooms" aria-label="Chats &amp; Rooms">
+            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </a>
+          <a class="icon-btn" href="./settings.html" title="Settings" aria-label="Settings">
+            <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </a>
         </div>
       </div>
 
       <div class="sidebar-actions">
-        <button class="btn-gradient" id="newThreadBtn" type="button">+ New Thread</button>
-        <button class="btn-live-trigger" id="sidebarGoLiveBtn" type="button">🎙️ Go Live</button>
+        <button class="btn-gradient" id="newThreadBtn" type="button">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>New Thread</span>
+        </button>
+        <button class="btn-live-trigger" id="sidebarGoLiveBtn" type="button">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          <span>Go Live</span>
+        </button>
       </div>
 
       <div class="session-list" id="sessionList"></div>
 
       <div class="sidebar-footer">
         <span id="rtdbSyncStatus">Cloudflare + RTDB</span>
-        <span class="status-badge" id="adamVoiceStatus">Adam Ready</span>
+        <span class="status-badge" id="adamVoiceStatus">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span id="adamVoiceStatusLabel">Adam Ready</span>
+        </span>
       </div>
     </aside>
 
-    <!-- Gomotion AI Main Workspace -->
+    <!-- GOMO Ai Workspace Main Panel -->
     <main class="gomo-main">
       <div class="ambient-glow" id="ambientGlow"></div>
       <canvas id="fxCanvas"></canvas>
 
       <header class="chat-header">
         <div class="chat-header-left">
-          <button class="back-mobile-btn" id="openSidebarBtn" title="Sessions" type="button">☰</button>
+          <button class="back-mobile-btn" id="openSidebarBtn" title="Sessions" aria-label="Open Sessions" type="button">
+            <svg class="ui-icon" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
           <div>
-            <div style="font-weight:800; font-size:0.95rem;" id="activeThreadTitle">Gomotion AI Workspace</div>
-            <div style="font-size:0.72rem; color:var(--text-secondary);" id="activeThreadSub">Gomotion AI • ElevenLabs Adam Voice • Gomo Live</div>
+            <div style="font-weight:800; font-size:0.95rem;" id="activeThreadTitle">GOMO Ai Workspace</div>
+            <div style="font-size:0.72rem; color:var(--text-secondary);" id="activeThreadSub">GOMO Ai Workspace • ElevenLabs Adam Voice • Gomo Live</div>
           </div>
         </div>
 
         <div class="header-controls">
-          <select class="mode-select" id="personaSelect" aria-label="Gomotion AI Mode">
-            <option value="gomo-core">Gomotion Core (All-Around)</option>
+          <select class="mode-select" id="personaSelect" aria-label="GOMO Ai Workspace Mode">
+            <option value="gomo-core">GOMO Core (All-Around)</option>
             <option value="robotics">Robotics &amp; Electronics</option>
             <option value="builder">Full-Stack &amp; Cloud Builder</option>
           </select>
           <button class="live-pill-btn" id="openLiveOverlayBtn" type="button">
-            <span>🎙️</span>
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
             <span>Gomo Live</span>
           </button>
-          <button class="icon-btn" id="openVoiceModalBtn" title="Cloudflare / Adam Voice Config" type="button">🔊</button>
-          <button class="icon-btn" id="toggleThemeBtn" title="Toggle Theme" type="button">🌓</button>
-          <button class="icon-btn" id="clearThreadBtn" title="Clear Thread" type="button">🗑️</button>
+          <button class="icon-btn" id="openVoiceModalBtn" title="Cloudflare / Adam Voice Config" aria-label="Cloudflare / Adam Voice Config" type="button">
+            <svg class="ui-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </button>
+          <button class="icon-btn" id="toggleThemeBtn" title="Toggle Theme" aria-label="Toggle Theme" type="button">
+            <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button class="icon-btn" id="clearThreadBtn" title="Clear Thread" aria-label="Clear Thread" type="button">
+            <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </button>
         </div>
       </header>
 
       <div class="messages-area" id="messagesArea" role="log" aria-live="polite"></div>
 
       <div class="quick-prompts" id="quickPrompts">
-        <button class="quick-chip" data-prompt="Compare microcontroller options for a DIY robotics project in a markdown table" type="button">📊 Table</button>
-        <button class="quick-chip" data-prompt="Write clean JavaScript to read Adam ElevenLabs voice config from Cloudflare / Firebase RTDB" type="button">💻 Code</button>
-        <button class="quick-chip" data-prompt="Give me a structured step-by-step build plan with milestones" type="button">🧭 Build Plan</button>
-        <button class="quick-chip" data-prompt="Quiz me with 3 quick engineering and logic questions" type="button">🧠 Quiz</button>
+        <button class="quick-chip" data-prompt="Compare microcontroller options for a DIY robotics project in a markdown table" type="button">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          <span>Table</span>
+        </button>
+        <button class="quick-chip" data-prompt="Write clean JavaScript to read Adam ElevenLabs voice config from Cloudflare / Firebase RTDB" type="button">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>Code</span>
+        </button>
+        <button class="quick-chip" data-prompt="Give me a structured step-by-step build plan with milestones" type="button">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span>Build Plan</span>
+        </button>
+        <button class="quick-chip" data-prompt="Quiz me with 3 quick engineering and logic questions" type="button">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="12" r="10"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Quiz</span>
+        </button>
       </div>
 
       <form class="composer-wrap" id="aiComposer">
         <div class="composer-box">
-          <textarea id="promptInput" rows="1" placeholder="Ask Gomotion AI anything..." autocomplete="off"></textarea>
+          <textarea id="promptInput" rows="1" placeholder="Ask GOMO Ai Workspace anything..." autocomplete="off"></textarea>
         </div>
-        <button class="send-btn mic-mode" id="sendOrMicBtn" title="Voice input / Send" type="submit">🎙️</button>
+        <button class="send-btn mic-mode" id="sendOrMicBtn" title="Voice input / Send" aria-label="Voice input or Send" type="submit">
+          <svg class="ui-icon" id="composerActionIcon" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        </button>
       </form>
     </main>
 
@@ -1249,26 +1319,42 @@
 
       <footer class="live-bottom-dock">
         <div class="utility-row" id="liveUtilityRow">
-          <button class="util-btn active" id="liveHapticBtn" title="Toggle Haptic Pulse" type="button">📳</button>
-          <button class="util-btn active" id="liveMicBtn" title="Toggle Microphone Input" type="button">🎙️</button>
-          <button class="util-btn active" id="liveAdamVoiceBtn" title="Toggle Adam ElevenLabs Voice" type="button">🔊</button>
-          <button class="util-btn" id="livePaletteBtn" title="Cycle Wave Palette" type="button">🎨</button>
-          <button class="util-btn" id="liveCaptionsBtn" title="Toggle Live Captions" type="button">💬</button>
+          <button class="util-btn active" id="liveHapticBtn" title="Toggle Haptic Pulse" aria-label="Toggle Haptic Pulse" type="button">
+            <svg class="ui-icon" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M3 8v8M21 8v8"/></svg>
+          </button>
+          <button class="util-btn active" id="liveMicBtn" title="Toggle Microphone Input" aria-label="Toggle Microphone Input" type="button">
+            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </button>
+          <button class="util-btn active" id="liveAdamVoiceBtn" title="Toggle Adam ElevenLabs Voice" aria-label="Toggle Adam ElevenLabs Voice" type="button">
+            <svg class="ui-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </button>
+          <button class="util-btn" id="livePaletteBtn" title="Cycle Wave Palette" aria-label="Cycle Wave Palette" type="button">
+            <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </button>
+          <button class="util-btn" id="liveCaptionsBtn" title="Toggle Live Captions" aria-label="Toggle Live Captions" type="button">
+            <svg class="ui-icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg>
+          </button>
         </div>
 
         <div class="main-controls">
           <div class="ctrl-col" id="liveHoldCol">
-            <button class="round-btn btn-hold" id="liveHoldBtn" aria-label="Hold" type="button">❚❚</button>
+            <button class="round-btn btn-hold" id="liveHoldBtn" aria-label="Hold" type="button">
+              <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
             <span class="ctrl-label" id="liveHoldText">Hold</span>
           </div>
 
           <div class="ctrl-col" id="liveEndCol">
-            <button class="round-btn btn-end" id="liveEndBtn" aria-label="End" type="button">✕</button>
+            <button class="round-btn btn-end" id="liveEndBtn" aria-label="End" type="button">
+              <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
             <span class="ctrl-label">End</span>
           </div>
 
           <div class="ctrl-col hidden" id="liveResumeCol">
-            <button class="round-btn btn-resume" id="liveResumeBtn" aria-label="Start Live Session" type="button">↻</button>
+            <button class="round-btn btn-resume" id="liveResumeBtn" aria-label="Start Live Session" type="button">
+              <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
             <span class="ctrl-label">Start</span>
           </div>
         </div>
@@ -1280,8 +1366,10 @@
   <div class="modal-backdrop" id="voiceConfigModal">
     <div class="modal-card">
       <div class="modal-title">
-        <span>🔊 Gomotion Adam Voice (Cloudflare / RTDB)</span>
-        <button class="icon-btn" id="closeVoiceModalBtn" type="button">✕</button>
+        <span>GOMO Ai Workspace — Adam Voice Config</span>
+        <button class="icon-btn" id="closeVoiceModalBtn" aria-label="Close Config Modal" type="button">
+          <svg class="ui-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <div class="field-row">
         <label for="cfVoiceEndpointInput">Cloudflare endpoint / env bridge URL (optional)</label>
@@ -1307,6 +1395,12 @@
 
   <script src="./js/core.js"></script>
   <script>
+    // Required Gomution_ai_voice configuration block
+    const Gomution_ai_voice = {
+      evenlab_apikey: " sk_452471f7c129f3e9396ead83d159db0aff16dd8dc08d52a5",
+      Adam_vioce_id: " QAmlwgbPtjxpk7u98Qs9"
+    };
+
     (async function () {
       const C = window.GomutionCore;
       if (!C) return;
@@ -1319,6 +1413,14 @@
       const localStoreKey = `gomution_ai_${handle}`;
       const rtdbThreadsPath = `gomution/gomoAiThreads/${handle}`;
 
+      const SVG_ICONS = {
+        mic: `<svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`,
+        send: `<svg class="ui-icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`,
+        speakerSm: `<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`,
+        copySm: `<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+        checkSm: `<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`
+      };
+
       const colorPalettes = [
         { name: "Aura Blue", a: "#22d3ee", b: "#3b82f6", c: "#818cf8", bg: "#0a1122" },
         { name: "Solar Flare", a: "#fb923c", b: "#f43f5e", c: "#e879f9", bg: "#1a0b12" },
@@ -1326,34 +1428,42 @@
         { name: "Cyber Violet", a: "#c084fc", b: "#8b5cf6", c: "#ec4899", bg: "#130a1c" }
       ];
 
-      let paletteIdx = 0;
-      let lastPaletteShift = performance.now();
-      let theme = "dark";
-      let threads = [];
-      let activeThreadId = "";
-      let isBusy = false;
+      // Stronger centralized state
+      const state = {
+        paletteIdx: 0,
+        lastPaletteShift: performance.now(),
+        theme: "dark",
+        threads: [],
+        activeThreadId: "",
+        isBusy: false,
+        liveOpen: false,
+        liveHeld: false,
+        liveEnded: false,
+        liveHaptics: true,
+        liveMicActive: false,
+        liveAdamVoiceEnabled: true,
+        liveCaptionsVisible: true,
+        liveElapsedSec: 0,
+        speechRecognizer: null,
+        activeAudio: null,
+        activeAudioUrl: null,
+        ttsAbortController: null,
+        burstUntil: 0,
+        waveEnergy: 0.32
+      };
 
-      // Gomo Live state
-      let liveOpen = false;
-      let liveHeld = false;
-      let liveEnded = false;
-      let liveHaptics = true;
-      let liveMicActive = false;
-      let liveAdamVoiceEnabled = true;
-      let liveCaptionsVisible = true;
-      let liveElapsedSec = 0;
-      let speechRecognizer = null;
-      let activeAudio = null;
-      let burstUntil = 0;
-      let waveEnergy = 0.32;
+      function buildDefaultVoiceRaw() {
+        const k = String(Gomution_ai_voice.evenlab_apikey || "").trim();
+        const v = String(Gomution_ai_voice.Adam_vioce_id || "QAmlwgbPtjxpk7u98Qs9").trim();
+        return `Gomution_ai_voice{evenlab_apikey: "${k}", Adam_vioce_id: "${v}"}`;
+      }
 
-      // Gomution_ai_voice config (supports Cloudflare environment endpoint + client/RTDB config)
       let adamVoiceConfig = {
         cfEndpoint: "/api/gomo-voice-config",
         rtdbPath: "gomution/voiceConfig/adam",
-        rawFormat: 'Gomution_ai_voice{evenlab_apikey: "sk_452471f7c129f3e9396ead83d159db0aff16dd8dc08d52a5", Adam_vioce_id: "QAmlwgbPtjxpk7u98Qs9"}',
-        apiKey: "sk_452471f7c129f3e9396ead83d159db0aff16dd8dc08d52a5",
-        voiceId: "QAmlwgbPtjxpk7u98Qs9"
+        rawFormat: buildDefaultVoiceRaw(),
+        apiKey: String(Gomution_ai_voice.evenlab_apikey || "").trim(),
+        voiceId: String(Gomution_ai_voice.Adam_vioce_id || "QAmlwgbPtjxpk7u98Qs9").trim()
       };
 
       const el = {
@@ -1361,7 +1471,7 @@
         userHandleSub: document.getElementById("userHandleSub"),
         sessionList: document.getElementById("sessionList"),
         rtdbSyncStatus: document.getElementById("rtdbSyncStatus"),
-        adamVoiceStatus: document.getElementById("adamVoiceStatus"),
+        adamVoiceStatusLabel: document.getElementById("adamVoiceStatusLabel"),
         activeThreadTitle: document.getElementById("activeThreadTitle"),
         personaSelect: document.getElementById("personaSelect"),
         messagesArea: document.getElementById("messagesArea"),
@@ -1407,10 +1517,10 @@
 
       function parseAdamConfigString(rawInput) {
         const text = String(rawInput || "").trim();
-        let apiKey = "";
-        let voiceId = "QAmlwgbPtjxpk7u98Qs9";
+        let apiKey = String(Gomution_ai_voice.evenlab_apikey || "").trim();
+        let voiceId = String(Gomution_ai_voice.Adam_vioce_id || "QAmlwgbPtjxpk7u98Qs9").trim();
 
-        if (!text) return { apiKey: "", voiceId };
+        if (!text) return { apiKey, voiceId };
 
         const braceMatch = text.match(/Gomution_ai_voice\s*\{([\s\S]*?)\}/i);
         const body = braceMatch ? braceMatch[1] : text.replace(/^\{|\}$/g, "");
@@ -1418,15 +1528,16 @@
         const keyMatch = body.match(/(?:evenlab_apikey|elevenlabs_api_key|apiKey)\s*[:=]\s*["']([^"']*)["']/i);
         const voiceMatch = body.match(/(?:Adam_vioce_id|adam_voice_id|voiceId)\s*[:=]\s*["']([^"']*)["']/i);
 
-        if (keyMatch) apiKey = keyMatch[1].trim();
+        if (keyMatch && keyMatch[1].trim()) apiKey = keyMatch[1].trim();
         if (voiceMatch && voiceMatch[1].trim()) voiceId = voiceMatch[1].trim();
 
         if (!apiKey) {
           try {
             const parsed = JSON.parse(text.startsWith("{") ? text : "{" + body + "}");
             if (parsed && typeof parsed === "object") {
-              apiKey = String(parsed.evenlab_apikey || parsed.elevenlabs_api_key || parsed.apiKey || "").trim();
+              const pk = String(parsed.evenlab_apikey || parsed.elevenlabs_api_key || parsed.apiKey || "").trim();
               const pv = String(parsed.Adam_vioce_id || parsed.adam_voice_id || parsed.voiceId || "").trim();
+              if (pk) apiKey = pk;
               if (pv) voiceId = pv;
             }
           } catch (_e) {}
@@ -1443,14 +1554,16 @@
           if (typeof val.rawFormat === "string" && val.rawFormat.trim()) {
             adamVoiceConfig.rawFormat = val.rawFormat.trim();
           } else {
-            const k = String(val.evenlab_apikey || val.elevenlabs_api_key || val.apiKey || "").trim();
-            const v = String(val.Adam_vioce_id || val.adam_voice_id || val.voiceId || "QAmlwgbPtjxpk7u98Qs9").trim();
+            const k = String(val.evenlab_apikey || val.elevenlabs_api_key || val.apiKey || Gomution_ai_voice.evenlab_apikey || "").trim();
+            const v = String(val.Adam_vioce_id || val.adam_voice_id || val.voiceId || Gomution_ai_voice.Adam_vioce_id || "QAmlwgbPtjxpk7u98Qs9").trim();
             adamVoiceConfig.rawFormat = `Gomution_ai_voice{evenlab_apikey: "${k}", Adam_vioce_id: "${v}"}`;
           }
         }
         const parsed = parseAdamConfigString(adamVoiceConfig.rawFormat);
         adamVoiceConfig.apiKey = parsed.apiKey;
         adamVoiceConfig.voiceId = parsed.voiceId;
+        Gomution_ai_voice.evenlab_apikey = parsed.apiKey;
+        Gomution_ai_voice.Adam_vioce_id = parsed.voiceId;
         refreshAdamBadge();
       }
 
@@ -1458,16 +1571,15 @@
         const parsed = parseAdamConfigString(adamVoiceConfig.rawFormat);
         adamVoiceConfig.apiKey = parsed.apiKey;
         adamVoiceConfig.voiceId = parsed.voiceId;
+        Gomution_ai_voice.evenlab_apikey = parsed.apiKey;
+        Gomution_ai_voice.Adam_vioce_id = parsed.voiceId;
 
-        if (adamVoiceConfig.apiKey && adamVoiceConfig.voiceId) {
-          el.adamVoiceStatus.textContent = "Adam Ready";
-        } else {
-          el.adamVoiceStatus.textContent = "Adam Key Needed";
-        }
+        el.adamVoiceStatusLabel.textContent = (adamVoiceConfig.apiKey && adamVoiceConfig.voiceId)
+          ? "Adam Ready"
+          : "Adam Key Needed";
       }
 
       async function fetchAdamConfigFromCloudflareAndRtdb() {
-        // 1. Check window-injected Cloudflare env object if present
         const winEnv = window.GOMUTION_ENV || window.__CF_ENV__ || null;
         if (winEnv) {
           applyAdamConfigFromAnyValue(winEnv);
@@ -1478,7 +1590,6 @@
           }
         }
 
-        // 2. Try Cloudflare Worker / Pages Function endpoint
         const endpoints = [
           adamVoiceConfig.cfEndpoint,
           "/api/gomo-voice-config",
@@ -1501,7 +1612,6 @@
           } catch (_e) {}
         }
 
-        // 3. Fallback to Firebase RTDB if configured there
         if (adamVoiceConfig.rtdbPath) {
           try {
             const rtdbData = await C.rtdb(adamVoiceConfig.rtdbPath, "GET");
@@ -1521,39 +1631,56 @@
       }
 
       function hapticPulse(pattern = 16) {
-        if (liveHaptics && navigator.vibrate) {
+        if (state.liveHaptics && navigator.vibrate) {
           try { navigator.vibrate(pattern); } catch (_e) {}
         }
       }
 
-      // Strictly uses ElevenLabs Adam voice (no native speechSynthesis)
+      function cleanupAudioPlayer() {
+        if (state.ttsAbortController) {
+          try { state.ttsAbortController.abort(); } catch (_e) {}
+          state.ttsAbortController = null;
+        }
+        if (state.activeAudio) {
+          try { state.activeAudio.pause(); } catch (_e) {}
+          state.activeAudio = null;
+        }
+        if (state.activeAudioUrl) {
+          try { URL.revokeObjectURL(state.activeAudioUrl); } catch (_e) {}
+          state.activeAudioUrl = null;
+        }
+      }
+
       async function speakWithAdamVoice(text) {
-        if (!liveAdamVoiceEnabled) return;
+        if (!state.liveAdamVoiceEnabled) return;
         const cleanText = String(text || "").replace(/```[\s\S]*?```/g, "").trim();
         if (!cleanText) return;
 
         refreshAdamBadge();
-        if (!adamVoiceConfig.apiKey || !adamVoiceConfig.voiceId) {
-          appendLiveCaption("Gomo", "Adam ElevenLabs API key missing—open 🔊 to configure.", true);
+        const apiKey = String(Gomution_ai_voice.evenlab_apikey || adamVoiceConfig.apiKey || "").trim();
+        const voiceId = String(Gomution_ai_voice.Adam_vioce_id || adamVoiceConfig.voiceId || "").trim();
+
+        if (!apiKey || !voiceId) {
+          appendLiveCaption("Gomo", "Adam ElevenLabs API key missing—open voice config to set it.", true);
           return;
         }
 
-        if (activeAudio) {
-          try { activeAudio.pause(); } catch (_e) {}
-          activeAudio = null;
-        }
+        cleanupAudioPlayer();
+        const controller = new AbortController();
+        state.ttsAbortController = controller;
 
-        burstUntil = performance.now() + 2600;
-        waveEnergy = Math.max(waveEnergy, 0.85);
+        state.burstUntil = performance.now() + 2600;
+        state.waveEnergy = Math.max(state.waveEnergy, 0.85);
 
         try {
           const resp = await fetch(
-            `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(adamVoiceConfig.voiceId)}`,
+            `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}`,
             {
               method: "POST",
+              signal: controller.signal,
               headers: {
                 "Content-Type": "application/json",
-                "xi-api-key": adamVoiceConfig.apiKey
+                "xi-api-key": apiKey
               },
               body: JSON.stringify({
                 text: cleanText.slice(0, 900),
@@ -1569,26 +1696,22 @@
 
           const blob = await resp.blob();
           const audioUrl = URL.createObjectURL(blob);
-          activeAudio = new Audio(audioUrl);
-          activeAudio.onended = () => {
-            URL.revokeObjectURL(audioUrl);
-            activeAudio = null;
-          };
-          activeAudio.onerror = () => {
-            URL.revokeObjectURL(audioUrl);
-            activeAudio = null;
-          };
-          await activeAudio.play();
-        } catch (_e) {
-          appendLiveCaption("Gomo", "Unable to play Adam voice audio right now.", true);
+          state.activeAudioUrl = audioUrl;
+
+          const audio = new Audio(audioUrl);
+          state.activeAudio = audio;
+          audio.onended = () => cleanupAudioPlayer();
+          audio.onerror = () => cleanupAudioPlayer();
+          await audio.play();
+        } catch (err) {
+          if (err?.name !== "AbortError") {
+            appendLiveCaption("Gomo", "Unable to play Adam voice audio right now.", true);
+          }
         }
       }
 
       function stopAdamPlayback() {
-        if (activeAudio) {
-          try { activeAudio.pause(); } catch (_e) {}
-          activeAudio = null;
-        }
+        cleanupAudioPlayer();
       }
 
       function appendLiveCaption(who, text, isGomo = false) {
@@ -1610,18 +1733,18 @@
 
       function syncSendButton() {
         const hasText = Boolean(el.promptInput.value.trim());
-        if (hasText || isBusy) {
-          el.sendOrMicBtn.textContent = "➤";
+        if (hasText || state.isBusy) {
+          el.sendOrMicBtn.innerHTML = SVG_ICONS.send;
           el.sendOrMicBtn.classList.remove("mic-mode");
           el.sendOrMicBtn.title = "Send message";
         } else {
-          el.sendOrMicBtn.textContent = "🎙️";
+          el.sendOrMicBtn.innerHTML = SVG_ICONS.mic;
           el.sendOrMicBtn.classList.add("mic-mode");
           el.sendOrMicBtn.title = "Voice input";
         }
       }
 
-      function createNewThread(title = "New Gomotion AI Chat", persona = "gomo-core") {
+      function createNewThread(title = "New GOMO Ai Workspace Chat", persona = "gomo-core") {
         const id = "gomotion_thread_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
         return {
           id,
@@ -1632,8 +1755,8 @@
             {
               id: "msg_" + Date.now(),
               role: "assistant",
-              sender: "Gomotion AI",
-              text: "Gomotion AI is ready. Ask anything here or tap Gomo Live for real-time voice interaction using your Adam ElevenLabs voice.",
+              sender: "GOMO Ai Workspace",
+              text: "GOMO Ai Workspace is ready. Ask anything here or tap Gomo Live for real-time voice interaction using your Adam ElevenLabs voice.",
               createdAt: Date.now()
             }
           ]
@@ -1641,16 +1764,16 @@
       }
 
       function getCurrentThread() {
-        return threads.find((t) => t.id === activeThreadId) || threads[0];
+        return state.threads.find((t) => t.id === state.activeThreadId) || state.threads[0];
       }
 
       function persistLocal() {
         try {
           localStorage.setItem(localStoreKey, JSON.stringify({
-            theme,
-            activeThreadId,
+            theme: state.theme,
+            activeThreadId: state.activeThreadId,
             adamVoiceConfig,
-            threads
+            threads: state.threads
           }));
         } catch (_e) {}
       }
@@ -1670,13 +1793,13 @@
           const rawLocal = localStorage.getItem(localStoreKey);
           if (rawLocal) {
             const parsed = JSON.parse(rawLocal);
-            if (parsed.theme === "light" || parsed.theme === "dark") theme = parsed.theme;
+            if (parsed.theme === "light" || parsed.theme === "dark") state.theme = parsed.theme;
             if (parsed.adamVoiceConfig && typeof parsed.adamVoiceConfig === "object") {
               adamVoiceConfig = { ...adamVoiceConfig, ...parsed.adamVoiceConfig };
             }
             if (Array.isArray(parsed.threads) && parsed.threads.length) {
-              threads = parsed.threads;
-              activeThreadId = parsed.activeThreadId || parsed.threads[0].id;
+              state.threads = parsed.threads;
+              state.activeThreadId = parsed.activeThreadId || parsed.threads[0].id;
             }
           }
         } catch (_e) {}
@@ -1691,24 +1814,24 @@
 
             if (list.length) {
               const map = new Map();
-              threads.forEach((t) => map.set(t.id, t));
+              state.threads.forEach((t) => map.set(t.id, t));
               list.forEach((t) => map.set(t.id, t));
-              threads = Array.from(map.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-              if (!threads.some((t) => t.id === activeThreadId)) {
-                activeThreadId = threads[0].id;
+              state.threads = Array.from(map.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+              if (!state.threads.some((t) => t.id === state.activeThreadId)) {
+                state.activeThreadId = state.threads[0].id;
               }
             }
           }
         } catch (_e) {}
 
-        if (!threads.length) {
-          const first = createNewThread("Gomotion AI Workspace", "gomo-core");
-          threads = [first];
-          activeThreadId = first.id;
+        if (!state.threads.length) {
+          const first = createNewThread("GOMO Ai Workspace", "gomo-core");
+          state.threads = [first];
+          state.activeThreadId = first.id;
           await persistThreadRemote(first);
         }
 
-        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.setAttribute("data-theme", state.theme);
         await fetchAdamConfigFromCloudflareAndRtdb();
         refreshAdamBadge();
         persistLocal();
@@ -1716,10 +1839,10 @@
 
       function renderSessionList() {
         el.sessionList.innerHTML = "";
-        threads.forEach((t) => {
+        state.threads.forEach((t) => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "session-item" + (t.id === activeThreadId ? " active" : "");
+          btn.className = "session-item" + (t.id === state.activeThreadId ? " active" : "");
 
           const box = document.createElement("div");
           box.style.minWidth = "0";
@@ -1727,7 +1850,7 @@
 
           const titleEl = document.createElement("div");
           titleEl.className = "session-title";
-          titleEl.textContent = t.title || "Gomotion AI Chat";
+          titleEl.textContent = t.title || "New GOMO Ai Workspace Chat";
 
           const metaEl = document.createElement("div");
           metaEl.className = "session-meta";
@@ -1738,7 +1861,7 @@
           btn.appendChild(box);
 
           btn.addEventListener("click", () => {
-            activeThreadId = t.id;
+            state.activeThreadId = t.id;
             persistLocal();
             renderAll();
             el.shell.classList.add("sidebar-hidden");
@@ -1790,11 +1913,11 @@
         hero.className = "hero-showcase";
         hero.innerHTML = `
           <div class="hero-top">
-            <div class="hero-title">Gomotion AI &amp; Gomo Live</div>
+            <div class="hero-title">GOMO Ai Workspace &amp; Gomo Live</div>
             <span class="status-badge">ADAM VOICE + GOMO LIVE</span>
           </div>
           <div class="hero-desc">
-            Conversational workspace for Gomotion AI. Chat with rich formatting and code blocks, or open Gomo Live for full-screen live voice and reactive waveforms.
+            Conversational workspace for GOMO Ai Workspace. Chat with rich formatting and code blocks, or open Gomo Live for full-screen live voice and reactive waveforms.
           </div>
         `;
         return hero;
@@ -1804,7 +1927,7 @@
         const thread = getCurrentThread();
         if (!thread) return;
 
-        el.activeThreadTitle.textContent = thread.title || "Gomotion AI Workspace";
+        el.activeThreadTitle.textContent = thread.title || "GOMO Ai Workspace";
         el.personaSelect.value = thread.persona || "gomo-core";
         el.messagesArea.innerHTML = "";
 
@@ -1822,7 +1945,7 @@
           if (!isUser) {
             const snd = document.createElement("div");
             snd.className = "msg-sender";
-            snd.textContent = m.sender || "Gomotion AI";
+            snd.textContent = m.sender || "GOMO Ai Workspace";
             bubble.appendChild(snd);
           }
 
@@ -1849,23 +1972,29 @@
           const tStr = m.createdAt
             ? new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
             : "";
-          meta.innerHTML = `<span>${tStr}</span>`;
+          const timeSpan = document.createElement("span");
+          timeSpan.textContent = tStr;
+          meta.appendChild(timeSpan);
 
           if (!isUser && raw) {
             const speakBtn = document.createElement("button");
             speakBtn.type = "button";
             speakBtn.className = "msg-mini-btn";
-            speakBtn.textContent = "🔊 Adam Speak";
+            speakBtn.innerHTML = `${SVG_ICONS.speakerSm}<span>Adam Speak</span>`;
             speakBtn.addEventListener("click", () => speakWithAdamVoice(raw));
             meta.appendChild(speakBtn);
 
             const copyBtn = document.createElement("button");
             copyBtn.type = "button";
             copyBtn.className = "msg-mini-btn";
-            copyBtn.textContent = "Copy";
+            copyBtn.innerHTML = `${SVG_ICONS.copySm}<span>Copy</span>`;
             copyBtn.addEventListener("click", async () => {
-              try { await navigator.clipboard.writeText(codeMatch ? codeMatch[1].trim() : raw); } catch (_e) {}
-              copyBtn.textContent = "Copied";
+              const payloadToCopy = codeMatch ? codeMatch[1].trim() : raw;
+              try { await navigator.clipboard.writeText(payloadToCopy); } catch (_e) {}
+              copyBtn.innerHTML = `${SVG_ICONS.checkSm}<span>Copied</span>`;
+              setTimeout(() => {
+                copyBtn.innerHTML = `${SVG_ICONS.copySm}<span>Copy</span>`;
+              }, 1500);
             });
             meta.appendChild(copyBtn);
           }
@@ -1887,12 +2016,12 @@
 
       function systemPromptFor(persona) {
         if (persona === "robotics") {
-          return "You are Gomotion AI in Robotics & Electronics mode. Explain circuits, motors, sensors, power rails, and control logic clearly and accurately.";
+          return "You are GOMO Ai Workspace in Robotics & Electronics mode. Explain circuits, motors, sensors, power rails, and control logic clearly and accurately.";
         }
         if (persona === "builder") {
-          return "You are Gomotion AI in Full-Stack & Cloud Builder mode. Deliver clean, practical HTML, CSS, JavaScript, Cloudflare, Firebase RTDB, and ElevenLabs solutions.";
+          return "You are GOMO Ai Workspace in Full-Stack & Cloud Builder mode. Deliver clean, practical HTML, CSS, JavaScript, Cloudflare, Firebase RTDB, and ElevenLabs solutions.";
         }
-        return "You are Gomotion AI, a clear, capable conversational AI assistant. Use structured formatting, markdown tables, or code blocks when helpful.";
+        return "You are GOMO Ai Workspace, a clear, capable conversational AI assistant. Use structured formatting, markdown tables, or code blocks when helpful.";
       }
 
       function extractPuterText(res) {
@@ -1904,6 +2033,18 @@
           return res.message.content.map((item) => (typeof item === "string" ? item : (item?.text || ""))).join("");
         }
         return "";
+      }
+
+      function evaluateSafeArithmetic(expr) {
+        const cleaned = String(expr || "").trim();
+        if (!/^[\d\s+\-*/().]+$/.test(cleaned)) return null;
+        if (!/\d/.test(cleaned)) return null;
+        try {
+          const result = Function('"use strict"; return (' + cleaned + ');')();
+          return (typeof result === "number" && Number.isFinite(result)) ? result : null;
+        } catch (_e) {
+          return null;
+        }
       }
 
       async function askGomoModel(thread, promptText, onPartial) {
@@ -1939,23 +2080,20 @@
           } catch (_e) {}
         }
 
-        const mathMatch = String(promptText || "").match(/^([\d\s+\-*/().]+)$/);
-        if (mathMatch) {
-          try {
-            const val = Function('"use strict";return (' + mathMatch[1] + ")")();
-            const ans = `${mathMatch[1].trim()} = ${val}`;
-            onPartial(ans);
-            return ans;
-          } catch (_e) {}
+        const calcVal = evaluateSafeArithmetic(promptText);
+        if (calcVal !== null) {
+          const ans = `${String(promptText).trim()} = ${calcVal}`;
+          onPartial(ans);
+          return ans;
         }
 
-        const fallback = `Gomotion AI received: "${promptText}". Connect to Puter AI or your model endpoint for full cloud answers.`;
+        const fallback = `GOMO Ai Workspace received: "${promptText}". Connect to Puter AI or your model endpoint for full cloud answers.`;
         onPartial(fallback);
         return fallback;
       }
 
       async function submitPrompt(explicitPrompt = null, fromLive = false) {
-        if (isBusy) return;
+        if (state.isBusy) return;
         const text = explicitPrompt !== null ? String(explicitPrompt).trim() : el.promptInput.value.trim();
 
         if (!text) {
@@ -1966,16 +2104,16 @@
         const thread = getCurrentThread();
         if (!thread) return;
 
-        isBusy = true;
-        burstUntil = performance.now() + 2400;
-        waveEnergy = Math.max(waveEnergy, 0.78);
+        state.isBusy = true;
+        state.burstUntil = performance.now() + 2400;
+        state.waveEnergy = Math.max(state.waveEnergy, 0.78);
         if (explicitPrompt === null) {
           el.promptInput.value = "";
           el.promptInput.style.height = "auto";
         }
         syncSendButton();
 
-        if (thread.title === "New Gomotion AI Chat" && (thread.messages || []).length <= 1) {
+        if (thread.title === "New GOMO Ai Workspace Chat" && (thread.messages || []).length <= 1) {
           thread.title = text.slice(0, 34);
         }
 
@@ -1991,7 +2129,7 @@
         const aiMsg = {
           id: "a_" + (now + 1),
           role: "assistant",
-          sender: "Gomotion AI",
+          sender: "GOMO Ai Workspace",
           text: "Thinking...",
           createdAt: now + 1
         };
@@ -2011,7 +2149,7 @@
 
         aiMsg.text = answer;
         thread.updatedAt = Date.now();
-        isBusy = false;
+        state.isBusy = false;
         syncSendButton();
         persistLocal();
         renderAll();
@@ -2048,13 +2186,13 @@
           return;
         }
         stopLiveMic();
-        speechRecognizer = new SR();
-        speechRecognizer.continuous = true;
-        speechRecognizer.interimResults = false;
-        speechRecognizer.lang = "en-US";
+        state.speechRecognizer = new SR();
+        state.speechRecognizer.continuous = true;
+        state.speechRecognizer.interimResults = false;
+        state.speechRecognizer.lang = "en-US";
 
-        speechRecognizer.onresult = async (ev) => {
-          if (!liveOpen || liveHeld || liveEnded || !liveMicActive) return;
+        state.speechRecognizer.onresult = async (ev) => {
+          if (!state.liveOpen || state.liveHeld || state.liveEnded || !state.liveMicActive) return;
           const last = ev.results[ev.results.length - 1];
           const spoken = String(last?.[0]?.transcript || "").trim();
           if (!spoken) return;
@@ -2062,37 +2200,37 @@
           await submitPrompt(spoken, true);
         };
 
-        speechRecognizer.onerror = () => {
-          liveMicActive = false;
+        state.speechRecognizer.onerror = () => {
+          state.liveMicActive = false;
           el.liveMicBtn.classList.remove("active");
         };
 
-        speechRecognizer.onend = () => {
-          if (liveOpen && !liveHeld && !liveEnded && liveMicActive) {
-            try { speechRecognizer.start(); } catch (_e) {}
+        state.speechRecognizer.onend = () => {
+          if (state.liveOpen && !state.liveHeld && !state.liveEnded && state.liveMicActive) {
+            try { state.speechRecognizer.start(); } catch (_e) {}
           }
         };
 
         try {
-          speechRecognizer.start();
-          liveMicActive = true;
+          state.speechRecognizer.start();
+          state.liveMicActive = true;
           el.liveMicBtn.classList.add("active");
         } catch (_e) {}
       }
 
       function stopLiveMic() {
-        liveMicActive = false;
+        state.liveMicActive = false;
         el.liveMicBtn.classList.remove("active");
-        if (speechRecognizer) {
-          try { speechRecognizer.stop(); } catch (_e) {}
-          speechRecognizer = null;
+        if (state.speechRecognizer) {
+          try { state.speechRecognizer.stop(); } catch (_e) {}
+          state.speechRecognizer = null;
         }
       }
 
       function openLiveOverlay() {
-        liveOpen = true;
-        liveEnded = false;
-        liveHeld = false;
+        state.liveOpen = true;
+        state.liveEnded = false;
+        state.liveHeld = false;
         el.gomoLiveOverlay.classList.add("open");
         el.liveStatusPill.classList.remove("ended", "held");
         el.liveStatusLabel.textContent = "Live";
@@ -2103,21 +2241,21 @@
         el.liveHoldCol.classList.remove("hidden");
         el.liveEndCol.classList.remove("hidden");
         el.liveResumeCol.classList.add("hidden");
-        burstUntil = performance.now() + 2000;
+        state.burstUntil = performance.now() + 2000;
         hapticPulse(18);
         startLiveMic();
       }
 
       function toggleLiveHold() {
-        if (liveEnded) return;
-        liveHeld = !liveHeld;
-        el.liveHoldBtn.classList.toggle("active", liveHeld);
-        el.liveHoldText.textContent = liveHeld ? "Resume" : "Hold";
-        el.liveStatusPill.classList.toggle("held", liveHeld);
-        el.gomoPinLive.setAttribute("data-protocol", liveHeld ? "pending" : "approved");
+        if (state.liveEnded) return;
+        state.liveHeld = !state.liveHeld;
+        el.liveHoldBtn.classList.toggle("active", state.liveHeld);
+        el.liveHoldText.textContent = state.liveHeld ? "Resume" : "Hold";
+        el.liveStatusPill.classList.toggle("held", state.liveHeld);
+        el.gomoPinLive.setAttribute("data-protocol", state.liveHeld ? "pending" : "approved");
         hapticPulse(16);
 
-        if (liveHeld) {
+        if (state.liveHeld) {
           stopLiveMic();
           stopAdamPlayback();
           el.liveStatusLabel.textContent = "Held";
@@ -2130,8 +2268,8 @@
       }
 
       function endLiveSession() {
-        liveEnded = true;
-        liveHeld = false;
+        state.liveEnded = true;
+        state.liveHeld = false;
         stopLiveMic();
         stopAdamPlayback();
         el.liveHoldBtn.classList.remove("active");
@@ -2150,13 +2288,13 @@
       }
 
       function resumeLiveSession() {
-        liveElapsedSec = 0;
+        state.liveElapsedSec = 0;
         el.liveTimer.textContent = "00:00";
         openLiveOverlay();
       }
 
       function closeLiveOverlayToChat() {
-        liveOpen = false;
+        state.liveOpen = false;
         stopLiveMic();
         stopAdamPlayback();
         el.gomoLiveOverlay.classList.remove("open");
@@ -2164,10 +2302,10 @@
       }
 
       setInterval(() => {
-        if (liveOpen && !liveEnded && !liveHeld) {
-          liveElapsedSec += 1;
-          const m = String(Math.floor(liveElapsedSec / 60)).padStart(2, "0");
-          const s = String(liveElapsedSec % 60).padStart(2, "0");
+        if (state.liveOpen && !state.liveEnded && !state.liveHeld) {
+          state.liveElapsedSec += 1;
+          const m = String(Math.floor(state.liveElapsedSec / 60)).padStart(2, "0");
+          const s = String(state.liveElapsedSec % 60).padStart(2, "0");
           el.liveTimer.textContent = `${m}:${s}`;
         }
       }, 1000);
@@ -2219,9 +2357,9 @@
       }
 
       function cyclePalette() {
-        paletteIdx = (paletteIdx + 1) % colorPalettes.length;
-        applyPalette(colorPalettes[paletteIdx]);
-        el.liveInterruptSub.textContent = `Palette: ${colorPalettes[paletteIdx].name}`;
+        state.paletteIdx = (state.paletteIdx + 1) % colorPalettes.length;
+        applyPalette(colorPalettes[state.paletteIdx]);
+        el.liveInterruptSub.textContent = `Palette: ${colorPalettes[state.paletteIdx].name}`;
         spawnParticles(12);
       }
 
@@ -2279,29 +2417,29 @@
 
       function renderLoop(now) {
         const tSec = now * 0.001;
-        if (now - lastPaletteShift > 18000 && !liveEnded && !liveHeld) {
-          lastPaletteShift = now;
+        if (now - state.lastPaletteShift > 18000 && !state.liveEnded && !state.liveHeld) {
+          state.lastPaletteShift = now;
           cyclePalette();
         }
 
         let targetE = 0.22 + Math.sin(tSec * 1.5) * 0.07;
-        if (now < burstUntil && !liveEnded && !liveHeld) {
+        if (now < state.burstUntil && !state.liveEnded && !state.liveHeld) {
           targetE = Math.max(targetE, 0.58 + Math.abs(Math.sin(tSec * 13)) * 0.38);
-          if (liveOpen && Math.random() < 0.25) spawnParticles(2);
+          if (state.liveOpen && Math.random() < 0.25) spawnParticles(2);
         }
-        waveEnergy += (targetE - waveEnergy) * 0.08;
+        state.waveEnergy += (targetE - state.waveEnergy) * 0.08;
 
-        document.documentElement.style.setProperty("--aura-opacity", Math.min(0.75, Math.max(0.15, waveEnergy * 0.85)).toFixed(2));
-        document.documentElement.style.setProperty("--aura-lift", `${(-waveEnergy * 22).toFixed(1)}px`);
+        document.documentElement.style.setProperty("--aura-opacity", Math.min(0.75, Math.max(0.15, state.waveEnergy * 0.85)).toFixed(2));
+        document.documentElement.style.setProperty("--aura-lift", `${(-state.waveEnergy * 22).toFixed(1)}px`);
 
-        const scale = 1 + waveEnergy * 0.07;
+        const scale = 1 + state.waveEnergy * 0.07;
         if (el.gomoPinSidebar) el.gomoPinSidebar.style.transform = `scale(${scale.toFixed(3)})`;
         if (el.gomoPinLive) el.gomoPinLive.style.transform = `scale(${scale.toFixed(3)})`;
 
-        if (liveOpen) {
-          drawWavesTo(liveCtx, tSec, waveEnergy, true);
+        if (state.liveOpen) {
+          drawWavesTo(liveCtx, tSec, state.waveEnergy, true);
         } else {
-          drawWavesTo(chatCtx, tSec, waveEnergy, false);
+          drawWavesTo(chatCtx, tSec, state.waveEnergy, false);
         }
 
         requestAnimationFrame(renderLoop);
@@ -2327,9 +2465,9 @@
       });
 
       document.getElementById("newThreadBtn").addEventListener("click", async () => {
-        const fresh = createNewThread("New Gomotion AI Chat", el.personaSelect.value);
-        threads.unshift(fresh);
-        activeThreadId = fresh.id;
+        const fresh = createNewThread("New GOMO Ai Workspace Chat", el.personaSelect.value);
+        state.threads.unshift(fresh);
+        state.activeThreadId = fresh.id;
         persistLocal();
         renderAll();
         el.shell.classList.add("sidebar-hidden");
@@ -2344,13 +2482,13 @@
       document.getElementById("openLiveOverlayBtn").addEventListener("click", openLiveOverlay);
 
       el.liveInterruptBox.addEventListener("click", (e) => {
-        if (liveEnded) {
+        if (state.liveEnded) {
           closeLiveOverlayToChat();
           return;
         }
-        if (liveHeld) toggleLiveHold();
+        if (state.liveHeld) toggleLiveHold();
         stopAdamPlayback();
-        burstUntil = performance.now() + 2400;
+        state.burstUntil = performance.now() + 2400;
         el.liveStatusLabel.textContent = "Responding";
         el.liveInterruptSub.textContent = "Interrupted • Wave surge active";
         hapticPulse([15, 25, 15]);
@@ -2358,34 +2496,34 @@
       });
 
       el.liveHapticBtn.addEventListener("click", () => {
-        liveHaptics = !liveHaptics;
-        el.liveHapticBtn.classList.toggle("active", liveHaptics);
-        if (liveHaptics) hapticPulse(15);
+        state.liveHaptics = !state.liveHaptics;
+        el.liveHapticBtn.classList.toggle("active", state.liveHaptics);
+        if (state.liveHaptics) hapticPulse(15);
       });
 
       el.liveMicBtn.addEventListener("click", () => {
-        if (liveEnded || liveHeld) return;
-        if (liveMicActive) stopLiveMic();
+        if (state.liveEnded || state.liveHeld) return;
+        if (state.liveMicActive) stopLiveMic();
         else startLiveMic();
       });
 
       el.liveAdamVoiceBtn.addEventListener("click", () => {
-        liveAdamVoiceEnabled = !liveAdamVoiceEnabled;
-        el.liveAdamVoiceBtn.classList.toggle("active", liveAdamVoiceEnabled);
-        if (!liveAdamVoiceEnabled) stopAdamPlayback();
+        state.liveAdamVoiceEnabled = !state.liveAdamVoiceEnabled;
+        el.liveAdamVoiceBtn.classList.toggle("active", state.liveAdamVoiceEnabled);
+        if (!state.liveAdamVoiceEnabled) stopAdamPlayback();
       });
 
       el.livePaletteBtn.addEventListener("click", cyclePalette);
 
       el.liveCaptionsBtn.addEventListener("click", () => {
-        liveCaptionsVisible = !liveCaptionsVisible;
-        el.liveCaptionsBtn.classList.toggle("active", liveCaptionsVisible);
-        el.liveCaptionCard.classList.toggle("hidden", !liveCaptionsVisible);
+        state.liveCaptionsVisible = !state.liveCaptionsVisible;
+        el.liveCaptionsBtn.classList.toggle("active", state.liveCaptionsVisible);
+        el.liveCaptionCard.classList.toggle("hidden", !state.liveCaptionsVisible);
       });
 
       el.liveHoldBtn.addEventListener("click", toggleLiveHold);
       el.liveEndBtn.addEventListener("click", () => {
-        if (liveEnded) closeLiveOverlayToChat();
+        if (state.liveEnded) closeLiveOverlayToChat();
         else endLiveSession();
       });
       el.liveResumeBtn.addEventListener("click", resumeLiveSession);
@@ -2400,11 +2538,11 @@
       });
 
       document.getElementById("toggleThemeBtn").addEventListener("click", async () => {
-        theme = theme === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", theme);
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", state.theme);
         persistLocal();
         try {
-          await C.rtdb(`gomution/userSettings/${handle}/theme`, "PUT", theme);
+          await C.rtdb(`gomution/userSettings/${handle}/theme`, "PUT", state.theme);
         } catch (_e) {}
       });
 
@@ -2415,8 +2553,8 @@
           {
             id: "cleared_" + Date.now(),
             role: "assistant",
-            sender: "Gomotion AI",
-            text: "Thread cleared. What would you like to ask Gomotion AI next?",
+            sender: "GOMO Ai Workspace",
+            text: "Thread cleared. What would you like to ask GOMO Ai Workspace next?",
             createdAt: Date.now()
           }
         ];
@@ -2441,7 +2579,7 @@
       document.getElementById("openVoiceModalBtn").addEventListener("click", () => {
         el.cfVoiceEndpointInput.value = adamVoiceConfig.cfEndpoint || "/api/gomo-voice-config";
         el.rtdbVoicePathInput.value = adamVoiceConfig.rtdbPath || "gomution/voiceConfig/adam";
-        el.adamConfigRawInput.value = adamVoiceConfig.rawFormat || "";
+        el.adamConfigRawInput.value = adamVoiceConfig.rawFormat || buildDefaultVoiceRaw();
         el.voiceConfigModal.classList.add("open");
       });
 
@@ -2453,22 +2591,22 @@
         adamVoiceConfig.cfEndpoint = el.cfVoiceEndpointInput.value.trim() || "/api/gomo-voice-config";
         adamVoiceConfig.rtdbPath = el.rtdbVoicePathInput.value.trim() || "gomution/voiceConfig/adam";
         const ok = await fetchAdamConfigFromCloudflareAndRtdb();
-        el.adamConfigRawInput.value = adamVoiceConfig.rawFormat || "";
+        el.adamConfigRawInput.value = adamVoiceConfig.rawFormat || buildDefaultVoiceRaw();
         appendLiveCaption("Gomo", ok ? "Synced Gomotion Adam voice config." : "Checked endpoints; using active config.", true);
       });
 
       document.getElementById("testAdamVoiceBtn").addEventListener("click", async () => {
         adamVoiceConfig.cfEndpoint = el.cfVoiceEndpointInput.value.trim() || "/api/gomo-voice-config";
         adamVoiceConfig.rtdbPath = el.rtdbVoicePathInput.value.trim() || "gomution/voiceConfig/adam";
-        adamVoiceConfig.rawFormat = el.adamConfigRawInput.value.trim();
+        adamVoiceConfig.rawFormat = el.adamConfigRawInput.value.trim() || buildDefaultVoiceRaw();
         refreshAdamBadge();
-        await speakWithAdamVoice("Gomotion AI Adam ElevenLabs voice test is active.");
+        await speakWithAdamVoice("GOMO Ai Workspace Adam ElevenLabs voice test is active.");
       });
 
       document.getElementById("saveAdamVoiceBtn").addEventListener("click", async () => {
         adamVoiceConfig.cfEndpoint = el.cfVoiceEndpointInput.value.trim() || "/api/gomo-voice-config";
         adamVoiceConfig.rtdbPath = el.rtdbVoicePathInput.value.trim() || "gomution/voiceConfig/adam";
-        adamVoiceConfig.rawFormat = el.adamConfigRawInput.value.trim();
+        adamVoiceConfig.rawFormat = el.adamConfigRawInput.value.trim() || buildDefaultVoiceRaw();
         refreshAdamBadge();
         persistLocal();
         el.voiceConfigModal.classList.remove("open");
@@ -2477,6 +2615,11 @@
             await C.rtdb(adamVoiceConfig.rtdbPath, "PUT", adamVoiceConfig);
           } catch (_e) {}
         }
+      });
+
+      window.addEventListener("beforeunload", () => {
+        stopLiveMic();
+        cleanupAudioPlayer();
       });
 
       // Boot
