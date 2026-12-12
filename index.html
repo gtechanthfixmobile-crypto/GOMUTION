@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070b14" />
-<meta name="google-adsense-account" content="ca-pub-9450131873133006">
+  <meta name="google-adsense-account" content="ca-pub-9450131873133006">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://*.googleapis.com https://*.pages.dev https://*.google.com data: blob:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';" />
   <title>GOMUTION — Where Builders &amp; Innovators Grow Together</title>
   <meta
@@ -108,7 +108,7 @@
         linear-gradient(180deg, rgba(7, 11, 20, 0.74) 0%, rgba(7, 11, 20, 0.90) 65%, #070b14 100%);
     }
 
-    /* Minimal Header: Brand + Compulsory Sign Up */
+    /* Minimal Header: Brand + Developer Link + Compulsory Sign Up */
     .idx-header {
       position: sticky;
       top: 0;
@@ -148,6 +148,32 @@
       border: 1px solid rgba(16, 185, 129, 0.45);
     }
 
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dev-nav-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(14, 21, 38, 0.9);
+      color: #67e8f9;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-decoration: none;
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .dev-nav-link:hover {
+      background: rgba(6, 182, 212, 0.14);
+      border-color: rgba(6, 182, 212, 0.65);
+    }
+
     .signup-cta {
       display: inline-flex;
       align-items: center;
@@ -173,6 +199,35 @@
     .signup-cta.md {
       padding: 12px 26px;
       font-size: 0.95rem;
+    }
+
+    .global-notice-bar {
+      display: none;
+      background: rgba(6, 182, 212, 0.14);
+      border-bottom: 1px solid rgba(6, 182, 212, 0.35);
+      color: #a5f3fc;
+      padding: 8px 20px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .global-notice-bar.visible {
+      display: block;
+    }
+
+    .maintenance-banner {
+      display: none;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: var(--idx-radius);
+      padding: 14px 18px;
+      color: #fde68a;
+      font-size: 0.9rem;
+    }
+
+    .maintenance-banner.visible {
+      display: block;
     }
 
     /* Open Editorial Flow (Not Trapped in Heavy Outer Boxes) */
@@ -420,7 +475,7 @@
       margin-top: 10px;
     }
 
-    /* Interactive Step-by-Step Diagnostic & Story Walkthrough (No Rigid Buttons or Heavy Outer Boxes) */
+    /* Interactive Step-by-Step Diagnostic & Story Walkthrough */
     .journey-stage-area {
       position: relative;
       padding: 24px 0 12px;
@@ -454,7 +509,6 @@
       }
     }
 
-    /* Interactive Clickable Timeline Rail */
     .journey-rail {
       position: relative;
       display: flex;
@@ -545,7 +599,6 @@
       color: var(--idx-muted);
     }
 
-    /* Open Flowing Narrative Display (No Heavy Container Box) */
     .journey-narrative-pane {
       padding: 4px 0 4px 20px;
       border-left: 1px solid rgba(148, 163, 184, 0.2);
@@ -621,7 +674,7 @@
       text-decoration: underline;
     }
 
-    /* Non-Intrusive Cookie & Continuity Banner (Appears after 20 minutes) */
+    /* Non-Intrusive Cookie & Continuity Banner */
     .cookie-banner {
       position: fixed;
       bottom: 20px;
@@ -717,6 +770,22 @@
       font-size: 0.84rem;
     }
 
+    .footer-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      color: var(--idx-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #67e8f9;
+      text-decoration: underline;
+    }
+
     @media (max-width: 640px) {
       .idx-main {
         padding: 24px 16px 56px;
@@ -724,6 +793,10 @@
       }
       .journey-narrative-pane {
         padding-left: 14px;
+      }
+      .dev-nav-link {
+        padding: 7px 11px;
+        font-size: 0.78rem;
       }
     }
   </style>
@@ -736,18 +809,26 @@
     <div class="bg-scrim"></div>
   </div>
 
-  <!-- Minimal Header: Brand + Compulsory Sign Up -->
+  <!-- Minimal Header: Brand + Developer Portal Link + Sign Up -->
   <header class="idx-header">
     <div class="idx-header-inner">
       <a class="idx-brand" href="./index.html" aria-label="GOMUTION Home">
         <img src="./167.png" alt="GOMUTION Logo" onerror="this.style.display='none'" />
         <span>GOMUTION</span>
       </a>
-      <a class="signup-cta" href="./auth.html?mode=register" id="headerSignUpCta">Sign Up</a>
+      <div class="header-actions">
+        <a class="dev-nav-link" href="./developer.html" id="headerDevPortalLink">Developer Portal</a>
+        <a class="signup-cta" href="./auth.html?mode=register" id="headerSignUpCta">Sign Up</a>
+      </div>
     </div>
+    <div class="global-notice-bar" id="globalNoticeBar" role="status" aria-live="polite"></div>
   </header>
 
   <main class="idx-main">
+    <div class="maintenance-banner" id="maintenanceBanner" role="alert">
+      <strong>Maintenance Notice:</strong> The developer control center has enabled maintenance mode for this page. Core viewing remains available while updates are applied.
+    </div>
+
     <!-- Open Hero Introduction -->
     <section class="open-hero" aria-labelledby="heroHeading">
       <div class="eyebrow-line">
@@ -902,7 +983,7 @@
       </div>
     </section>
 
-    <!-- Open, Interactive Step-by-Step Journey Walkthrough (No Heavy Boxes or Button Clutter) -->
+    <!-- Open, Interactive Step-by-Step Journey Walkthrough -->
     <section class="journey-stage-area" id="journeyStageArea" aria-labelledby="journeyHeading">
       <div class="journey-ambient-glow" id="journeyAmbientGlow"></div>
 
@@ -1010,7 +1091,10 @@
   <footer class="idx-footer">
     <div class="idx-footer-inner">
       <div>&copy; <span id="idxYear">2026</span> GOMUTION. All rights reserved.</div>
-      <div>Over 1.5 million people have trusted us</div>
+      <div class="footer-links">
+        <span>Over 1.5 million people have trusted us</span>
+        <a href="./developer.html">Developer Portal</a>
+      </div>
     </div>
   </footer>
 
@@ -1019,6 +1103,10 @@
       "use strict";
 
       const C = window.GomutionCore;
+      const FALLBACK_RTDB_URL = "https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com";
+      const LOCAL_CONTROLS_KEY = "gomution_page_controls_v1";
+      const CHANNEL_NAME = "gomution_dev_sync_v1";
+      const syncChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(CHANNEL_NAME) : null;
 
       // 1. Dynamic Year
       const yearEl = document.getElementById("idxYear");
@@ -1030,7 +1118,93 @@
         try { C.ensureBrandAssets(); } catch (_e) {}
       }
 
-      // 2. Dynamic Copy Rotation (Fresh wording on return visits, same clear meaning)
+      // Unified RTDB helper that works with GomutionCore.rtdb or direct REST fallback
+      async function readRtdb(path) {
+        const clean = String(path || "").replace(/^\/+/, "").replace(/\.json$/i, "");
+        if (C && typeof C.rtdb === "function") {
+          try {
+            return await C.rtdb(clean, "GET");
+          } catch (_err) {}
+        }
+        const base = (C && C.rtdbUrl ? String(C.rtdbUrl) : FALLBACK_RTDB_URL).replace(/\/+$/, "");
+        const res = await fetch(`${base}/${clean}.json`, { cache: "no-store" });
+        if (!res.ok) return null;
+        return await res.json();
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // 2. Developer Page Controls Integration (/gomution/pageControls.json)
+      function applyPageControls(controls) {
+        if (!controls || typeof controls !== "object") return;
+        const noticeBar = document.getElementById("globalNoticeBar");
+        const maintBanner = document.getElementById("maintenanceBanner");
+        const headerCta = document.getElementById("headerSignUpCta");
+        const heroCta = document.getElementById("heroSignUpCta");
+
+        const appliesToPage = !controls.targetHtml || controls.targetHtml === "all" || controls.targetHtml === "index.html";
+
+        if (noticeBar) {
+          const text = appliesToPage ? String(controls.announcementBanner || "").trim() : "";
+          if (text) {
+            noticeBar.textContent = text;
+            noticeBar.classList.add("visible");
+          } else {
+            noticeBar.textContent = "";
+            noticeBar.classList.remove("visible");
+          }
+        }
+
+        if (maintBanner) {
+          maintBanner.classList.toggle("visible", Boolean(appliesToPage && controls.maintenanceMode));
+        }
+
+        const signupsAllowed = controls.allowNewSignups !== false;
+        [headerCta, heroCta].forEach((btn) => {
+          if (!btn) return;
+          if (!signupsAllowed) {
+            btn.setAttribute("aria-disabled", "true");
+            btn.style.opacity = "0.6";
+          } else {
+            btn.removeAttribute("aria-disabled");
+            btn.style.opacity = "";
+          }
+        });
+      }
+
+      async function hydrateDeveloperPageControls() {
+        try {
+          const cached = window.localStorage ? window.localStorage.getItem(LOCAL_CONTROLS_KEY) : null;
+          if (cached) applyPageControls(JSON.parse(cached));
+        } catch (_e) {}
+
+        const remoteControls = await readRtdb("gomution/pageControls");
+        if (remoteControls && typeof remoteControls === "object") {
+          applyPageControls(remoteControls);
+          try {
+            window.localStorage?.setItem(LOCAL_CONTROLS_KEY, JSON.stringify(remoteControls));
+          } catch (_e) {}
+        }
+      }
+
+      if (syncChannel) {
+        syncChannel.onmessage = (ev) => {
+          if (ev.data?.type === "PAGE_CONTROLS_UPDATED" && ev.data.controls) {
+            applyPageControls(ev.data.controls);
+            try {
+              window.localStorage?.setItem(LOCAL_CONTROLS_KEY, JSON.stringify(ev.data.controls));
+            } catch (_e) {}
+          }
+        };
+      }
+
+      // 3. Dynamic Copy Rotation
       const COPY_VARIANTS = [
         {
           heroHtml: `
@@ -1107,30 +1281,26 @@
         if (purposeIntroEl) purposeIntroEl.textContent = chosen.purposeIntro;
       }
 
-      // 3. Hydrate Background Video from Firebase RTDB with smooth fallback
+      // 4. Hydrate Background Video from Firebase RTDB with smooth fallback
       async function hydrateBackgroundVideo() {
         const vid = document.getElementById("bgVideo");
         if (!vid) return;
 
         let remoteUrl = "";
-        if (C && typeof C.rtdb === "function") {
-          try {
-            const cfg = await C.rtdb("gomution/config/introBackgroundVideo", "GET");
-            if (typeof cfg === "string" && /^(https?:\/\/|data:video\/|blob:)/i.test(cfg.trim())) {
-              remoteUrl = cfg.trim();
-            } else if (cfg && typeof cfg === "object" && typeof cfg.url === "string") {
-              if (/^(https?:\/\/|data:video\/|blob:)/i.test(cfg.url.trim())) {
-                remoteUrl = cfg.url.trim();
-              }
-            }
-          } catch (_err) {}
+        const cfg = await readRtdb("gomution/config/introBackgroundVideo");
+        if (typeof cfg === "string" && /^(https?:\/\/|data:video\/|blob:)/i.test(cfg.trim())) {
+          remoteUrl = cfg.trim();
+        } else if (cfg && typeof cfg === "object" && typeof cfg.url === "string") {
+          if (/^(https?:\/\/|data:video\/|blob:)/i.test(cfg.url.trim())) {
+            remoteUrl = cfg.url.trim();
+          }
         }
 
         vid.src = remoteUrl || "./assets/gomution-intro.mp4";
         vid.play().catch(() => {});
       }
 
-      // 4. Load Featured Premium Creator Spotlights updated via developer.html
+      // 5. Load Featured Premium Creator Spotlights updated via developer.html
       const DEFAULT_SPOTLIGHTS = [
         {
           badge: "Featured Builder",
@@ -1160,14 +1330,6 @@
           ctaUrl: "./auth.html?mode=register"
         }
       ];
-
-      function escapeHtml(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
 
       function renderSpotlights(items) {
         const grid = document.getElementById("spotlightGrid");
@@ -1200,20 +1362,16 @@
 
       async function hydrateDeveloperSpotlights() {
         let fetched = null;
-        if (C && typeof C.rtdb === "function") {
-          try {
-            const raw = await C.rtdb("gomution/config/introSpotlights", "GET");
-            if (Array.isArray(raw)) {
-              fetched = raw.filter(Boolean);
-            } else if (raw && typeof raw === "object") {
-              fetched = Object.values(raw).filter(Boolean);
-            }
-          } catch (_e) {}
+        const raw = await readRtdb("gomution/config/introSpotlights");
+        if (Array.isArray(raw)) {
+          fetched = raw.filter(Boolean);
+        } else if (raw && typeof raw === "object") {
+          fetched = Object.values(raw).filter(Boolean);
         }
         renderSpotlights(fetched);
       }
 
-      // 5. Session Verification Check
+      // 6. Session Verification Check
       async function verifySessionHandshake() {
         const statusEl = document.getElementById("sessionHandshakeStatus");
         if (!statusEl) return;
@@ -1235,20 +1393,18 @@
         }
 
         const handle = String(session.handle).replace(/^@+/, "").trim().toLowerCase();
-        if (C && typeof C.rtdb === "function" && session.sessionToken) {
-          try {
-            const remoteToken = await C.rtdb(`users/${handle}/sessionToken`, "GET");
-            if (remoteToken && String(remoteToken) === String(session.sessionToken)) {
-              statusEl.innerHTML = `Welcome back, <strong>@${escapeHtml(handle)}</strong> &bull; Session verified`;
-              return;
-            }
-          } catch (_e) {}
+        if (session.sessionToken) {
+          const remoteToken = await readRtdb(`users/${handle}/sessionToken`);
+          if (remoteToken && String(remoteToken) === String(session.sessionToken)) {
+            statusEl.innerHTML = `Welcome back, <strong>@${escapeHtml(handle)}</strong> &bull; Session verified`;
+            return;
+          }
         }
 
         statusEl.innerHTML = `Signed in as <strong>@${escapeHtml(handle)}</strong>`;
       }
 
-      // 6. Interactive Step-by-Step Journey Walkthrough (Dynamic Click Rail + Shifting Background Glow)
+      // 7. Interactive Step-by-Step Journey Walkthrough
       const JOURNEY_STAGES = {
         join: {
           order: 0,
@@ -1340,12 +1496,9 @@
         }
       };
 
-      let activeStageKey = "join";
-
       function activateJourneyStage(key) {
         const data = JOURNEY_STAGES[key];
         if (!data) return;
-        activeStageKey = key;
 
         const pane = document.getElementById("journeyNarrativePane");
         const glowEl = document.getElementById("journeyAmbientGlow");
@@ -1418,7 +1571,7 @@
         });
       }
 
-      // 7. Interactive Ambient Particle Field + Subtle Scroll Parallax
+      // 8. Interactive Ambient Particle Field + Subtle Scroll Parallax
       function initAmbientVisuals() {
         const pCanvas = document.getElementById("ambientParticles");
         const bgVid = document.getElementById("bgVideo");
@@ -1476,7 +1629,7 @@
         requestAnimationFrame(step);
       }
 
-      // 8. 20-Minute Engagement Timer for Cookie & Cross-Page Continuity Consent
+      // 9. 20-Minute Engagement Timer for Cookie & Cross-Page Continuity Consent
       function initTwentyMinuteCookiePrompt() {
         const banner = document.getElementById("cookieConsentBanner");
         const acceptBtn = document.getElementById("acceptCookiesBtn");
@@ -1521,6 +1674,7 @@
       }
 
       applyDynamicPhrasing();
+      hydrateDeveloperPageControls();
       initAmbientVisuals();
       hydrateBackgroundVideo();
       hydrateDeveloperSpotlights();
