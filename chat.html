@@ -1791,7 +1791,7 @@
       let friendRequests = {};
       let activeThread = "ai";
       let activeTitle = FREE_AI_NAME;
-      let activeAiTier = "gomution"; // "gomution" (free) | "gomo" (credit-checked)
+      let activeAiTier = "gomution";
       let gomoCredits = 100;
       let threadMsgs = [];
       let replyDraft = null;
@@ -1805,6 +1805,8 @@
       let liveVideoScreenOn = false;
       let storyList = [];
       let storyIndex = 0;
+      let aiRequestInFlight = false;
+      let speechRestartTimer = null;
       const expandedMsgIds = new Set();
       const pinnedMsgByThread = {};
       const reactionsByMsg = {};
@@ -1831,6 +1833,7 @@
       let isLiveAiSession = false;
       let callPollTimer = null;
       let callClockTimer = null;
+      let syncContactsTimer = null;
       let waveRafId = null;
       let liveAnalyser = null;
       let currentSpeechEnergy = 0.25;
@@ -1987,6 +1990,11 @@
         return Boolean(session && (session.uid || session.email || session.handle));
       }
 
+      function isNearBottom(container, threshold = 140) {
+        if (!container) return true;
+        return container.scrollHeight - container.scrollTop - container.clientHeight <= threshold;
+      }
+
       function updateAiReadinessPill() {
         const hasPuterAi = Boolean(window.puter && window.puter.ai && typeof window.puter.ai.chat === "function");
         if (!navigator.onLine || settings.dataSaver) {
@@ -2104,7 +2112,7 @@
             });
             if (activeThread === "ai") {
               threadMsgs = [...aiHistory];
-              renderMessages();
+              renderMessages({ forceScroll: true });
             }
             return;
           }
@@ -2368,6 +2376,7 @@
                 voicePlayer.play().catch(() => {
                   currentSpeechEnergy = 0.25;
                   activeVoiceAudio = null;
+                  URL.revokeObjectURL(objUrl);
                   resolve();
                 });
               });
@@ -2724,11 +2733,12 @@
         el.list.innerHTML = visible.map((item) => {
           const isAct = activeThread === item.id;
           const subClass = item.isDraft ? "draft" : (item.online ? "online" : "");
+          const safeInitials = escapeHtml(item.initials);
           const avContent = item.avatarUrl && C.isSafeMediaUrl(item.avatarUrl)
-            ? `<img src="${escapeHtml(item.avatarUrl)}" alt="${item.initials}" onerror="this.style.display='none';this.parentNode.insertAdjacentText('afterbegin','${item.initials}');" />`
-            : item.initials;
+            ? `<img src="${escapeHtml(item.avatarUrl)}" alt="${safeInitials}" data-initials="${safeInitials}" class="thread-av-img" />`
+            : safeInitials;
           return `
-            <div class="chat-item ${isAct ? "active" : ""}" data-id="${item.id}" data-title="${escapeHtml(item.title)}">
+            <div class="chat-item ${isAct ? "active" : ""}" data-id="${escapeHtml(item.id)}" data-title="${escapeHtml(item.title)}">
               <div class="avatar" style="background:${item.color}">
                 ${avContent}
                 ${item.online ? '<span class="online-dot"></span>' : ""}
@@ -2739,12 +2749,23 @@
                 </div>
                 <div class="chat-item-bottom">
                   <span class="chat-item-preview ${subClass}">${escapeHtml(item.sub)}</span>
-                  <span class="region-badge">${item.badge}</span>
+                  <span class="region-badge">${escapeHtml(item.badge)}</span>
                 </div>
               </div>
             </div>
           `;
         }).join("");
+
+        el.list.querySelectorAll(".thread-av-img").forEach((img) => {
+          img.addEventListener("error", () => {
+            const fallback = img.getAttribute("data-initials") || "";
+            const parent = img.parentNode;
+            img.remove();
+            if (parent && fallback && !parent.textContent.trim()) {
+              parent.insertAdjacentText("afterbegin", fallback);
+            }
+          });
+        });
 
         el.list.querySelectorAll(".chat-item").forEach((row) => {
           row.addEventListener("click", () => {
@@ -2806,16 +2827,16 @@
         el.eyeDirectoryList.innerHTML = accounts.map((u) => {
           const alreadySent = friendRequests[u.handle] && friendRequests[u.handle].status === "pending";
           const avHtml = u.avatarUrl && C.isSafeMediaUrl(u.avatarUrl)
-            ? `<img src="${escapeHtml(u.avatarUrl)}" alt="${u.handle}" onerror="this.remove();" />`
-            : u.handle.slice(0, 2).toUpperCase();
+            ? `<img src="${escapeHtml(u.avatarUrl)}" alt="${escapeHtml(u.handle)}" />`
+            : escapeHtml(u.handle.slice(0, 2).toUpperCase());
           return `
-            <div class="chat-item" data-open-handle="${u.handle}" style="border-radius:10px;">
+            <div class="chat-item" data-open-handle="${escapeHtml(u.handle)}" style="border-radius:10px;">
               <div class="avatar sm" style="background:linear-gradient(135deg,#2563eb,#06b6d4);">${avHtml}</div>
               <div class="chat-item-body">
                 <div class="chat-item-name">${escapeHtml(formatUserLabel(u.handle, u))}</div>
                 <div class="chat-item-preview ${u.online ? "online" : ""}">${escapeHtml(u.statusLine)}</div>
               </div>
-              <button class="btn-secondary eye-add-friend-btn" data-handle="${u.handle}" type="button">
+              <button class="btn-secondary eye-add-friend-btn" data-handle="${escapeHtml(u.handle)}" type="button">
                 ${alreadySent ? "Requested" : "Add Friend"}
               </button>
             </div>
@@ -2876,8 +2897,8 @@
         }
 
         el.globalResults.innerHTML = matches.map((u) => `
-          <div class="chat-item" data-handle="${u.handle}">
-            <div class="avatar sm" style="background:linear-gradient(135deg,#2563eb,#06b6d4);">${u.handle.slice(0, 2).toUpperCase()}</div>
+          <div class="chat-item" data-handle="${escapeHtml(u.handle)}">
+            <div class="avatar sm" style="background:linear-gradient(135deg,#2563eb,#06b6d4);">${escapeHtml(u.handle.slice(0, 2).toUpperCase())}</div>
             <div class="chat-item-body">
               <div class="chat-item-name">${escapeHtml(formatUserLabel(u.handle, u))}</div>
               <div class="chat-item-preview">${escapeHtml(u.statusLine)}${u.phone ? " • " + escapeHtml(u.phone) : ""}</div>
@@ -3088,7 +3109,8 @@ startxref
         renderMessages();
       }
 
-      function renderMessages() {
+      function renderMessages(opts = {}) {
+        const shouldStickBottom = Boolean(opts.forceScroll) || isNearBottom(el.stream);
         renderPinnedBar();
         const q = inchatQuery.trim().toLowerCase();
         const now = Date.now();
@@ -3325,10 +3347,12 @@ startxref
         });
 
         el.stream.appendChild(frag);
-        if (!q) el.stream.scrollTop = el.stream.scrollHeight;
+        if (!q && shouldStickBottom) {
+          el.stream.scrollTop = el.stream.scrollHeight;
+        }
       }
 
-      async function loadThread() {
+      async function loadThread(opts = {}) {
         updateHeaderControlsForThread();
 
         const peer = getPeerFromDm();
@@ -3363,13 +3387,15 @@ startxref
 
         el.activeTitle.textContent = activeTitle;
         el.notesInput.value = threadNotes[activeThread] || "";
-        el.input.value = draftsByThread[activeThread] || "";
-        syncSendButtonMode();
+        if (!opts.preserveComposer) {
+          el.input.value = draftsByThread[activeThread] || "";
+          syncSendButtonMode();
+        }
 
         if (activeThread === "ai") {
           el.activeSub.textContent = "online • GOMUTION Assistant";
           threadMsgs = [...aiHistory];
-          renderMessages();
+          renderMessages({ forceScroll: opts.forceScroll });
           return;
         }
 
@@ -3397,7 +3423,7 @@ startxref
             } catch (_e) {}
           }
         }
-        renderMessages();
+        renderMessages({ forceScroll: opts.forceScroll });
       }
 
       async function selectThread(id, title) {
@@ -3407,7 +3433,7 @@ startxref
         replyDraft = null;
         el.replyBanner.classList.remove("active");
         renderThreadList();
-        await loadThread();
+        await loadThread({ forceScroll: true });
         el.shell.classList.add("chat-open");
         await checkIncomingCall();
       }
@@ -3537,9 +3563,7 @@ startxref
             }
           }
           if (full.trim()) return full.trim();
-        } catch (_streamErr) {
-          // Fall back to standard non-streamed chat completion
-        }
+        } catch (_streamErr) {}
 
         const fallbackRes = await window.puter.ai.chat(messagesPayload, { model: "gpt-5-nano" });
         const fallbackText = extractPuterText(fallbackRes).trim();
@@ -3671,71 +3695,78 @@ startxref
       }
 
       async function triggerAiReplyInThread(targetThread, userPrompt, att, existingMsgId = null) {
+        if (aiRequestInFlight) return;
+        aiRequestInFlight = true;
         updateAiReadinessPill();
-        let usePro = activeAiTier === "gomo";
-        if (usePro) {
-          const ok = await deductGomoCredits(GOMO_CREDIT_COST);
-          if (!ok) {
-            usePro = false;
-            setAiTier("gomution");
+
+        try {
+          let usePro = activeAiTier === "gomo";
+          if (usePro) {
+            const ok = await deductGomoCredits(GOMO_CREDIT_COST);
+            if (!ok) {
+              usePro = false;
+              setAiTier("gomution");
+            }
           }
-        }
 
-        const aiSenderName = usePro ? PRO_AI_NAME : FREE_AI_NAME;
-        let aiMsg;
+          const aiSenderName = usePro ? PRO_AI_NAME : FREE_AI_NAME;
+          let aiMsg;
 
-        if (existingMsgId && targetThread === "ai") {
-          aiMsg = aiHistory.find((m) => m.id === existingMsgId);
-          if (aiMsg) {
-            aiMsg.sender = aiSenderName;
-            aiMsg.text = "Retrying via Puter AI...";
-            aiMsg.canRetry = false;
+          if (existingMsgId && targetThread === "ai") {
+            aiMsg = aiHistory.find((m) => m.id === existingMsgId);
+            if (aiMsg) {
+              aiMsg.sender = aiSenderName;
+              aiMsg.text = "Retrying via Puter AI...";
+              aiMsg.canRetry = false;
+            }
           }
-        }
 
-        if (!aiMsg) {
-          aiMsg = {
-            id: "ai_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
-            sender: aiSenderName,
-            text: "Thinking...",
-            createdAt: Date.now()
-          };
-          if (targetThread === "ai") {
-            aiHistory.push(aiMsg);
-          } else if (activeThread === targetThread) {
-            threadMsgs.push(aiMsg);
+          if (!aiMsg) {
+            aiMsg = {
+              id: "ai_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+              sender: aiSenderName,
+              text: "Thinking...",
+              createdAt: Date.now()
+            };
+            if (targetThread === "ai") {
+              aiHistory.push(aiMsg);
+            } else if (activeThread === targetThread) {
+              threadMsgs.push(aiMsg);
+            }
           }
-        }
 
-        if (activeThread === targetThread) {
-          if (targetThread === "ai") threadMsgs = [...aiHistory];
-          renderMessages();
-        }
-
-        const res = await askGomutionAi(userPrompt, att, (partial) => {
-          aiMsg.text = partial;
           if (activeThread === targetThread) {
             if (targetThread === "ai") threadMsgs = [...aiHistory];
-            renderMessages();
+            renderMessages({ forceScroll: true });
           }
-        }, usePro);
 
-        aiMsg.text = res.text;
-        aiMsg.codeBlock = res.codeBlock || "";
-        aiMsg.warningNote = res.warningNote || "";
-        aiMsg.generatedImageUrl = res.generatedImageUrl || "";
-        aiMsg.canRetry = Boolean(res.canRetry);
-        aiMsg.retryPrompt = res.retryPrompt || userPrompt;
+          const res = await askGomutionAi(userPrompt, att, (partial) => {
+            aiMsg.text = partial;
+            if (activeThread === targetThread) {
+              if (targetThread === "ai") threadMsgs = [...aiHistory];
+              renderMessages({ forceScroll: true });
+            }
+          }, usePro);
 
-        if (targetThread !== "ai") {
-          try {
-            await C.rtdb(`gomution/chats/${targetThread}/${aiMsg.id}`, "PUT", aiMsg);
-          } catch (_e) {}
-        }
+          aiMsg.text = res.text;
+          aiMsg.codeBlock = res.codeBlock || "";
+          aiMsg.warningNote = res.warningNote || "";
+          aiMsg.generatedImageUrl = res.generatedImageUrl || "";
+          aiMsg.canRetry = Boolean(res.canRetry);
+          aiMsg.retryPrompt = res.retryPrompt || userPrompt;
 
-        if (activeThread === targetThread) {
-          if (targetThread === "ai") threadMsgs = [...aiHistory];
-          renderMessages();
+          if (targetThread !== "ai") {
+            try {
+              await C.rtdb(`gomution/chats/${targetThread}/${aiMsg.id}`, "PUT", aiMsg);
+            } catch (_e) {}
+          }
+
+          if (activeThread === targetThread) {
+            if (targetThread === "ai") threadMsgs = [...aiHistory];
+            renderMessages({ forceScroll: true });
+          }
+        } finally {
+          aiRequestInFlight = false;
         }
       }
 
@@ -3813,13 +3844,13 @@ startxref
         if (targetThread === "ai") {
           aiHistory.push(msg);
           threadMsgs = [...aiHistory];
-          renderMessages();
+          renderMessages({ forceScroll: true });
           await triggerAiReplyInThread("ai", text, att);
           return;
         }
 
         await C.rtdb(`gomution/chats/${targetThread}/${msg.id}`, "PUT", msg);
-        await loadThread();
+        await loadThread({ forceScroll: true });
 
         if (mentionsAi) {
           await triggerAiReplyInThread(targetThread, text, att);
@@ -3893,10 +3924,10 @@ startxref
                 if (activeThread === "ai") {
                   aiHistory.push(vidMsg);
                   threadMsgs = [...aiHistory];
-                  renderMessages();
+                  renderMessages({ forceScroll: true });
                 } else {
                   await C.rtdb(`gomution/chats/${activeThread}/${vidMsg.id}`, "PUT", vidMsg);
-                  await loadThread();
+                  await loadThread({ forceScroll: true });
                 }
               };
               reader.readAsDataURL(blob);
@@ -3931,8 +3962,15 @@ startxref
       }
 
       function stopSpeechListener() {
+        if (speechRestartTimer) {
+          clearTimeout(speechRestartTimer);
+          speechRestartTimer = null;
+        }
         if (speechRec) {
-          try { speechRec.stop(); } catch (_e) {}
+          try {
+            speechRec.onend = null;
+            speechRec.stop();
+          } catch (_e) {}
           speechRec = null;
         }
       }
@@ -3979,14 +4017,16 @@ startxref
               createdAt: Date.now()
             });
             threadMsgs = [...aiHistory];
-            renderMessages();
+            renderMessages({ forceScroll: true });
           }
         };
         speechRec.onerror = () => {};
         speechRec.onend = () => {
-          if (isLiveAiSession) {
+          if (!isLiveAiSession || !speechRec) return;
+          speechRestartTimer = setTimeout(() => {
+            if (!isLiveAiSession || !speechRec) return;
             try { speechRec.start(); } catch (_e) {}
-          }
+          }, 450);
         };
         try { speechRec.start(); } catch (_e) {}
       }
@@ -4140,7 +4180,9 @@ startxref
         conn.onicecandidate = async (ev) => {
           if (ev.candidate) {
             const cid = "c_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-            await C.rtdb(`gomution/calls/${roomId}/candidates/${currentHandle()}/${cid}`, "PUT", ev.candidate.toJSON());
+            try {
+              await C.rtdb(`gomution/calls/${roomId}/candidates/${currentHandle()}/${cid}`, "PUT", ev.candidate.toJSON());
+            } catch (_e) {}
           }
         };
         return conn;
@@ -4167,8 +4209,10 @@ startxref
             text: `Called @${peer} at ${new Date().toLocaleString()} (user was offline)`,
             createdAt: Date.now()
           };
-          await C.rtdb(`gomution/chats/${activeThread}/${notifMsg.id}`, "PUT", notifMsg);
-          await loadThread();
+          try {
+            await C.rtdb(`gomution/chats/${activeThread}/${notifMsg.id}`, "PUT", notifMsg);
+            await loadThread({ forceScroll: true });
+          } catch (_e) {}
         }
 
         pc = await setupPc(activeCallId, wantVideo);
@@ -4213,23 +4257,25 @@ startxref
         if (callPollTimer) clearInterval(callPollTimer);
         callPollTimer = setInterval(async () => {
           if (!activeCallId || !pc) return;
-          const room = C.parseRecord(await C.rtdb(`gomution/calls/${activeCallId}`, "GET"), activeCallId);
-          if (!room || room.status === "ended") return endCall();
-          if (room.answer && !appliedAnswer && pc.signalingState === "have-local-offer") {
-            await pc.setRemoteDescription(new RTCSessionDescription(JSON.parse(room.answer)));
-            appliedAnswer = true;
-            el.callBadge.textContent = `Connected • @${room.callee}`;
-          }
-          const remote = room.caller === currentHandle() ? room.callee : room.caller;
-          const cands = room.candidates && room.candidates[remote];
-          if (cands && pc.remoteDescription) {
-            for (const k of Object.keys(cands)) {
-              if (!addedCandidates.has(k)) {
-                await pc.addIceCandidate(new RTCIceCandidate(cands[k]));
-                addedCandidates.add(k);
+          try {
+            const room = C.parseRecord(await C.rtdb(`gomution/calls/${activeCallId}`, "GET"), activeCallId);
+            if (!room || room.status === "ended") return endCall();
+            if (room.answer && !appliedAnswer && pc.signalingState === "have-local-offer") {
+              await pc.setRemoteDescription(new RTCSessionDescription(JSON.parse(room.answer)));
+              appliedAnswer = true;
+              el.callBadge.textContent = `Connected • @${room.callee}`;
+            }
+            const remote = room.caller === currentHandle() ? room.callee : room.caller;
+            const cands = room.candidates && room.candidates[remote];
+            if (cands && pc.remoteDescription) {
+              for (const k of Object.keys(cands)) {
+                if (!addedCandidates.has(k)) {
+                  await pc.addIceCandidate(new RTCIceCandidate(cands[k]));
+                  addedCandidates.add(k);
+                }
               }
             }
-          }
+          } catch (_e) {}
         }, 1800);
       }
 
@@ -4238,16 +4284,18 @@ startxref
         const peer = getPeerFromDm();
         if (!peer) return;
         const rid = roomFor(currentHandle(), peer);
-        const room = C.parseRecord(await C.rtdb(`gomution/calls/${rid}`, "GET"), rid);
-        if (room && room.callee === currentHandle() && room.status === "ringing" && room.offer && !seenCallIds.has(rid)) {
-          seenCallIds.add(rid);
-          activeCallId = rid;
-          el.remotePeerLabel.textContent = "@" + room.caller;
-          el.callHudTitle.textContent = `Incoming ${room.callType} call`;
-          el.callBadge.textContent = `From @${room.caller}`;
-          el.acceptBtn.style.display = "inline-block";
-          el.callHud.classList.add("active", "fullscreen-mode");
-        }
+        try {
+          const room = C.parseRecord(await C.rtdb(`gomution/calls/${rid}`, "GET"), rid);
+          if (room && room.callee === currentHandle() && room.status === "ringing" && room.offer && !seenCallIds.has(rid)) {
+            seenCallIds.add(rid);
+            activeCallId = rid;
+            el.remotePeerLabel.textContent = "@" + room.caller;
+            el.callHudTitle.textContent = `Incoming ${room.callType} call`;
+            el.callBadge.textContent = `From @${room.caller}`;
+            el.acceptBtn.style.display = "inline-block";
+            el.callHud.classList.add("active", "fullscreen-mode");
+          }
+        } catch (_e) {}
       }
 
       function swapCallTiles() {
@@ -4306,24 +4354,33 @@ startxref
         document.getElementById("gameScoreBox").textContent = `Score: ${gameScore}`;
       }
 
+      function submitGameAnswer() {
+        const inputEl = document.getElementById("gameAnswerInput");
+        const guess = inputEl.value.trim().toLowerCase();
+        const item = GAME_PROMPTS[currentGameIdx % GAME_PROMPTS.length];
+        if (guess && guess === item.a) {
+          gameScore += 10;
+          currentGameIdx += 1;
+          inputEl.value = "";
+          document.getElementById("gameQuestionBox").textContent = "Correct! +10 pts — Next: " + GAME_PROMPTS[currentGameIdx % GAME_PROMPTS.length].q;
+        } else {
+          document.getElementById("gameQuestionBox").textContent = "Try again! Hint: check units/terms — " + item.q;
+        }
+        document.getElementById("gameScoreBox").textContent = `Score: ${gameScore}`;
+      }
+
       document.getElementById("newGameRoundBtn").addEventListener("click", () => {
         currentGameIdx += 1;
         document.getElementById("gameAnswerInput").value = "";
         renderGamePanel();
       });
 
-      document.getElementById("submitGameAnsBtn").addEventListener("click", () => {
-        const guess = document.getElementById("gameAnswerInput").value.trim().toLowerCase();
-        const item = GAME_PROMPTS[currentGameIdx % GAME_PROMPTS.length];
-        if (guess && guess === item.a) {
-          gameScore += 10;
-          currentGameIdx += 1;
-          document.getElementById("gameAnswerInput").value = "";
-          document.getElementById("gameQuestionBox").textContent = "Correct! +10 pts — Next: " + GAME_PROMPTS[currentGameIdx % GAME_PROMPTS.length].q;
-        } else {
-          document.getElementById("gameQuestionBox").textContent = "Try again! Hint: check units/terms — " + item.q;
+      document.getElementById("submitGameAnsBtn").addEventListener("click", submitGameAnswer);
+      document.getElementById("gameAnswerInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          submitGameAnswer();
         }
-        document.getElementById("gameScoreBox").textContent = `Score: ${gameScore}`;
       });
 
       document.getElementById("clearLocalHistoryBtn").addEventListener("click", () => {
@@ -4333,7 +4390,7 @@ startxref
         } else {
           threadMsgs = [];
         }
-        renderMessages();
+        renderMessages({ forceScroll: true });
       });
 
       document.getElementById("workspaceDrawerBtn").addEventListener("click", () => {
@@ -4566,6 +4623,16 @@ startxref
       });
 
       document.addEventListener("keydown", async (e) => {
+        if (el.statusModal.classList.contains("open") && storyList.length) {
+          if (e.key === "ArrowLeft") {
+            renderStoryAtIndex(storyIndex - 1);
+            return;
+          }
+          if (e.key === "ArrowRight") {
+            renderStoryAtIndex(storyIndex + 1);
+            return;
+          }
+        }
         if (e.key === "Escape") {
           el.eyeDirectoryModal.classList.remove("open");
           el.bubbleMenuModal.classList.remove("open");
@@ -4580,6 +4647,16 @@ startxref
         }
       });
 
+      window.addEventListener("pagehide", () => {
+        if (syncContactsTimer) clearInterval(syncContactsTimer);
+        stopSpeechListener();
+        stopWaveVisualizer();
+        stopVoicePlayback();
+        if (callPollTimer) clearInterval(callPollTimer);
+        if (callClockTimer) clearInterval(callClockTimer);
+        if (localStream) localStream.getTracks().forEach((t) => t.stop());
+      });
+
       el.liveAiBtn.addEventListener("click", goLiveWithAi);
       el.voiceBtn.addEventListener("click", () => startCall(false));
       el.videoBtn.addEventListener("click", () => startCall(true));
@@ -4588,15 +4665,17 @@ startxref
 
       async function syncContactsAndThread() {
         updateAiReadinessPill();
-        const rawUsers = await C.rtdb("users", "GET");
-        const next = {};
-        if (rawUsers && typeof rawUsers === "object") {
-          Object.keys(rawUsers).forEach((k) => {
-            const norm = normalizeUserRecord(k, rawUsers[k]);
-            if (norm) next[norm.handle] = norm;
-          });
-        }
-        users = next;
+        try {
+          const rawUsers = await C.rtdb("users", "GET");
+          const next = {};
+          if (rawUsers && typeof rawUsers === "object") {
+            Object.keys(rawUsers).forEach((k) => {
+              const norm = normalizeUserRecord(k, rawUsers[k]);
+              if (norm) next[norm.handle] = norm;
+            });
+          }
+          users = next;
+        } catch (_e) {}
 
         const meRec = users[currentHandle()];
         if (meRec && meRec.avatarUrl && C.isSafeMediaUrl(meRec.avatarUrl)) {
@@ -4624,7 +4703,7 @@ startxref
 
         renderStatusStrip();
         renderThreadList();
-        if (activeThread !== "ai") await loadThread();
+        if (activeThread !== "ai") await loadThread({ preserveComposer: true });
         await checkIncomingCall();
       }
 
@@ -4643,11 +4722,11 @@ startxref
         markConversated(dmId);
         await selectThread(dmId, formatUserLabel(dmParam, users[dmParam]));
       } else {
-        await loadThread();
+        await loadThread({ forceScroll: true });
         if (window.innerWidth <= 820) el.shell.classList.remove("chat-open");
       }
 
-      setInterval(syncContactsAndThread, 6000);
+      syncContactsTimer = setInterval(syncContactsAndThread, 6000);
     })();
   </script>
 </body>
