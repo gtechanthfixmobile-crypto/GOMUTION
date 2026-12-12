@@ -692,6 +692,7 @@
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button class="btn btn-emerald" id="saveOverviewBtn" type="button">Push index.html Controls</button>
+              <button class="btn" id="applyLivePresetBtn" type="button">✨ Live Preset</button>
               <button class="btn" id="undoSnapshotBtn" type="button" style="display:none;">↩ Undo Last Push</button>
             </div>
           </div>
@@ -894,6 +895,7 @@
       const BIO_CRED_KEY = "gomution_dev_bio_id";
       const BIO_OWNER_KEY = "gomution_dev_bio_owner";
       const DEV_SIG_KEY = "gomution_dev_identity_sig";
+      const IDLE_LIMIT_MS = 15 * 60 * 1000;
 
       const DEFAULT_CONTROLS = {
         maintenanceMode: false,
@@ -927,6 +929,16 @@
       let cachedUsers = [];
       let authenticated = false;
       let idleTimer = null;
+      let sessionExpiresAt = 0;
+
+      function escapeHtml(val) {
+        return String(val ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
 
       function showToast(msg) {
         const t = document.getElementById("toastBox");
@@ -1110,7 +1122,7 @@
 
       async function writeAuditLog(action) {
         try {
-          const id = "log_" + Date.now();
+          const id = `log_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
           await dbOp(`gomution/auditLogs/${id}`, "PUT", {
             action,
             at: new Date().toISOString(),
@@ -1151,7 +1163,6 @@
         });
         document.getElementById("ctrlBannerText").value = controls.bannerText || "";
         document.getElementById("ctrlBannerLevel").value = controls.bannerLevel || "info";
-        document.getElementById("ctrlBannerTtlMins").value = "0";
         document.getElementById("ctrlMaintenanceMsg").value = controls.maintenanceMsg || "";
         document.getElementById("ctrlFooterNote").value = controls.footerNote || "";
         document.getElementById("ctrlDefaultDisappear").value = String(controls.defaultDisappearSec || 0);
@@ -1173,7 +1184,11 @@
         controls.bannerText = document.getElementById("ctrlBannerText").value.trim();
         controls.bannerLevel = document.getElementById("ctrlBannerLevel").value;
         const ttlMins = parseInt(document.getElementById("ctrlBannerTtlMins").value, 10) || 0;
-        controls.bannerExpiresAt = ttlMins > 0 ? Date.now() + ttlMins * 60 * 1000 : 0;
+        if (ttlMins > 0) {
+          controls.bannerExpiresAt = Date.now() + ttlMins * 60 * 1000;
+        } else if (!controls.bannerExpiresAt) {
+          controls.bannerExpiresAt = 0;
+        }
         controls.maintenanceMsg = document.getElementById("ctrlMaintenanceMsg").value.trim();
         controls.footerNote = document.getElementById("ctrlFooterNote").value.trim();
         controls.defaultDisappearSec = parseInt(document.getElementById("ctrlDefaultDisappear").value, 10) || 0;
@@ -1186,15 +1201,23 @@
           .filter(Boolean);
       }
 
-      async function saveControlsToFirebase(reason = "Updated platform controls") {
-        previousSnapshot = JSON.parse(JSON.stringify(controls));
-        document.getElementById("undoSnapshotBtn").style.display = "inline-flex";
+      async function saveControlsToFirebase(reason = "Updated platform controls", rollbackInput = null) {
+        const snapshotBefore = JSON.parse(JSON.stringify(controls));
         collectUiIntoControls();
-        document.getElementById("rawJsonEditor").value = JSON.stringify(controls, null, 2);
-        await dbOp("gomution/siteControls", "PUT", controls);
-        updateTelemetry();
-        await writeAuditLog(reason);
-        showToast("Synced to Firebase RTDB");
+        try {
+          await dbOp("gomution/siteControls", "PUT", controls);
+          previousSnapshot = snapshotBefore;
+          document.getElementById("undoSnapshotBtn").style.display = "inline-flex";
+          document.getElementById("rawJsonEditor").value = JSON.stringify(controls, null, 2);
+          updateTelemetry();
+          await writeAuditLog(reason);
+          showToast("Synced to Firebase RTDB");
+        } catch (err) {
+          controls = snapshotBefore;
+          if (rollbackInput) rollbackInput.checked = !rollbackInput.checked;
+          syncUiFromControls();
+          showToast("Sync failed: " + (err && err.message ? err.message : "Network error"));
+        }
       }
 
       async function loadChatThreads() {
@@ -1205,7 +1228,8 @@
           if (!keys.includes("global")) keys.unshift("global");
           sel.innerHTML = keys.map((k) => {
             const count = data && data[k] && typeof data[k] === "object" ? Object.keys(data[k]).length : 0;
-            return `<option value="${k}">gomution/chats/${k} (${count})</option>`;
+            const safeKey = escapeHtml(k);
+            return `<option value="${safeKey}">gomution/chats/${safeKey} (${count})</option>`;
           }).join("");
         } catch (_e) {
           sel.innerHTML = `<option value="global">gomution/chats/global</option>`;
@@ -1221,7 +1245,7 @@
           return;
         }
         box.innerHTML = list.map((s) =>
-          `<div class="list-item"><span>${s.title}</span><button class="btn btn-red" data-del-stream="${s.key}" type="button" style="padding:5px 9px; font-size:0.72rem;">Remove</button></div>`
+          `<div class="list-item"><span>${escapeHtml(s.title)}</span><button class="btn btn-red" data-del-stream="${escapeHtml(s.key)}" type="button" style="padding:5px 9px; font-size:0.72rem;">Remove</button></div>`
         ).join("");
         box.querySelectorAll("[data-del-stream]").forEach((btn) => {
           btn.addEventListener("click", async () => {
@@ -1264,8 +1288,8 @@
         }
         box.innerHTML = list.map((u) =>
           `<div class="list-item">
-            <span>@${u.handle} ${u.suspended ? "(Suspended)" : ""}</span>
-            <button class="btn" data-toggle-user="${u.key}" data-susp="${u.suspended ? "0" : "1"}" type="button" style="padding:5px 9px; font-size:0.72rem;">${u.suspended ? "Restore" : "Suspend"}</button>
+            <span>@${escapeHtml(u.handle)} ${u.suspended ? "(Suspended)" : ""}</span>
+            <button class="btn" data-toggle-user="${escapeHtml(u.key)}" data-susp="${u.suspended ? "0" : "1"}" type="button" style="padding:5px 9px; font-size:0.72rem;">${u.suspended ? "Restore" : "Suspend"}</button>
           </div>`
         ).join("");
         box.querySelectorAll("[data-toggle-user]").forEach((btn) => {
@@ -1315,7 +1339,7 @@
             .sort((a, b) => (b.ts || 0) - (a.ts || 0));
           document.getElementById("kpiLogCount").textContent = String(entries.length);
           box.innerHTML = entries.slice(0, 35).map((e) =>
-            `<div class="list-item"><span>${e.action}</span><span style="color:var(--muted);">${(e.at || "").slice(0, 19)}</span></div>`
+            `<div class="list-item"><span>${escapeHtml(e.action)}</span><span style="color:var(--muted);">${escapeHtml((e.at || "").slice(0, 19))}</span></div>`
           ).join("");
         } catch (_e) {
           box.innerHTML = "Unable to load logs.";
@@ -1333,6 +1357,18 @@
         await Promise.all([loadStreams(), loadUsers(), loadAuditLogs(), loadChatThreads(), measurePing()]);
       }
 
+      function updateSessionBadgeCountdown() {
+        const badge = document.getElementById("sessionLockBadge");
+        if (!authenticated) {
+          badge.textContent = "LOCKED";
+          badge.className = "pill warn";
+          return;
+        }
+        const remMins = Math.max(1, Math.ceil((sessionExpiresAt - Date.now()) / 60000));
+        badge.textContent = `UNLOCKED (${remMins}m)`;
+        badge.className = "pill ok";
+      }
+
       function lockConsole() {
         authenticated = false;
         if (idleTimer) clearTimeout(idleTimer);
@@ -1342,15 +1378,15 @@
         document.getElementById("lockConsoleBtn").style.display = "none";
         document.getElementById("panicLockdownBtn").style.display = "none";
         document.getElementById("cmdBackdrop").classList.remove("open");
-        const badge = document.getElementById("sessionLockBadge");
-        badge.textContent = "LOCKED";
-        badge.className = "pill warn";
+        updateSessionBadgeCountdown();
       }
 
       function resetIdleLock() {
         if (!authenticated) return;
+        sessionExpiresAt = Date.now() + IDLE_LIMIT_MS;
+        updateSessionBadgeCountdown();
         if (idleTimer) clearTimeout(idleTimer);
-        idleTimer = setTimeout(lockConsole, 15 * 60 * 1000);
+        idleTimer = setTimeout(lockConsole, IDLE_LIMIT_MS);
       }
 
       async function grantCommandDeckAccess(statusEl, methodLabel) {
@@ -1361,11 +1397,8 @@
         document.getElementById("telemetryStrip").classList.add("active");
         document.getElementById("lockConsoleBtn").style.display = "inline-flex";
         document.getElementById("panicLockdownBtn").style.display = "inline-flex";
-        const badge = document.getElementById("sessionLockBadge");
-        badge.textContent = "UNLOCKED";
-        badge.className = "pill ok";
-
         resetIdleLock();
+
         await writeAuditLog(`Developer unlocked Command Deck via ${methodLabel}`);
         await loadAllDashboardData();
         showToast("Command Deck Unlocked");
@@ -1539,16 +1572,49 @@
       // Dashboard controls & events
       document.getElementById("panicLockdownBtn").addEventListener("click", async () => {
         if (!authenticated) return;
-        previousSnapshot = JSON.parse(JSON.stringify(controls));
-        document.getElementById("undoSnapshotBtn").style.display = "inline-flex";
+        const snapshotBefore = JSON.parse(JSON.stringify(controls));
         controls.maintenanceMode = true;
         controls.chatReadOnly = true;
         controls.streamUploadsEnabled = false;
         syncUiFromControls();
-        await dbOp("gomution/siteControls", "PUT", controls);
-        updateTelemetry();
-        await writeAuditLog("EMERGENCY LOCKDOWN activated");
-        showToast("🚨 Emergency Lockdown Active");
+        try {
+          await dbOp("gomution/siteControls", "PUT", controls);
+          previousSnapshot = snapshotBefore;
+          document.getElementById("undoSnapshotBtn").style.display = "inline-flex";
+          updateTelemetry();
+          await writeAuditLog("EMERGENCY LOCKDOWN activated");
+          showToast("🚨 Emergency Lockdown Active");
+        } catch (_e) {
+          controls = snapshotBefore;
+          syncUiFromControls();
+          showToast("Lockdown sync failed");
+        }
+      });
+
+      document.getElementById("applyLivePresetBtn").addEventListener("click", async () => {
+        if (!authenticated) return;
+        const snapshotBefore = JSON.parse(JSON.stringify(controls));
+        controls.maintenanceMode = false;
+        controls.bannerEnabled = true;
+        controls.heroSpotlight = true;
+        controls.showNavLinks = true;
+        controls.chatReadOnly = false;
+        controls.streamEnabled = true;
+        controls.streamUploadsEnabled = true;
+        controls.streamEngagementEnabled = true;
+        controls.registrationOpen = true;
+        syncUiFromControls();
+        try {
+          await dbOp("gomution/siteControls", "PUT", controls);
+          previousSnapshot = snapshotBefore;
+          document.getElementById("undoSnapshotBtn").style.display = "inline-flex";
+          await writeAuditLog("Applied Live Preset");
+          showToast("✨ Live Preset Applied");
+        } catch (_e) {
+          controls = snapshotBefore;
+          syncUiFromControls();
+          showToast("Preset sync failed");
+        }
       });
 
       document.getElementById("undoSnapshotBtn").addEventListener("click", async () => {
@@ -1574,7 +1640,7 @@
 
       document.querySelectorAll("[data-ctrl]").forEach((sw) => {
         sw.addEventListener("change", () => {
-          if (authenticated) saveControlsToFirebase("Toggled " + sw.getAttribute("data-ctrl"));
+          if (authenticated) saveControlsToFirebase("Toggled " + sw.getAttribute("data-ctrl"), sw);
         });
       });
 
@@ -1583,7 +1649,7 @@
       document.getElementById("sendBroadcastBtn").addEventListener("click", async () => {
         const text = document.getElementById("broadcastMsgInput").value.trim();
         if (!text) return;
-        const id = "bcast_" + Date.now();
+        const id = `bcast_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
         await dbOp(`gomution/chats/global/${id}`, "PUT", {
           id,
           sender: "GOMUTION_DEV",
@@ -1598,6 +1664,7 @@
 
       document.getElementById("purgeThreadBtn").addEventListener("click", async () => {
         const threadKey = document.getElementById("purgeThreadSelect").value || "global";
+        if (!window.confirm(`Delete all messages in gomution/chats/${threadKey}?`)) return;
         await dbOp(`gomution/chats/${threadKey}`, "DELETE");
         await writeAuditLog("Purged thread " + threadKey);
         await loadChatThreads();
@@ -1606,12 +1673,13 @@
 
       document.getElementById("applyRawJsonBtn").addEventListener("click", async () => {
         try {
-          previousSnapshot = JSON.parse(JSON.stringify(controls));
-          document.getElementById("undoSnapshotBtn").style.display = "inline-flex";
+          const snapshotBefore = JSON.parse(JSON.stringify(controls));
           const parsed = JSON.parse(document.getElementById("rawJsonEditor").value);
           controls = { ...DEFAULT_CONTROLS, ...parsed };
           syncUiFromControls();
           await dbOp("gomution/siteControls", "PUT", controls);
+          previousSnapshot = snapshotBefore;
+          document.getElementById("undoSnapshotBtn").style.display = "inline-flex";
           await writeAuditLog("Applied custom siteControls JSON");
           showToast("Raw JSON saved");
         } catch (err) {
@@ -1630,16 +1698,19 @@
       });
 
       document.getElementById("resetDefaultsBtn").addEventListener("click", async () => {
-        previousSnapshot = JSON.parse(JSON.stringify(controls));
-        document.getElementById("undoSnapshotBtn").style.display = "inline-flex";
+        if (!window.confirm("Reset all siteControls back to default values?")) return;
+        const snapshotBefore = JSON.parse(JSON.stringify(controls));
         controls = { ...DEFAULT_CONTROLS };
         syncUiFromControls();
         await dbOp("gomution/siteControls", "PUT", controls);
+        previousSnapshot = snapshotBefore;
+        document.getElementById("undoSnapshotBtn").style.display = "inline-flex";
         await writeAuditLog("Reset siteControls to defaults");
         showToast("Defaults restored");
       });
 
       document.getElementById("clearLogsBtn").addEventListener("click", async () => {
+        if (!window.confirm("Clear all audit log entries from Firebase?")) return;
         await dbOp("gomution/auditLogs", "DELETE");
         await loadAuditLogs();
         showToast("Audit logs cleared");
@@ -1731,6 +1802,10 @@
           closeCmd();
         }
       });
+
+      setInterval(() => {
+        if (authenticated) updateSessionBadgeCountdown();
+      }, 30000);
 
       updateBioBadge();
       (async () => {
