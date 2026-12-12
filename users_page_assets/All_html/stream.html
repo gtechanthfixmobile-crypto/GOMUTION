@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://*.googleapis.com https://*.youtube.com https://*.ytimg.com https://www.tiktok.com https://*.pages.dev; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';" />
+  <link rel="icon" type="image/png" href="/167.png" />
+  <title>GOMUTION — Stream</title>
+  <script>
+    (function enforceImmediateAuthGate() {
+      try {
+        var valid = false;
+        var timedRaw = window.localStorage.getItem("gomution_timed_auth");
+        if (timedRaw) {
+          var timed = JSON.parse(timedRaw);
+          if (timed && timed.email && Number(timed.expiresAt) > Date.now()) valid = true;
+        }
+        if (!valid) {
+          var sessRaw = window.localStorage.getItem("gomution_device_session") || window.sessionStorage.getItem("gomution_device_session");
+          if (sessRaw) {
+            var sess = JSON.parse(sessRaw);
+            if (sess && sess.email) valid = true;
+          }
+        }
+        if (!valid) {
+          window.location.replace("./auth.html?mode=signin&next=stream.html");
+        }
+      } catch (_err) {
+        window.location.replace("./auth.html?mode=signin&next=stream.html");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/global.css" />
+  <style>
+    :root {
+      --bg: #07090d;
+      --line: #1e2533;
+      --line-bright: #3b475e;
+      --fg: #f1f5f9;
+      --muted: #8b96ab;
+      --accent: #10b981;
+      --accent-alt: #06b6d4;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-slot {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-slot img {
+      width: 24px;
+      height: 24px;
+      object-fit: cover;
+    }
+
+    .brand-wordmark {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .net-state {
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+
+    .net-state.offline {
+      color: #f59e0b;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .flat-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line-bright);
+      color: var(--fg);
+      padding: 6px 4px;
+      font-size: 0.88rem;
+      outline: none;
+      min-width: 200px;
+    }
+
+    .flat-input:focus {
+      border-bottom-color: var(--accent);
+    }
+
+    .flat-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--fg);
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flat-btn:hover {
+      border-color: var(--line-bright);
+    }
+
+    .flat-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #05110b;
+      font-weight: 700;
+    }
+
+    .toggle-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toggle-btn.active {
+      border-color: var(--accent);
+      color: var(--fg);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .toggle-btn.shorts-toggle.active {
+      border-color: var(--accent-alt);
+      background: rgba(6, 182, 212, 0.08);
+    }
+
+    .creator-strip {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .creator-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-slot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--line-bright);
+      background: #111622;
+      color: var(--fg);
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .creator-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .creator-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .toggle-bar {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stream-flow {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 18px 64px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stream-block {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stream-block.off {
+      display: none;
+    }
+
+    .block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .block-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .block-rank {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .tube-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .shorts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 16px;
+    }
+
+    .video-entry {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .media-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0d111a;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .short-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #0d111a;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .media-frame video,
+    .media-frame img,
+    .short-frame video,
+    .short-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ff-tag {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg);
+      border: 1px solid var(--line-bright);
+      color: var(--fg);
+      padding: 2px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: none;
+      z-index: 4;
+    }
+
+    .ff-tag.on {
+      display: block;
+    }
+
+    .hud-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(7, 9, 13, 0.9);
+      border-top: 1px solid var(--line);
+      padding: 6px 8px;
+      z-index: 4;
+    }
+
+    .scrub-rail {
+      width: 100%;
+      height: 3px;
+      background: #2b3446;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+
+    .scrub-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--danger);
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--fg);
+      padding: 2px 7px;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    .entry-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .entry-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .entry-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .repo-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .repo-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .repo-files {
+      list-style: none;
+      border-right: 1px solid var(--line);
+      padding-right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    @media (max-width: 760px) {
+      .repo-files {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding-right: 0;
+        padding-bottom: 12px;
+      }
+    }
+
+    .repo-file-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 6px 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .repo-file-btn.active {
+      color: var(--fg);
+      border-left: 2px solid var(--accent);
+      font-weight: 700;
+    }
+
+    .code-sheet {
+      background: #0b0e14;
+      border: 1px solid var(--line);
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: var(--fg);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .empty-note {
+      padding: 20px 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .full-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--bg);
+      overflow-y: auto;
+      padding: 18px;
+    }
+
+    .full-drawer.open {
+      display: block;
+    }
+
+    .drawer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .watch-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 840px) {
+      .watch-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ai-box {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      margin-top: 16px;
+    }
+
+    .form-row {
+      margin-bottom: 14px;
+    }
+
+    .form-row label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line-bright);
+      color: var(--fg);
+      padding: 8px 4px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-row textarea {
+      border: 1px solid var(--line);
+      padding: 8px;
+    }
+
+    .snap-viewer {
+      height: calc(100dvh - 76px);
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+    }
+
+    .snap-item {
+      height: calc(100dvh - 76px);
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0;
+    }
+
+    .snap-stage {
+      position: relative;
+      height: 100%;
+      aspect-ratio: 9 / 16;
+      max-width: 100%;
+      border: 1px solid var(--line);
+      background: #0d111a;
+      overflow: hidden;
+    }
+
+    .snap-stage video,
+    .snap-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .snap-rail {
+      position: absolute;
+      right: 10px;
+      bottom: 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 4;
+    }
+
+    .snap-caption {
+      position: absolute;
+      left: 0;
+      right: 60px;
+      bottom: 0;
+      background: rgba(7, 9, 13, 0.88);
+      border-top: 1px solid var(--line);
+      padding: 10px 12px;
+      z-index: 4;
+    }
+
+    .sync-banner {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(7, 9, 13, 0.88);
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .sync-banner.on {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+  <div id="syncBanner" class="sync-banner">Working...</div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-slot">
+        <button type="button" class="flat-btn" id="backBtn">&larr; Back</button>
+        <img src="./167.png" alt="GOMUTION" onerror="this.style.display='none'" />
+        <span class="brand-wordmark">GOMUTION</span>
+        <span id="netStatus" class="net-state">Live</span>
+      </div>
+
+      <div class="top-controls">
+        <input id="searchInput" class="flat-input" type="search" placeholder="Search builds, shorts, code..." />
+        <button type="button" class="flat-btn primary" id="openPublishBtn">+ Upload</button>
+        <a href="./gomoai.html?from=stream.html" class="flat-btn">Gomo AI</a>
+        <a href="./chat.html?from=stream.html" class="flat-btn">Chat</a>
+        <a href="./settings.html?section=stream&from=stream.html" class="flat-btn">Settings</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="creator-strip">
+    <div class="creator-identity">
+      <div class="avatar-slot" id="userAvatarSlot">
+        <img id="userAvatarImg" src="" alt="Profile" />
+        <span id="userAvatarInitials">GM</span>
+      </div>
+      <div>
+        <div class="creator-name" id="creatorDisplayName">Creator</div>
+        <div class="creator-sub" id="creatorStorageInfo">50 MB quota</div>
+      </div>
+    </div>
+
+    <div class="toggle-group">
+      <button type="button" class="toggle-btn shorts-toggle" id="openShortsSwipeBtn">Shorts Swipe View</button>
+      <a href="./settings.html?section=watchHistory&from=stream.html" class="flat-btn">Watch History</a>
+      <a href="./settings.html?section=storage&from=stream.html" class="flat-btn">500 MB Storage</a>
+    </div>
+  </section>
+
+  <section class="toggle-bar" aria-label="Section toggles">
+    <div class="toggle-group">
+      <button type="button" class="toggle-btn shorts-toggle active" data-sec="shorts">Shorts</button>
+      <button type="button" class="toggle-btn active" data-sec="videos">Video Tube</button>
+      <button type="button" class="toggle-btn active" data-sec="recommended">Recommended Builds</button>
+      <button type="button" class="toggle-btn active" data-sec="repos">Code &amp; Circuit Tree</button>
+      <button type="button" class="toggle-btn active" data-sec="following">Following Creators</button>
+      <button type="button" class="toggle-btn" data-sec="mine">My Uploads</button>
+    </div>
+    <span class="creator-sub" id="flowHint">Ordered dynamically by your activity</span>
+  </section>
+
+  <main id="dynamicFlow" class="stream-flow">
+    <section class="stream-block" id="block-shorts" data-block="shorts">
+      <div class="block-head">
+        <h2 class="block-title">Shorts (<span id="cnt-shorts">0</span>)</h2>
+        <span class="block-rank" id="rank-shorts">Flow 1</span>
+      </div>
+      <div id="shortsGrid" class="shorts-grid"></div>
+      <div id="shortsEmpty" class="empty-note" style="display:none;">No shorts available yet.</div>
+    </section>
+
+    <section class="stream-block" id="block-videos" data-block="videos">
+      <div class="block-head">
+        <h2 class="block-title">Video Tube (<span id="cnt-videos">0</span>)</h2>
+        <span class="block-rank" id="rank-videos">Flow 2</span>
+      </div>
+      <div id="videosGrid" class="tube-grid"></div>
+      <div id="videosEmpty" class="empty-note" style="display:none;">No videos available yet.</div>
+    </section>
+
+    <section class="stream-block" id="block-recommended" data-block="recommended">
+      <div class="block-head">
+        <h2 class="block-title">Recommended Builds (<span id="cnt-recommended">0</span>)</h2>
+        <span class="block-rank" id="rank-recommended">Flow 3</span>
+      </div>
+      <div id="recommendedGrid" class="tube-grid"></div>
+      <div id="recommendedEmpty" class="empty-note" style="display:none;">No recommended builds yet.</div>
+    </section>
+
+    <section class="stream-block" id="block-repos" data-block="repos">
+      <div class="block-head">
+        <h2 class="block-title">Code &amp; Circuit Tree (<span id="cnt-repos">0</span>)</h2>
+        <span class="block-rank" id="rank-repos">Flow 4</span>
+      </div>
+      <div id="repoLayout" class="repo-layout" style="display:none;">
+        <ul id="repoFileList" class="repo-files"></ul>
+        <div>
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <div>
+              <strong id="repoFileName" style="font-size:0.9rem;"></strong>
+              <div id="repoFileAuthor" class="entry-meta"></div>
+            </div>
+            <div class="entry-actions">
+              <button type="button" class="flat-btn" id="repoAskGomoAi">Ask Gomo AI</button>
+              <button type="button" class="flat-btn" id="repoAskChatAi">Ask Chat AI</button>
+              <button type="button" class="flat-btn" id="repoMessageCreator">Message Creator</button>
+              <button type="button" class="flat-btn" id="repoCopy">Copy</button>
+            </div>
+          </div>
+          <pre id="repoCodeOut" class="code-sheet"></pre>
+        </div>
+      </div>
+      <div id="repoEmpty" class="empty-note">No code or circuit files shared yet.</div>
+    </section>
+
+    <section class="stream-block" id="block-following" data-block="following">
+      <div class="block-head">
+        <h2 class="block-title">Following Creators (<span id="cnt-following">0</span>)</h2>
+        <span class="block-rank" id="rank-following">Flow 5</span>
+      </div>
+      <div id="followingGrid" class="tube-grid"></div>
+      <div id="followingEmpty" class="empty-note">Not following any creators yet.</div>
+    </section>
+
+    <section class="stream-block off" id="block-mine" data-block="mine">
+      <div class="block-head">
+        <h2 class="block-title">My Uploads (<span id="cnt-mine">0</span>)</h2>
+        <span class="block-rank" id="rank-mine">Flow 6</span>
+      </div>
+      <div id="mineList"></div>
+    </section>
+  </main>
+
+  <section id="watchDrawer" class="full-drawer" role="dialog" aria-modal="true">
+    <div class="drawer-inner">
+      <div class="drawer-head">
+        <button type="button" class="flat-btn" id="closeWatchBtn">&larr; Back</button>
+        <div class="entry-actions">
+          <button type="button" class="flat-btn" id="watchFollowBtn">Follow Creator</button>
+          <button type="button" class="flat-btn" id="watchChatBtn">Chat Creator</button>
+        </div>
+      </div>
+
+      <div class="watch-grid">
+        <div>
+          <div id="watchMount" class="media-frame" style="cursor:default;"></div>
+          <h1 id="watchTitle" style="font-size:1.15rem; font-weight:800; margin-top:12px;"></h1>
+          <div id="watchMeta" class="entry-meta" style="margin-top:4px;"></div>
+          <p id="watchDesc" style="font-size:0.86rem; color:var(--muted); margin-top:8px;"></p>
+
+          <ul id="watchBom" style="list-style:none; margin-top:12px; font-size:0.82rem;"></ul>
+
+          <div class="ai-box">
+            <div style="font-size:0.86rem; font-weight:700; margin-bottom:8px;">Ask AI About This Build</div>
+            <div class="entry-actions" style="margin-bottom:8px;">
+              <button type="button" class="toggle-btn active" id="pickGomoAi">gomoai.html</button>
+              <button type="button" class="toggle-btn" id="pickChatAi">chat.html</button>
+            </div>
+            <div class="entry-actions" style="margin-bottom:8px;">
+              <button type="button" class="mini-btn" data-q="How does this work step by step?">How it works</button>
+              <button type="button" class="mini-btn" data-q="What parts are needed?">Parts needed</button>
+              <button type="button" class="mini-btn" data-q="What safety checks apply?">Safety checks</button>
+            </div>
+            <form id="watchAiForm" style="display:flex; gap:8px;">
+              <input id="watchAiInput" class="flat-input" type="text" placeholder="Ask a question..." required style="flex:1;" />
+              <button type="submit" class="flat-btn primary" id="watchAiSubmit">Ask Gomo AI</button>
+            </form>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:0.9rem; font-weight:800; margin-bottom:10px;" id="watchRelatedTitle">More From Creator</h3>
+          <div id="watchRelatedList" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shortsDrawer" class="full-drawer" style="padding:0;" role="dialog" aria-modal="true">
+    <div class="drawer-head" style="padding:12px 18px; margin:0;">
+      <button type="button" class="flat-btn" id="closeShortsDrawerBtn">&larr; Back</button>
+      <span style="font-size:0.85rem; font-weight:800;">SHORTS</span>
+      <button type="button" class="flat-btn primary" id="shortsDrawerUploadBtn">+ Short</button>
+    </div>
+    <div id="snapFeed" class="snap-viewer"></div>
+  </section>
+
+  <section id="publishDrawer" class="full-drawer" role="dialog" aria-modal="true">
+    <div class="drawer-inner" style="max-width:620px;">
+      <div class="drawer-head">
+        <h2 style="font-size:1.05rem; font-weight:800;">Upload Build</h2>
+        <button type="button" class="flat-btn" id="closePublishBtn">&larr; Back</button>
+      </div>
+
+      <form id="publishForm">
+        <div class="form-row">
+          <label for="pubType">Type</label>
+          <select id="pubType">
+            <option value="video">Video</option>
+            <option value="short">Short</option>
+            <option value="code">Code / Circuit File</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="pubFile">File</label>
+          <input id="pubFile" type="file" />
+          <div id="pubFileInfo" class="entry-meta" style="margin-top:4px;"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="pubYtUrl">YouTube Link</label>
+          <div style="display:flex; gap:8px;">
+            <input id="pubYtUrl" type="url" placeholder="https://www.youtube.com/watch?v=... or /shorts/..." />
+            <button type="button" class="flat-btn" id="fetchYtBtn">Fetch</button>
+          </div>
+          <div id="pubYtStatus" class="entry-meta" style="margin-top:4px;"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="pubTitle">Title</label>
+          <input id="pubTitle" type="text" required />
+        </div>
+
+        <div class="form-row">
+          <label for="pubCategory">Category</label>
+          <input id="pubCategory" type="text" placeholder="Robotics, Circuits, Software..." required />
+        </div>
+
+        <div class="form-row">
+          <label for="pubParts">Parts (comma-separated)</label>
+          <input id="pubParts" type="text" />
+        </div>
+
+        <div class="form-row">
+          <label for="pubSummary">Notes</label>
+          <textarea id="pubSummary" rows="4" required></textarea>
+        </div>
+
+        <button type="submit" class="flat-btn primary" style="width:100%; justify-content:center;">Publish</button>
+      </form>
+    </div>
+  </section>
+
+  <script src="./js/core.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const C = window.GomutionCore;
+      if (C && typeof C.ensureBrandAssets === "function") {
+        try { C.ensureBrandAssets(); } catch (_e) {}
+      }
+
+      function esc(v) {
+        return String(v || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function safeMedia(url, fallback) {
+        const s = String(url || "").trim();
+        if (!s) return fallback || "";
+        if (C && typeof C.isSafeMediaUrl === "function") {
+          return C.isSafeMediaUrl(s) ? s : (fallback || "");
+        }
+        if (/^(https?:\/\/|data:image\/|data:video\/|blob:|\.?\/)/i.test(s) && !/^javascript:/i.test(s)) {
+          return s;
+        }
+        return fallback || "";
+      }
+
+      function setBusy(on, text) {
+        const el = document.getElementById("syncBanner");
+        if (text) el.textContent = text;
+        el.classList.toggle("on", Boolean(on));
+      }
+
+      function fmtTime(s) {
+        if (!isFinite(s) || s < 0) return "0:00";
+        const m = Math.floor(s / 60);
+        const sec = Math.floor(s % 60);
+        return m + ":" + String(sec).padStart(2, "0");
+      }
+
+      function updateNet() {
+        const el = document.getElementById("netStatus");
+        if (!el) return;
+        if (navigator.onLine) {
+          el.textContent = "Live";
+          el.classList.remove("offline");
+        } else {
+          el.textContent = "Queued";
+          el.classList.add("offline");
+        }
+      }
+      window.addEventListener("online", () => { updateNet(); flushQueue(); });
+      window.addEventListener("offline", updateNet);
+      updateNet();
+
+      let user = {
+        storageKey: "",
+        email: "",
+        firstName: "",
+        lastName: "",
+        fullName: "",
+        avatarUrl: "",
+        coverUrl: "",
+        quotaMb: 50,
+        usedMb: 0
+      };
+
+      (function resolveSession() {
+        try {
+          if (C && typeof C.getDeviceSession === "function") {
+            const s = C.getDeviceSession();
+            if (s && s.email) {
+              user.storageKey = s.storageKey || ("usr_" + s.email.toLowerCase().replace(/[^a-z0-9]/g, "_"));
+              user.email = s.email;
+              user.fullName = s.fullName || "";
+            }
+          }
+          const tr = window.localStorage.getItem("gomution_timed_auth");
+          if (tr) {
+            const t = JSON.parse(tr);
+            if (t && t.email && Number(t.expiresAt) > Date.now()) {
+              user.storageKey = t.storageKey || user.storageKey;
+              user.email = t.email;
+              user.fullName = t.fullName || user.fullName;
+            }
+          }
+        } catch (_e) {}
+
+        if (!user.email || !user.storageKey) {
+          window.location.replace("./auth.html?mode=signin&next=stream.html");
+        }
+      })();
+
+      let videos = [];
+      let repos = [];
+      let selectedRepoId = null;
+      let currentWatch = null;
+      let aiTarget = window.localStorage.getItem("gm_ai_target_" + user.storageKey) || "gomoai";
+
+      const likesSet = new Set(JSON.parse(window.localStorage.getItem("gm_likes_" + user.storageKey) || "[]"));
+      const followSet = new Set(JSON.parse(window.localStorage.getItem("gm_follow_" + user.storageKey) || "[]"));
+      let historyList = JSON.parse(window.localStorage.getItem("gm_hist_" + user.storageKey) || "[]");
+      let resumeMap = JSON.parse(window.localStorage.getItem("gm_res_" + user.storageKey) || "{}");
+      let interestList = JSON.parse(window.localStorage.getItem("gm_int_" + user.storageKey) || "[]");
+
+      const DEFAULT_FLOW = {
+        enabled: {
+          shorts: true,
+          videos: true,
+          recommended: true,
+          repos: true,
+          following: true,
+          mine: false
+        },
+        activity: {
+          shorts: 20,
+          videos: 15,
+          recommended: 10,
+          repos: 10,
+          following: 5,
+          mine: 1
+        }
+      };
+
+      let flowState = (() => {
+        try {
+          const raw = JSON.parse(window.localStorage.getItem("gm_flow_" + user.storageKey) || "null");
+          if (raw && raw.enabled && raw.activity) return raw;
+        } catch (_e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_FLOW));
+      })();
+
+      function saveFlow() {
+        try {
+          window.localStorage.setItem("gm_flow_" + user.storageKey, JSON.stringify(flowState));
+        } catch (_e) {}
+      }
+
+      function bumpActivity(sec, pts) {
+        if (!(sec in flowState.activity)) return;
+        flowState.activity[sec] += (pts || 4);
+        saveFlow();
+        applyFlowOrder();
+      }
+
+      function applyFlowOrder() {
+        const container = document.getElementById("dynamicFlow");
+        const keys = Object.keys(flowState.enabled);
+        const sorted = [...keys].sort((a, b) => (flowState.activity[b] || 0) - (flowState.activity[a] || 0));
+
+        sorted.forEach((key, idx) => {
+          const btn = document.querySelector('[data-sec="' + key + '"]');
+          const block = document.getElementById("block-" + key);
+          const rank = document.getElementById("rank-" + key);
+          const isOn = Boolean(flowState.enabled[key]);
+
+          if (btn) btn.classList.toggle("active", isOn);
+          if (block) {
+            block.classList.toggle("off", !isOn);
+            container.appendChild(block);
+          }
+          if (rank) rank.textContent = "Flow " + (idx + 1);
+        });
+      }
+
+      document.querySelectorAll("[data-sec]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-sec");
+          const next = !flowState.enabled[key];
+          flowState.enabled[key] = next;
+          if (next) flowState.activity[key] = (flowState.activity[key] || 0) + 6;
+          saveFlow();
+          applyFlowOrder();
+        });
+      });
+
+      function queueOp(op) {
+        try {
+          const k = "gm_q_" + user.storageKey;
+          const arr = JSON.parse(window.localStorage.getItem(k) || "[]");
+          arr.push(op);
+          window.localStorage.setItem(k, JSON.stringify(arr));
+        } catch (_e) {}
+      }
+
+      async function flushQueue() {
+        if (!navigator.onLine || !C || typeof C.rtdb !== "function") return;
+        const k = "gm_q_" + user.storageKey;
+        let arr = [];
+        try { arr = JSON.parse(window.localStorage.getItem(k) || "[]"); } catch (_e) {}
+        if (!arr.length) return;
+        window.localStorage.removeItem(k);
+        for (const item of arr) {
+          try { await C.rtdb(item.path, item.method, item.payload); } catch (_e) { queueOp(item); }
+        }
+      }
+
+      function isMine(item) {
+        if (!item) return false;
+        if (item.ownerKey && item.ownerKey === user.storageKey) return true;
+        if (item.creatorEmail && item.creatorEmail.toLowerCase() === user.email.toLowerCase()) return true;
+        return false;
+      }
+
+      function initialsFor(f, l, full) {
+        const a = String(f || "").trim();
+        const b = String(l || "").trim();
+        if (a && b) return (a[0] + b[0]).toUpperCase();
+        const parts = String(full || user.email || "GM").trim().split(/\s+/);
+        return parts.length > 1 ? (parts[0][0] + parts[1][0]).toUpperCase() : parts[0].slice(0, 2).toUpperCase();
+      }
+
+      function renderIdentity() {
+        document.getElementById("creatorDisplayName").textContent = user.fullName || user.email;
+        document.getElementById("creatorStorageInfo").textContent = user.usedMb.toFixed(1) + " / " + user.quotaMb + " MB";
+
+        const initSpan = document.getElementById("userAvatarInitials");
+        const avImg = document.getElementById("userAvatarImg");
+        const safeAv = safeMedia(user.avatarUrl, "");
+        if (safeAv) {
+          avImg.src = safeAv;
+          avImg.style.display = "block";
+          initSpan.style.display = "none";
+        } else {
+          initSpan.textContent = initialsFor(user.firstName, user.lastName, user.fullName);
+          initSpan.style.display = "block";
+          avImg.style.display = "none";
+        }
+      }
+
+      async function loadData() {
+        await flushQueue();
+        if (!C || typeof C.rtdb !== "function") {
+          renderAll();
+          return;
+        }
+        try {
+          const prof = await C.rtdb("users/" + user.storageKey, "GET");
+          if (!prof || typeof prof !== "object") {
+            window.location.replace("./auth.html?mode=signup&next=stream.html");
+            return;
+          }
+          user.firstName = prof.firstName || "";
+          user.lastName = prof.lastName || "";
+          user.fullName = prof.fullName || (user.firstName + " " + user.lastName).trim();
+          user.avatarUrl = prof.avatarUrl || prof.photoUrl || "";
+          user.coverUrl = prof.coverUrl || prof.bannerUrl || "";
+          user.quotaMb = Number(prof.storageQuotaMb) || 50;
+          user.usedMb = Number(prof.storageUsedMb) || 0;
+
+          const vNode = await C.rtdb("gomution/streamVideos", "GET");
+          videos = vNode && typeof vNode === "object"
+            ? Object.keys(vNode).map((k) => ({ id: k, ...vNode[k] })).filter((x) => x && x.title).sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
+            : [];
+
+          const rNode = await C.rtdb("gomution/streamRepos", "GET");
+          repos = rNode && typeof rNode === "object"
+            ? Object.keys(rNode).map((k) => ({ id: k, ...rNode[k] })).filter((x) => x && x.filename).sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
+            : [];
+        } catch (_e) {}
+
+        renderAll();
+      }
+
+      function isShort(v) {
+        return Boolean(v && (v.isShort === true || String(v.fileFormat || "").toLowerCase() === "short"));
+      }
+
+      function thumbOf(v) {
+        if (v.poster && v.poster !== "./167.png") return safeMedia(v.poster, "./167.png");
+        if (v.youtubeId && /^[a-zA-Z0-9_-]{11}$/.test(v.youtubeId)) {
+          return "https://i.ytimg.com/vi/" + v.youtubeId + "/hqdefault.jpg";
+        }
+        return "./167.png";
+      }
+
+      function renderShorts(q) {
+        const grid = document.getElementById("shortsGrid");
+        const empty = document.getElementById("shortsEmpty");
+        const ql = String(q || "").trim().toLowerCase();
+        const list = videos.filter((v) => isShort(v) && (!ql || String(v.title || "").toLowerCase().includes(ql) || String(v.category || "").toLowerCase().includes(ql)));
+        document.getElementById("cnt-shorts").textContent = String(list.length);
+
+        if (!list.length) {
+          grid.innerHTML = "";
+          empty.style.display = "block";
+          return;
+        }
+        empty.style.display = "none";
+        grid.innerHTML = list.map((s) => {
+          const vUrl = safeMedia(s.videoUrl, "");
+          const th = thumbOf(s);
+          return `
+            <div class="short-frame" data-snap-start="${esc(s.id)}">
+              ${vUrl && !s.youtubeId
+                ? `<video src="${esc(vUrl)}" poster="${esc(th)}" muted loop playsinline preload="metadata"></video>`
+                : `<img src="${esc(th)}" alt="${esc(s.title)}" />`
+              }
+            </div>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-snap-start]").forEach((el) => {
+          el.addEventListener("click", () => {
+            bumpActivity("shorts", 8);
+            openShortsSwipe(el.getAttribute("data-snap-start"));
+          });
+        });
+      }
+
+      function videoCardHtml(v, secKey) {
+        const liked = likesSet.has(v.id);
+        const likes = Number(v.likes || 0) + (liked ? 1 : 0);
+        const cid = v.ownerKey || v.creatorEmail || v.creator || "";
+        const following = followSet.has(cid);
+        const vUrl = safeMedia(v.videoUrl, "");
+        const th = thumbOf(v);
+        const direct = Boolean(vUrl && !v.youtubeId);
+
+        return `
+          <article class="video-entry" data-vcard="${esc(v.id)}">
+            <div class="media-frame" data-open-w="${esc(v.id)}" data-from-sec="${esc(secKey)}">
+              <div class="ff-tag" id="ff_${esc(v.id)}">2x</div>
+              ${direct
+                ? `<video class="auto-vid" src="${esc(vUrl)}" poster="${esc(th)}" muted playsinline preload="metadata"></video>`
+                : `<img src="${esc(th)}" alt="${esc(v.title)}" />`
+              }
+              <div class="hud-bar" onclick="event.stopPropagation()">
+                <div class="scrub-rail" data-scrub="${esc(v.id)}">
+                  <div class="scrub-fill" id="fill_${esc(v.id)}"></div>
+                </div>
+                <div class="hud-row">
+                  <div style="display:flex; gap:5px; align-items:center;">
+                    <button type="button" class="mini-btn" data-play="${esc(v.id)}">Play</button>
+                    <button type="button" class="mini-btn" data-fwd="${esc(v.id)}">+10s</button>
+                    <span id="tm_${esc(v.id)}">0:00</span>
+                  </div>
+                  <span>${esc(v.fileFormat || (v.youtubeId ? "YouTube" : "Video"))}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="entry-title" data-open-w="${esc(v.id)}" data-from-sec="${esc(secKey)}">${esc(v.title)}</div>
+            <div class="entry-meta">${esc(v.creator || "Creator")} &bull; ${esc(v.category || "Build")}</div>
+            <div class="entry-actions">
+              <button type="button" class="flat-btn" data-like="${esc(v.id)}">&#9829; ${likes}</button>
+              <button type="button" class="flat-btn" data-follow="${esc(cid)}">${following ? "Following" : "Follow"}</button>
+              <button type="button" class="flat-btn" data-ai-quick="${esc(v.id)}">Ask Gomo AI</button>
+              <button type="button" class="flat-btn" data-open-w="${esc(v.id)}" data-from-sec="${esc(secKey)}">Watch</button>
+            </div>
+          </article>
+        `;
+      }
+
+      function wireCards(root, secKey) {
+        root.querySelectorAll("[data-vcard]").forEach((card) => {
+          const id = card.getAttribute("data-vcard");
+          const frame = card.querySelector(".media-frame");
+          const vid = card.querySelector("video");
+          const ff = card.querySelector("#ff_" + CSS.escape(id));
+          const fill = card.querySelector("#fill_" + CSS.escape(id));
+          const tm = card.querySelector("#tm_" + CSS.escape(id));
+          const scrub = card.querySelector('[data-scrub="' + CSS.escape(id) + '"]');
+          const playBtn = card.querySelector('[data-play="' + CSS.escape(id) + '"]');
+
+          if (vid) {
+            const saved = resumeMap[id];
+            if (saved && saved.seconds > 3) {
+              vid.addEventListener("loadedmetadata", () => {
+                if (saved.seconds < vid.duration - 2) vid.currentTime = saved.seconds;
+              }, { once: true });
+            }
+            vid.addEventListener("play", () => {
+              if (playBtn) playBtn.textContent = "Pause";
+            });
+            vid.addEventListener("pause", () => {
+              if (playBtn) playBtn.textContent = "Play";
+            });
+            vid.addEventListener("timeupdate", () => {
+              if (vid.duration > 0) {
+                const pct = (vid.currentTime / vid.duration) * 100;
+                if (fill) fill.style.width = pct + "%";
+                if (tm) tm.textContent = fmtTime(vid.currentTime) + " / " + fmtTime(vid.duration);
+                resumeMap[id] = { seconds: vid.currentTime, percent: Math.round(pct) };
+                window.localStorage.setItem("gm_res_" + user.storageKey, JSON.stringify(resumeMap));
+              }
+            });
+            if (scrub) {
+              scrub.addEventListener("click", (e) => {
+                const r = scrub.getBoundingClientRect();
+                const ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+                if (vid.duration > 0) vid.currentTime = ratio * vid.duration;
+              });
+            }
+            if (playBtn) {
+              playBtn.addEventListener("click", () => {
+                if (vid.paused) { vid.muted = false; vid.play().catch(() => {}); }
+                else { vid.pause(); }
+              });
+            }
+            const fwdBtn = card.querySelector('[data-fwd="' + CSS.escape(id) + '"]');
+            if (fwdBtn) {
+              fwdBtn.addEventListener("click", () => {
+                if (vid.duration > 0) vid.currentTime = Math.min(vid.duration, vid.currentTime + 10);
+              });
+            }
+
+            let timer = null;
+            let held = false;
+            frame.addEventListener("pointerdown", () => {
+              held = false;
+              timer = setTimeout(() => {
+                held = true;
+                vid.playbackRate = 2.0;
+                if (vid.paused) vid.play().catch(() => {});
+                if (ff) ff.classList.add("on");
+              }, 260);
+            });
+            const release = (e) => {
+              clearTimeout(timer);
+              vid.playbackRate = 1.0;
+              if (ff) ff.classList.remove("on");
+              if (held && e) { e.stopPropagation(); e.preventDefault(); }
+            };
+            frame.addEventListener("pointerup", release);
+            frame.addEventListener("pointerleave", release);
+            frame.addEventListener("pointercancel", release);
+          }
+        });
+
+        root.querySelectorAll("[data-open-w]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const id = el.getAttribute("data-open-w");
+            const s = el.getAttribute("data-from-sec") || secKey;
+            if (s) bumpActivity(s, 6);
+            const item = videos.find((x) => x.id === id);
+            if (item) openWatch(item);
+          });
+        });
+
+        root.querySelectorAll("[data-like]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-like");
+            if (likesSet.has(id)) likesSet.delete(id); else likesSet.add(id);
+            window.localStorage.setItem("gm_likes_" + user.storageKey, JSON.stringify(Array.from(likesSet)));
+            renderAll();
+          });
+        });
+
+        root.querySelectorAll("[data-follow]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const cid = btn.getAttribute("data-follow");
+            if (!cid) return;
+            if (followSet.has(cid)) followSet.delete(cid); else followSet.add(cid);
+            window.localStorage.setItem("gm_follow_" + user.storageKey, JSON.stringify(Array.from(followSet)));
+            bumpActivity("following", 10);
+            renderAll();
+          });
+        });
+
+        root.querySelectorAll("[data-ai-quick]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const item = videos.find((x) => x.id === btn.getAttribute("data-ai-quick"));
+            if (item) sendToAi(item, "Explain how this build works.", "gomoai");
+          });
+        });
+
+        if ("IntersectionObserver" in window) {
+          const obs = new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+              const v = en.target;
+              if (en.isIntersecting && en.intersectionRatio >= 0.7) v.play().catch(() => {});
+              else v.pause();
+            });
+          }, { threshold: [0.25, 0.7] });
+          root.querySelectorAll(".auto-vid").forEach((v) => obs.observe(v));
+        }
+      }
+
+      function renderVideos(q) {
+        const grid = document.getElementById("videosGrid");
+        const empty = document.getElementById("videosEmpty");
+        const ql = String(q || "").trim().toLowerCase();
+        const list = videos.filter((v) => !isMine(v) && !isShort(v) && (!ql || String(v.title || "").toLowerCase().includes(ql) || String(v.category || "").toLowerCase().includes(ql) || String(v.creator || "").toLowerCase().includes(ql)));
+        document.getElementById("cnt-videos").textContent = String(list.length);
+
+        if (!list.length) {
+          grid.innerHTML = "";
+          empty.style.display = "block";
+          return;
+        }
+        empty.style.display = "none";
+        grid.innerHTML = list.map((v) => videoCardHtml(v, "videos")).join("");
+        wireCards(grid, "videos");
+      }
+
+      function renderRecommended() {
+        const grid = document.getElementById("recommendedGrid");
+        const empty = document.getElementById("recommendedEmpty");
+        const pool = videos.filter((v) => !isMine(v));
+        if (!pool.length) {
+          document.getElementById("cnt-recommended").textContent = "0";
+          grid.innerHTML = "";
+          empty.style.display = "block";
+          return;
+        }
+        const matched = interestList.length
+          ? pool.filter((v) => interestList.some((t) => String(v.title || "").toLowerCase().includes(t) || String(v.category || "").toLowerCase().includes(t)))
+          : pool.slice(0, 6);
+        const list = matched.length ? matched : pool.slice(0, 6);
+        document.getElementById("cnt-recommended").textContent = String(list.length);
+        empty.style.display = "none";
+        grid.innerHTML = list.map((v) => videoCardHtml(v, "recommended")).join("");
+        wireCards(grid, "recommended");
+      }
+
+      function renderFollowing() {
+        const grid = document.getElementById("followingGrid");
+        const empty = document.getElementById("followingEmpty");
+        const list = videos.filter((v) => {
+          if (isMine(v)) return false;
+          const cid = v.ownerKey || v.creatorEmail || v.creator || "";
+          return followSet.has(cid);
+        });
+        document.getElementById("cnt-following").textContent = String(list.length);
+        if (!list.length) {
+          grid.innerHTML = "";
+          empty.style.display = "block";
+          return;
+        }
+        empty.style.display = "none";
+        grid.innerHTML = list.map((v) => videoCardHtml(v, "following")).join("");
+        wireCards(grid, "following");
+      }
+
+      function renderRepos(q) {
+        const layout = document.getElementById("repoLayout");
+        const empty = document.getElementById("repoEmpty");
+        const ql = String(q || "").trim().toLowerCase();
+        const list = repos.filter((r) => !isMine(r) && (!ql || String(r.filename || "").toLowerCase().includes(ql) || String(r.category || "").toLowerCase().includes(ql)));
+        document.getElementById("cnt-repos").textContent = String(list.length);
+
+        if (!list.length) {
+          layout.style.display = "none";
+          empty.style.display = "block";
+          return;
+        }
+        layout.style.display = "grid";
+        empty.style.display = "none";
+        if (!list.some((x) => x.id === selectedRepoId)) selectedRepoId = list[0].id;
+
+        const ul = document.getElementById("repoFileList");
+        ul.innerHTML = list.map((f) => `
+          <li>
+            <button type="button" class="repo-file-btn ${f.id === selectedRepoId ? "active" : ""}" data-rselect="${esc(f.id)}">
+              <span>${esc(f.filename)}</span>
+              <span>${esc(f.fileFormat || "FILE")}</span>
+            </button>
+          </li>
+        `).join("");
+
+        const cur = list.find((x) => x.id === selectedRepoId) || list[0];
+        document.getElementById("repoFileName").textContent = cur.filename;
+        document.getElementById("repoFileAuthor").textContent = (cur.author || "Creator") + " • " + (cur.category || "Code");
+        document.getElementById("repoCodeOut").textContent = cur.content || cur.summary || "";
+
+        document.getElementById("repoAskGomoAi").onclick = () => {
+          bumpActivity("repos", 6);
+          sendRawToAi("File " + cur.filename + ": " + String(cur.content || cur.summary || "").slice(0, 400), "gomoai");
+        };
+        document.getElementById("repoAskChatAi").onclick = () => {
+          bumpActivity("repos", 6);
+          sendRawToAi("File " + cur.filename + ": " + String(cur.content || cur.summary || "").slice(0, 400), "chat");
+        };
+        document.getElementById("repoMessageCreator").onclick = () => {
+          window.location.href = "./chat.html?to=" + encodeURIComponent(cur.creatorEmail || cur.ownerKey || "") + "&name=" + encodeURIComponent(cur.author || "Creator");
+        };
+
+        ul.querySelectorAll("[data-rselect]").forEach((b) => {
+          b.addEventListener("click", () => {
+            bumpActivity("repos", 4);
+            selectedRepoId = b.getAttribute("data-rselect");
+            renderRepos(document.getElementById("searchInput").value);
+          });
+        });
+      }
+
+      document.getElementById("repoCopy").addEventListener("click", async () => {
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(document.getElementById("repoCodeOut").textContent);
+        }
+      });
+
+      function renderMine() {
+        const box = document.getElementById("mineList");
+        const myV = videos.filter((v) => isMine(v));
+        const myR = repos.filter((r) => isMine(r));
+        document.getElementById("cnt-mine").textContent = String(myV.length + myR.length);
+
+        if (!myV.length && !myR.length) {
+          box.innerHTML = `<div class="empty-note">No uploads yet.</div>`;
+          return;
+        }
+
+        box.innerHTML = [
+          ...myV.map((v) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); gap:10px;">
+              <div><strong>${esc(v.title)}</strong> <span class="entry-meta">(${isShort(v) ? "Short" : "Video"})</span></div>
+              <button type="button" class="flat-btn" data-delv="${esc(v.id)}">Delete</button>
+            </div>
+          `),
+          ...myR.map((r) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); gap:10px;">
+              <div><strong>${esc(r.filename)}</strong> <span class="entry-meta">(${esc(r.fileFormat || "File")})</span></div>
+              <button type="button" class="flat-btn" data-delr="${esc(r.id)}">Delete</button>
+            </div>
+          `)
+        ].join("");
+
+        box.querySelectorAll("[data-delv]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.getAttribute("data-delv");
+            setBusy(true, "Deleting...");
+            try {
+              if (C && typeof C.rtdb === "function") await C.rtdb("gomution/streamVideos/" + id, "DELETE");
+              videos = videos.filter((x) => x.id !== id);
+              renderAll();
+            } finally { setBusy(false); }
+          });
+        });
+
+        box.querySelectorAll("[data-delr]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.getAttribute("data-delr");
+            setBusy(true, "Deleting...");
+            try {
+              if (C && typeof C.rtdb === "function") await C.rtdb("gomution/streamRepos/" + id, "DELETE");
+              repos = repos.filter((x) => x.id !== id);
+              renderAll();
+            } finally { setBusy(false); }
+          });
+        });
+      }
+
+      function recordHistory(v) {
+        const pos = resumeMap[v.id] || { seconds: 0, percent: 15 };
+        historyList = [
+          {
+            id: v.id,
+            title: v.title,
+            creator: v.creator || "Creator",
+            category: v.category || "Build",
+            poster: thumbOf(v),
+            progressPercent: pos.percent || 15,
+            watchedAt: Date.now()
+          },
+          ...historyList.filter((h) => h.id !== v.id)
+        ].slice(0, 60);
+        window.localStorage.setItem("gm_hist_" + user.storageKey, JSON.stringify(historyList));
+
+        if (v.category && !interestList.includes(v.category.toLowerCase())) {
+          interestList.unshift(v.category.toLowerCase());
+          interestList = interestList.slice(0, 15);
+          window.localStorage.setItem("gm_int_" + user.storageKey, JSON.stringify(interestList));
+        }
+        renderRecommended();
+      }
+
+      function sendToAi(v, q, dest) {
+        const ctx = "Build: " + (v ? v.title : "") + " by " + (v ? (v.creator || "Creator") : "");
+        sendRawToAi(ctx + " — " + q, dest || aiTarget, v);
+      }
+
+      function sendRawToAi(promptText, dest, v) {
+        const engine = dest || aiTarget || "gomoai";
+        try {
+          window.localStorage.setItem("gomution_ai_handoff_prompt", JSON.stringify({
+            prompt: promptText,
+            target: engine,
+            videoId: v ? v.id : "",
+            videoTitle: v ? v.title : "",
+            createdAt: Date.now()
+          }));
+          window.sessionStorage.setItem("gomution_ai_handoff_prompt", promptText);
+        } catch (_e) {}
+
+        if (engine === "chat") {
+          window.location.href = "./chat.html?mode=ai&from=stream.html&aiPrompt=" + encodeURIComponent(promptText);
+        } else {
+          window.location.href = "./gomoai.html?from=stream.html&aiPrompt=" + encodeURIComponent(promptText);
+        }
+      }
+
+      function syncAiButtons() {
+        document.getElementById("pickGomoAi").classList.toggle("active", aiTarget === "gomoai");
+        document.getElementById("pickChatAi").classList.toggle("active", aiTarget === "chat");
+        document.getElementById("watchAiSubmit").textContent = aiTarget === "chat" ? "Ask Chat AI" : "Ask Gomo AI";
+      }
+
+      document.getElementById("pickGomoAi").addEventListener("click", () => {
+        aiTarget = "gomoai";
+        window.localStorage.setItem("gm_ai_target_" + user.storageKey, aiTarget);
+        syncAiButtons();
+      });
+
+      document.getElementById("pickChatAi").addEventListener("click", () => {
+        aiTarget = "chat";
+        window.localStorage.setItem("gm_ai_target_" + user.storageKey, aiTarget);
+        syncAiButtons();
+      });
+
+      function closeWatchDrawer() {
+        const mount = document.getElementById("watchMount");
+        mount.querySelectorAll("video").forEach((v) => v.pause());
+        mount.innerHTML = "";
+        document.getElementById("watchDrawer").classList.remove("open");
+        currentWatch = null;
+      }
+
+      function openWatch(v) {
+        currentWatch = v;
+        recordHistory(v);
+        syncAiButtons();
+
+        const mount = document.getElementById("watchMount");
+        const vUrl = safeMedia(v.videoUrl, "");
+        const th = thumbOf(v);
+
+        if (v.youtubeId && /^[a-zA-Z0-9_-]{11}$/.test(v.youtubeId)) {
+          mount.innerHTML = `<iframe style="width:100%;height:100%;border:none;" src="https://www.youtube-nocookie.com/embed/${esc(v.youtubeId)}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        } else if (vUrl) {
+          mount.innerHTML = `<video id="wVid" src="${esc(vUrl)}" poster="${esc(th)}" controls autoplay playsinline></video>`;
+          const wv = document.getElementById("wVid");
+          const saved = resumeMap[v.id];
+          if (wv && saved && saved.seconds > 3) {
+            wv.addEventListener("loadedmetadata", () => {
+              if (saved.seconds < wv.duration - 2) wv.currentTime = saved.seconds;
+            }, { once: true });
+          }
+          if (wv) {
+            wv.addEventListener("timeupdate", () => {
+              if (wv.duration > 0) {
+                const pct = Math.round((wv.currentTime / wv.duration) * 100);
+                resumeMap[v.id] = { seconds: wv.currentTime, percent: pct };
+                window.localStorage.setItem("gm_res_" + user.storageKey, JSON.stringify(resumeMap));
+              }
+            });
+          }
+        } else {
+          mount.innerHTML = `<img src="${esc(th)}" alt="${esc(v.title)}" />`;
+        }
+
+        document.getElementById("watchTitle").textContent = v.title;
+        document.getElementById("watchMeta").textContent = (v.creator || "Creator") + " • " + (v.category || "Build");
+        document.getElementById("watchDesc").textContent = v.summary || "";
+
+        const parts = Array.isArray(v.components) ? v.components : (typeof v.components === "string" ? v.components.split(",").map((s) => s.trim()).filter(Boolean) : []);
+        document.getElementById("watchBom").innerHTML = parts.map((p) => `<li><label><input type="checkbox" /> ${esc(p)}</label></li>`).join("");
+
+        const cid = v.ownerKey || v.creatorEmail || v.creator || "";
+        const fBtn = document.getElementById("watchFollowBtn");
+        fBtn.textContent = followSet.has(cid) ? "Following" : "Follow Creator";
+        fBtn.onclick = () => {
+          if (!cid) return;
+          if (followSet.has(cid)) followSet.delete(cid); else followSet.add(cid);
+          window.localStorage.setItem("gm_follow_" + user.storageKey, JSON.stringify(Array.from(followSet)));
+          fBtn.textContent = followSet.has(cid) ? "Following" : "Follow Creator";
+          renderFollowing();
+        };
+
+        document.getElementById("watchChatBtn").onclick = () => {
+          window.location.href = "./chat.html?to=" + encodeURIComponent(v.creatorEmail || v.ownerKey || "") + "&name=" + encodeURIComponent(v.creator || "Creator");
+        };
+
+        const relPool = videos.filter((x) => !isMine(x) && x.id !== v.id).slice(0, 6);
+        document.getElementById("watchRelatedList").innerHTML = relPool.map((r) => `
+          <div style="display:flex; gap:10px; align-items:center; cursor:pointer;" data-rel="${esc(r.id)}">
+            <img src="${esc(thumbOf(r))}" alt="${esc(r.title)}" style="width:110px; aspect-ratio:16/9; object-fit:cover; border:1px solid var(--line);" />
+            <div>
+              <div style="font-size:0.84rem; font-weight:700;">${esc(r.title)}</div>
+              <div class="entry-meta">${esc(r.creator || "Creator")}</div>
+            </div>
+          </div>
+        `).join("") || `<div class="empty-note">No more builds.</div>`;
+
+        document.querySelectorAll("[data-rel]").forEach((row) => {
+          row.addEventListener("click", () => {
+            const nxt = videos.find((x) => x.id === row.getAttribute("data-rel"));
+            if (nxt) openWatch(nxt);
+          });
+        });
+
+        document.getElementById("watchDrawer").classList.add("open");
+      }
+
+      document.getElementById("closeWatchBtn").addEventListener("click", closeWatchDrawer);
+
+      document.getElementById("watchAiForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = document.getElementById("watchAiInput").value.trim();
+        if (q && currentWatch) sendToAi(currentWatch, q, aiTarget);
+      });
+
+      document.querySelectorAll("[data-q]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (currentWatch) sendToAi(currentWatch, btn.getAttribute("data-q"), aiTarget);
+        });
+      });
+
+      function closeShortsDrawer() {
+        document.getElementById("shortsDrawer").querySelectorAll("video").forEach((v) => v.pause());
+        document.getElementById("shortsDrawer").classList.remove("open");
+      }
+
+      function openShortsSwipe(startId) {
+        const list = videos.filter((v) => isShort(v));
+        const pool = list.length ? list : videos;
+        if (!pool.length) return openPublish("short");
+
+        const feed = document.getElementById("snapFeed");
+        feed.innerHTML = pool.map((v) => {
+          const liked = likesSet.has(v.id);
+          const cid = v.ownerKey || v.creatorEmail || v.creator || "";
+          const following = followSet.has(cid);
+          const vUrl = safeMedia(v.videoUrl, "");
+          const th = thumbOf(v);
+          return `
+            <div class="snap-item" data-sitem="${esc(v.id)}">
+              <div class="snap-stage">
+                ${vUrl && !v.youtubeId
+                  ? `<video class="snap-vid" src="${esc(vUrl)}" poster="${esc(th)}" loop playsinline controls></video>`
+                  : `<img src="${esc(th)}" alt="${esc(v.title)}" />`
+                }
+                <div class="snap-rail">
+                  <button type="button" class="flat-btn" data-slike="${esc(v.id)}">&#9829; ${Number(v.likes || 0) + (liked ? 1 : 0)}</button>
+                  <button type="button" class="flat-btn" data-sfol="${esc(cid)}">${following ? "Following" : "Follow"}</button>
+                  <button type="button" class="flat-btn" data-sai="${esc(v.id)}">Gomo AI</button>
+                </div>
+                <div class="snap-caption">
+                  <div style="font-size:0.86rem; font-weight:800;">${esc(v.title)}</div>
+                  <div class="entry-meta">${esc(v.creator || "Creator")} &bull; ${esc(v.category || "Build")}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("shortsDrawer").classList.add("open");
+
+        if (startId) {
+          const target = feed.querySelector('[data-sitem="' + CSS.escape(startId) + '"]');
+          if (target) target.scrollIntoView({ behavior: "instant" });
+        }
+
+        if ("IntersectionObserver" in window) {
+          const obs = new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+              const vid = en.target.querySelector("video");
+              const id = en.target.getAttribute("data-sitem");
+              if (en.isIntersecting && en.intersectionRatio >= 0.7) {
+                const item = videos.find((x) => x.id === id);
+                if (item) recordHistory(item);
+                if (vid) vid.play().catch(() => {});
+              } else if (vid) {
+                vid.pause();
+              }
+            });
+          }, { root: feed, threshold: 0.7 });
+          feed.querySelectorAll(".snap-item").forEach((el) => obs.observe(el));
+        }
+
+        feed.querySelectorAll("[data-slike]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const id = b.getAttribute("data-slike");
+            if (likesSet.has(id)) likesSet.delete(id); else likesSet.add(id);
+            window.localStorage.setItem("gm_likes_" + user.storageKey, JSON.stringify(Array.from(likesSet)));
+            openShortsSwipe(id);
+            renderAll();
+          });
+        });
+
+        feed.querySelectorAll("[data-sfol]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const cid = b.getAttribute("data-sfol");
+            if (!cid) return;
+            if (followSet.has(cid)) followSet.delete(cid); else followSet.add(cid);
+            window.localStorage.setItem("gm_follow_" + user.storageKey, JSON.stringify(Array.from(followSet)));
+            renderAll();
+          });
+        });
+
+        feed.querySelectorAll("[data-sai]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const item = videos.find((x) => x.id === b.getAttribute("data-sai"));
+            if (item) sendToAi(item, "Explain this short.", "gomoai");
+          });
+        });
+      }
+
+      document.getElementById("openShortsSwipeBtn").addEventListener("click", () => openShortsSwipe(""));
+      document.getElementById("closeShortsDrawerBtn").addEventListener("click", closeShortsDrawer);
+      document.getElementById("shortsDrawerUploadBtn").addEventListener("click", () => {
+        closeShortsDrawer();
+        openPublish("short");
+      });
+
+      let filePack = null;
+      let ytPack = null;
+
+      function openPublish(mode) {
+        if (mode) document.getElementById("pubType").value = mode;
+        document.getElementById("publishDrawer").classList.add("open");
+      }
+
+      function closePublishDrawer() {
+        filePack = null;
+        ytPack = null;
+        document.getElementById("publishDrawer").classList.remove("open");
+      }
+
+      document.getElementById("openPublishBtn").addEventListener("click", () => openPublish("video"));
+      document.getElementById("closePublishBtn").addEventListener("click", closePublishDrawer);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (document.getElementById("publishDrawer").classList.contains("open")) closePublishDrawer();
+        else if (document.getElementById("shortsDrawer").classList.contains("open")) closeShortsDrawer();
+        else if (document.getElementById("watchDrawer").classList.contains("open")) closeWatchDrawer();
+      });
+
+      function inspectVideo(file) {
+        return new Promise((res) => {
+          if (!file || !file.type.startsWith("video/")) return res({ poster: "", vertical: false });
+          const u = URL.createObjectURL(file);
+          const v = document.createElement("video");
+          v.muted = true; v.playsInline = true; v.preload = "metadata"; v.src = u;
+          let vertical = false;
+          const done = (poster) => { URL.revokeObjectURL(u); res({ poster, vertical }); };
+          v.onloadeddata = () => {
+            vertical = (v.videoHeight || 0) > (v.videoWidth || 1);
+            v.currentTime = Math.min(1.0, (v.duration || 1) * 0.25);
+          };
+          v.onseeked = () => {
+            try {
+              const c = document.createElement("canvas");
+              c.width = vertical ? 270 : 480;
+              c.height = vertical ? 480 : 270;
+              c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+              done(c.toDataURL("image/jpeg", 0.78));
+            } catch (_e) { done(""); }
+          };
+          v.onerror = () => done("");
+          setTimeout(() => done(""), 3000);
+        });
+      }
+
+      document.getElementById("pubFile").addEventListener("change", async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const ext = f.name.includes(".") ? f.name.split(".").pop().toUpperCase() : "FILE";
+        document.getElementById("pubFileInfo").textContent = ext + " • " + f.name;
+        if (!document.getElementById("pubTitle").value) {
+          document.getElementById("pubTitle").value = f.name.replace(/\.[^/.]+$/, "");
+        }
+        const info = await inspectVideo(f);
+        if (f.type.startsWith("video/")) {
+          document.getElementById("pubType").value = info.vertical ? "short" : "video";
+        } else {
+          document.getElementById("pubType").value = "code";
+        }
+        const rd = new FileReader();
+        rd.onload = () => {
+          filePack = {
+            name: f.name,
+            ext,
+            mime: f.type || "application/octet-stream",
+            vertical: info.vertical,
+            poster: info.poster,
+            data: typeof rd.result === "string" ? rd.result : ""
+          };
+        };
+        if (f.type.startsWith("text/") || /\.(js|html|css|py|ino|c|cpp|md|txt|json)$/i.test(f.name)) rd.readAsText(f);
+        else rd.readAsDataURL(f);
+      });
+
+      document.getElementById("fetchYtBtn").addEventListener("click", async () => {
+        const url = document.getElementById("pubYtUrl").value.trim();
+        const isSh = /youtube\.com\/shorts\//i.test(url);
+        const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        const st = document.getElementById("pubYtStatus");
+        if (!m) { st.textContent = "Invalid YouTube link."; return; }
+        let title = isSh ? "YouTube Short" : "YouTube Video";
+        try {
+          const r = await fetch("https://www.youtube.com/oembed?url=" + encodeURIComponent(url) + "&format=json");
+          if (r.ok) { const j = await r.json(); if (j && j.title) title = j.title; }
+        } catch (_e) {}
+        ytPack = { id: m[1], isShort: isSh, poster: "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg" };
+        if (isSh) document.getElementById("pubType").value = "short";
+        document.getElementById("pubTitle").value = title;
+        st.textContent = "Fetched: " + title;
+      });
+
+      document.getElementById("publishForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const mode = document.getElementById("pubType").value;
+        const title = document.getElementById("pubTitle").value.trim();
+        const category = document.getElementById("pubCategory").value.trim();
+        const parts = document.getElementById("pubParts").value.split(",").map((s) => s.trim()).filter(Boolean);
+        const summary = document.getElementById("pubSummary").value.trim();
+
+        setBusy(true, "Publishing...");
+        try {
+          const asMedia = mode === "video" || mode === "short" || Boolean(ytPack) || (filePack && filePack.mime.startsWith("video/"));
+          if (asMedia) {
+            const vidId = "vid_" + Date.now();
+            const shortFlag = mode === "short" || (ytPack && ytPack.isShort) || (filePack && filePack.vertical);
+            const item = {
+              id: vidId,
+              ownerKey: user.storageKey,
+              creatorEmail: user.email,
+              creator: user.fullName || user.email,
+              title,
+              category,
+              components: parts,
+              summary,
+              isShort: Boolean(shortFlag),
+              fileFormat: shortFlag ? "Short" : (ytPack ? "YouTube" : (filePack ? filePack.ext : "Video")),
+              youtubeId: ytPack ? ytPack.id : "",
+              videoUrl: filePack ? filePack.data : "",
+              poster: ytPack ? ytPack.poster : ((filePack && filePack.poster) || user.coverUrl || "./167.png"),
+              likes: 0,
+              createdAt: Date.now()
+            };
+            if (C && typeof C.rtdb === "function" && navigator.onLine) await C.rtdb("gomution/streamVideos/" + vidId, "PUT", item);
+            else queueOp({ path: "gomution/streamVideos/" + vidId, method: "PUT", payload: item });
+            videos.unshift(item);
+          } else {
+            const repoId = "repo_" + Date.now();
+            const item = {
+              id: repoId,
+              ownerKey: user.storageKey,
+              creatorEmail: user.email,
+              author: user.fullName || user.email,
+              filename: filePack ? filePack.name : (title.toLowerCase().replace(/\s+/g, "_") + ".txt"),
+              category,
+              components: parts,
+              summary,
+              fileFormat: filePack ? filePack.ext : "TEXT",
+              content: filePack && filePack.data && !filePack.data.startsWith("data:") ? filePack.data : summary,
+              createdAt: Date.now()
+            };
+            if (C && typeof C.rtdb === "function" && navigator.onLine) await C.rtdb("gomution/streamRepos/" + repoId, "PUT", item);
+            else queueOp({ path: "gomution/streamRepos/" + repoId, method: "PUT", payload: item });
+            repos.unshift(item);
+          }
+
+          flowState.enabled.mine = true;
+          saveFlow();
+          filePack = null;
+          ytPack = null;
+          document.getElementById("publishForm").reset();
+          document.getElementById("pubFileInfo").textContent = "";
+          document.getElementById("pubYtStatus").textContent = "";
+          document.getElementById("publishDrawer").classList.remove("open");
+          renderAll();
+        } finally {
+          setBusy(false);
+        }
+      });
+
+      document.getElementById("backBtn").addEventListener("click", () => {
+        if (window.history.length > 1) window.history.back();
+        else window.location.href = "./index.html";
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        const val = e.target.value.trim();
+        if (val.length >= 3 && !interestList.includes(val.toLowerCase())) {
+          interestList.unshift(val.toLowerCase());
+          interestList = interestList.slice(0, 15);
+          window.localStorage.setItem("gm_int_" + user.storageKey, JSON.stringify(interestList));
+        }
+        renderShorts(val);
+        renderVideos(val);
+        renderRepos(val);
+        renderRecommended();
+      });
+
+      function renderAll() {
+        const q = document.getElementById("searchInput").value;
+        renderIdentity();
+        renderShorts(q);
+        renderVideos(q);
+        renderRecommended();
+        renderRepos(q);
+        renderFollowing();
+        renderMine();
+        applyFlowOrder();
+      }
+
+      applyFlowOrder();
+      loadData();
+    })();
+  </script>
+</body>
+</html>
