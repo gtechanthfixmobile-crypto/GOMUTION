@@ -21,8 +21,8 @@
   <meta property="og:url" content="https://gomution.pages.dev/" />
   <meta property="og:image" content="https://gomution.pages.dev/167.png" />
   <link rel="icon" type="image/png" href="./167.png" />
-  <link rel="stylesheet" href="./css/global.css" />
-  <script src="./js/core.js"></script>
+  <link rel="stylesheet" href="./users_page_assets/All_css/global.css" />
+  <script src="./users_page_assets/All_js/core.js"></script>
 
   <style>
     :root {
@@ -354,6 +354,25 @@
       margin-top: 10px;
     }
 
+    .spotlight-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      color: var(--idx-muted);
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #34d399;
+      font-weight: 750;
+    }
+
     .spotlight-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -437,6 +456,15 @@
 
     .spotlight-link:hover {
       text-decoration: underline;
+    }
+
+    .spotlight-empty {
+      padding: 20px;
+      border-radius: var(--idx-radius);
+      border: 1px dashed var(--idx-border);
+      background: rgba(14, 21, 38, 0.55);
+      color: var(--idx-muted);
+      font-size: 0.88rem;
     }
 
     .deep-story-list {
@@ -883,13 +911,22 @@
           Featured <span class="fancy-display">Creator Spotlights</span>
         </h2>
         <p id="dynamicSpotlightIntro">
-          A closer look at standout tools, builds, and products shared by verified members on our
-          premium spotlight plan. When updates are published from the developer panel, they appear
-          right here so visitors can discover what active creators are offering.
+          Live creator spotlights pulled directly from GOMUTION's database and developer spotlight
+          controls—displaying active projects, builds, and featured creators in real time.
         </p>
       </div>
 
-      <div class="spotlight-grid" id="spotlightGrid"></div>
+      <div class="spotlight-toolbar">
+        <span class="live-indicator">
+          <span class="pulse-dot"></span>
+          <span id="spotlightLiveStatus">Live RTDB Feed Active</span>
+        </span>
+        <span id="spotlightLastSync">Syncing...</span>
+      </div>
+
+      <div class="spotlight-grid" id="spotlightGrid">
+        <div class="spotlight-empty">Loading live creator spotlights...</div>
+      </div>
     </section>
 
     <section aria-labelledby="purposeHeading">
@@ -1080,12 +1117,13 @@
       "use strict";
 
       const C = window.GomutionCore;
-      const FALLBACK_RTDB_URL = "https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com";
+      const FALLBACK_RTDB_URL = "https://gomution-default-rtdb.firebaseio.com";
       const LOCAL_CONTROLS_KEY = "gomution_page_controls_v1";
+      const LOCAL_SPOTLIGHTS_KEY = "gomution_live_spotlights_v1";
       const CHANNEL_NAME = "gomution_dev_sync_v1";
       const syncChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(CHANNEL_NAME) : null;
 
-      // 1. Dynamic Year
+      // 1. Dynamic Year & Brand Assets
       const yearEl = document.getElementById("idxYear");
       if (yearEl) {
         yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
@@ -1127,7 +1165,7 @@
         return /^(https?:\/\/|\.\.?\/|\/|data:image\/|data:video\/|blob:)/i.test(s);
       }
 
-      // 2. Developer Page Controls Integration (/gomution/pageControls)
+      // 2. Developer Page Controls Integration (/gomution/pageControls & /gomution/siteControls)
       function applyPageControls(controls) {
         if (!controls || typeof controls !== "object") return;
         const noticeBar = document.getElementById("globalNoticeBar");
@@ -1140,10 +1178,14 @@
           controls.targetHtml === "all" ||
           controls.targetHtml === "index.html";
 
+        const bannerMessage =
+          controls.bannerEnabled === false
+            ? ""
+            : String(controls.announcementBanner || controls.bannerText || "").trim();
+
         if (noticeBar) {
-          const text = appliesToPage ? String(controls.announcementBanner || "").trim() : "";
-          if (text) {
-            noticeBar.textContent = text;
+          if (appliesToPage && bannerMessage) {
+            noticeBar.textContent = bannerMessage;
             noticeBar.classList.add("visible");
           } else {
             noticeBar.textContent = "";
@@ -1155,7 +1197,7 @@
           maintBanner.classList.toggle("visible", Boolean(appliesToPage && controls.maintenanceMode));
         }
 
-        const signupsAllowed = controls.allowNewSignups !== false;
+        const signupsAllowed = controls.allowNewSignups !== false && controls.registrationOpen !== false;
         [headerCta, heroCta].forEach((btn) => {
           if (!btn) return;
           if (!signupsAllowed) {
@@ -1174,11 +1216,21 @@
           if (cached) applyPageControls(JSON.parse(cached));
         } catch (_e) {}
 
-        const remoteControls = await readRtdb("gomution/pageControls");
-        if (remoteControls && typeof remoteControls === "object") {
-          applyPageControls(remoteControls);
+        const [pageControls, siteControls] = await Promise.all([
+          readRtdb("gomution/pageControls"),
+          readRtdb("gomution/siteControls")
+        ]);
+
+        const merged = Object.assign(
+          {},
+          siteControls && typeof siteControls === "object" ? siteControls : {},
+          pageControls && typeof pageControls === "object" ? pageControls : {}
+        );
+
+        if (Object.keys(merged).length > 0) {
+          applyPageControls(merged);
           try {
-            window.localStorage?.setItem(LOCAL_CONTROLS_KEY, JSON.stringify(remoteControls));
+            window.localStorage?.setItem(LOCAL_CONTROLS_KEY, JSON.stringify(merged));
           } catch (_e) {}
         }
       }
@@ -1200,7 +1252,7 @@
             </p>
           `,
           spotlightIntro:
-            "A closer look at standout tools, builds, and products shared by verified members on our premium spotlight plan. When updates are published from the developer panel, they appear right here so visitors can discover what active creators are offering.",
+            "Live creator spotlights pulled directly from GOMUTION's database and developer spotlight controls—displaying active projects, builds, and featured creators in real time.",
           purposeIntro:
             "We sponsored and built GOMUTION because talented people deserve a dependable place where real skill, patience, and creativity count. Our aim is not to overwhelm you with confusion, but to give you a clear, encouraging environment where you can start small, improve steadily, and share what you make with confidence."
         },
@@ -1217,7 +1269,7 @@
             </p>
           `,
           spotlightIntro:
-            "Discover featured creations, handy tools, and member products highlighted through our premium creator spotlight—synced live whenever new spotlights are updated.",
+            "Discover active builds, live streams, and featured creator items synced straight from GOMUTION's real-time database.",
           purposeIntro:
             "GOMUTION exists to support dedicated creators who want a calm, trustworthy place to showcase what they build, gain fair recognition, and connect with others on the same journey."
         },
@@ -1234,7 +1286,7 @@
             </p>
           `,
           spotlightIntro:
-            "Explore selected products and projects from featured members—kept fresh through developer spotlight updates so visitors can see real work right on the front page.",
+            "Explore live creator spotlights and active community builds updated continuously from GOMUTION's database.",
           purposeIntro:
             "Our purpose in sponsoring and building GOMUTION is straightforward: protect original creators, highlight practical value, and make it easy for good ideas to find their place."
         }
@@ -1282,51 +1334,78 @@
         }
       }
 
-      // 5. Load Featured Premium Creator Spotlights updated via developer.html
-      const DEFAULT_SPOTLIGHTS = [
-        {
-          badge: "Featured Builder",
-          title: "Portable Dual-Cell Power Pack",
-          creator: "@gomotion_labs",
-          description: "Compact regulated power pack built for field testing and keeping everyday devices powered on the move.",
-          imageUrl: "./167.png",
-          ctaText: "Join to Explore",
-          ctaUrl: "./auth.html?mode=register"
-        },
-        {
-          badge: "Creator Showcase",
-          title: "Dual-Motor Robotics Chassis Kit",
-          creator: "@anthofix_builds",
-          description: "Practical starter build frame crafted for hands-on learning, motion experiments, and smooth assembly.",
-          imageUrl: "./167.png",
-          ctaText: "Connect With Creator",
-          ctaUrl: "./auth.html?mode=register"
-        },
-        {
-          badge: "Premium Member",
-          title: "Clean Web Starter Templates",
-          creator: "@synthtech_studio",
-          description: "Responsive, easy-to-navigate page layouts designed for creators launching clear and helpful web projects.",
-          imageUrl: "./167.png",
-          ctaText: "View in Community",
-          ctaUrl: "./auth.html?mode=register"
-        }
-      ];
+      // 5. Live Creator Spotlights Engine (RTDB gomution/config/introSpotlights + gomution/streams)
+      function normalizeSpotlightEntries(rawSpotlights, rawStreams) {
+        const items = [];
 
-      function renderSpotlights(items) {
+        if (Array.isArray(rawSpotlights)) {
+          rawSpotlights.forEach((entry) => {
+            if (entry && typeof entry === "object") items.push(entry);
+          });
+        } else if (rawSpotlights && typeof rawSpotlights === "object") {
+          Object.values(rawSpotlights).forEach((entry) => {
+            if (entry && typeof entry === "object") items.push(entry);
+          });
+        }
+
+        if (rawStreams && typeof rawStreams === "object") {
+          const streamList = Array.isArray(rawStreams) ? rawStreams : Object.values(rawStreams);
+          streamList
+            .filter((s) => s && typeof s === "object")
+            .sort((a, b) => Number(b.createdAt || b.ts || 0) - Number(a.createdAt || a.ts || 0))
+            .slice(0, 6)
+            .forEach((stream) => {
+              const handleRaw = String(stream.creator || stream.author || stream.handle || "gomution_member").replace(/^@+/, "");
+              items.push({
+                badge: stream.badge || "Live Build",
+                title: stream.title || stream.name || "Active Creator Build",
+                creator: `@${handleRaw}`,
+                description: stream.description || stream.summary || stream.notes || "Published live on GOMUTION stream.",
+                imageUrl: stream.thumbnailUrl || stream.imageUrl || stream.coverUrl || "./167.png",
+                ctaText: "Open in Stream",
+                ctaUrl: "./stream.html"
+              });
+            });
+        }
+
+        return items.slice(0, 6);
+      }
+
+      function renderSpotlights(items, sourceLabel = "Live RTDB") {
         const grid = document.getElementById("spotlightGrid");
+        const statusEl = document.getElementById("spotlightLiveStatus");
+        const syncEl = document.getElementById("spotlightLastSync");
         if (!grid) return;
 
-        const list = (Array.isArray(items) && items.length > 0 ? items : DEFAULT_SPOTLIGHTS).slice(0, 3);
+        const list = Array.isArray(items) ? items : [];
+        if (statusEl) {
+          statusEl.textContent = list.length > 0 ? `${sourceLabel} (${list.length} active)` : "Live RTDB Connected";
+        }
+        if (syncEl) {
+          syncEl.textContent = `Updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+        }
+
+        if (list.length === 0) {
+          grid.innerHTML = `
+            <div class="spotlight-empty">
+              No spotlight items are currently published in Firebase RTDB yet. Push items via
+              <strong>Developer Portal</strong> (<code>gomution/config/introSpotlights</code>) or publish a build on
+              <strong>stream.html</strong> to see it appear live here.
+            </div>
+          `;
+          return;
+        }
+
         grid.innerHTML = list.map((item) => {
           const title = escapeHtml(item.title || "Featured Creator Showcase");
-          const creator = escapeHtml(item.creator || "@gomution_creator");
-          const desc = escapeHtml(item.description || item.summary || "Verified product showcased by a premium GOMUTION member.");
-          const badge = escapeHtml(item.badge || "Premium Spotlight");
+          const rawCreator = String(item.creator || item.handle || "gomution_creator").replace(/^@+/, "");
+          const creator = escapeHtml(`@${rawCreator}`);
+          const desc = escapeHtml(item.description || item.summary || "Live project shared by a GOMUTION member.");
+          const badge = escapeHtml(item.badge || "Live Spotlight");
           const rawImg = isSafeUrl(item.imageUrl) ? item.imageUrl.trim() : "./167.png";
           const img = escapeHtml(rawImg);
-          const ctaText = escapeHtml(item.ctaText || "Sign Up to View");
-          const rawHref = isSafeUrl(item.ctaUrl) ? item.ctaUrl.trim() : "./auth.html?mode=register";
+          const ctaText = escapeHtml(item.ctaText || "Explore");
+          const rawHref = isSafeUrl(item.ctaUrl) ? item.ctaUrl.trim() : "./stream.html";
           const href = escapeHtml(rawHref);
 
           return `
@@ -1345,17 +1424,30 @@
       }
 
       async function hydrateDeveloperSpotlights() {
-        let fetched = null;
-        const raw = await readRtdb("gomution/config/introSpotlights");
-        if (Array.isArray(raw)) {
-          fetched = raw.filter(Boolean);
-        } else if (raw && typeof raw === "object") {
-          fetched = Object.values(raw).filter(Boolean);
-        }
-        renderSpotlights(fetched);
+        try {
+          const cachedRaw = window.localStorage ? window.localStorage.getItem(LOCAL_SPOTLIGHTS_KEY) : null;
+          if (cachedRaw) {
+            const cachedList = JSON.parse(cachedRaw);
+            if (Array.isArray(cachedList) && cachedList.length > 0) {
+              renderSpotlights(cachedList, "Cached Live Feed");
+            }
+          }
+        } catch (_e) {}
+
+        const [rawSpotlights, rawStreams] = await Promise.all([
+          readRtdb("gomution/config/introSpotlights"),
+          readRtdb("gomution/streams")
+        ]);
+
+        const combined = normalizeSpotlightEntries(rawSpotlights, rawStreams);
+        renderSpotlights(combined, "Live RTDB Feed");
+
+        try {
+          window.localStorage?.setItem(LOCAL_SPOTLIGHTS_KEY, JSON.stringify(combined));
+        } catch (_e) {}
       }
 
-      // Cross-tab BroadcastChannel + periodic live sync
+      // Cross-tab BroadcastChannel + live polling when visible
       if (syncChannel) {
         syncChannel.onmessage = (ev) => {
           if (ev.data?.type === "PAGE_CONTROLS_UPDATED" && ev.data.controls) {
@@ -1377,7 +1469,7 @@
           hydrateDeveloperSpotlights();
           hydrateBackgroundVideo();
         }
-      }, 30000);
+      }, 20000);
 
       // 6. Session Verification Check
       async function verifySessionHandshake() {
