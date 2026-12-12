@@ -58,7 +58,6 @@
       overflow-x: hidden;
     }
 
-    /* Flat Top Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -112,7 +111,6 @@
       flex-wrap: wrap;
     }
 
-    /* Minimal Underline Input */
     .flat-input {
       background: transparent;
       border: none;
@@ -128,7 +126,6 @@
       border-bottom-color: var(--accent);
     }
 
-    /* Flat Buttons & Toggle Buttons */
     .flat-btn {
       background: transparent;
       border: 1px solid var(--line);
@@ -178,7 +175,6 @@
       background: rgba(6, 182, 212, 0.08);
     }
 
-    /* Creator Strip */
     .creator-strip {
       max-width: 1280px;
       margin: 0 auto;
@@ -230,7 +226,6 @@
       color: var(--muted);
     }
 
-    /* Toggle Bar */
     .toggle-bar {
       max-width: 1280px;
       margin: 0 auto;
@@ -250,7 +245,6 @@
       flex-wrap: wrap;
     }
 
-    /* Dynamic Flow Stack */
     .stream-flow {
       max-width: 1280px;
       margin: 0 auto;
@@ -288,7 +282,6 @@
       color: var(--muted);
     }
 
-    /* Grids */
     .tube-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -416,7 +409,6 @@
       flex-wrap: wrap;
     }
 
-    /* Repo Tree */
     .repo-layout {
       display: grid;
       grid-template-columns: 240px 1fr;
@@ -483,7 +475,6 @@
       font-size: 0.85rem;
     }
 
-    /* Full-Screen Drawers for Watch, Shorts Swipe, and Publish */
     .full-drawer {
       display: none;
       position: fixed;
@@ -561,7 +552,6 @@
       padding: 8px;
     }
 
-    /* Shorts Snap Viewer */
     .snap-viewer {
       height: calc(100dvh - 76px);
       overflow-y: scroll;
@@ -674,7 +664,6 @@
     </div>
   </section>
 
-  <!-- Toggle Controls for Every Section -->
   <section class="toggle-bar" aria-label="Section toggles">
     <div class="toggle-group">
       <button type="button" class="toggle-btn shorts-toggle active" data-sec="shorts">Shorts</button>
@@ -688,7 +677,6 @@
   </section>
 
   <main id="dynamicFlow" class="stream-flow">
-    <!-- Shorts -->
     <section class="stream-block" id="block-shorts" data-block="shorts">
       <div class="block-head">
         <h2 class="block-title">Shorts (<span id="cnt-shorts">0</span>)</h2>
@@ -698,7 +686,6 @@
       <div id="shortsEmpty" class="empty-note" style="display:none;">No shorts available yet.</div>
     </section>
 
-    <!-- Video Tube -->
     <section class="stream-block" id="block-videos" data-block="videos">
       <div class="block-head">
         <h2 class="block-title">Video Tube (<span id="cnt-videos">0</span>)</h2>
@@ -708,7 +695,6 @@
       <div id="videosEmpty" class="empty-note" style="display:none;">No videos available yet.</div>
     </section>
 
-    <!-- Recommended Builds -->
     <section class="stream-block" id="block-recommended" data-block="recommended">
       <div class="block-head">
         <h2 class="block-title">Recommended Builds (<span id="cnt-recommended">0</span>)</h2>
@@ -718,7 +704,6 @@
       <div id="recommendedEmpty" class="empty-note" style="display:none;">No recommended builds yet.</div>
     </section>
 
-    <!-- Code & Circuit Tree -->
     <section class="stream-block" id="block-repos" data-block="repos">
       <div class="block-head">
         <h2 class="block-title">Code &amp; Circuit Tree (<span id="cnt-repos">0</span>)</h2>
@@ -745,7 +730,6 @@
       <div id="repoEmpty" class="empty-note">No code or circuit files shared yet.</div>
     </section>
 
-    <!-- Following Creators -->
     <section class="stream-block" id="block-following" data-block="following">
       <div class="block-head">
         <h2 class="block-title">Following Creators (<span id="cnt-following">0</span>)</h2>
@@ -755,7 +739,6 @@
       <div id="followingEmpty" class="empty-note">Not following any creators yet.</div>
     </section>
 
-    <!-- My Uploads -->
     <section class="stream-block off" id="block-mine" data-block="mine">
       <div class="block-head">
         <h2 class="block-title">My Uploads (<span id="cnt-mine">0</span>)</h2>
@@ -765,7 +748,6 @@
     </section>
   </main>
 
-  <!-- Watch Drawer -->
   <section id="watchDrawer" class="full-drawer" role="dialog" aria-modal="true">
     <div class="drawer-inner">
       <div class="drawer-head">
@@ -811,7 +793,6 @@
     </div>
   </section>
 
-  <!-- Full-Screen Shorts Snap Drawer -->
   <section id="shortsDrawer" class="full-drawer" style="padding:0;" role="dialog" aria-modal="true">
     <div class="drawer-head" style="padding:12px 18px; margin:0;">
       <button type="button" class="flat-btn" id="closeShortsDrawerBtn">&larr; Back</button>
@@ -821,7 +802,6 @@
     <div id="snapFeed" class="snap-viewer"></div>
   </section>
 
-  <!-- Publish Drawer -->
   <section id="publishDrawer" class="full-drawer" role="dialog" aria-modal="true">
     <div class="drawer-inner" style="max-width:620px;">
       <div class="drawer-head">
@@ -896,6 +876,18 @@
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;")
           .replace(/'/g, "&#39;");
+      }
+
+      function safeMedia(url, fallback) {
+        const s = String(url || "").trim();
+        if (!s) return fallback || "";
+        if (C && typeof C.isSafeMediaUrl === "function") {
+          return C.isSafeMediaUrl(s) ? s : (fallback || "");
+        }
+        if (/^(https?:\/\/|data:image\/|data:video\/|blob:|\.?\/)/i.test(s) && !/^javascript:/i.test(s)) {
+          return s;
+        }
+        return fallback || "";
       }
 
       function setBusy(on, text) {
@@ -1089,8 +1081,9 @@
 
         const initSpan = document.getElementById("userAvatarInitials");
         const avImg = document.getElementById("userAvatarImg");
-        if (user.avatarUrl) {
-          avImg.src = user.avatarUrl;
+        const safeAv = safeMedia(user.avatarUrl, "");
+        if (safeAv) {
+          avImg.src = safeAv;
           avImg.style.display = "block";
           initSpan.style.display = "none";
         } else {
@@ -1139,8 +1132,10 @@
       }
 
       function thumbOf(v) {
-        if (v.poster && v.poster !== "./167.png") return v.poster;
-        if (v.youtubeId) return "https://i.ytimg.com/vi/" + v.youtubeId + "/hqdefault.jpg";
+        if (v.poster && v.poster !== "./167.png") return safeMedia(v.poster, "./167.png");
+        if (v.youtubeId && /^[a-zA-Z0-9_-]{11}$/.test(v.youtubeId)) {
+          return "https://i.ytimg.com/vi/" + v.youtubeId + "/hqdefault.jpg";
+        }
         return "./167.png";
       }
 
@@ -1157,14 +1152,18 @@
           return;
         }
         empty.style.display = "none";
-        grid.innerHTML = list.map((s) => `
-          <div class="short-frame" data-snap-start="${esc(s.id)}">
-            ${s.videoUrl && !s.youtubeId
-              ? `<video src="${esc(s.videoUrl)}" poster="${esc(thumbOf(s))}" muted loop playsinline preload="metadata"></video>`
-              : `<img src="${esc(thumbOf(s))}" alt="${esc(s.title)}" />`
-            }
-          </div>
-        `).join("");
+        grid.innerHTML = list.map((s) => {
+          const vUrl = safeMedia(s.videoUrl, "");
+          const th = thumbOf(s);
+          return `
+            <div class="short-frame" data-snap-start="${esc(s.id)}">
+              ${vUrl && !s.youtubeId
+                ? `<video src="${esc(vUrl)}" poster="${esc(th)}" muted loop playsinline preload="metadata"></video>`
+                : `<img src="${esc(th)}" alt="${esc(s.title)}" />`
+              }
+            </div>
+          `;
+        }).join("");
 
         grid.querySelectorAll("[data-snap-start]").forEach((el) => {
           el.addEventListener("click", () => {
@@ -1179,15 +1178,17 @@
         const likes = Number(v.likes || 0) + (liked ? 1 : 0);
         const cid = v.ownerKey || v.creatorEmail || v.creator || "";
         const following = followSet.has(cid);
-        const direct = Boolean(v.videoUrl && !v.youtubeId);
+        const vUrl = safeMedia(v.videoUrl, "");
+        const th = thumbOf(v);
+        const direct = Boolean(vUrl && !v.youtubeId);
 
         return `
           <article class="video-entry" data-vcard="${esc(v.id)}">
             <div class="media-frame" data-open-w="${esc(v.id)}" data-from-sec="${esc(secKey)}">
               <div class="ff-tag" id="ff_${esc(v.id)}">2x</div>
               ${direct
-                ? `<video class="auto-vid" src="${esc(v.videoUrl)}" poster="${esc(thumbOf(v))}" muted playsinline preload="metadata"></video>`
-                : `<img src="${esc(thumbOf(v))}" alt="${esc(v.title)}" />`
+                ? `<video class="auto-vid" src="${esc(vUrl)}" poster="${esc(th)}" muted playsinline preload="metadata"></video>`
+                : `<img src="${esc(th)}" alt="${esc(v.title)}" />`
               }
               <div class="hud-bar" onclick="event.stopPropagation()">
                 <div class="scrub-rail" data-scrub="${esc(v.id)}">
@@ -1225,6 +1226,7 @@
           const fill = card.querySelector("#fill_" + CSS.escape(id));
           const tm = card.querySelector("#tm_" + CSS.escape(id));
           const scrub = card.querySelector('[data-scrub="' + CSS.escape(id) + '"]');
+          const playBtn = card.querySelector('[data-play="' + CSS.escape(id) + '"]');
 
           if (vid) {
             const saved = resumeMap[id];
@@ -1233,6 +1235,12 @@
                 if (saved.seconds < vid.duration - 2) vid.currentTime = saved.seconds;
               }, { once: true });
             }
+            vid.addEventListener("play", () => {
+              if (playBtn) playBtn.textContent = "Pause";
+            });
+            vid.addEventListener("pause", () => {
+              if (playBtn) playBtn.textContent = "Play";
+            });
             vid.addEventListener("timeupdate", () => {
               if (vid.duration > 0) {
                 const pct = (vid.currentTime / vid.duration) * 100;
@@ -1249,11 +1257,10 @@
                 if (vid.duration > 0) vid.currentTime = ratio * vid.duration;
               });
             }
-            const playBtn = card.querySelector('[data-play="' + CSS.escape(id) + '"]');
             if (playBtn) {
               playBtn.addEventListener("click", () => {
-                if (vid.paused) { vid.muted = false; vid.play(); playBtn.textContent = "Pause"; }
-                else { vid.pause(); playBtn.textContent = "Play"; }
+                if (vid.paused) { vid.muted = false; vid.play().catch(() => {}); }
+                else { vid.pause(); }
               });
             }
             const fwdBtn = card.querySelector('[data-fwd="' + CSS.escape(id) + '"]');
@@ -1567,16 +1574,27 @@
         syncAiButtons();
       });
 
+      function closeWatchDrawer() {
+        const mount = document.getElementById("watchMount");
+        mount.querySelectorAll("video").forEach((v) => v.pause());
+        mount.innerHTML = "";
+        document.getElementById("watchDrawer").classList.remove("open");
+        currentWatch = null;
+      }
+
       function openWatch(v) {
         currentWatch = v;
         recordHistory(v);
         syncAiButtons();
 
         const mount = document.getElementById("watchMount");
-        if (v.youtubeId) {
+        const vUrl = safeMedia(v.videoUrl, "");
+        const th = thumbOf(v);
+
+        if (v.youtubeId && /^[a-zA-Z0-9_-]{11}$/.test(v.youtubeId)) {
           mount.innerHTML = `<iframe style="width:100%;height:100%;border:none;" src="https://www.youtube-nocookie.com/embed/${esc(v.youtubeId)}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
-        } else if (v.videoUrl) {
-          mount.innerHTML = `<video id="wVid" src="${esc(v.videoUrl)}" poster="${esc(thumbOf(v))}" controls autoplay playsinline></video>`;
+        } else if (vUrl) {
+          mount.innerHTML = `<video id="wVid" src="${esc(vUrl)}" poster="${esc(th)}" controls autoplay playsinline></video>`;
           const wv = document.getElementById("wVid");
           const saved = resumeMap[v.id];
           if (wv && saved && saved.seconds > 3) {
@@ -1594,7 +1612,7 @@
             });
           }
         } else {
-          mount.innerHTML = `<img src="${esc(thumbOf(v))}" alt="${esc(v.title)}" />`;
+          mount.innerHTML = `<img src="${esc(th)}" alt="${esc(v.title)}" />`;
         }
 
         document.getElementById("watchTitle").textContent = v.title;
@@ -1640,11 +1658,7 @@
         document.getElementById("watchDrawer").classList.add("open");
       }
 
-      document.getElementById("closeWatchBtn").addEventListener("click", () => {
-        document.getElementById("watchDrawer").classList.remove("open");
-        document.getElementById("watchMount").innerHTML = "";
-        currentWatch = null;
-      });
+      document.getElementById("closeWatchBtn").addEventListener("click", closeWatchDrawer);
 
       document.getElementById("watchAiForm").addEventListener("submit", (e) => {
         e.preventDefault();
@@ -1658,7 +1672,11 @@
         });
       });
 
-      /* Shorts Snap Viewer */
+      function closeShortsDrawer() {
+        document.getElementById("shortsDrawer").querySelectorAll("video").forEach((v) => v.pause());
+        document.getElementById("shortsDrawer").classList.remove("open");
+      }
+
       function openShortsSwipe(startId) {
         const list = videos.filter((v) => isShort(v));
         const pool = list.length ? list : videos;
@@ -1669,12 +1687,14 @@
           const liked = likesSet.has(v.id);
           const cid = v.ownerKey || v.creatorEmail || v.creator || "";
           const following = followSet.has(cid);
+          const vUrl = safeMedia(v.videoUrl, "");
+          const th = thumbOf(v);
           return `
             <div class="snap-item" data-sitem="${esc(v.id)}">
               <div class="snap-stage">
-                ${v.videoUrl && !v.youtubeId
-                  ? `<video class="snap-vid" src="${esc(v.videoUrl)}" poster="${esc(thumbOf(v))}" loop playsinline controls></video>`
-                  : `<img src="${esc(thumbOf(v))}" alt="${esc(v.title)}" />`
+                ${vUrl && !v.youtubeId
+                  ? `<video class="snap-vid" src="${esc(vUrl)}" poster="${esc(th)}" loop playsinline controls></video>`
+                  : `<img src="${esc(th)}" alt="${esc(v.title)}" />`
                 }
                 <div class="snap-rail">
                   <button type="button" class="flat-btn" data-slike="${esc(v.id)}">&#9829; ${Number(v.likes || 0) + (liked ? 1 : 0)}</button>
@@ -1743,16 +1763,12 @@
       }
 
       document.getElementById("openShortsSwipeBtn").addEventListener("click", () => openShortsSwipe(""));
-      document.getElementById("closeShortsDrawerBtn").addEventListener("click", () => {
-        document.getElementById("shortsDrawer").querySelectorAll("video").forEach((v) => v.pause());
-        document.getElementById("shortsDrawer").classList.remove("open");
-      });
+      document.getElementById("closeShortsDrawerBtn").addEventListener("click", closeShortsDrawer);
       document.getElementById("shortsDrawerUploadBtn").addEventListener("click", () => {
-        document.getElementById("shortsDrawer").classList.remove("open");
+        closeShortsDrawer();
         openPublish("short");
       });
 
-      /* Publish Flow */
       let filePack = null;
       let ytPack = null;
 
@@ -1761,9 +1777,20 @@
         document.getElementById("publishDrawer").classList.add("open");
       }
 
-      document.getElementById("openPublishBtn").addEventListener("click", () => openPublish("video"));
-      document.getElementById("closePublishBtn").addEventListener("click", () => {
+      function closePublishDrawer() {
+        filePack = null;
+        ytPack = null;
         document.getElementById("publishDrawer").classList.remove("open");
+      }
+
+      document.getElementById("openPublishBtn").addEventListener("click", () => openPublish("video"));
+      document.getElementById("closePublishBtn").addEventListener("click", closePublishDrawer);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (document.getElementById("publishDrawer").classList.contains("open")) closePublishDrawer();
+        else if (document.getElementById("shortsDrawer").classList.contains("open")) closeShortsDrawer();
+        else if (document.getElementById("watchDrawer").classList.contains("open")) closeWatchDrawer();
       });
 
       function inspectVideo(file) {
