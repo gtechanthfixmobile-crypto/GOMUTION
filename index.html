@@ -58,7 +58,6 @@
       overflow-x: hidden;
     }
 
-    /* Fancy Expressive Display & Editorial Typography */
     .fancy-display {
       font-family: "Georgia", "Times New Roman", "Palatino Linotype", serif;
       font-style: italic;
@@ -72,7 +71,6 @@
       font-weight: 700;
     }
 
-    /* Background Video & Interactive Ambient Layer */
     .bg-stage {
       position: fixed;
       inset: 0;
@@ -108,7 +106,6 @@
         linear-gradient(180deg, rgba(7, 11, 20, 0.74) 0%, rgba(7, 11, 20, 0.90) 65%, #070b14 100%);
     }
 
-    /* Minimal Header: Brand + Developer Link + Compulsory Sign Up */
     .idx-header {
       position: sticky;
       top: 0;
@@ -230,7 +227,6 @@
       display: block;
     }
 
-    /* Open Editorial Flow (Not Trapped in Heavy Outer Boxes) */
     .idx-main {
       position: relative;
       z-index: 5;
@@ -304,7 +300,6 @@
       color: #67e8f9;
     }
 
-    /* Open Trust Strip — Clean Typographic Columns With Hairline Dividers */
     .open-trust-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -337,7 +332,6 @@
       color: var(--idx-secondary);
     }
 
-    /* Section Headings — Open on Page */
     .open-section-head {
       margin-bottom: 20px;
       max-width: 74ch;
@@ -360,7 +354,6 @@
       margin-top: 10px;
     }
 
-    /* Creator Spotlights — Compact, Balanced Cards */
     .spotlight-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -446,7 +439,6 @@
       text-decoration: underline;
     }
 
-    /* Deep Editorial Blocks — Openly Arranged With Subtle Left Accents */
     .deep-story-list {
       display: flex;
       flex-direction: column;
@@ -475,7 +467,6 @@
       margin-top: 10px;
     }
 
-    /* Interactive Step-by-Step Diagnostic & Story Walkthrough */
     .journey-stage-area {
       position: relative;
       padding: 24px 0 12px;
@@ -674,7 +665,6 @@
       text-decoration: underline;
     }
 
-    /* Non-Intrusive Cookie & Continuity Banner */
     .cookie-banner {
       position: fixed;
       bottom: 20px;
@@ -747,7 +737,6 @@
       background: #34d399;
     }
 
-    /* Clean Footer */
     .idx-footer {
       position: relative;
       z-index: 5;
@@ -802,14 +791,12 @@
   </style>
 </head>
 <body>
-  <!-- Background Video & Interactive Ambient Layer -->
   <div class="bg-stage" id="bgStage">
     <video id="bgVideo" class="bg-video" autoplay muted loop playsinline preload="metadata"></video>
     <canvas id="ambientParticles"></canvas>
     <div class="bg-scrim"></div>
   </div>
 
-  <!-- Minimal Header: Brand + Developer Portal Link + Sign Up -->
   <header class="idx-header">
     <div class="idx-header-inner">
       <a class="idx-brand" href="./index.html" aria-label="GOMUTION Home">
@@ -826,10 +813,9 @@
 
   <main class="idx-main">
     <div class="maintenance-banner" id="maintenanceBanner" role="alert">
-      <strong>Maintenance Notice:</strong> The developer control center has enabled maintenance mode for this page. Core viewing remains available while updates are applied.
+      <strong>Maintenance Notice:</strong> Maintenance mode is currently enabled for this page. Core viewing remains available while updates are applied.
     </div>
 
-    <!-- Open Hero Introduction -->
     <section class="open-hero" aria-labelledby="heroHeading">
       <div class="eyebrow-line">
         <span class="pulse-dot"></span>
@@ -862,7 +848,6 @@
       </div>
     </section>
 
-    <!-- Open Trust Row -->
     <section class="open-trust-row" aria-label="Community trust highlights">
       <div class="trust-item">
         <div class="trust-num">1.5M+</div>
@@ -892,7 +877,6 @@
       </div>
     </section>
 
-    <!-- Featured Premium Creator Spotlights (Managed via developer.html) -->
     <section aria-labelledby="spotlightHeading">
       <div class="open-section-head">
         <h2 id="spotlightHeading">
@@ -905,12 +889,9 @@
         </p>
       </div>
 
-      <div class="spotlight-grid" id="spotlightGrid">
-        <!-- Populated from developer updates with curated default showcases -->
-      </div>
+      <div class="spotlight-grid" id="spotlightGrid"></div>
     </section>
 
-    <!-- Why We Built GOMUTION, Our Goals & Core Advantages (Detailed Narrative) -->
     <section aria-labelledby="purposeHeading">
       <div class="open-section-head">
         <h2 id="purposeHeading">
@@ -983,7 +964,6 @@
       </div>
     </section>
 
-    <!-- Open, Interactive Step-by-Step Journey Walkthrough -->
     <section class="journey-stage-area" id="journeyStageArea" aria-labelledby="journeyHeading">
       <div class="journey-ambient-glow" id="journeyAmbientGlow"></div>
 
@@ -999,7 +979,6 @@
       </div>
 
       <div class="journey-layout">
-        <!-- Interactive Clickable Stage Rail -->
         <div class="journey-rail" role="tablist" aria-label="Member journey stages">
           <div class="journey-step-node active" role="tab" tabindex="0" aria-selected="true" data-stage="join">
             <span class="step-marker">01</span>
@@ -1038,7 +1017,6 @@
           </div>
         </div>
 
-        <!-- Open Editorial Narrative Pane -->
         <article class="journey-narrative-pane" id="journeyNarrativePane" aria-live="polite">
           <span class="narrative-phase-tag" id="stageKicker">STAGE 01 &bull; GETTING STARTED</span>
           <h3 id="stageTitle">Claim Your Personal Builder Identity</h3>
@@ -1075,7 +1053,6 @@
     </section>
   </main>
 
-  <!-- 20-Minute Cookie & Continuity Preference Banner -->
   <aside class="cookie-banner" id="cookieConsentBanner" role="dialog" aria-labelledby="cookieTitle">
     <h3 id="cookieTitle">Keep Your Progress Smooth Across Pages</h3>
     <p>
@@ -1118,18 +1095,23 @@
         try { C.ensureBrandAssets(); } catch (_e) {}
       }
 
-      // Unified RTDB helper that works with GomutionCore.rtdb or direct REST fallback
+      // Unified RTDB reader: prefers GomutionCore.rtdb when available, with REST fallback
       async function readRtdb(path) {
         const clean = String(path || "").replace(/^\/+/, "").replace(/\.json$/i, "");
         if (C && typeof C.rtdb === "function") {
           try {
-            return await C.rtdb(clean, "GET");
+            const val = await C.rtdb(clean, "GET");
+            if (val !== undefined && val !== null) return val;
           } catch (_err) {}
         }
-        const base = (C && C.rtdbUrl ? String(C.rtdbUrl) : FALLBACK_RTDB_URL).replace(/\/+$/, "");
-        const res = await fetch(`${base}/${clean}.json`, { cache: "no-store" });
-        if (!res.ok) return null;
-        return await res.json();
+        try {
+          const base = (C && C.rtdbUrl ? String(C.rtdbUrl) : FALLBACK_RTDB_URL).replace(/\/+$/, "");
+          const res = await fetch(`${base}/${clean}.json`, { cache: "no-store" });
+          if (!res.ok) return null;
+          return await res.json();
+        } catch (_err) {
+          return null;
+        }
       }
 
       function escapeHtml(str) {
@@ -1140,7 +1122,12 @@
           .replace(/"/g, "&quot;");
       }
 
-      // 2. Developer Page Controls Integration (/gomution/pageControls.json)
+      function isSafeUrl(url) {
+        const s = String(url || "").trim();
+        return /^(https?:\/\/|\.\.?\/|\/|data:image\/|data:video\/|blob:)/i.test(s);
+      }
+
+      // 2. Developer Page Controls Integration (/gomution/pageControls)
       function applyPageControls(controls) {
         if (!controls || typeof controls !== "object") return;
         const noticeBar = document.getElementById("globalNoticeBar");
@@ -1148,7 +1135,10 @@
         const headerCta = document.getElementById("headerSignUpCta");
         const heroCta = document.getElementById("heroSignUpCta");
 
-        const appliesToPage = !controls.targetHtml || controls.targetHtml === "all" || controls.targetHtml === "index.html";
+        const appliesToPage =
+          !controls.targetHtml ||
+          controls.targetHtml === "all" ||
+          controls.targetHtml === "index.html";
 
         if (noticeBar) {
           const text = appliesToPage ? String(controls.announcementBanner || "").trim() : "";
@@ -1191,17 +1181,6 @@
             window.localStorage?.setItem(LOCAL_CONTROLS_KEY, JSON.stringify(remoteControls));
           } catch (_e) {}
         }
-      }
-
-      if (syncChannel) {
-        syncChannel.onmessage = (ev) => {
-          if (ev.data?.type === "PAGE_CONTROLS_UPDATED" && ev.data.controls) {
-            applyPageControls(ev.data.controls);
-            try {
-              window.localStorage?.setItem(LOCAL_CONTROLS_KEY, JSON.stringify(ev.data.controls));
-            } catch (_e) {}
-          }
-        };
       }
 
       // 3. Dynamic Copy Rotation
@@ -1282,22 +1261,25 @@
       }
 
       // 4. Hydrate Background Video from Firebase RTDB with smooth fallback
+      let currentBgVideoSrc = "";
       async function hydrateBackgroundVideo() {
         const vid = document.getElementById("bgVideo");
         if (!vid) return;
 
         let remoteUrl = "";
         const cfg = await readRtdb("gomution/config/introBackgroundVideo");
-        if (typeof cfg === "string" && /^(https?:\/\/|data:video\/|blob:)/i.test(cfg.trim())) {
+        if (typeof cfg === "string" && isSafeUrl(cfg)) {
           remoteUrl = cfg.trim();
-        } else if (cfg && typeof cfg === "object" && typeof cfg.url === "string") {
-          if (/^(https?:\/\/|data:video\/|blob:)/i.test(cfg.url.trim())) {
-            remoteUrl = cfg.url.trim();
-          }
+        } else if (cfg && typeof cfg === "object" && typeof cfg.url === "string" && isSafeUrl(cfg.url)) {
+          remoteUrl = cfg.url.trim();
         }
 
-        vid.src = remoteUrl || "./assets/gomution-intro.mp4";
-        vid.play().catch(() => {});
+        const nextSrc = remoteUrl || "./assets/gomution-intro.mp4";
+        if (nextSrc !== currentBgVideoSrc) {
+          currentBgVideoSrc = nextSrc;
+          vid.src = nextSrc;
+          vid.play().catch(() => {});
+        }
       }
 
       // 5. Load Featured Premium Creator Spotlights updated via developer.html
@@ -1341,9 +1323,11 @@
           const creator = escapeHtml(item.creator || "@gomution_creator");
           const desc = escapeHtml(item.description || item.summary || "Verified product showcased by a premium GOMUTION member.");
           const badge = escapeHtml(item.badge || "Premium Spotlight");
-          const img = escapeHtml(item.imageUrl || "./167.png");
+          const rawImg = isSafeUrl(item.imageUrl) ? item.imageUrl.trim() : "./167.png";
+          const img = escapeHtml(rawImg);
           const ctaText = escapeHtml(item.ctaText || "Sign Up to View");
-          const href = escapeHtml(item.ctaUrl || "./auth.html?mode=register");
+          const rawHref = isSafeUrl(item.ctaUrl) ? item.ctaUrl.trim() : "./auth.html?mode=register";
+          const href = escapeHtml(rawHref);
 
           return `
             <article class="spotlight-card">
@@ -1370,6 +1354,30 @@
         }
         renderSpotlights(fetched);
       }
+
+      // Cross-tab BroadcastChannel + periodic live sync
+      if (syncChannel) {
+        syncChannel.onmessage = (ev) => {
+          if (ev.data?.type === "PAGE_CONTROLS_UPDATED" && ev.data.controls) {
+            applyPageControls(ev.data.controls);
+            try {
+              window.localStorage?.setItem(LOCAL_CONTROLS_KEY, JSON.stringify(ev.data.controls));
+            } catch (_e) {}
+          } else if (ev.data?.type === "SPOTLIGHTS_UPDATED") {
+            hydrateDeveloperSpotlights();
+          } else if (ev.data?.type === "BG_VIDEO_UPDATED") {
+            hydrateBackgroundVideo();
+          }
+        };
+      }
+
+      window.setInterval(() => {
+        if (!document.hidden) {
+          hydrateDeveloperPageControls();
+          hydrateDeveloperSpotlights();
+          hydrateBackgroundVideo();
+        }
+      }, 30000);
 
       // 6. Session Verification Check
       async function verifySessionHandshake() {
