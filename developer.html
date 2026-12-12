@@ -3,30 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://*.googleapis.com https://*.pages.dev; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app;" />
   <link rel="icon" type="image/png" href="./167.png" />
-  <title>GOMUTION Command Deck — Developer Control</title>
+  <title>GOMUTION — Developer Command Deck</title>
   <link rel="stylesheet" href="./css/global.css" />
   <style>
     :root {
-      --bg: #05070b;
-      --bg-elevated: #0b0f17;
-      --panel: rgba(13, 18, 28, 0.88);
-      --card: rgba(20, 27, 42, 0.92);
-      --card-hover: rgba(28, 38, 58, 0.96);
+      --bg: #04060a;
+      --surface: #0b0f18;
+      --surface-alt: #111827;
       --border: rgba(148, 163, 184, 0.16);
-      --border-glow: rgba(6, 182, 212, 0.38);
+      --border-active: rgba(6, 182, 212, 0.48);
       --text: #f8fafc;
       --muted: #94a3b8;
       --dim: #64748b;
       --cyan: #06b6d4;
-      --cyan-soft: rgba(6, 182, 212, 0.14);
       --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.15);
       --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.16);
       --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.15);
-      --shadow-lg: 0 18px 45px rgba(0, 0, 0, 0.55);
     }
 
     * {
@@ -38,449 +32,493 @@
     body {
       min-height: 100dvh;
       background:
-        radial-gradient(circle at 12% 8%, rgba(6, 182, 212, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.11), transparent 38%),
-        radial-gradient(circle at 50% 100%, rgba(239, 68, 68, 0.07), transparent 45%),
+        radial-gradient(circle at 15% 0%, rgba(6, 182, 212, 0.12), transparent 42%),
+        radial-gradient(circle at 85% 5%, rgba(16, 185, 129, 0.09), transparent 40%),
         var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      padding: 16px 14px 36px;
-      line-height: 1.45;
+      line-height: 1.5;
+      padding: 20px 16px 48px;
     }
 
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-
-    .topbar {
+    /* ---------- FLAT OUTER SECURITY GATE (NO NESTED CONTAINERS OR EXPOSED LINKS) ---------- */
+    main.gate-shell {
+      max-width: 440px;
+      margin: 6vh auto 0;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--panel);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 15px 18px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow-lg);
-      position: relative;
-      overflow: hidden;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .topbar::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--cyan), var(--emerald), var(--red));
+    main.gate-shell.hidden {
+      display: none;
     }
 
-    .brand-title {
-      font-size: 1.08rem;
-      font-weight: 850;
-      letter-spacing: 0.05em;
-      display: flex;
+    .gate-eyebrow {
+      display: inline-flex;
       align-items: center;
-      flex-wrap: wrap;
       gap: 8px;
-    }
-
-    .brand-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .brand-sub code {
-      color: var(--cyan);
-      background: var(--cyan-soft);
-      padding: 1px 6px;
-      border-radius: 6px;
       font-size: 0.72rem;
-    }
-
-    .pill {
-      font-size: 0.68rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--cyan-soft);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--cyan);
-      border: 1px solid rgba(6, 182, 212, 0.35);
     }
 
-    .pill.ok {
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      border-color: rgba(16, 185, 129, 0.35);
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
     }
 
-    .pill.warn {
-      background: var(--red-soft);
-      color: var(--red);
-      border-color: rgba(239, 68, 68, 0.35);
+    .status-dot.ok {
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
     }
 
-    .nav-group {
+    .gate-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .gate-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    form.flat-form {
       display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-stack label {
+      font-size: 0.76rem;
+      font-weight: 750;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
       align-items: center;
+    }
+
+    input[type="password"],
+    input[type="text"],
+    input[type="search"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.14);
+    }
+
+    .eye-toggle {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+    }
+
+    .eye-toggle:hover {
+      color: var(--text);
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
     }
 
     .btn {
       border: 1px solid var(--border);
-      background: var(--card);
+      background: var(--surface-alt);
       color: var(--text);
-      padding: 8px 13px;
-      border-radius: 11px;
-      font-size: 0.8rem;
-      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 750;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+      transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
     }
 
     .btn:hover {
-      background: var(--card-hover);
-      border-color: rgba(148, 163, 184, 0.34);
+      border-color: rgba(148, 163, 184, 0.38);
       transform: translateY(-1px);
     }
 
-    .btn:active { transform: translateY(0); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
 
     .btn-cyan {
-      background: linear-gradient(135deg, #06b6d4, #0284c7);
-      color: #041318;
+      background: var(--cyan);
+      color: #031318;
       border-color: transparent;
+      font-weight: 850;
     }
 
     .btn-emerald {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #041d14;
+      background: var(--emerald);
+      color: #031810;
       border-color: transparent;
+      font-weight: 850;
     }
 
     .btn-red {
-      background: linear-gradient(135deg, #ef4444, #dc2626);
+      background: var(--red);
       color: #fff;
       border-color: transparent;
     }
 
     .btn-amber {
-      background: var(--amber-soft);
+      background: rgba(245, 158, 11, 0.14);
       color: var(--amber);
       border-color: rgba(245, 158, 11, 0.35);
     }
 
-    .telemetry-strip {
-      display: none;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
+    .gate-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--dim);
     }
 
-    .telemetry-strip.active { display: grid; }
+    .gate-status {
+      font-size: 0.82rem;
+      font-weight: 650;
+      color: var(--amber);
+      min-height: 20px;
+    }
 
-    .kpi-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
+    /* ---------- INNER DEVELOPER WORKSPACE (RENDERED ONLY AFTER UNLOCK) ---------- */
+    section.portal-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    section.portal-shell.active {
+      display: flex;
+    }
+
+    header.portal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .portal-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .portal-title-group h1 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    nav.inner-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric-item {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
-    .kpi-label {
-      font-size: 0.7rem;
+    .metric-item span {
+      font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--dim);
-      font-weight: 700;
+      font-weight: 750;
     }
 
-    .kpi-value {
-      font-size: 1.15rem;
+    .metric-item strong {
+      font-size: 1.12rem;
       font-weight: 850;
       color: var(--text);
     }
 
-    .kpi-sub {
-      font-size: 0.72rem;
-      color: var(--emerald);
-    }
-
-    .auth-box {
-      max-width: 540px;
-      margin: 22px auto;
-      background: var(--panel);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border-glow);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .auth-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-bottom: 5px;
-      font-weight: 700;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      background: var(--bg-elevated);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px 12px;
-      font-size: 0.85rem;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .field input:focus,
-    .field textarea:focus,
-    .field select:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.14);
-    }
-
-    .status-msg {
-      font-size: 0.8rem;
-      margin-top: 10px;
-      min-height: 18px;
-      color: var(--amber);
-      font-weight: 600;
-    }
-
-    .dashboard { display: none; }
-    .dashboard.active { display: block; }
-
-    .tabs {
+    .tab-bar {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
     }
 
     .tab-btn {
-      padding: 9px 15px;
-      border-radius: 12px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 8px 13px;
+      border-radius: 9px;
       font-size: 0.82rem;
       font-weight: 750;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      color: var(--muted);
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .tab-btn:hover { color: var(--text); border-color: rgba(148, 163, 184, 0.35); }
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(16, 185, 129, 0.14));
-      color: var(--text);
-      border-color: var(--cyan);
-      box-shadow: 0 4px 16px rgba(6, 182, 212, 0.15);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .card {
-      background: var(--panel);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 17px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
-    }
-
-    .card-title {
-      font-size: 0.93rem;
-      font-weight: 850;
-      margin-bottom: 12px;
+      background: rgba(6, 182, 212, 0.14);
       color: var(--cyan);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      border-color: var(--border-active);
     }
 
-    .toggle-row {
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-heading {
+      font-size: 0.88rem;
+      font-weight: 850;
+      color: var(--cyan);
+      letter-spacing: 0.03em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .switch-line {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.09);
-      font-size: 0.84rem;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
     }
 
-    .toggle-row:last-child { border-bottom: none; }
-
-    .toggle-row small {
+    .switch-line strong {
       display: block;
-      color: var(--muted);
-      font-size: 0.73rem;
-      margin-top: 2px;
+      font-size: 0.84rem;
+      font-weight: 700;
     }
 
-    .switch {
+    .switch-line small {
+      display: block;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .toggle {
       position: relative;
-      width: 46px;
-      height: 25px;
+      width: 44px;
+      height: 24px;
       flex-shrink: 0;
     }
 
-    .switch input {
+    .toggle input {
       opacity: 0;
       width: 0;
       height: 0;
     }
 
-    .slider {
+    .toggle-track {
       position: absolute;
       inset: 0;
-      background: #253046;
+      background: #1e293b;
       border-radius: 999px;
-      transition: 0.2s;
       cursor: pointer;
+      transition: background 0.18s ease;
     }
 
-    .slider::before {
+    .toggle-track::before {
       content: "";
       position: absolute;
-      width: 19px;
-      height: 19px;
+      width: 18px;
+      height: 18px;
       left: 3px;
       top: 3px;
       background: #fff;
       border-radius: 50%;
-      transition: 0.2s;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease;
     }
 
-    .switch input:checked + .slider { background: var(--emerald); }
-    .switch input:checked + .slider::before { transform: translateX(21px); }
-
-    .tab-pane { display: none; }
-    .tab-pane.active { display: block; animation: fadeIn 0.18s ease; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    .toggle input:checked + .toggle-track {
+      background: var(--emerald);
     }
 
-    .list-box {
-      max-height: 240px;
+    .toggle input:checked + .toggle-track::before {
+      transform: translateX(20px);
+    }
+
+    .data-list {
+      max-height: 260px;
       overflow-y: auto;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px;
-      font-size: 0.79rem;
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
     }
 
-    .list-item {
+    .data-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 8px 6px;
+      gap: 10px;
+      padding: 9px 2px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      font-size: 0.8rem;
     }
 
-    .list-item:last-child { border-bottom: none; }
-
-    .cmd-backdrop {
+    /* Command Palette */
+    .palette-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(2, 4, 8, 0.72);
+      background: rgba(2, 4, 8, 0.78);
       backdrop-filter: blur(6px);
       display: none;
       align-items: flex-start;
       justify-content: center;
-      padding-top: 72px;
-      z-index: 85;
+      padding-top: 70px;
+      z-index: 90;
     }
 
-    .cmd-backdrop.open { display: flex; }
+    .palette-overlay.open {
+      display: flex;
+    }
 
-    .cmd-box {
+    .palette-sheet {
       width: 100%;
-      max-width: 460px;
-      background: var(--panel);
-      border: 1px solid var(--border-glow);
-      border-radius: 16px;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border-active);
+      border-radius: 14px;
       padding: 14px;
-      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .cmd-item {
+    .palette-cmd {
       width: 100%;
-      text-align: left;
-      padding: 9px 11px;
-      border-radius: 10px;
       background: transparent;
       border: none;
       color: var(--text);
-      font-size: 0.83rem;
-      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 650;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
     }
 
-    .cmd-item.hidden-cmd { display: none; }
-    .cmd-item:hover { background: var(--card-hover); }
+    .palette-cmd:hover {
+      background: var(--surface-alt);
+    }
+
+    .palette-cmd.hidden {
+      display: none;
+    }
 
     .toast {
       position: fixed;
       bottom: 18px;
       right: 18px;
-      background: var(--card);
+      background: var(--surface-alt);
       border: 1px solid var(--emerald);
       color: var(--text);
-      padding: 11px 15px;
-      border-radius: 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 750;
       opacity: 0;
       pointer-events: none;
-      transform: translateY(8px);
-      transition: 0.2s;
-      z-index: 95;
-      box-shadow: var(--shadow-lg);
+      transform: translateY(6px);
+      transition: 0.18s ease;
+      z-index: 100;
     }
 
     .toast.show {
@@ -490,398 +528,94 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
-      <div>
-        <div class="brand-title">
-          <span>GOMUTION COMMAND DECK</span>
-          <span class="pill" id="rtdbConnBadge">RTDB READY</span>
-          <span class="pill warn" id="sessionLockBadge">LOCKED</span>
-        </div>
-        <div class="brand-sub">
-          Master controller for <code>index.html</code> <code>chat.html</code> <code>stream.html</code> <code>auth.html</code>
+
+  <!-- FLAT OUTER GATE: ONLY 3 CREDENTIAL INPUTS + FACE ID / BIOMETRIC UNLOCK -->
+  <main class="gate-shell" id="gateShell">
+    <div class="gate-eyebrow">
+      <span class="status-dot" id="rtdbDot"></span>
+      <span id="rtdbStatusLabel">Connecting to Firebase RTDB...</span>
+    </div>
+
+    <h1 class="gate-title">GOMUTION Developer Gate</h1>
+    <p class="gate-sub">
+      Enter your 3 approved developer keys or unlock instantly with enrolled Face ID / Biometric verification.
+    </p>
+
+    <form class="flat-form" id="devAuthForm" novalidate>
+      <div class="field-stack">
+        <label for="devPassword">1. Developer Password</label>
+        <div class="input-wrap">
+          <input type="password" id="devPassword" placeholder="Enter stored developer password" autocomplete="current-password" />
+          <button type="button" class="eye-toggle" data-toggle-eye="devPassword" aria-label="Show or hide password">&#128065;</button>
         </div>
       </div>
 
-      <div class="nav-group">
-        <a class="btn" href="./index.html">index</a>
-        <a class="btn" href="./chat.html">chat</a>
-        <a class="btn" href="./stream.html">stream</a>
-        <a class="btn" href="./auth.html">auth</a>
-        <button class="btn" id="openCmdBtn" type="button" title="Quick Actions (Ctrl+K)">⚡ Actions</button>
-        <button class="btn btn-amber" id="panicLockdownBtn" type="button" style="display:none;">🚨 Lockdown</button>
-        <button class="btn btn-red" id="lockConsoleBtn" type="button" style="display:none;">🔒 Lock</button>
+      <div class="field-stack">
+        <label for="devDob">2. Date of Birth (dd-mm-yyyy)</label>
+        <input type="text" id="devDob" placeholder="e.g. 23-02-2008" autocomplete="bday" required />
       </div>
+
+      <div class="field-stack">
+        <label for="devPin">3. Security PIN</label>
+        <div class="input-wrap">
+          <input type="password" id="devPin" placeholder="Enter security PIN (min 4 chars)" autocomplete="off" />
+          <button type="button" class="eye-toggle" data-toggle-eye="devPin" aria-label="Show or hide PIN">&#128065;</button>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="submit" class="btn btn-cyan" id="unlockBtn" style="flex:1;">Verify &amp; Unlock Portal</button>
+        <button type="button" class="btn btn-emerald" id="faceIdUnlockBtn">Face ID / Biometric</button>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn" id="enrollFaceIdBtn" style="flex:1;">+ Enroll Face ID / Fingerprint</button>
+        <button type="button" class="btn btn-amber" id="bindDeviceBtn">Bind Device Key</button>
+      </div>
+    </form>
+
+    <div class="gate-meta">
+      <span id="bioStatusText">Face ID: Checking hardware...</span>
+      <span id="deviceSigText">Device: Unbound</span>
+    </div>
+
+    <div class="gate-status" id="gateStatus" role="status" aria-live="polite"></div>
+  </main>
+
+  <!-- INNER DEVELOPER WORKSPACE (DYNAMICALLY POPULATED ONLY AFTER UNLOCK) -->
+  <section class="portal-shell" id="portalShell" aria-label="GOMUTION Developer Workspace">
+    <header class="portal-bar">
+      <div class="portal-title-group">
+        <h1>GOMUTION COMMAND DECK</h1>
+        <span class="badge" id="sessionTimerBadge">UNLOCKED (15m)</span>
+      </div>
+
+      <!-- Platform URLs live strictly inside the unlocked Developer Portal -->
+      <nav class="inner-nav" aria-label="Platform Pages & Controls">
+        <a class="btn" href="./index.html">index.html</a>
+        <a class="btn" href="./chat.html">chat.html</a>
+        <a class="btn" href="./stream.html">stream.html</a>
+        <a class="btn" href="./auth.html">auth.html</a>
+        <button class="btn" id="openPaletteBtn" type="button">Actions (Ctrl+K)</button>
+        <button class="btn btn-amber" id="emergencyLockdownBtn" type="button">Lockdown</button>
+        <button class="btn btn-red" id="lockPortalBtn" type="button">Lock</button>
+      </nav>
     </header>
 
-    <!-- Live Telemetry & Latency Strip -->
-    <section class="telemetry-strip" id="telemetryStrip">
-      <div class="kpi-card">
-        <span class="kpi-label">Active Switches</span>
-        <span class="kpi-value" id="kpiActiveSwitches">0</span>
-        <span class="kpi-sub">Synced to gomution/siteControls</span>
+    <div class="metrics-strip" id="metricsStrip"></div>
+    <div class="tab-bar" id="dynamicTabs"></div>
+    <div id="dynamicWorkspace"></div>
+  </section>
+
+  <!-- Command Palette (Available only when unlocked) -->
+  <div class="palette-overlay" id="paletteOverlay">
+    <div class="palette-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:0.84rem; color:var(--cyan);">Quick Developer Actions</strong>
+        <button class="btn" id="closePaletteBtn" type="button" style="padding:4px 9px; font-size:0.72rem;">Esc</button>
       </div>
-      <div class="kpi-card">
-        <span class="kpi-label">Streams</span>
-        <span class="kpi-value" id="kpiStreamCount">0</span>
-        <span class="kpi-sub" id="kpiStreamBadgeText">Badge: LIVE</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">Users</span>
-        <span class="kpi-value" id="kpiUserCount">0</span>
-        <span class="kpi-sub">Registered accounts</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">Audit Events</span>
-        <span class="kpi-value" id="kpiLogCount">0</span>
-        <span class="kpi-sub">Recorded in RTDB</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">RTDB Ping</span>
-        <span class="kpi-value" id="kpiLatency">-- ms</span>
-        <button class="btn" id="pingDbBtn" type="button" style="margin-top:4px; padding:4px 8px; font-size:0.7rem; align-self:flex-start;">↻ Ping</button>
-      </div>
-    </section>
-
-    <!-- Developer Identity & Biometric Gate -->
-    <section class="auth-box" id="authGate">
-      <h2 style="font-size:1.12rem; font-weight:850; margin-bottom:6px;">Developer Identity &amp; Biometric Gate</h2>
-      <p style="font-size:0.78rem; color:var(--muted); margin-bottom:14px;">
-        Matches your <code>developer</code> JSON record (<code>name</code>, <code>password</code>, <code>DOB</code>, <code>gender</code>, <code>statues: "approved"</code>) with one-tap biometric sign-in after enrollment.
-      </p>
-
-      <form id="devLoginForm">
-        <div class="auth-grid-2">
-          <div class="field">
-            <label for="devName">Developer Name</label>
-            <input type="text" id="devName" required placeholder="Stored developer name" autocomplete="username" />
-          </div>
-
-          <div class="field">
-            <label for="devPassword">Password (Optional for enrolled Biometric)</label>
-            <div style="position: relative; display: flex; align-items: center;">
-              <input
-                type="password"
-                id="devPassword"
-                placeholder="Stored password"
-                autocomplete="current-password"
-                style="padding-right: 40px;"
-              />
-              <button
-                type="button"
-                id="togglePassBtn"
-                aria-label="Toggle password visibility"
-                style="position:absolute; right:8px; background:none; border:none; color:var(--muted); cursor:pointer; padding:4px; display:flex; align-items:center;"
-              >
-                <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
-                <svg id="eyeOffIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
-                  <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
-                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68" />
-                  <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
-                  <line x1="2" y1="2" x2="22" y2="22" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="auth-grid-2">
-          <div class="field">
-            <label for="devDob">Date of Birth (dd-mm-yyyy)</label>
-            <input type="text" id="devDob" required placeholder="e.g. 23-02-2008" autocomplete="bday" />
-          </div>
-
-          <div class="field">
-            <label for="devGender">Gender</label>
-            <input type="text" id="devGender" required placeholder="Stored gender" autocomplete="sex" />
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="devDevicePasscode">Device Passcode / Lock PIN (For Enrollment &amp; PIN Sign-In)</label>
-          <input type="password" id="devDevicePasscode" placeholder="Enter device passcode or PIN (min 4 chars)" autocomplete="off" />
-        </div>
-
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-emerald" id="bioQuickLoginBtn" type="button">👆 Use Biometric Sign-In</button>
-          <button class="btn" id="enrollBioBtn" type="button">+ Enroll Biometric</button>
-          <button class="btn btn-cyan" type="submit" style="flex:1;">Unlock Command Deck</button>
-        </div>
-
-        <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span id="bioEnrollmentBadge" style="font-size:0.72rem; color:var(--dim);">Biometric status: Checking...</span>
-          <button class="btn btn-amber" id="rebindSigBtn" type="button" style="padding:5px 10px; font-size:0.72rem;">🔑 Re-bind Passcode Signature</button>
-        </div>
-
-        <div class="status-msg" id="authStatus" role="status" aria-live="polite"></div>
-      </form>
-    </section>
-
-    <!-- Master Control Dashboard -->
-    <section class="dashboard" id="devDashboard">
-      <div class="tabs" id="devTabs">
-        <button class="tab-btn active" data-tab="overview" type="button">🌐 Global &amp; index.html</button>
-        <button class="tab-btn" data-tab="chat" type="button">💬 chat.html &amp; AI</button>
-        <button class="tab-btn" data-tab="stream" type="button">📡 stream.html</button>
-        <button class="tab-btn" data-tab="authUsers" type="button">🔐 auth.html &amp; Users</button>
-        <button class="tab-btn" data-tab="jsonLogs" type="button">🧾 JSON &amp; Audit Logs</button>
-      </div>
-
-      <!-- TAB 1: Global & index.html -->
-      <div class="tab-pane active" id="pane-overview">
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-title">index.html &amp; Platform Switches</div>
-            <div class="toggle-row">
-              <div><strong>Maintenance Mode</strong><small>Displays maintenance notice across pages</small></div>
-              <label class="switch"><input type="checkbox" data-ctrl="maintenanceMode" /><span class="slider"></span></label>
-            </div>
-            <div class="toggle-row">
-              <div><strong>Announcement Banner</strong><small>Shows live banner on index.html</small></div>
-              <label class="switch"><input type="checkbox" data-ctrl="bannerEnabled" /><span class="slider"></span></label>
-            </div>
-            <div class="toggle-row">
-              <div><strong>Featured Hero Spotlight</strong><small>Highlights featured module card on index.html</small></div>
-              <label class="switch"><input type="checkbox" data-ctrl="heroSpotlight" /><span class="slider"></span></label>
-            </div>
-            <div class="toggle-row">
-              <div><strong>Show Quick Nav Links</strong><small>Controls chat, stream &amp; auth links in index.html</small></div>
-              <label class="switch"><input type="checkbox" data-ctrl="showNavLinks" /><span class="slider"></span></label>
-            </div>
-            <div class="toggle-row">
-              <div><strong>Global Data-Saver Hint</strong><small>Encourages low-bandwidth mode on mobile</small></div>
-              <label class="switch"><input type="checkbox" data-ctrl="globalDataSaverHint" /><span class="slider"></span></label>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">index.html Banners, Timer &amp; Labels</div>
-            <div class="field">
-              <label for="ctrlBannerText">Announcement Banner Text</label>
-              <input type="text" id="ctrlBannerText" placeholder="e.g. GOMUTION Live — New Robotics & AI tools online" />
-            </div>
-            <div class="auth-grid-2">
-              <div class="field">
-                <label for="ctrlBannerLevel">Banner Style</label>
-                <select id="ctrlBannerLevel">
-                  <option value="info">Info (Cyan)</option>
-                  <option value="warning">Warning (Amber)</option>
-                  <option value="alert">Alert (Red)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="ctrlBannerTtlMins">Banner Auto-Clear (Minutes)</label>
-                <select id="ctrlBannerTtlMins">
-                  <option value="0">Never (Manual)</option>
-                  <option value="30">30 Minutes</option>
-                  <option value="120">2 Hours</option>
-                  <option value="1440">24 Hours</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label for="ctrlMaintenanceMsg">Maintenance Message</label>
-              <input type="text" id="ctrlMaintenanceMsg" placeholder="Scheduled engineering upgrade in progress..." />
-            </div>
-            <div class="field">
-              <label for="ctrlFooterNote">Footer Status Note</label>
-              <input type="text" id="ctrlFooterNote" placeholder="GOMUTION • gomution.pages.dev" />
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-emerald" id="saveOverviewBtn" type="button">Push index.html Controls</button>
-              <button class="btn" id="applyLivePresetBtn" type="button">✨ Live Preset</button>
-              <button class="btn" id="undoSnapshotBtn" type="button" style="display:none;">↩ Undo Last Push</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 2: chat.html & AI -->
-      <div class="tab-pane" id="pane-chat">
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-title">chat.html &amp; GOMUTION AI Controls</div>
-            <div class="toggle-row">
-              <div><strong>Chat Read-Only Mode</strong><small>Locks new message sends when enabled</small></div>
-              <label class="switch"><input type="checkbox" data-ctrl="chatReadOnly" /><span class="slider"></span></label>
-            </div>
-            <div class="toggle-row">
-              <div><strong>Online Puter AI Engine</strong><small>Allows online AI fetching when not in data saver</small></div>
-              <label class="switch"><input type="checkbox" data-ctrl="aiOnlineEnabled" /><span class="slider"></span></label>
-            </div>
-            <div class="toggle-row">
-              <div><strong>Live AI Voice/Video Mode</strong><small>Enables real-time Live AI session button</small></div>
-              <label class="switch"><input type="checkbox" data-ctrl="liveAiEnabled" /><span class="slider"></span></label>
-            </div>
-            <div class="toggle-row">
-              <div><strong>WebRTC Voice &amp; Video Calls</strong><small>Toggles peer-to-peer call buttons in DMs</small></div>
-              <label class="switch"><input type="checkbox" data-ctrl="callsEnabled" /><span class="slider"></span></label>
-            </div>
-            <div class="field" style="margin-top:10px;">
-              <label for="ctrlDefaultDisappear">Default Disappearing Timer (seconds)</label>
-              <select id="ctrlDefaultDisappear">
-                <option value="0">0 (Off)</option>
-                <option value="30">30 Seconds</option>
-                <option value="300">5 Minutes</option>
-                <option value="3600">1 Hour</option>
-              </select>
-            </div>
-            <button class="btn btn-emerald" id="saveChatCtrlBtn" type="button">Push chat.html Controls</button>
-          </div>
-
-          <div class="card">
-            <div class="card-title">
-              <span>Global Chat Broadcast &amp; Thread Purge</span>
-              <button class="btn" id="refreshThreadsBtn" type="button" style="padding:5px 10px; font-size:0.74rem;">↻ Threads</button>
-            </div>
-            <div class="field">
-              <label for="broadcastMsgInput">Broadcast System Notice to Global Lounge</label>
-              <input type="text" id="broadcastMsgInput" placeholder="Type announcement for chat.html..." />
-            </div>
-            <button class="btn btn-cyan" id="sendBroadcastBtn" type="button">Send Broadcast</button>
-
-            <div class="field" style="margin-top:16px;">
-              <label for="purgeThreadSelect">Purge Messages in Thread</label>
-              <select id="purgeThreadSelect">
-                <option value="global">gomution/chats/global</option>
-              </select>
-            </div>
-            <button class="btn btn-red" id="purgeThreadBtn" type="button">Delete Thread Messages</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 3: stream.html -->
-      <div class="tab-pane" id="pane-stream">
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-title">stream.html Broadcast Controls</div>
-            <div class="toggle-row">
-              <div><strong>Stream Portal Active</strong><small>Enables stream.html viewing &amp; playback</small></div>
-              <label class="switch"><input type="checkbox" data-ctrl="streamEnabled" /><span class="slider"></span></label>
-            </div>
-            <div class="toggle-row">
-              <div><strong>Allow Stream Uploads</strong><small>Controls new stream/video submissions</small></div>
-              <label class="switch"><input type="checkbox" data-ctrl="streamUploadsEnabled" /><span class="slider"></span></label>
-            </div>
-            <div class="toggle-row">
-              <div><strong>Stream Reactions &amp; Chat</strong><small>Toggles interactive engagement on streams</small></div>
-              <label class="switch"><input type="checkbox" data-ctrl="streamEngagementEnabled" /><span class="slider"></span></label>
-            </div>
-            <div class="field" style="margin-top:10px;">
-              <label for="ctrlStreamBadge">Stream Status Badge</label>
-              <select id="ctrlStreamBadge">
-                <option value="LIVE">LIVE</option>
-                <option value="STANDBY">STANDBY</option>
-                <option value="SCHEDULED">SCHEDULED</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="ctrlFeaturedStream">Featured Stream Title / ID</label>
-              <input type="text" id="ctrlFeaturedStream" placeholder="e.g. Nomad Class AB Rig Demo" />
-            </div>
-            <button class="btn btn-emerald" id="saveStreamCtrlBtn" type="button">Push stream.html Controls</button>
-          </div>
-
-          <div class="card">
-            <div class="card-title">
-              <span>Streams in Firebase (gomution/streams)</span>
-              <button class="btn" id="refreshStreamsBtn" type="button" style="padding:5px 10px; font-size:0.74rem;">↻ Refresh</button>
-            </div>
-            <div class="field">
-              <input type="search" id="streamFilterInput" placeholder="Filter streams by title or ID..." />
-            </div>
-            <div class="list-box" id="streamsListBox">Loading streams...</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 4: auth.html & Users -->
-      <div class="tab-pane" id="pane-authUsers">
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-title">auth.html Onboarding Controls</div>
-            <div class="toggle-row">
-              <div><strong>Allow New Sign-Ups</strong><small>Enables new account creation on auth.html</small></div>
-              <label class="switch"><input type="checkbox" data-ctrl="registrationOpen" /><span class="slider"></span></label>
-            </div>
-            <div class="field" style="margin-top:10px;">
-              <label for="ctrlAuthNotice">auth.html Notice Message</label>
-              <input type="text" id="ctrlAuthNotice" placeholder="Welcome to GOMUTION — Sign in with your @handle" />
-            </div>
-            <div class="field">
-              <label for="ctrlReservedHandles">Reserved / Blocked Handles (comma-separated)</label>
-              <input type="text" id="ctrlReservedHandles" placeholder="admin, root, gomution, support" />
-            </div>
-            <button class="btn btn-emerald" id="saveAuthCtrlBtn" type="button">Push auth.html Controls</button>
-          </div>
-
-          <div class="card">
-            <div class="card-title">
-              <span>Registered Users (users)</span>
-              <button class="btn" id="refreshUsersBtn" type="button" style="padding:5px 10px; font-size:0.74rem;">↻ Refresh</button>
-            </div>
-            <div class="field">
-              <input type="search" id="userFilterInput" placeholder="Filter users by @handle..." />
-            </div>
-            <div class="list-box" id="usersListBox">Loading users...</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 5: Firebase JSON & Logs -->
-      <div class="tab-pane" id="pane-jsonLogs">
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-title">Firebase JSON Config (gomution/siteControls)</div>
-            <div class="field">
-              <textarea id="rawJsonEditor" rows="10" spellcheck="false"></textarea>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-emerald" id="applyRawJsonBtn" type="button">Save JSON to Firebase</button>
-              <button class="btn" id="exportJsonBtn" type="button">⬇ Download JSON</button>
-              <button class="btn btn-red" id="resetDefaultsBtn" type="button">Reset Defaults</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">
-              <span>Audit Log (gomution/auditLogs)</span>
-              <div style="display:flex; gap:6px;">
-                <button class="btn" id="refreshLogsBtn" type="button" style="padding:5px 10px; font-size:0.74rem;">↻ Refresh</button>
-                <button class="btn btn-red" id="clearLogsBtn" type="button" style="padding:5px 10px; font-size:0.74rem;">Clear</button>
-              </div>
-            </div>
-            <div class="list-box" id="auditLogsBox">No logs loaded yet.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- Command Palette Modal -->
-  <div class="cmd-backdrop" id="cmdBackdrop">
-    <div class="cmd-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <strong style="font-size:0.86rem; color:var(--cyan);">⚡ Quick Command Palette</strong>
-        <button class="btn" id="closeCmdBtn" type="button" style="padding:4px 9px; font-size:0.74rem;">Esc</button>
-      </div>
-      <div class="field" style="margin-bottom:8px;">
-        <input type="search" id="cmdSearchInput" placeholder="Search commands or tabs..." autocomplete="off" />
-      </div>
-      <div id="cmdList">
-        <button class="cmd-item" data-cmd-tab="overview" type="button"><span>🌐 Switch to Global &amp; index.html</span><span style="color:var(--dim);">Tab 1</span></button>
-        <button class="cmd-item" data-cmd-tab="chat" type="button"><span>💬 Switch to chat.html &amp; AI</span><span style="color:var(--dim);">Tab 2</span></button>
-        <button class="cmd-item" data-cmd-tab="stream" type="button"><span>📡 Switch to stream.html</span><span style="color:var(--dim);">Tab 3</span></button>
-        <button class="cmd-item" data-cmd-tab="authUsers" type="button"><span>🔐 Switch to auth.html &amp; Users</span><span style="color:var(--dim);">Tab 4</span></button>
-        <button class="cmd-item" data-cmd-tab="jsonLogs" type="button"><span>🧾 Switch to JSON &amp; Audit Logs</span><span style="color:var(--dim);">Tab 5</span></button>
-        <button class="cmd-item" id="cmdPingBtn" type="button"><span style="color:var(--cyan);">📡 Measure RTDB Latency</span><span style="color:var(--dim);">Ping</span></button>
-        <button class="cmd-item" id="cmdSaveAllBtn" type="button"><span style="color:var(--emerald);">💾 Push All Controls to Firebase</span><span style="color:var(--dim);">Ctrl+S</span></button>
-        <button class="cmd-item" id="cmdLockNowBtn" type="button"><span style="color:var(--red);">🔒 Lock Command Deck Now</span><span style="color:var(--dim);">Lock</span></button>
-      </div>
+      <input type="search" id="paletteSearch" placeholder="Filter commands..." autocomplete="off" />
+      <div id="paletteCommands"></div>
     </div>
   </div>
 
@@ -890,12 +624,18 @@
   <script src="./js/core.js"></script>
   <script>
     (function () {
+      "use strict";
+
       const C = window.GomutionCore;
-      const FALLBACK_DB_URL = "https://gomution-default-rtdb.firebaseio.com";
-      const BIO_CRED_KEY = "gomution_dev_bio_id";
-      const BIO_OWNER_KEY = "gomution_dev_bio_owner";
-      const DEV_SIG_KEY = "gomution_dev_identity_sig";
-      const IDLE_LIMIT_MS = 15 * 60 * 1000;
+      const RTDB_BASE = "https://gomution-default-rtdb.firebaseio.com";
+      const STORAGE_KEYS = {
+        bioCredId: "gomution_dev_webauthn_id",
+        encryptedVault: "gomution_dev_aes_vault",
+        deviceFingerprint: "gomution_dev_hw_fp"
+      };
+
+      const IDLE_TIMEOUT_MS = 15 * 60 * 1000;
+      const MAX_FAILED_ATTEMPTS = 5;
 
       const DEFAULT_CONTROLS = {
         maintenanceMode: false,
@@ -927,10 +667,85 @@
       let previousSnapshot = null;
       let cachedStreams = [];
       let cachedUsers = [];
-      let authenticated = false;
+      let activeTab = "overview";
+      let isUnlocked = false;
+      let sessionToken = "";
+      let sessionExpiry = 0;
       let idleTimer = null;
-      let sessionExpiresAt = 0;
+      let failedCount = 0;
+      let lockoutUntil = 0;
 
+      /* ---------- Declarative Workspace Schema (Zero Bloated Static HTML) ---------- */
+      const TAB_SCHEMA = [
+        {
+          id: "overview",
+          label: "Global & index.html",
+          switches: [
+            { key: "maintenanceMode", title: "Maintenance Mode", desc: "Displays maintenance notice across pages" },
+            { key: "bannerEnabled", title: "Announcement Banner", desc: "Shows live banner on index.html" },
+            { key: "heroSpotlight", title: "Featured Hero Spotlight", desc: "Highlights featured module card on index.html" },
+            { key: "showNavLinks", title: "Show Quick Nav Links", desc: "Controls chat, stream & auth links in index.html" },
+            { key: "globalDataSaverHint", title: "Global Data-Saver Hint", desc: "Encourages low-bandwidth mode on mobile" }
+          ],
+          inputs: [
+            { id: "ctrlBannerText", ctrl: "bannerText", label: "Announcement Banner Text", type: "text", placeholder: "GOMUTION Live..." },
+            { id: "ctrlBannerLevel", ctrl: "bannerLevel", label: "Banner Style", type: "select", options: [["info", "Info (Cyan)"], ["warning", "Warning (Amber)"], ["alert", "Alert (Red)"]] },
+            { id: "ctrlMaintenanceMsg", ctrl: "maintenanceMsg", label: "Maintenance Message", type: "text", placeholder: "Scheduled upgrade in progress..." },
+            { id: "ctrlFooterNote", ctrl: "footerNote", label: "Footer Status Note", type: "text", placeholder: "GOMUTION • gomution.pages.dev" }
+          ],
+          saveLabel: "Push index.html Controls"
+        },
+        {
+          id: "chat",
+          label: "chat.html & AI",
+          switches: [
+            { key: "chatReadOnly", title: "Chat Read-Only Mode", desc: "Locks new message sends when enabled" },
+            { key: "aiOnlineEnabled", title: "Online Puter AI Engine", desc: "Allows online AI fetching when not in data saver" },
+            { key: "liveAiEnabled", title: "Live AI Voice/Video Mode", desc: "Enables real-time Live AI session button" },
+            { key: "callsEnabled", title: "WebRTC Voice & Video Calls", desc: "Toggles peer-to-peer call buttons in DMs" }
+          ],
+          inputs: [
+            { id: "ctrlDefaultDisappear", ctrl: "defaultDisappearSec", label: "Default Disappearing Timer", type: "select", options: [["0", "0 (Off)"], ["30", "30 Seconds"], ["300", "5 Minutes"], ["3600", "1 Hour"]] }
+          ],
+          saveLabel: "Push chat.html Controls",
+          hasChatModeration: true
+        },
+        {
+          id: "stream",
+          label: "stream.html",
+          switches: [
+            { key: "streamEnabled", title: "Stream Portal Active", desc: "Enables stream.html viewing & playback" },
+            { key: "streamUploadsEnabled", title: "Allow Stream Uploads", desc: "Controls new stream/video submissions" },
+            { key: "streamEngagementEnabled", title: "Stream Reactions & Chat", desc: "Toggles interactive engagement on streams" }
+          ],
+          inputs: [
+            { id: "ctrlStreamBadge", ctrl: "streamBadge", label: "Stream Status Badge", type: "select", options: [["LIVE", "LIVE"], ["STANDBY", "STANDBY"], ["SCHEDULED", "SCHEDULED"]] },
+            { id: "ctrlFeaturedStream", ctrl: "featuredStream", label: "Featured Stream Title / ID", type: "text", placeholder: "e.g. Nomad Class AB Rig Demo" }
+          ],
+          saveLabel: "Push stream.html Controls",
+          hasStreamsList: true
+        },
+        {
+          id: "authUsers",
+          label: "auth.html & Users",
+          switches: [
+            { key: "registrationOpen", title: "Allow New Sign-Ups", desc: "Enables new account creation on auth.html" }
+          ],
+          inputs: [
+            { id: "ctrlAuthNotice", ctrl: "authNotice", label: "auth.html Notice Message", type: "text", placeholder: "Sign in to access GOMUTION..." },
+            { id: "ctrlReservedHandles", ctrl: "reservedHandles", label: "Reserved Handles (comma-separated)", type: "text", placeholder: "admin, root, gomution" }
+          ],
+          saveLabel: "Push auth.html Controls",
+          hasUsersList: true
+        },
+        {
+          id: "jsonLogs",
+          label: "JSON & Audit Logs",
+          isJsonAndLogs: true
+        }
+      ];
+
+      /* ---------- Security Utilities: Escaping, Memory Wipe & Web Crypto ---------- */
       function escapeHtml(val) {
         return String(val ?? "")
           .replace(/&/g, "&amp;")
@@ -940,26 +755,36 @@
           .replace(/'/g, "&#39;");
       }
 
-      function showToast(msg) {
-        const t = document.getElementById("toastBox");
-        t.textContent = msg;
-        t.classList.add("show");
-        setTimeout(() => t.classList.remove("show"), 2200);
+      function wipeSensitiveInputs() {
+        const passEl = document.getElementById("devPassword");
+        const pinEl = document.getElementById("devPin");
+        if (passEl) {
+          passEl.value = "0".repeat(passEl.value.length || 8);
+          passEl.value = "";
+        }
+        if (pinEl) {
+          pinEl.value = "0".repeat(pinEl.value.length || 6);
+          pinEl.value = "";
+        }
       }
 
-      async function dbOp(path, method = "GET", body = null) {
-        if (C && typeof C.rtdb === "function") {
-          return C.rtdb(path, method, body);
+      function wipeBuffer(typedArr) {
+        if (typedArr && typeof typedArr.fill === "function") {
+          typedArr.fill(0);
         }
-        const cleanPath = String(path || "").replace(/^\/+|\/+$/g, "");
-        const url = `${FALLBACK_DB_URL}/${cleanPath}.json`;
-        const opts = { method, headers: { "Content-Type": "application/json" } };
-        if (body !== null && method !== "GET" && method !== "DELETE") {
-          opts.body = JSON.stringify(body);
-        }
-        const res = await fetch(url, opts);
-        if (!res.ok) throw new Error("RTDB HTTP " + res.status);
-        return res.json();
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toastBox");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 2300);
+      }
+
+      function setGateStatus(msg, isError = true) {
+        const el = document.getElementById("gateStatus");
+        el.textContent = msg;
+        el.style.color = isError ? "var(--amber)" : "var(--emerald)";
       }
 
       function normalizeStr(v) {
@@ -977,846 +802,1066 @@
       }
 
       async function sha256Hex(text) {
-        const buf = new TextEncoder().encode(String(text));
-        const hashBuf = await crypto.subtle.digest("SHA-256", buf);
-        return Array.from(new Uint8Array(hashBuf))
-          .map((b) => b.toString(16).padStart(2, "0"))
-          .join("");
+        const enc = new TextEncoder().encode(String(text));
+        const digest = await crypto.subtle.digest("SHA-256", enc);
+        wipeBuffer(enc);
+        return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
       }
 
-      function unwrapDeveloperRecord(raw) {
-        if (!raw) return null;
-        if (typeof raw === "string") {
+      /* ---------- Stable Device Hardware Fingerprint ---------- */
+      async function getDeviceFingerprint() {
+        const signals = [
+          navigator.userAgent || "",
+          navigator.platform || "",
+          navigator.language || "",
+          String(navigator.hardwareConcurrency || ""),
+          `${screen.width}x${screen.height}x${screen.colorDepth}`,
+          Intl.DateTimeFormat().resolvedOptions().timeZone || ""
+        ].join("|");
+        return sha256Hex(signals);
+      }
+
+      /* ---------- Web Crypto PBKDF2 + AES-GCM Vault Encryption ---------- */
+      async function deriveAesKey(secretPhrase, saltBytes) {
+        const rawKey = new TextEncoder().encode(secretPhrase);
+        const baseKey = await crypto.subtle.importKey("raw", rawKey, "PBKDF2", false, ["deriveKey"]);
+        wipeBuffer(rawKey);
+        return crypto.subtle.deriveKey(
+          {
+            name: "PBKDF2",
+            salt: saltBytes,
+            iterations: 210000,
+            hash: "SHA-256"
+          },
+          baseKey,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["encrypt", "decrypt"]
+        );
+      }
+
+      async function encryptVaultPayload(secretPhrase, payloadObj) {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const aesKey = await deriveAesKey(secretPhrase, salt);
+        const plainBytes = new TextEncoder().encode(JSON.stringify(payloadObj));
+        const cipherBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, plainBytes);
+        wipeBuffer(plainBytes);
+
+        const toB64 = (u8) => btoa(String.fromCharCode(...u8));
+        return JSON.stringify({
+          v: 2,
+          salt: toB64(salt),
+          iv: toB64(iv),
+          ct: toB64(new Uint8Array(cipherBuf))
+        });
+      }
+
+      async function decryptVaultPayload(secretPhrase, encryptedJsonStr) {
+        const parsed = JSON.parse(encryptedJsonStr);
+        const fromB64 = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+        const salt = fromB64(parsed.salt);
+        const iv = fromB64(parsed.iv);
+        const ct = fromB64(parsed.ct);
+        const aesKey = await deriveAesKey(secretPhrase, salt);
+        const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, aesKey, ct);
+        const decoded = new TextDecoder().decode(plainBuf);
+        return JSON.parse(decoded);
+      }
+
+      /* ---------- Firebase Realtime Database Client (Direct + Core Fallback) ---------- */
+      async function dbOp(path, method = "GET", body = null) {
+        const cleanPath = String(path || "").replace(/^\/+|\/+$/g, "");
+        if (C && typeof C.rtdb === "function") {
           try {
-            raw = JSON.parse(raw);
+            const res = await C.rtdb(cleanPath, method, body);
+            if (res !== undefined) return res;
+          } catch (_e) {
+            // Fall through to direct RTDB REST fetch
+          }
+        }
+        const url = `${RTDB_BASE}/${cleanPath}.json`;
+        const opts = { method, headers: { "Content-Type": "application/json" } };
+        if (body !== null && method !== "GET" && method !== "DELETE") {
+          opts.body = JSON.stringify(body);
+        }
+        const response = await fetch(url, opts);
+        if (!response.ok) {
+          throw new Error(`Firebase RTDB HTTP ${response.status}`);
+        }
+        return response.json();
+      }
+
+      function extractDeveloperNode(raw) {
+        if (!raw) return null;
+        let data = raw;
+        if (typeof data === "string") {
+          try {
+            data = JSON.parse(data);
           } catch (_e) {
             return null;
           }
         }
-        if (typeof raw !== "object") return null;
-        return raw.developer && typeof raw.developer === "object" ? raw.developer : raw;
-      }
+        if (typeof data !== "object" || Array.isArray(data)) return null;
+        if (data.developer && typeof data.developer === "object") return data.developer;
+        if (data.password || data.DOB || data.dob || data.pin || data.PIN) return data;
 
-      async function getApprovedDeveloperRecord() {
-        const injected = window.__GOMUTION_DEV_ENV__ || window.GOMUTION_DEV_CONFIG || null;
-        const fromEnv = unwrapDeveloperRecord(injected);
-        if (fromEnv && (fromEnv.name || fromEnv.password || fromEnv.DOB || fromEnv.dob)) {
-          return fromEnv;
-        }
-
-        const paths = ["gomution/developerAuth/developer", "gomution/developerAuth", "developer"];
-        for (const p of paths) {
-          try {
-            const data = await dbOp(p, "GET");
-            const dev = unwrapDeveloperRecord(data);
-            if (dev && (dev.name || dev.password || dev.DOB || dev.dob)) {
-              return dev;
-            }
-          } catch (_e) {}
+        for (const k of Object.keys(data)) {
+          const child = data[k];
+          if (child && typeof child === "object" && (child.password || child.DOB || child.dob || child.statues || child.status)) {
+            return child;
+          }
         }
         return null;
       }
 
-      function validateIdentityFields(dev, name, dob, gender) {
-        if (!dev || typeof dev !== "object") {
-          return { ok: false, reason: "Developer JSON record not found." };
+      async function fetchDeveloperRecord() {
+        const envConfig = window.__GOMUTION_DEV_ENV__ || window.GOMUTION_DEV_CONFIG || null;
+        const fromEnv = extractDeveloperNode(envConfig);
+        if (fromEnv) return { record: fromEnv, source: "env" };
+
+        const candidatePaths = [
+          "developer",
+          "gomution/developer",
+          "gomution/developerAuth/developer",
+          "gomution/developerAuth"
+        ];
+
+        let lastError = null;
+        for (const p of candidatePaths) {
+          try {
+            const data = await dbOp(p, "GET");
+            const extracted = extractDeveloperNode(data);
+            if (extracted) return { record: extracted, source: p };
+          } catch (err) {
+            lastError = err;
+          }
         }
-        const statusOk = normalizeStr(dev.statues || dev.status) === "approved";
-        if (!statusOk) {
-          return { ok: false, reason: 'Developer "statues" must be "approved".' };
+        return { record: null, error: lastError };
+      }
+
+      /* ---------- 3-Requirement Developer Validation (Password + DOB + PIN) ---------- */
+      function verifyThreeRequirements(dev, inputPassword, inputDob, inputPin) {
+        if (!dev) {
+          return { ok: false, reason: "Developer JSON record not found in Firebase RTDB (check /developer path & rules)." };
         }
-        const nameOk = normalizeStr(dev.name) === normalizeStr(name);
-        const dobOk = normalizeDob(dev.DOB || dev.dob) === normalizeDob(dob);
-        const genderOk = normalizeStr(dev.gender) === normalizeStr(gender);
-        if (!nameOk || !dobOk || !genderOk) {
-          return { ok: false, reason: "Developer name, DOB, or gender does not match." };
+
+        const approval = normalizeStr(dev.statues || dev.status || "approved");
+        if (approval !== "approved") {
+          return { ok: false, reason: 'Developer record status is not "approved".' };
         }
+
+        // 1. Password check
+        const storedPassword = String(dev.password ?? dev.pass ?? "");
+        if (!storedPassword || String(inputPassword) !== storedPassword) {
+          return { ok: false, reason: "Invalid developer password." };
+        }
+
+        // 2. Date of Birth check
+        const storedDob = normalizeDob(dev.DOB ?? dev.dob ?? "");
+        if (!storedDob || normalizeDob(inputDob) !== storedDob) {
+          return { ok: false, reason: "Date of Birth does not match." };
+        }
+
+        // 3. PIN check (matches stored pin/passcode if present in JSON, or validates >= 4 chars)
+        const storedPin = String(dev.pin ?? dev.PIN ?? dev.passcode ?? "").trim();
+        const cleanPin = String(inputPin || "").trim();
+        if (cleanPin.length < 4) {
+          return { ok: false, reason: "Security PIN must be at least 4 characters." };
+        }
+        if (storedPin && cleanPin !== storedPin) {
+          return { ok: false, reason: "Security PIN does not match." };
+        }
+
         return { ok: true };
       }
 
-      async function buildOwnerFingerprint(dev) {
-        return sha256Hex([
-          normalizeStr(dev.name),
-          normalizeDob(dev.DOB || dev.dob),
-          normalizeStr(dev.gender)
-        ].join("|"));
+      /* ---------- Face ID / Platform Biometric (WebAuthn) ---------- */
+      function refreshGateBadges() {
+        const bioEl = document.getElementById("bioStatusText");
+        const devEl = document.getElementById("deviceSigText");
+        const hasBio = Boolean(localStorage.getItem(STORAGE_KEYS.bioCredId));
+        const hasVault = Boolean(localStorage.getItem(STORAGE_KEYS.encryptedVault));
+
+        bioEl.textContent = hasBio ? "Face ID / Biometric: Enrolled" : "Face ID / Biometric: Not enrolled";
+        bioEl.style.color = hasBio ? "var(--emerald)" : "var(--dim)";
+
+        devEl.textContent = hasVault ? "Device: AES-256 Bound" : "Device: Unbound";
+        devEl.style.color = hasVault ? "var(--cyan)" : "var(--dim)";
       }
 
-      async function buildPasscodeSignature(dev, passcode) {
-        return sha256Hex([
-          normalizeStr(dev.name),
-          normalizeDob(dev.DOB || dev.dob),
-          normalizeStr(dev.gender),
-          normalizeStr(passcode)
-        ].join("::gomution_pin::"));
-      }
-
-      function updateBioBadge() {
-        const badge = document.getElementById("bioEnrollmentBadge");
-        if (!badge) return;
-        const enrolled = Boolean(localStorage.getItem(BIO_CRED_KEY));
-        badge.textContent = enrolled
-          ? "Biometric status: Enrolled on this device"
-          : "Biometric status: Not enrolled yet";
-        badge.style.color = enrolled ? "var(--emerald)" : "var(--dim)";
-      }
-
-      async function runWebAuthn(mode = "get", labelName = "Developer") {
+      async function promptFaceIdWebAuthn(mode = "get") {
         if (!window.PublicKeyCredential || !navigator.credentials || !window.isSecureContext) {
-          return { ok: false, reason: "Biometrics require HTTPS and a supported device." };
+          return { ok: false, reason: "Face ID / Biometrics require HTTPS on a supported device." };
         }
         try {
-          const challenge = new Uint8Array(16);
-          crypto.getRandomValues(challenge);
+          const challenge = crypto.getRandomValues(new Uint8Array(24));
 
           if (mode === "create") {
-            const userId = new TextEncoder().encode("gomution-single-owner-dev");
-            const cred = await navigator.credentials.create({
+            const userId = new TextEncoder().encode("gomution-dev-owner-v2");
+            const credential = await navigator.credentials.create({
               publicKey: {
                 challenge,
                 rp: { name: "GOMUTION Command Deck" },
                 user: {
                   id: userId,
-                  name: "developer@gomution",
-                  displayName: labelName || "GOMUTION Developer"
+                  name: "developer@gomution.pages.dev",
+                  displayName: "GOMUTION Developer"
                 },
                 pubKeyCredParams: [
                   { alg: -7, type: "public-key" },
                   { alg: -257, type: "public-key" }
                 ],
-                authenticatorSelection: { userVerification: "required" },
+                authenticatorSelection: {
+                  authenticatorAttachment: "platform",
+                  userVerification: "required"
+                },
                 timeout: 45000
               }
             });
-            if (!cred || !cred.rawId) {
-              return { ok: false, reason: "Biometric enrollment cancelled." };
+
+            if (!credential || !credential.rawId) {
+              return { ok: false, reason: "Face ID enrollment cancelled." };
             }
-            const rawBytes = new Uint8Array(cred.rawId);
-            let bin = "";
-            rawBytes.forEach((b) => { bin += String.fromCharCode(b); });
-            localStorage.setItem(BIO_CRED_KEY, btoa(bin));
-            updateBioBadge();
-            return { ok: true, reason: "Biometric enrolled! Next time just enter your details and tap Use Biometric Sign-In." };
+
+            const rawArr = new Uint8Array(credential.rawId);
+            localStorage.setItem(STORAGE_KEYS.bioCredId, btoa(String.fromCharCode(...rawArr)));
+            refreshGateBadges();
+            return { ok: true };
           }
 
-          const storedB64 = localStorage.getItem(BIO_CRED_KEY);
-          if (!storedB64) {
-            return { ok: false, reason: "No biometric enrolled yet. Enroll first using your credentials." };
+          const savedB64 = localStorage.getItem(STORAGE_KEYS.bioCredId);
+          if (!savedB64) {
+            return { ok: false, reason: "No Face ID enrolled on this device yet. Tap '+ Enroll Face ID / Fingerprint' first." };
           }
-          const credBytes = Uint8Array.from(atob(storedB64), (ch) => ch.charCodeAt(0));
+
+          const credIdBytes = Uint8Array.from(atob(savedB64), (c) => c.charCodeAt(0));
           const assertion = await navigator.credentials.get({
             publicKey: {
               challenge,
-              allowCredentials: [{ type: "public-key", id: credBytes }],
+              allowCredentials: [{ type: "public-key", id: credIdBytes }],
               userVerification: "required",
               timeout: 45000
             }
           });
+
           return assertion
-            ? { ok: true, reason: "Biometric verified." }
-            : { ok: false, reason: "Biometric verification failed." };
+            ? { ok: true }
+            : { ok: false, reason: "Face ID verification failed." };
         } catch (err) {
-          return { ok: false, reason: err && err.message ? err.message : "Biometric prompt dismissed." };
+          return { ok: false, reason: err && err.message ? err.message : "Face ID prompt dismissed." };
         }
       }
 
+      /* ---------- Session Lifecycle, Single-Use Nonce & Auto-Lock ---------- */
       async function writeAuditLog(action) {
         try {
-          const id = `log_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+          const nonce = crypto.getRandomValues(new Uint32Array(1))[0].toString(36);
+          const id = `log_${Date.now()}_${nonce}`;
           await dbOp(`gomution/auditLogs/${id}`, "PUT", {
-            action,
+            action: String(action),
             at: new Date().toISOString(),
             ts: Date.now()
           });
         } catch (_e) {}
       }
 
-      async function measurePing() {
-        const start = performance.now();
+      function updateTimerBadge() {
+        const badge = document.getElementById("sessionTimerBadge");
+        if (!badge || !isUnlocked) return;
+        const mins = Math.max(1, Math.ceil((sessionExpiry - Date.now()) / 60000));
+        badge.textContent = `UNLOCKED (${mins}m)`;
+      }
+
+      function lockPortal(reasonMsg = "Command Deck locked.") {
+        isUnlocked = false;
+        sessionToken = "";
+        if (idleTimer) clearTimeout(idleTimer);
+        wipeSensitiveInputs();
+
+        document.getElementById("paletteOverlay").classList.remove("open");
+        document.getElementById("portalShell").classList.remove("active");
+        document.getElementById("gateShell").classList.remove("hidden");
+        setGateStatus(reasonMsg, false);
+      }
+
+      function bumpIdleTimer() {
+        if (!isUnlocked) return;
+        sessionExpiry = Date.now() + IDLE_TIMEOUT_MS;
+        updateTimerBadge();
+        if (idleTimer) clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => {
+          lockPortal("Session auto-locked after 15 minutes of inactivity.");
+        }, IDLE_TIMEOUT_MS);
+      }
+
+      async function enterDeveloperPortal(methodLabel) {
+        const hwFp = await getDeviceFingerprint();
+        const nonceBytes = crypto.getRandomValues(new Uint8Array(16));
+        const rawSession = `${hwFp}:${Date.now()}:${Array.from(nonceBytes).join("")}`;
+        sessionToken = await sha256Hex(rawSession);
+        wipeBuffer(nonceBytes);
+
+        isUnlocked = true;
+        wipeSensitiveInputs();
+
+        document.getElementById("gateShell").classList.add("hidden");
+        document.getElementById("portalShell").classList.add("active");
+        bumpIdleTimer();
+
+        renderWorkspaceScaffold();
+        await writeAuditLog(`Portal unlocked via ${methodLabel}`);
+        await hydrateWorkspaceData();
+        showToast("Command Deck Unlocked");
+      }
+
+      /* ---------- Gate Event Handlers ---------- */
+      document.querySelectorAll("[data-toggle-eye]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const inp = document.getElementById(btn.getAttribute("data-toggle-eye"));
+          if (inp) inp.type = inp.type === "password" ? "text" : "password";
+        });
+      });
+
+      document.getElementById("devAuthForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (Date.now() < lockoutUntil) {
+          const waitSec = Math.ceil((lockoutUntil - Date.now()) / 1000);
+          setGateStatus(`Too many failed attempts. Try again in ${waitSec}s.`);
+          return;
+        }
+
+        const password = document.getElementById("devPassword").value;
+        const dob = document.getElementById("devDob").value;
+        const pin = document.getElementById("devPin").value;
+
+        if (!password || !dob || !pin) {
+          setGateStatus("Please fill all 3 fields: Password, Date of Birth, and Security PIN.");
+          return;
+        }
+
+        const btn = document.getElementById("unlockBtn");
+        btn.disabled = true;
+        setGateStatus("Verifying encrypted credentials with Firebase RTDB...", false);
+
         try {
-          await dbOp("gomution/siteControls/footerNote", "GET");
-          const ms = Math.max(1, Math.round(performance.now() - start));
-          document.getElementById("kpiLatency").textContent = `${ms} ms`;
-          return ms;
-        } catch (_e) {
-          document.getElementById("kpiLatency").textContent = "ERR";
-          return null;
+          const { record, error } = await fetchDeveloperRecord();
+          if (error && !record) {
+            setGateStatus(`Firebase read error: ${error.message}`);
+            return;
+          }
+
+          const check = verifyThreeRequirements(record, password, dob, pin);
+          if (!check.ok) {
+            failedCount += 1;
+            if (failedCount >= MAX_FAILED_ATTEMPTS) {
+              lockoutUntil = Date.now() + 30000;
+              failedCount = 0;
+            }
+            setGateStatus(check.reason);
+            return;
+          }
+
+          // Verify device-bound AES-GCM vault if already bound on this device
+          const existingVault = localStorage.getItem(STORAGE_KEYS.encryptedVault);
+          const hwFp = await getDeviceFingerprint();
+          const secretCombo = `${password}::${normalizeDob(dob)}::${pin.trim()}::${hwFp}`;
+
+          if (existingVault) {
+            try {
+              const decrypted = await decryptVaultPayload(secretCombo, existingVault);
+              if (decrypted.hwFp !== hwFp) {
+                setGateStatus("Device fingerprint mismatch. Re-bind this device using Bind Device Key.");
+                return;
+              }
+            } catch (_decryptErr) {
+              setGateStatus("Security PIN or Password does not match this device's encrypted key.");
+              return;
+            }
+          } else {
+            const sealed = await encryptVaultPayload(secretCombo, {
+              hwFp,
+              dob: normalizeDob(dob),
+              boundAt: Date.now()
+            });
+            localStorage.setItem(STORAGE_KEYS.encryptedVault, sealed);
+            localStorage.setItem(STORAGE_KEYS.deviceFingerprint, hwFp);
+            refreshGateBadges();
+          }
+
+          failedCount = 0;
+          await enterDeveloperPortal("3-Key Encrypted Auth");
+        } finally {
+          btn.disabled = false;
         }
-      }
+      });
 
-      function updateTelemetry() {
-        const switchKeys = [
-          "maintenanceMode", "bannerEnabled", "heroSpotlight", "showNavLinks",
-          "globalDataSaverHint", "chatReadOnly", "aiOnlineEnabled", "liveAiEnabled",
-          "callsEnabled", "streamEnabled", "streamUploadsEnabled", "streamEngagementEnabled",
-          "registrationOpen"
-        ];
-        const activeCount = switchKeys.filter((k) => Boolean(controls[k])).length;
-        document.getElementById("kpiActiveSwitches").textContent = `${activeCount} / ${switchKeys.length}`;
-        document.getElementById("kpiStreamBadgeText").textContent = `Badge: ${controls.streamBadge || "LIVE"}`;
-      }
+      document.getElementById("bindDeviceBtn").addEventListener("click", async () => {
+        const password = document.getElementById("devPassword").value;
+        const dob = document.getElementById("devDob").value;
+        const pin = document.getElementById("devPin").value;
 
-      function syncUiFromControls() {
-        document.querySelectorAll("[data-ctrl]").forEach((inp) => {
-          const key = inp.getAttribute("data-ctrl");
-          inp.checked = Boolean(controls[key]);
-        });
-        document.getElementById("ctrlBannerText").value = controls.bannerText || "";
-        document.getElementById("ctrlBannerLevel").value = controls.bannerLevel || "info";
-        document.getElementById("ctrlMaintenanceMsg").value = controls.maintenanceMsg || "";
-        document.getElementById("ctrlFooterNote").value = controls.footerNote || "";
-        document.getElementById("ctrlDefaultDisappear").value = String(controls.defaultDisappearSec || 0);
-        document.getElementById("ctrlStreamBadge").value = controls.streamBadge || "LIVE";
-        document.getElementById("ctrlFeaturedStream").value = controls.featuredStream || "";
-        document.getElementById("ctrlAuthNotice").value = controls.authNotice || "";
-        document.getElementById("ctrlReservedHandles").value = Array.isArray(controls.reservedHandles)
-          ? controls.reservedHandles.join(", ")
-          : "";
-        document.getElementById("rawJsonEditor").value = JSON.stringify(controls, null, 2);
-        updateTelemetry();
-      }
-
-      function collectUiIntoControls() {
-        document.querySelectorAll("[data-ctrl]").forEach((inp) => {
-          const key = inp.getAttribute("data-ctrl");
-          controls[key] = inp.checked;
-        });
-        controls.bannerText = document.getElementById("ctrlBannerText").value.trim();
-        controls.bannerLevel = document.getElementById("ctrlBannerLevel").value;
-        const ttlMins = parseInt(document.getElementById("ctrlBannerTtlMins").value, 10) || 0;
-        if (ttlMins > 0) {
-          controls.bannerExpiresAt = Date.now() + ttlMins * 60 * 1000;
-        } else if (!controls.bannerExpiresAt) {
-          controls.bannerExpiresAt = 0;
+        if (!password || !dob || !pin) {
+          setGateStatus("Enter Password, Date of Birth, and Security PIN to bind this device.");
+          return;
         }
-        controls.maintenanceMsg = document.getElementById("ctrlMaintenanceMsg").value.trim();
-        controls.footerNote = document.getElementById("ctrlFooterNote").value.trim();
-        controls.defaultDisappearSec = parseInt(document.getElementById("ctrlDefaultDisappear").value, 10) || 0;
-        controls.streamBadge = document.getElementById("ctrlStreamBadge").value;
-        controls.featuredStream = document.getElementById("ctrlFeaturedStream").value.trim();
-        controls.authNotice = document.getElementById("ctrlAuthNotice").value.trim();
-        controls.reservedHandles = document.getElementById("ctrlReservedHandles").value
-          .split(",")
-          .map((s) => s.trim().toLowerCase().replace(/^@/, ""))
-          .filter(Boolean);
+
+        setGateStatus("Validating keys before AES-256 device binding...", false);
+        const { record } = await fetchDeveloperRecord();
+        const check = verifyThreeRequirements(record, password, dob, pin);
+        if (!check.ok) {
+          setGateStatus(check.reason);
+          return;
+        }
+
+        const hwFp = await getDeviceFingerprint();
+        const secretCombo = `${password}::${normalizeDob(dob)}::${pin.trim()}::${hwFp}`;
+        const sealed = await encryptVaultPayload(secretCombo, {
+          hwFp,
+          dob: normalizeDob(dob),
+          boundAt: Date.now()
+        });
+        localStorage.setItem(STORAGE_KEYS.encryptedVault, sealed);
+        localStorage.setItem(STORAGE_KEYS.deviceFingerprint, hwFp);
+        refreshGateBadges();
+        setGateStatus("Device bound with AES-256-GCM encryption.", false);
+      });
+
+      document.getElementById("enrollFaceIdBtn").addEventListener("click", async () => {
+        const password = document.getElementById("devPassword").value;
+        const dob = document.getElementById("devDob").value;
+        const pin = document.getElementById("devPin").value;
+
+        if (!password || !dob || !pin) {
+          setGateStatus("Enter Password, Date of Birth, and Security PIN first to enroll Face ID.");
+          return;
+        }
+
+        setGateStatus("Verifying keys before Face ID enrollment...", false);
+        const { record } = await fetchDeveloperRecord();
+        const check = verifyThreeRequirements(record, password, dob, pin);
+        if (!check.ok) {
+          setGateStatus(check.reason);
+          return;
+        }
+
+        const res = await promptFaceIdWebAuthn("create");
+        if (!res.ok) {
+          setGateStatus(res.reason);
+          return;
+        }
+
+        const hwFp = await getDeviceFingerprint();
+        const secretCombo = `${password}::${normalizeDob(dob)}::${pin.trim()}::${hwFp}`;
+        const sealed = await encryptVaultPayload(secretCombo, {
+          hwFp,
+          dob: normalizeDob(dob),
+          boundAt: Date.now()
+        });
+        localStorage.setItem(STORAGE_KEYS.encryptedVault, sealed);
+        localStorage.setItem(STORAGE_KEYS.deviceFingerprint, hwFp);
+        refreshGateBadges();
+        setGateStatus("Face ID / Fingerprint enrolled! You can now unlock with one tap.", false);
+      });
+
+      document.getElementById("faceIdUnlockBtn").addEventListener("click", async () => {
+        const dob = document.getElementById("devDob").value;
+        if (!dob) {
+          setGateStatus("Enter your Date of Birth (dd-mm-yyyy) to match your Face ID profile.");
+          return;
+        }
+
+        setGateStatus("Checking Date of Birth & requesting Face ID scan...", false);
+        const { record } = await fetchDeveloperRecord();
+        if (!record) {
+          setGateStatus("Unable to reach developer record in Firebase RTDB.");
+          return;
+        }
+
+        const approval = normalizeStr(record.statues || record.status || "approved");
+        if (approval !== "approved" || normalizeDob(record.DOB ?? record.dob) !== normalizeDob(dob)) {
+          setGateStatus("Date of Birth or approval status does not match.");
+          return;
+        }
+
+        const hwFp = await getDeviceFingerprint();
+        const savedFp = localStorage.getItem(STORAGE_KEYS.deviceFingerprint);
+        if (savedFp && savedFp !== hwFp) {
+          setGateStatus("Hardware device signature mismatch.");
+          return;
+        }
+
+        const bio = await promptFaceIdWebAuthn("get");
+        if (!bio.ok) {
+          setGateStatus(bio.reason);
+          return;
+        }
+
+        if (!savedFp) {
+          localStorage.setItem(STORAGE_KEYS.deviceFingerprint, hwFp);
+        }
+        await enterDeveloperPortal("Face ID / Biometric");
+      });
+
+      /* ---------- Dynamic JavaScript UI Generator for Inner Workspace ---------- */
+      function renderWorkspaceScaffold() {
+        const tabsEl = document.getElementById("dynamicTabs");
+        tabsEl.innerHTML = TAB_SCHEMA.map((t) =>
+          `<button type="button" class="tab-btn ${t.id === activeTab ? "active" : ""}" data-tab="${escapeHtml(t.id)}">${escapeHtml(t.label)}</button>`
+        ).join("");
+
+        tabsEl.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeTab = btn.getAttribute("data-tab");
+            renderWorkspaceScaffold();
+            syncControlsToInputs();
+            if (activeTab === "chat") loadChatThreads();
+            if (activeTab === "stream") renderStreamsList();
+            if (activeTab === "authUsers") renderUsersList();
+            if (activeTab === "jsonLogs") loadAuditLogs();
+          });
+        });
+
+        const currentSchema = TAB_SCHEMA.find((t) => t.id === activeTab) || TAB_SCHEMA[0];
+        const workEl = document.getElementById("dynamicWorkspace");
+
+        if (currentSchema.isJsonAndLogs) {
+          workEl.innerHTML = `
+            <div class="workspace-grid">
+              <div class="section-block">
+                <div class="section-heading"><span>Firebase Config (gomution/siteControls)</span></div>
+                <textarea id="rawJsonEditor" rows="12" spellcheck="false"></textarea>
+                <div class="action-row">
+                  <button type="button" class="btn btn-emerald" id="applyJsonBtn">Save JSON</button>
+                  <button type="button" class="btn" id="downloadJsonBtn">Download JSON</button>
+                  <button type="button" class="btn btn-red" id="resetDefaultsBtn">Reset Defaults</button>
+                </div>
+              </div>
+              <div class="section-block">
+                <div class="section-heading">
+                  <span>Audit Logs (gomution/auditLogs)</span>
+                  <div style="display:flex; gap:6px;">
+                    <button type="button" class="btn" id="refreshLogsBtn" style="padding:4px 9px; font-size:0.72rem;">Refresh</button>
+                    <button type="button" class="btn btn-red" id="clearLogsBtn" style="padding:4px 9px; font-size:0.72rem;">Clear</button>
+                  </div>
+                </div>
+                <div class="data-list" id="auditLogsList">Loading logs...</div>
+              </div>
+            </div>
+          `;
+          bindJsonAndLogEvents();
+          return;
+        }
+
+        const switchesHtml = (currentSchema.switches || []).map((sw) => `
+          <div class="switch-line">
+            <div>
+              <strong>${escapeHtml(sw.title)}</strong>
+              <small>${escapeHtml(sw.desc)}</small>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" data-ctrl="${escapeHtml(sw.key)}" />
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+        `).join("");
+
+        const inputsHtml = (currentSchema.inputs || []).map((inp) => {
+          if (inp.type === "select") {
+            const opts = inp.options.map(([val, lbl]) => `<option value="${escapeHtml(val)}">${escapeHtml(lbl)}</option>`).join("");
+            return `
+              <div class="field-stack">
+                <label for="${escapeHtml(inp.id)}">${escapeHtml(inp.label)}</label>
+                <select id="${escapeHtml(inp.id)}" data-ctrl-input="${escapeHtml(inp.ctrl)}">${opts}</select>
+              </div>
+            `;
+          }
+          return `
+            <div class="field-stack">
+              <label for="${escapeHtml(inp.id)}">${escapeHtml(inp.label)}</label>
+              <input type="text" id="${escapeHtml(inp.id)}" data-ctrl-input="${escapeHtml(inp.ctrl)}" placeholder="${escapeHtml(inp.placeholder || "")}" />
+            </div>
+          `;
+        }).join("");
+
+        let rightColumnHtml = "";
+        if (currentSchema.hasChatModeration) {
+          rightColumnHtml = `
+            <div class="section-block">
+              <div class="section-heading">
+                <span>Chat Broadcast &amp; Thread Purge</span>
+                <button type="button" class="btn" id="refreshThreadsBtn" style="padding:4px 9px; font-size:0.72rem;">Refresh</button>
+              </div>
+              <div class="field-stack">
+                <label for="broadcastInput">Global Lounge Announcement</label>
+                <input type="text" id="broadcastInput" placeholder="Message for chat.html..." />
+              </div>
+              <button type="button" class="btn btn-cyan" id="sendBroadcastBtn">Send Broadcast</button>
+              <div class="field-stack" style="margin-top:8px;">
+                <label for="threadSelect">Select Chat Thread to Purge</label>
+                <select id="threadSelect"><option value="global">gomution/chats/global</option></select>
+              </div>
+              <button type="button" class="btn btn-red" id="purgeThreadBtn">Delete Thread Messages</button>
+            </div>
+          `;
+        } else if (currentSchema.hasStreamsList) {
+          rightColumnHtml = `
+            <div class="section-block">
+              <div class="section-heading">
+                <span>Streams (gomution/streams)</span>
+                <button type="button" class="btn" id="refreshStreamsBtn" style="padding:4px 9px; font-size:0.72rem;">Refresh</button>
+              </div>
+              <input type="search" id="streamSearch" placeholder="Filter streams..." />
+              <div class="data-list" id="streamsList">Loading streams...</div>
+            </div>
+          `;
+        } else if (currentSchema.hasUsersList) {
+          rightColumnHtml = `
+            <div class="section-block">
+              <div class="section-heading">
+                <span>Users (users)</span>
+                <button type="button" class="btn" id="refreshUsersBtn" style="padding:4px 9px; font-size:0.72rem;">Refresh</button>
+              </div>
+              <input type="search" id="userSearch" placeholder="Filter @handles..." />
+              <div class="data-list" id="usersList">Loading users...</div>
+            </div>
+          `;
+        }
+
+        workEl.innerHTML = `
+          <div class="workspace-grid">
+            <div class="section-block">
+              <div class="section-heading"><span>Live Switches</span></div>
+              ${switchesHtml}
+            </div>
+            <div class="section-block">
+              <div class="section-heading"><span>Configuration &amp; Sync</span></div>
+              ${inputsHtml}
+              <div class="action-row">
+                <button type="button" class="btn btn-emerald" id="saveTabControlsBtn">${escapeHtml(currentSchema.saveLabel || "Push Controls")}</button>
+                <button type="button" class="btn" id="undoPushBtn" style="display:${previousSnapshot ? "inline-flex" : "none"};">Undo Last Push</button>
+              </div>
+            </div>
+            ${rightColumnHtml}
+          </div>
+        `;
+
+        bindTabEvents(currentSchema);
       }
 
-      async function saveControlsToFirebase(reason = "Updated platform controls", rollbackInput = null) {
-        const snapshotBefore = JSON.parse(JSON.stringify(controls));
-        collectUiIntoControls();
+      function syncControlsToInputs() {
+        document.querySelectorAll("[data-ctrl]").forEach((el) => {
+          el.checked = Boolean(controls[el.getAttribute("data-ctrl")]);
+        });
+        document.querySelectorAll("[data-ctrl-input]").forEach((el) => {
+          const key = el.getAttribute("data-ctrl-input");
+          const val = controls[key];
+          el.value = Array.isArray(val) ? val.join(", ") : String(val ?? "");
+        });
+        const rawEditor = document.getElementById("rawJsonEditor");
+        if (rawEditor) {
+          rawEditor.value = JSON.stringify(controls, null, 2);
+        }
+        renderMetricsStrip();
+      }
+
+      function collectInputsIntoControls() {
+        document.querySelectorAll("[data-ctrl]").forEach((el) => {
+          controls[el.getAttribute("data-ctrl")] = el.checked;
+        });
+        document.querySelectorAll("[data-ctrl-input]").forEach((el) => {
+          const key = el.getAttribute("data-ctrl-input");
+          if (key === "defaultDisappearSec") {
+            controls[key] = parseInt(el.value, 10) || 0;
+          } else if (key === "reservedHandles") {
+            controls[key] = el.value.split(",").map((s) => s.trim().toLowerCase().replace(/^@/, "")).filter(Boolean);
+          } else {
+            controls[key] = el.value.trim();
+          }
+        });
+      }
+
+      async function pushControls(reason = "Updated siteControls", rollbackToggle = null) {
+        const snapshot = JSON.parse(JSON.stringify(controls));
+        collectInputsIntoControls();
         try {
           await dbOp("gomution/siteControls", "PUT", controls);
-          previousSnapshot = snapshotBefore;
-          document.getElementById("undoSnapshotBtn").style.display = "inline-flex";
-          document.getElementById("rawJsonEditor").value = JSON.stringify(controls, null, 2);
-          updateTelemetry();
+          previousSnapshot = snapshot;
+          const undoBtn = document.getElementById("undoPushBtn");
+          if (undoBtn) undoBtn.style.display = "inline-flex";
+          renderMetricsStrip();
           await writeAuditLog(reason);
           showToast("Synced to Firebase RTDB");
         } catch (err) {
-          controls = snapshotBefore;
-          if (rollbackInput) rollbackInput.checked = !rollbackInput.checked;
-          syncUiFromControls();
-          showToast("Sync failed: " + (err && err.message ? err.message : "Network error"));
+          controls = snapshot;
+          if (rollbackToggle) rollbackToggle.checked = !rollbackToggle.checked;
+          syncControlsToInputs();
+          showToast("Sync error: " + (err && err.message ? err.message : "Failed"));
         }
       }
 
+      function bindTabEvents(schema) {
+        document.querySelectorAll("[data-ctrl]").forEach((sw) => {
+          sw.addEventListener("change", () => {
+            pushControls(`Toggled ${sw.getAttribute("data-ctrl")}`, sw);
+          });
+        });
+
+        const saveBtn = document.getElementById("saveTabControlsBtn");
+        if (saveBtn) {
+          saveBtn.addEventListener("click", () => pushControls(`Saved ${schema.label} controls`));
+        }
+
+        const undoBtn = document.getElementById("undoPushBtn");
+        if (undoBtn) {
+          undoBtn.addEventListener("click", async () => {
+            if (!previousSnapshot) return;
+            controls = JSON.parse(JSON.stringify(previousSnapshot));
+            previousSnapshot = null;
+            undoBtn.style.display = "none";
+            syncControlsToInputs();
+            await dbOp("gomution/siteControls", "PUT", controls);
+            await writeAuditLog("Reverted to previous snapshot");
+            showToast("Snapshot restored");
+          });
+        }
+
+        if (schema.hasChatModeration) {
+          document.getElementById("refreshThreadsBtn").addEventListener("click", loadChatThreads);
+          document.getElementById("sendBroadcastBtn").addEventListener("click", async () => {
+            const inp = document.getElementById("broadcastInput");
+            const text = inp.value.trim();
+            if (!text) return;
+            const id = `bcast_${Date.now()}`;
+            await dbOp(`gomution/chats/global/${id}`, "PUT", {
+              id,
+              sender: "GOMUTION_DEV",
+              text: "[DEV NOTICE] " + text,
+              createdAt: Date.now()
+            });
+            inp.value = "";
+            await writeAuditLog("Sent global chat broadcast");
+            await loadChatThreads();
+            showToast("Broadcast sent");
+          });
+          document.getElementById("purgeThreadBtn").addEventListener("click", async () => {
+            const thread = document.getElementById("threadSelect").value || "global";
+            if (!window.confirm(`Delete all messages in gomution/chats/${thread}?`)) return;
+            await dbOp(`gomution/chats/${thread}`, "DELETE");
+            await writeAuditLog(`Purged thread ${thread}`);
+            await loadChatThreads();
+            showToast("Thread cleared");
+          });
+        }
+
+        if (schema.hasStreamsList) {
+          document.getElementById("refreshStreamsBtn").addEventListener("click", loadStreams);
+          document.getElementById("streamSearch").addEventListener("input", renderStreamsList);
+        }
+
+        if (schema.hasUsersList) {
+          document.getElementById("refreshUsersBtn").addEventListener("click", loadUsers);
+          document.getElementById("userSearch").addEventListener("input", renderUsersList);
+        }
+      }
+
+      function bindJsonAndLogEvents() {
+        document.getElementById("applyJsonBtn").addEventListener("click", async () => {
+          try {
+            const snapshot = JSON.parse(JSON.stringify(controls));
+            const parsed = JSON.parse(document.getElementById("rawJsonEditor").value);
+            controls = { ...DEFAULT_CONTROLS, ...parsed };
+            await dbOp("gomution/siteControls", "PUT", controls);
+            previousSnapshot = snapshot;
+            renderMetricsStrip();
+            await writeAuditLog("Applied raw siteControls JSON");
+            showToast("JSON saved to Firebase");
+          } catch (err) {
+            showToast("Invalid JSON: " + err.message);
+          }
+        });
+
+        document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(controls, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "gomution-site-controls.json";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+
+        document.getElementById("resetDefaultsBtn").addEventListener("click", async () => {
+          if (!window.confirm("Reset all controls to defaults?")) return;
+          controls = { ...DEFAULT_CONTROLS };
+          syncControlsToInputs();
+          await dbOp("gomution/siteControls", "PUT", controls);
+          await writeAuditLog("Reset siteControls to defaults");
+          showToast("Defaults restored");
+        });
+
+        document.getElementById("refreshLogsBtn").addEventListener("click", loadAuditLogs);
+        document.getElementById("clearLogsBtn").addEventListener("click", async () => {
+          if (!window.confirm("Clear all audit logs?")) return;
+          await dbOp("gomution/auditLogs", "DELETE");
+          await loadAuditLogs();
+          showToast("Audit logs cleared");
+        });
+      }
+
+      /* ---------- Data Hydrators (Metrics, Streams, Users, Threads, Logs) ---------- */
+      let lastPingMs = "--";
+
+      function renderMetricsStrip() {
+        const strip = document.getElementById("metricsStrip");
+        if (!strip) return;
+        const switchKeys = TAB_SCHEMA.flatMap((t) => (t.switches || []).map((s) => s.key));
+        const activeCount = switchKeys.filter((k) => Boolean(controls[k])).length;
+
+        strip.innerHTML = `
+          <div class="metric-item"><span>Active Switches</span><strong>${activeCount} / ${switchKeys.length}</strong></div>
+          <div class="metric-item"><span>Streams</span><strong>${cachedStreams.length} (${escapeHtml(controls.streamBadge || "LIVE")})</strong></div>
+          <div class="metric-item"><span>Registered Users</span><strong>${cachedUsers.length}</strong></div>
+          <div class="metric-item"><span>RTDB Latency</span><strong>${escapeHtml(String(lastPingMs))} ms</strong></div>
+        `;
+      }
+
+      async function measurePing() {
+        const t0 = performance.now();
+        try {
+          await dbOp("gomution/siteControls/footerNote", "GET");
+          lastPingMs = Math.max(1, Math.round(performance.now() - t0));
+        } catch (_e) {
+          lastPingMs = "ERR";
+        }
+        renderMetricsStrip();
+      }
+
       async function loadChatThreads() {
-        const sel = document.getElementById("purgeThreadSelect");
+        const sel = document.getElementById("threadSelect");
+        if (!sel) return;
         try {
           const data = await dbOp("gomution/chats", "GET");
           const keys = data && typeof data === "object" ? Object.keys(data) : ["global"];
           if (!keys.includes("global")) keys.unshift("global");
           sel.innerHTML = keys.map((k) => {
             const count = data && data[k] && typeof data[k] === "object" ? Object.keys(data[k]).length : 0;
-            const safeKey = escapeHtml(k);
-            return `<option value="${safeKey}">gomution/chats/${safeKey} (${count})</option>`;
+            return `<option value="${escapeHtml(k)}">gomution/chats/${escapeHtml(k)} (${count})</option>`;
           }).join("");
         } catch (_e) {
           sel.innerHTML = `<option value="global">gomution/chats/global</option>`;
         }
       }
 
-      function renderFilteredStreams() {
-        const box = document.getElementById("streamsListBox");
-        const q = (document.getElementById("streamFilterInput").value || "").trim().toLowerCase();
-        const list = cachedStreams.filter((s) => !q || s.title.toLowerCase().includes(q) || s.key.toLowerCase().includes(q));
-        if (!list.length) {
-          box.innerHTML = "No matching streams.";
+      function renderStreamsList() {
+        const box = document.getElementById("streamsList");
+        if (!box) return;
+        const q = (document.getElementById("streamSearch")?.value || "").trim().toLowerCase();
+        const filtered = cachedStreams.filter((s) => !q || s.title.toLowerCase().includes(q) || s.key.toLowerCase().includes(q));
+        if (!filtered.length) {
+          box.innerHTML = `<div class="data-row"><span>No matching streams.</span></div>`;
           return;
         }
-        box.innerHTML = list.map((s) =>
-          `<div class="list-item"><span>${escapeHtml(s.title)}</span><button class="btn btn-red" data-del-stream="${escapeHtml(s.key)}" type="button" style="padding:5px 9px; font-size:0.72rem;">Remove</button></div>`
-        ).join("");
+        box.innerHTML = filtered.map((s) => `
+          <div class="data-row">
+            <span>${escapeHtml(s.title)}</span>
+            <button type="button" class="btn btn-red" data-del-stream="${escapeHtml(s.key)}" style="padding:4px 9px; font-size:0.72rem;">Remove</button>
+          </div>
+        `).join("");
         box.querySelectorAll("[data-del-stream]").forEach((btn) => {
           btn.addEventListener("click", async () => {
-            const sid = btn.getAttribute("data-del-stream");
-            await dbOp(`gomution/streams/${sid}`, "DELETE");
-            await writeAuditLog("Deleted stream " + sid);
-            loadStreams();
+            const id = btn.getAttribute("data-del-stream");
+            await dbOp(`gomution/streams/${id}`, "DELETE");
+            await writeAuditLog(`Removed stream ${id}`);
+            await loadStreams();
           });
         });
       }
 
       async function loadStreams() {
-        const box = document.getElementById("streamsListBox");
         try {
           const data = await dbOp("gomution/streams", "GET");
-          if (!data || typeof data !== "object") {
-            cachedStreams = [];
-            document.getElementById("kpiStreamCount").textContent = "0";
-            box.innerHTML = "No streams found.";
-            return;
-          }
-          cachedStreams = Object.keys(data).map((k) => {
-            const item = data[k] || {};
-            return { key: k, title: item.title || item.name || k };
-          });
-          document.getElementById("kpiStreamCount").textContent = String(cachedStreams.length);
-          renderFilteredStreams();
+          cachedStreams = data && typeof data === "object"
+            ? Object.keys(data).map((k) => ({ key: k, title: (data[k] && (data[k].title || data[k].name)) || k }))
+            : [];
         } catch (_e) {
-          box.innerHTML = "Unable to load streams.";
+          cachedStreams = [];
         }
+        renderMetricsStrip();
+        renderStreamsList();
       }
 
-      function renderFilteredUsers() {
-        const box = document.getElementById("usersListBox");
-        const q = (document.getElementById("userFilterInput").value || "").trim().toLowerCase().replace(/^@/, "");
-        const list = cachedUsers.filter((u) => !q || u.handle.toLowerCase().includes(q) || u.key.toLowerCase().includes(q));
-        if (!list.length) {
-          box.innerHTML = "No matching users.";
+      function renderUsersList() {
+        const box = document.getElementById("usersList");
+        if (!box) return;
+        const q = (document.getElementById("userSearch")?.value || "").trim().toLowerCase().replace(/^@/, "");
+        const filtered = cachedUsers.filter((u) => !q || u.handle.toLowerCase().includes(q) || u.key.toLowerCase().includes(q));
+        if (!filtered.length) {
+          box.innerHTML = `<div class="data-row"><span>No matching users.</span></div>`;
           return;
         }
-        box.innerHTML = list.map((u) =>
-          `<div class="list-item">
+        box.innerHTML = filtered.map((u) => `
+          <div class="data-row">
             <span>@${escapeHtml(u.handle)} ${u.suspended ? "(Suspended)" : ""}</span>
-            <button class="btn" data-toggle-user="${escapeHtml(u.key)}" data-susp="${u.suspended ? "0" : "1"}" type="button" style="padding:5px 9px; font-size:0.72rem;">${u.suspended ? "Restore" : "Suspend"}</button>
-          </div>`
-        ).join("");
+            <button type="button" class="btn" data-toggle-user="${escapeHtml(u.key)}" data-susp="${u.suspended ? "0" : "1"}" style="padding:4px 9px; font-size:0.72rem;">${u.suspended ? "Restore" : "Suspend"}</button>
+          </div>
+        `).join("");
         box.querySelectorAll("[data-toggle-user]").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const uk = btn.getAttribute("data-toggle-user");
-            const nextSusp = btn.getAttribute("data-susp") === "1";
-            await dbOp(`users/${uk}/suspended`, "PUT", nextSusp);
-            await writeAuditLog(`${nextSusp ? "Suspended" : "Restored"} user ${uk}`);
-            loadUsers();
+            const next = btn.getAttribute("data-susp") === "1";
+            await dbOp(`users/${uk}/suspended`, "PUT", next);
+            await writeAuditLog(`${next ? "Suspended" : "Restored"} user ${uk}`);
+            await loadUsers();
           });
         });
       }
 
       async function loadUsers() {
-        const box = document.getElementById("usersListBox");
         try {
           const data = await dbOp("users", "GET");
-          if (!data || typeof data !== "object") {
-            cachedUsers = [];
-            document.getElementById("kpiUserCount").textContent = "0";
-            box.innerHTML = "No users found.";
-            return;
-          }
-          cachedUsers = Object.keys(data).map((k) => {
-            const u = data[k] || {};
-            return { key: k, handle: u.handle || k, suspended: Boolean(u.suspended) };
-          });
-          document.getElementById("kpiUserCount").textContent = String(cachedUsers.length);
-          renderFilteredUsers();
+          cachedUsers = data && typeof data === "object"
+            ? Object.keys(data).map((k) => ({ key: k, handle: (data[k] && data[k].handle) || k, suspended: Boolean(data[k] && data[k].suspended) }))
+            : [];
         } catch (_e) {
-          box.innerHTML = "Unable to load users.";
+          cachedUsers = [];
         }
+        renderMetricsStrip();
+        renderUsersList();
       }
 
       async function loadAuditLogs() {
-        const box = document.getElementById("auditLogsBox");
+        const box = document.getElementById("auditLogsList");
+        if (!box) return;
         try {
           const data = await dbOp("gomution/auditLogs", "GET");
           if (!data || typeof data !== "object") {
-            document.getElementById("kpiLogCount").textContent = "0";
-            box.innerHTML = "No audit logs yet.";
+            box.innerHTML = `<div class="data-row"><span>No audit logs yet.</span></div>`;
             return;
           }
-          const entries = Object.keys(data)
-            .map((k) => data[k])
-            .filter(Boolean)
-            .sort((a, b) => (b.ts || 0) - (a.ts || 0));
-          document.getElementById("kpiLogCount").textContent = String(entries.length);
-          box.innerHTML = entries.slice(0, 35).map((e) =>
-            `<div class="list-item"><span>${escapeHtml(e.action)}</span><span style="color:var(--muted);">${escapeHtml((e.at || "").slice(0, 19))}</span></div>`
-          ).join("");
+          const rows = Object.values(data).filter(Boolean).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+          box.innerHTML = rows.slice(0, 40).map((e) => `
+            <div class="data-row">
+              <span>${escapeHtml(e.action)}</span>
+              <span style="color:var(--dim);">${escapeHtml((e.at || "").slice(0, 19))}</span>
+            </div>
+          `).join("");
         } catch (_e) {
-          box.innerHTML = "Unable to load logs.";
+          box.innerHTML = `<div class="data-row"><span>Unable to load logs.</span></div>`;
         }
       }
 
-      async function loadAllDashboardData() {
+      async function hydrateWorkspaceData() {
         try {
           const saved = await dbOp("gomution/siteControls", "GET");
           if (saved && typeof saved === "object") {
             controls = { ...DEFAULT_CONTROLS, ...saved };
           }
         } catch (_e) {}
-        syncUiFromControls();
+        syncControlsToInputs();
         await Promise.all([loadStreams(), loadUsers(), loadAuditLogs(), loadChatThreads(), measurePing()]);
       }
 
-      function updateSessionBadgeCountdown() {
-        const badge = document.getElementById("sessionLockBadge");
-        if (!authenticated) {
-          badge.textContent = "LOCKED";
-          badge.className = "pill warn";
-          return;
-        }
-        const remMins = Math.max(1, Math.ceil((sessionExpiresAt - Date.now()) / 60000));
-        badge.textContent = `UNLOCKED (${remMins}m)`;
-        badge.className = "pill ok";
-      }
+      /* ---------- Inner Portal Global Buttons & Command Palette ---------- */
+      document.getElementById("lockPortalBtn").addEventListener("click", () => lockPortal("Command Deck locked."));
 
-      function lockConsole() {
-        authenticated = false;
-        if (idleTimer) clearTimeout(idleTimer);
-        document.getElementById("devDashboard").classList.remove("active");
-        document.getElementById("telemetryStrip").classList.remove("active");
-        document.getElementById("authGate").style.display = "block";
-        document.getElementById("lockConsoleBtn").style.display = "none";
-        document.getElementById("panicLockdownBtn").style.display = "none";
-        document.getElementById("cmdBackdrop").classList.remove("open");
-        updateSessionBadgeCountdown();
-      }
-
-      function resetIdleLock() {
-        if (!authenticated) return;
-        sessionExpiresAt = Date.now() + IDLE_LIMIT_MS;
-        updateSessionBadgeCountdown();
-        if (idleTimer) clearTimeout(idleTimer);
-        idleTimer = setTimeout(lockConsole, IDLE_LIMIT_MS);
-      }
-
-      async function grantCommandDeckAccess(statusEl, methodLabel) {
-        authenticated = true;
-        statusEl.textContent = "";
-        document.getElementById("authGate").style.display = "none";
-        document.getElementById("devDashboard").classList.add("active");
-        document.getElementById("telemetryStrip").classList.add("active");
-        document.getElementById("lockConsoleBtn").style.display = "inline-flex";
-        document.getElementById("panicLockdownBtn").style.display = "inline-flex";
-        resetIdleLock();
-
-        await writeAuditLog(`Developer unlocked Command Deck via ${methodLabel}`);
-        await loadAllDashboardData();
-        showToast("Command Deck Unlocked");
-      }
-
-      // Password visibility toggle
-      const passInput = document.getElementById("devPassword");
-      const toggleBtn = document.getElementById("togglePassBtn");
-      toggleBtn.addEventListener("click", () => {
-        const show = passInput.type === "password";
-        passInput.type = show ? "text" : "password";
-        document.getElementById("eyeIcon").style.display = show ? "none" : "block";
-        document.getElementById("eyeOffIcon").style.display = show ? "block" : "none";
-      });
-
-      // Enroll biometric once using full credentials + device PIN
-      document.getElementById("enrollBioBtn").addEventListener("click", async () => {
-        const statusEl = document.getElementById("authStatus");
-        const name = document.getElementById("devName").value.trim();
-        const pass = document.getElementById("devPassword").value;
-        const dob = document.getElementById("devDob").value.trim();
-        const gender = document.getElementById("devGender").value.trim();
-        const pin = document.getElementById("devDevicePasscode").value.trim();
-
-        if (!name || !pass || !dob || !gender) {
-          statusEl.textContent = "Enter Developer Name, Password, DOB (23-02-2008), and Gender to enroll.";
-          return;
-        }
-        if (!pin || pin.length < 4) {
-          statusEl.textContent = "Enter a Device Passcode / PIN (at least 4 characters).";
-          return;
-        }
-
-        statusEl.textContent = "Verifying developer JSON record...";
-        const dev = await getApprovedDeveloperRecord();
-        const check = validateIdentityFields(dev, name, dob, gender);
-        if (!check.ok) {
-          statusEl.textContent = check.reason;
-          return;
-        }
-        if (String(dev.password || "") !== String(pass)) {
-          statusEl.textContent = "Password does not match stored developer record.";
-          return;
-        }
-
-        const bio = await runWebAuthn("create", name);
-        if (!bio.ok) {
-          statusEl.textContent = bio.reason;
-          return;
-        }
-
-        localStorage.setItem(BIO_OWNER_KEY, await buildOwnerFingerprint(dev));
-        localStorage.setItem(DEV_SIG_KEY, await buildPasscodeSignature(dev, pin));
-        statusEl.textContent = bio.reason;
-        updateBioBadge();
-      });
-
-      // Quick Biometric Sign-In (name + DOB + gender + fingerprint; no password re-entry needed)
-      document.getElementById("bioQuickLoginBtn").addEventListener("click", async () => {
-        const statusEl = document.getElementById("authStatus");
-        const name = document.getElementById("devName").value.trim();
-        const dob = document.getElementById("devDob").value.trim();
-        const gender = document.getElementById("devGender").value.trim();
-
-        if (!name || !dob || !gender) {
-          statusEl.textContent = "Enter your Developer Name, DOB (23-02-2008), and Gender first.";
-          return;
-        }
-
-        statusEl.textContent = "Checking developer details & fingerprint...";
-        const dev = await getApprovedDeveloperRecord();
-        const check = validateIdentityFields(dev, name, dob, gender);
-        if (!check.ok) {
-          statusEl.textContent = check.reason;
-          return;
-        }
-
-        const currentOwner = await buildOwnerFingerprint(dev);
-        const boundOwner = localStorage.getItem(BIO_OWNER_KEY);
-        if (boundOwner && boundOwner !== currentOwner) {
-          statusEl.textContent = "Enrolled biometric does not match this developer identity.";
-          return;
-        }
-
-        const bio = await runWebAuthn("get", name);
-        if (!bio.ok) {
-          statusEl.textContent = bio.reason;
-          return;
-        }
-
-        if (!boundOwner) {
-          localStorage.setItem(BIO_OWNER_KEY, currentOwner);
-        }
-
-        await grantCommandDeckAccess(statusEl, "Biometric");
-      });
-
-      // Re-bind device passcode signature
-      document.getElementById("rebindSigBtn").addEventListener("click", async () => {
-        const statusEl = document.getElementById("authStatus");
-        const name = document.getElementById("devName").value.trim();
-        const pass = document.getElementById("devPassword").value;
-        const dob = document.getElementById("devDob").value.trim();
-        const gender = document.getElementById("devGender").value.trim();
-        const pin = document.getElementById("devDevicePasscode").value.trim();
-
-        if (!pin || pin.length < 4) {
-          statusEl.textContent = "Enter a Device Passcode / PIN (at least 4 characters).";
-          return;
-        }
-
-        const dev = await getApprovedDeveloperRecord();
-        const check = validateIdentityFields(dev, name, dob, gender);
-        if (!check.ok || String(dev.password || "") !== String(pass)) {
-          statusEl.textContent = "Verify your approved Name, Password, DOB, and Gender first.";
-          return;
-        }
-
-        localStorage.setItem(DEV_SIG_KEY, await buildPasscodeSignature(dev, pin));
-        localStorage.setItem(BIO_OWNER_KEY, await buildOwnerFingerprint(dev));
-        statusEl.textContent = "Device passcode signature re-bound.";
-      });
-
-      // Full credential login form submit
-      document.getElementById("devLoginForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const statusEl = document.getElementById("authStatus");
-        const name = document.getElementById("devName").value.trim();
-        const pass = document.getElementById("devPassword").value;
-        const dob = document.getElementById("devDob").value.trim();
-        const gender = document.getElementById("devGender").value.trim();
-        const pin = document.getElementById("devDevicePasscode").value.trim();
-
-        if (!pass) {
-          statusEl.textContent = "Enter your Password or tap Use Biometric Sign-In.";
-          return;
-        }
-
-        statusEl.textContent = "Authenticating developer JSON credentials...";
-        const dev = await getApprovedDeveloperRecord();
-        const check = validateIdentityFields(dev, name, dob, gender);
-        if (!check.ok) {
-          statusEl.textContent = check.reason;
-          return;
-        }
-
-        if (String(dev.password || "") !== String(pass)) {
-          statusEl.textContent = "Invalid developer password.";
-          return;
-        }
-
-        const savedSig = localStorage.getItem(DEV_SIG_KEY);
-        if (savedSig) {
-          if (!pin || pin.length < 4) {
-            statusEl.textContent = "Enter your Device Passcode / PIN for this device.";
-            return;
-          }
-          const computedSig = await buildPasscodeSignature(dev, pin);
-          if (savedSig !== computedSig) {
-            statusEl.textContent = "Device passcode mismatch.";
-            return;
-          }
-        } else if (pin && pin.length >= 4) {
-          localStorage.setItem(DEV_SIG_KEY, await buildPasscodeSignature(dev, pin));
-        }
-
-        localStorage.setItem(BIO_OWNER_KEY, await buildOwnerFingerprint(dev));
-        await grantCommandDeckAccess(statusEl, "Credentials");
-      });
-
-      // Dashboard controls & events
-      document.getElementById("panicLockdownBtn").addEventListener("click", async () => {
-        if (!authenticated) return;
-        const snapshotBefore = JSON.parse(JSON.stringify(controls));
+      document.getElementById("emergencyLockdownBtn").addEventListener("click", async () => {
+        if (!isUnlocked) return;
+        previousSnapshot = JSON.parse(JSON.stringify(controls));
         controls.maintenanceMode = true;
         controls.chatReadOnly = true;
         controls.streamUploadsEnabled = false;
-        syncUiFromControls();
-        try {
-          await dbOp("gomution/siteControls", "PUT", controls);
-          previousSnapshot = snapshotBefore;
-          document.getElementById("undoSnapshotBtn").style.display = "inline-flex";
-          updateTelemetry();
-          await writeAuditLog("EMERGENCY LOCKDOWN activated");
-          showToast("🚨 Emergency Lockdown Active");
-        } catch (_e) {
-          controls = snapshotBefore;
-          syncUiFromControls();
-          showToast("Lockdown sync failed");
-        }
-      });
-
-      document.getElementById("applyLivePresetBtn").addEventListener("click", async () => {
-        if (!authenticated) return;
-        const snapshotBefore = JSON.parse(JSON.stringify(controls));
-        controls.maintenanceMode = false;
-        controls.bannerEnabled = true;
-        controls.heroSpotlight = true;
-        controls.showNavLinks = true;
-        controls.chatReadOnly = false;
-        controls.streamEnabled = true;
-        controls.streamUploadsEnabled = true;
-        controls.streamEngagementEnabled = true;
-        controls.registrationOpen = true;
-        syncUiFromControls();
-        try {
-          await dbOp("gomution/siteControls", "PUT", controls);
-          previousSnapshot = snapshotBefore;
-          document.getElementById("undoSnapshotBtn").style.display = "inline-flex";
-          await writeAuditLog("Applied Live Preset");
-          showToast("✨ Live Preset Applied");
-        } catch (_e) {
-          controls = snapshotBefore;
-          syncUiFromControls();
-          showToast("Preset sync failed");
-        }
-      });
-
-      document.getElementById("undoSnapshotBtn").addEventListener("click", async () => {
-        if (!previousSnapshot) return;
-        controls = JSON.parse(JSON.stringify(previousSnapshot));
-        previousSnapshot = null;
-        document.getElementById("undoSnapshotBtn").style.display = "none";
-        syncUiFromControls();
+        syncControlsToInputs();
         await dbOp("gomution/siteControls", "PUT", controls);
-        await writeAuditLog("Reverted siteControls to previous snapshot");
-        showToast("↩ Previous snapshot restored");
+        await writeAuditLog("EMERGENCY LOCKDOWN activated");
+        showToast("Emergency Lockdown Active");
       });
 
-      document.getElementById("lockConsoleBtn").addEventListener("click", lockConsole);
-      ["click", "keydown", "touchstart"].forEach((ev) => {
-        window.addEventListener(ev, resetIdleLock, { passive: true });
-      });
+      const paletteOverlay = document.getElementById("paletteOverlay");
+      const paletteSearch = document.getElementById("paletteSearch");
 
-      document.getElementById("saveOverviewBtn").addEventListener("click", () => saveControlsToFirebase("Updated index.html & global controls"));
-      document.getElementById("saveChatCtrlBtn").addEventListener("click", () => saveControlsToFirebase("Updated chat.html & AI controls"));
-      document.getElementById("saveStreamCtrlBtn").addEventListener("click", () => saveControlsToFirebase("Updated stream.html controls"));
-      document.getElementById("saveAuthCtrlBtn").addEventListener("click", () => saveControlsToFirebase("Updated auth.html controls"));
+      function openPalette() {
+        if (!isUnlocked) return;
+        const listEl = document.getElementById("paletteCommands");
+        listEl.innerHTML = [
+          ...TAB_SCHEMA.map((t) => `<button type="button" class="palette-cmd" data-pal-tab="${escapeHtml(t.id)}"><span>Switch to ${escapeHtml(t.label)}</span><span style="color:var(--dim);">Tab</span></button>`),
+          `<button type="button" class="palette-cmd" id="palPing"><span>Measure RTDB Ping</span><span style="color:var(--cyan);">Ping</span></button>`,
+          `<button type="button" class="palette-cmd" id="palSave"><span>Push All Controls</span><span style="color:var(--emerald);">Ctrl+S</span></button>`,
+          `<button type="button" class="palette-cmd" id="palLock"><span>Lock Command Deck</span><span style="color:var(--red);">Lock</span></button>`
+        ].join("");
 
-      document.querySelectorAll("[data-ctrl]").forEach((sw) => {
-        sw.addEventListener("change", () => {
-          if (authenticated) saveControlsToFirebase("Toggled " + sw.getAttribute("data-ctrl"), sw);
+        listEl.querySelectorAll("[data-pal-tab]").forEach((b) => {
+          b.addEventListener("click", () => {
+            activeTab = b.getAttribute("data-pal-tab");
+            renderWorkspaceScaffold();
+            syncControlsToInputs();
+            paletteOverlay.classList.remove("open");
+          });
         });
-      });
-
-      document.getElementById("refreshThreadsBtn").addEventListener("click", loadChatThreads);
-
-      document.getElementById("sendBroadcastBtn").addEventListener("click", async () => {
-        const text = document.getElementById("broadcastMsgInput").value.trim();
-        if (!text) return;
-        const id = `bcast_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-        await dbOp(`gomution/chats/global/${id}`, "PUT", {
-          id,
-          sender: "GOMUTION_DEV",
-          text: "[DEV NOTICE] " + text,
-          createdAt: Date.now()
+        document.getElementById("palPing").addEventListener("click", async () => {
+          paletteOverlay.classList.remove("open");
+          await measurePing();
+          showToast(`Ping: ${lastPingMs} ms`);
         });
-        document.getElementById("broadcastMsgInput").value = "";
-        await writeAuditLog("Sent global chat broadcast");
-        await loadChatThreads();
-        showToast("Broadcast sent");
-      });
-
-      document.getElementById("purgeThreadBtn").addEventListener("click", async () => {
-        const threadKey = document.getElementById("purgeThreadSelect").value || "global";
-        if (!window.confirm(`Delete all messages in gomution/chats/${threadKey}?`)) return;
-        await dbOp(`gomution/chats/${threadKey}`, "DELETE");
-        await writeAuditLog("Purged thread " + threadKey);
-        await loadChatThreads();
-        showToast("Thread purged");
-      });
-
-      document.getElementById("applyRawJsonBtn").addEventListener("click", async () => {
-        try {
-          const snapshotBefore = JSON.parse(JSON.stringify(controls));
-          const parsed = JSON.parse(document.getElementById("rawJsonEditor").value);
-          controls = { ...DEFAULT_CONTROLS, ...parsed };
-          syncUiFromControls();
-          await dbOp("gomution/siteControls", "PUT", controls);
-          previousSnapshot = snapshotBefore;
-          document.getElementById("undoSnapshotBtn").style.display = "inline-flex";
-          await writeAuditLog("Applied custom siteControls JSON");
-          showToast("Raw JSON saved");
-        } catch (err) {
-          showToast("Invalid JSON: " + err.message);
-        }
-      });
-
-      document.getElementById("exportJsonBtn").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify(controls, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "gomution-site-controls.json";
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      });
-
-      document.getElementById("resetDefaultsBtn").addEventListener("click", async () => {
-        if (!window.confirm("Reset all siteControls back to default values?")) return;
-        const snapshotBefore = JSON.parse(JSON.stringify(controls));
-        controls = { ...DEFAULT_CONTROLS };
-        syncUiFromControls();
-        await dbOp("gomution/siteControls", "PUT", controls);
-        previousSnapshot = snapshotBefore;
-        document.getElementById("undoSnapshotBtn").style.display = "inline-flex";
-        await writeAuditLog("Reset siteControls to defaults");
-        showToast("Defaults restored");
-      });
-
-      document.getElementById("clearLogsBtn").addEventListener("click", async () => {
-        if (!window.confirm("Clear all audit log entries from Firebase?")) return;
-        await dbOp("gomution/auditLogs", "DELETE");
-        await loadAuditLogs();
-        showToast("Audit logs cleared");
-      });
-
-      document.getElementById("streamFilterInput").addEventListener("input", renderFilteredStreams);
-      document.getElementById("userFilterInput").addEventListener("input", renderFilteredUsers);
-      document.getElementById("refreshStreamsBtn").addEventListener("click", loadStreams);
-      document.getElementById("refreshUsersBtn").addEventListener("click", loadUsers);
-      document.getElementById("refreshLogsBtn").addEventListener("click", loadAuditLogs);
-      document.getElementById("pingDbBtn").addEventListener("click", async () => {
-        const ms = await measurePing();
-        if (ms !== null) showToast(`RTDB Ping: ${ms} ms`);
-      });
-
-      function switchTab(tabName) {
-        document.querySelectorAll(".tab-btn").forEach((b) => {
-          b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+        document.getElementById("palSave").addEventListener("click", async () => {
+          paletteOverlay.classList.remove("open");
+          await pushControls("Saved via Command Palette");
         });
-        document.querySelectorAll(".tab-pane").forEach((p) => {
-          p.classList.toggle("active", p.id === "pane-" + tabName);
-        });
+        document.getElementById("palLock").addEventListener("click", () => lockPortal("Command Deck locked."));
+
+        paletteOverlay.classList.add("open");
+        paletteSearch.value = "";
+        setTimeout(() => paletteSearch.focus(), 50);
       }
 
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
-      });
-
-      const cmdBackdrop = document.getElementById("cmdBackdrop");
-      const cmdSearchInput = document.getElementById("cmdSearchInput");
-
-      function openCmd() {
-        if (!authenticated) return;
-        cmdBackdrop.classList.add("open");
-        cmdSearchInput.value = "";
-        document.querySelectorAll(".cmd-item").forEach((i) => i.classList.remove("hidden-cmd"));
-        setTimeout(() => cmdSearchInput.focus(), 60);
-      }
-
-      function closeCmd() {
-        cmdBackdrop.classList.remove("open");
-      }
-
-      cmdSearchInput.addEventListener("input", (e) => {
-        const q = String(e.target.value || "").trim().toLowerCase();
-        document.querySelectorAll(".cmd-item").forEach((item) => {
-          item.classList.toggle("hidden-cmd", Boolean(q && !item.textContent.toLowerCase().includes(q)));
+      paletteSearch.addEventListener("input", () => {
+        const q = paletteSearch.value.trim().toLowerCase();
+        document.querySelectorAll(".palette-cmd").forEach((c) => {
+          c.classList.toggle("hidden", Boolean(q && !c.textContent.toLowerCase().includes(q)));
         });
       });
 
-      document.getElementById("openCmdBtn").addEventListener("click", openCmd);
-      document.getElementById("closeCmdBtn").addEventListener("click", closeCmd);
-      cmdBackdrop.addEventListener("click", (e) => {
-        if (e.target === cmdBackdrop) closeCmd();
-      });
-
-      document.querySelectorAll("[data-cmd-tab]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          switchTab(btn.getAttribute("data-cmd-tab"));
-          closeCmd();
-        });
-      });
-
-      document.getElementById("cmdPingBtn").addEventListener("click", async () => {
-        closeCmd();
-        const ms = await measurePing();
-        if (ms !== null) showToast(`RTDB Ping: ${ms} ms`);
-      });
-
-      document.getElementById("cmdSaveAllBtn").addEventListener("click", async () => {
-        closeCmd();
-        await saveControlsToFirebase("Saved all controls via Command Palette");
-      });
-
-      document.getElementById("cmdLockNowBtn").addEventListener("click", () => {
-        closeCmd();
-        lockConsole();
+      document.getElementById("openPaletteBtn").addEventListener("click", openPalette);
+      document.getElementById("closePaletteBtn").addEventListener("click", () => paletteOverlay.classList.remove("open"));
+      paletteOverlay.addEventListener("click", (e) => {
+        if (e.target === paletteOverlay) paletteOverlay.classList.remove("open");
       });
 
       window.addEventListener("keydown", (e) => {
+        if (!isUnlocked) return;
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
           e.preventDefault();
-          if (cmdBackdrop.classList.contains("open")) closeCmd();
-          else openCmd();
-        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s" && authenticated) {
+          paletteOverlay.classList.toggle("open");
+          if (paletteOverlay.classList.contains("open")) openPalette();
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
           e.preventDefault();
-          saveControlsToFirebase("Saved via Ctrl+S shortcut");
+          pushControls("Saved via Ctrl+S");
         } else if (e.key === "Escape") {
-          closeCmd();
+          paletteOverlay.classList.remove("open");
         }
       });
 
-      setInterval(() => {
-        if (authenticated) updateSessionBadgeCountdown();
-      }, 30000);
+      ["click", "keydown", "touchstart"].forEach((ev) => {
+        window.addEventListener(ev, bumpIdleTimer, { passive: true });
+      });
 
-      updateBioBadge();
+      setInterval(updateTimerBadge, 30000);
+
+      /* ---------- Boot Initialization ---------- */
+      refreshGateBadges();
       (async () => {
+        const dot = document.getElementById("rtdbDot");
+        const label = document.getElementById("rtdbStatusLabel");
         try {
-          await dbOp("gomution/siteControls", "GET");
-          const b = document.getElementById("rtdbConnBadge");
-          b.textContent = "RTDB CONNECTED";
-          b.className = "pill ok";
+          const { record } = await fetchDeveloperRecord();
+          if (record) {
+            dot.classList.add("ok");
+            label.textContent = "RTDB Connected • Developer Record Ready";
+          } else {
+            label.textContent = "RTDB Connected • Check /developer JSON node";
+          }
         } catch (_e) {
-          const b = document.getElementById("rtdbConnBadge");
-          b.textContent = "RTDB CHECK";
+          label.textContent = "RTDB Offline Check";
         }
       })();
     })();
