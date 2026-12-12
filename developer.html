@@ -35,12 +35,12 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 16px;
+      padding: 14px;
       line-height: 1.45;
     }
 
     .app {
-      max-width: 960px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -65,13 +65,18 @@
       gap: 12px;
     }
 
-    .brand-logo {
+    .brand-badge {
       width: 44px;
       height: 44px;
       border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid var(--border-active);
-      background: var(--surface-alt);
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #041016;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .brand-title {
@@ -93,7 +98,7 @@
     }
 
     .pill {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       padding: 6px 10px;
       border-radius: 999px;
       background: var(--surface-alt);
@@ -104,30 +109,96 @@
     .pill.ok {
       color: #6ee7b7;
       border-color: rgba(16, 185, 129, 0.4);
-      background: rgba(16, 185, 129, 0.1);
+      background: rgba(16, 185, 129, 0.12);
     }
 
     .pill.warn {
       color: #fcd34d;
       border-color: rgba(245, 158, 11, 0.4);
-      background: rgba(245, 158, 11, 0.1);
+      background: rgba(245, 158, 11, 0.12);
     }
 
     .pill.err {
       color: #fca5a5;
       border-color: rgba(239, 68, 68, 0.4);
-      background: rgba(239, 68, 68, 0.12);
+      background: rgba(239, 68, 68, 0.14);
     }
 
-    .grid {
+    .layout {
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
     }
 
-    @media (min-width: 760px) {
-      .grid {
-        grid-template-columns: 1.05fr 0.95fr;
+    @media (min-width: 840px) {
+      .layout {
+        grid-template-columns: 260px 1fr;
+        align-items: start;
+      }
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dim);
+      padding: 6px 8px 2px;
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: rgba(6, 182, 212, 0.12);
+      border-color: var(--border-active);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
       }
     }
 
@@ -173,7 +244,7 @@
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       outline: none;
     }
 
@@ -188,27 +259,27 @@
       border: none;
       color: var(--muted);
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       padding: 4px;
     }
 
     .btn {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border: none;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: 0.18s ease;
+      transition: 0.16s ease;
     }
 
     .btn:disabled {
-      opacity: 0.55;
+      opacity: 0.5;
       cursor: not-allowed;
     }
 
@@ -224,9 +295,9 @@
     }
 
     .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
+      background: rgba(239, 68, 68, 0.15);
       color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      border: 1px solid rgba(239, 68, 68, 0.38);
     }
 
     .btn-row {
@@ -236,11 +307,94 @@
       margin-top: 10px;
     }
 
+    .html-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .html-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .html-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .html-meta strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .html-meta span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .html-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn.accent {
+      background: rgba(6, 182, 212, 0.16);
+      border-color: var(--border-active);
+      color: #67e8f9;
+    }
+
+    .switch-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+    }
+
+    .switch-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
     .status-msg {
       margin-top: 12px;
       padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       display: none;
       border: 1px solid transparent;
     }
@@ -273,18 +427,19 @@
       border-radius: 10px;
       padding: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: #cbd5e1;
-      max-height: 260px;
+      max-height: 250px;
       overflow: auto;
       white-space: pre-wrap;
       word-break: break-word;
     }
 
-    .locked-overlay-note {
+    .lock-banner {
+      margin-top: 8px;
       font-size: 0.78rem;
       color: var(--warn);
-      margin-top: 8px;
+      display: none;
     }
   </style>
 </head>
@@ -292,15 +447,10 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <img
-          id="brandLogo"
-          class="brand-logo"
-          src="https://raw.githubusercontent.com/gtechanthfixmobile-crypto/GENIUS-HGMA/main/assets/1797005668426.jpg"
-          alt="HGME"
-        />
+        <div class="brand-badge" aria-hidden="true">GM</div>
         <div>
           <div class="brand-title">GOMUTION — Developer Command Deck</div>
-          <div class="brand-sub">Realtime Database Verification &amp; Portal Access</div>
+          <div class="brand-sub">gomution.pages.dev • HTML Page Controller &amp; RTDB Sync</div>
         </div>
       </div>
 
@@ -311,123 +461,239 @@
       </div>
     </header>
 
-    <div class="grid">
-      <!-- Developer Sign-In / Verification Card -->
-      <section class="card">
-        <h2>Developer Identity &amp; Lock Gate</h2>
-        <p class="desc">
-          Verifies against RTDB <code>/developer</code> and <code>/gomution</code> records.
-        </p>
+    <div class="layout">
+      <!-- Side Navigation for All HTML Pages -->
+      <aside class="sidebar" aria-label="GOMUTION HTML Pages Navigation">
+        <div class="nav-label">Site HTML Files</div>
+        <button class="nav-item active" type="button" data-page="./index.html" data-desc="Main Landing &amp; Navigation Hub">
+          <span>index.html</span>
+          <span>Hub</span>
+        </button>
+        <button class="nav-item" type="button" data-page="./auth.html" data-desc="User Sign-In &amp; Account Entry">
+          <span>auth.html</span>
+          <span>Auth</span>
+        </button>
+        <button class="nav-item" type="button" data-page="./chat.html" data-desc="Real-Time Messaging Interface">
+          <span>chat.html</span>
+          <span>Chat</span>
+        </button>
+        <button class="nav-item" type="button" data-page="./gomoai.html" data-desc="Gomo AI Assistant Workspace">
+          <span>gomoai.html</span>
+          <span>AI</span>
+        </button>
+        <button class="nav-item" type="button" data-page="./stream.html" data-desc="Creator Video &amp; Media Feed">
+          <span>stream.html</span>
+          <span>Stream</span>
+        </button>
+        <button class="nav-item" type="button" data-page="./settings.html" data-desc="Preferences, Profile &amp; Controls">
+          <span>settings.html</span>
+          <span>Config</span>
+        </button>
+        <button class="nav-item" type="button" data-page="./developer.html" data-desc="Developer Command Deck (Current)">
+          <span>developer.html</span>
+          <span>Dev</span>
+        </button>
 
-        <form id="devSignInForm" novalidate>
-          <div class="field">
-            <label for="devName">Full Developer Name</label>
-            <input
-              id="devName"
-              type="text"
-              placeholder="Godfrey precious Ifeanyichukwu"
-              autocomplete="name"
-              required
-            />
-          </div>
+        <div class="nav-label" style="margin-top: 8px;">Selected Route</div>
+        <div id="selectedRouteInfo" style="padding: 6px 8px; font-size: 0.78rem; color: var(--muted);">
+          ./index.html — Main Landing &amp; Navigation Hub
+        </div>
+        <div style="padding: 0 8px 6px;">
+          <button id="btnOpenSelectedPage" class="btn btn-secondary" type="button">
+            Open Selected HTML
+          </button>
+        </div>
+      </aside>
 
-          <div class="field">
-            <label for="devPassword">Password</label>
-            <div class="input-wrap">
-              <input
-                id="devPassword"
-                type="password"
-                placeholder="Enter stored developer password"
-                autocomplete="current-password"
-                required
-              />
-              <button id="togglePassword" class="toggle-eye" type="button" aria-label="Toggle password visibility">
-                Show
+      <!-- Main Command Panels -->
+      <main class="main-stack">
+        <div class="grid-2">
+          <!-- Developer Identity Gate -->
+          <section class="card">
+            <h2>Developer Identity Gate</h2>
+            <p class="desc">
+              Authenticates against <code>/developer.json</code> in Firebase Realtime Database.
+            </p>
+
+            <form id="devSignInForm" novalidate>
+              <div class="field">
+                <label for="devName">Full Developer Name</label>
+                <input
+                  id="devName"
+                  type="text"
+                  placeholder="Godfrey precious Ifeanyichukwu"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="devPassword">Password</label>
+                <div class="input-wrap">
+                  <input
+                    id="devPassword"
+                    type="password"
+                    placeholder="Enter stored developer password"
+                    autocomplete="current-password"
+                    required
+                  />
+                  <button id="togglePassword" class="toggle-eye" type="button">Show</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="devDob">Date of Birth (dd-mm-yyyy)</label>
+                <input
+                  id="devDob"
+                  type="text"
+                  placeholder="23-02-2008"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="devGender">Gender</label>
+                <select id="devGender">
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <button id="btnSignInPortal" class="btn btn-primary" type="submit">
+                Sign In &amp; Unlock Command Deck
+              </button>
+            </form>
+
+            <div id="statusMsg" class="status-msg" role="alert"></div>
+            <div id="lockBanner" class="lock-banner"></div>
+
+            <div class="btn-row">
+              <button id="btnRefreshRtdb" class="btn btn-secondary" type="button">
+                Reload RTDB
+              </button>
+              <button id="btnClearSession" class="btn btn-danger" type="button">
+                Lock Session
               </button>
             </div>
-          </div>
+          </section>
+
+          <!-- Global HTML Page Controls -->
+          <section class="card">
+            <h2>Global HTML Page Controls</h2>
+            <p class="desc">
+              Pushes feature states and notices to <code>/gomution/pageControls.json</code> for all GOMUTION HTML pages.
+            </p>
+
+            <div class="switch-grid">
+              <label class="switch-row" for="flagMaintenance">
+                <span>Maintenance Mode (All HTML pages)</span>
+                <input id="flagMaintenance" type="checkbox" />
+              </label>
+              <label class="switch-row" for="flagSignups">
+                <span>Enable Sign-In / Auth (auth.html)</span>
+                <input id="flagSignups" type="checkbox" checked />
+              </label>
+              <label class="switch-row" for="flagChat">
+                <span>Enable Chat Module (chat.html)</span>
+                <input id="flagChat" type="checkbox" checked />
+              </label>
+              <label class="switch-row" for="flagGomoAi">
+                <span>Enable Gomo AI (gomoai.html)</span>
+                <input id="flagGomoAi" type="checkbox" checked />
+              </label>
+              <label class="switch-row" for="flagStream">
+                <span>Enable Stream Hub (stream.html)</span>
+                <input id="flagStream" type="checkbox" checked />
+              </label>
+            </div>
+
+            <div class="field">
+              <label for="globalNotice">Global Banner / Notice Text</label>
+              <input
+                id="globalNotice"
+                type="text"
+                placeholder="e.g. GOMUTION v2 live — all systems online"
+              />
+            </div>
+
+            <div class="field">
+              <label for="targetHtmlSelect">Target Page Override</label>
+              <select id="targetHtmlSelect">
+                <option value="all">All HTML Pages</option>
+                <option value="index.html">index.html</option>
+                <option value="auth.html">auth.html</option>
+                <option value="chat.html">chat.html</option>
+                <option value="gomoai.html">gomoai.html</option>
+                <option value="stream.html">stream.html</option>
+                <option value="settings.html">settings.html</option>
+              </select>
+            </div>
+
+            <button id="btnSavePageControls" class="btn btn-primary" type="button">
+              Save Page Controls to /gomution
+            </button>
+          </section>
+        </div>
+
+        <!-- All HTML Pages Quick Launcher & Inspector -->
+        <section class="card">
+          <h2>All GOMUTION HTML Pages Directory</h2>
+          <p class="desc">
+            Quickly inspect or open any HTML entry point under <code>gomution.pages.dev/</code>.
+          </p>
+
+          <div id="htmlDirectory" class="html-list"></div>
+        </section>
+
+        <!-- Live RTDB & Config Inspector -->
+        <section class="card">
+          <h2>Realtime Database &amp; Config Inspector</h2>
+          <p class="desc">
+            Reads <code>/developer.json</code>, <code>/gomution.json</code>, and <code>/functions/config.js</code>.
+          </p>
 
           <div class="field">
-            <label for="devDob">Date of Birth (dd-mm-yyyy)</label>
+            <label for="rtdbUrlInput">Firebase Realtime Database URL</label>
             <input
-              id="devDob"
-              type="text"
-              placeholder="23-02-2008"
-              required
+              id="rtdbUrlInput"
+              type="url"
+              value="https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com"
             />
           </div>
 
           <div class="field">
-            <label for="devGender">Gender</label>
-            <select id="devGender">
-              <option value="male">Male</option>
-              <option value="female">Female</option>
-              <option value="other">Other</option>
-            </select>
+            <label>Inspector Output</label>
+            <div id="inspectorOutput" class="console-box">Initializing inspector...</div>
           </div>
-
-          <button id="btnSignInPortal" class="btn btn-primary" type="submit">
-            Sign In &amp; Open Developer Portal
-          </button>
-        </form>
-
-        <div id="statusMsg" class="status-msg" role="alert"></div>
-        <div id="lockNote" class="locked-overlay-note" style="display: none;"></div>
-
-        <div class="btn-row">
-          <button id="btnRefreshRtdb" class="btn btn-secondary" type="button">
-            Reload RTDB Nodes
-          </button>
-          <button id="btnClearSession" class="btn btn-danger" type="button">
-            Lock / Clear Session
-          </button>
-        </div>
-      </section>
-
-      <!-- Live RTDB Inspector & Quick Actions Card -->
-      <section class="card">
-        <h2>Realtime Database &amp; Config Inspector</h2>
-        <p class="desc">
-          Reads <code>/developer</code>, <code>/gomution</code>, and <code>/functions/config.js</code> safely without crashing on missing nodes.
-        </p>
-
-        <div class="field">
-          <label for="rtdbUrlInput">Target Realtime Database URL</label>
-          <input
-            id="rtdbUrlInput"
-            type="url"
-            value="https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com"
-          />
-        </div>
-
-        <div class="field">
-          <label>Live Inspector Output</label>
-          <div id="inspectorOutput" class="console-box">Waiting to inspect RTDB and config...</div>
-        </div>
-
-        <div class="btn-row">
-          <button id="btnGoAuth" class="btn btn-secondary" type="button">
-            Open auth.html
-          </button>
-          <button id="btnGoIndex" class="btn btn-secondary" type="button">
-            Open index.html
-          </button>
-        </div>
-      </section>
+        </section>
+      </main>
     </div>
   </div>
 
   <script>
-    const LOGO_URL = "https://raw.githubusercontent.com/gtechanthfixmobile-crypto/GENIUS-HGMA/main/assets/1797005668426.jpg";
     const DEFAULT_RTDB_URL = "https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com";
-    const SESSION_STORAGE_KEY = "gomution_dev_session_v1";
+    const SESSION_KEY = "gomution_dev_session_v1";
+    const LOCAL_CONTROLS_KEY = "gomution_page_controls_v1";
     const CHANNEL_NAME = "gomution_dev_sync_v1";
 
+    const HTML_PAGES = [
+      { file: "index.html", title: "Home & Navigation Hub", desc: "Main entry point for GOMUTION" },
+      { file: "auth.html", title: "Authentication Gate", desc: "Account sign-in and access flow" },
+      { file: "chat.html", title: "Messaging Room", desc: "Real-time chat interface" },
+      { file: "gomoai.html", title: "Gomo AI Assistant", desc: "AI chat and voice workspace" },
+      { file: "stream.html", title: "Media & Stream Hub", desc: "Video and creator feed" },
+      { file: "settings.html", title: "User & App Settings", desc: "Preferences and configuration" },
+      { file: "developer.html", title: "Developer Command Deck", desc: "Admin & RTDB control center" }
+    ];
+
     const el = {
-      brandLogo: document.getElementById("brandLogo"),
       rtdbPill: document.getElementById("rtdbPill"),
       configPill: document.getElementById("configPill"),
       sessionPill: document.getElementById("sessionPill"),
+      selectedRouteInfo: document.getElementById("selectedRouteInfo"),
+      btnOpenSelectedPage: document.getElementById("btnOpenSelectedPage"),
+      htmlDirectory: document.getElementById("htmlDirectory"),
       devSignInForm: document.getElementById("devSignInForm"),
       devName: document.getElementById("devName"),
       devPassword: document.getElementById("devPassword"),
@@ -438,76 +704,67 @@
       btnRefreshRtdb: document.getElementById("btnRefreshRtdb"),
       btnClearSession: document.getElementById("btnClearSession"),
       statusMsg: document.getElementById("statusMsg"),
-      lockNote: document.getElementById("lockNote"),
+      lockBanner: document.getElementById("lockBanner"),
+      flagMaintenance: document.getElementById("flagMaintenance"),
+      flagSignups: document.getElementById("flagSignups"),
+      flagChat: document.getElementById("flagChat"),
+      flagGomoAi: document.getElementById("flagGomoAi"),
+      flagStream: document.getElementById("flagStream"),
+      globalNotice: document.getElementById("globalNotice"),
+      targetHtmlSelect: document.getElementById("targetHtmlSelect"),
+      btnSavePageControls: document.getElementById("btnSavePageControls"),
       rtdbUrlInput: document.getElementById("rtdbUrlInput"),
-      inspectorOutput: document.getElementById("inspectorOutput"),
-      btnGoAuth: document.getElementById("btnGoAuth"),
-      btnGoIndex: document.getElementById("btnGoIndex")
+      inspectorOutput: document.getElementById("inspectorOutput")
     };
 
     const state = {
       busy: false,
+      selectedFile: "./index.html",
+      selectedDesc: "Main Landing & Navigation Hub",
       failedAttempts: 0,
       lockUntil: 0,
-      rtdbBaseUrl: DEFAULT_RTDB_URL,
       channel: typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(CHANNEL_NAME) : null
     };
 
-    // Enforce logo URL with HGME fallback
-    el.brandLogo.src = LOGO_URL;
-    el.brandLogo.onerror = () => {
-      const fallback = document.createElement("div");
-      fallback.className = "brand-logo";
-      fallback.style.display = "flex";
-      fallback.style.alignItems = "center";
-      fallback.style.justifyContent = "center";
-      fallback.style.fontWeight = "800";
-      fallback.style.fontSize = "0.85rem";
-      fallback.textContent = "HGME";
-      el.brandLogo.replaceWith(fallback);
-    };
-
-    function setStatus(message, type = "info") {
-      if (!message) {
+    function setStatus(msg, type = "info") {
+      if (!msg) {
         el.statusMsg.className = "status-msg";
         el.statusMsg.textContent = "";
         return;
       }
       el.statusMsg.className = `status-msg show ${type}`;
-      el.statusMsg.textContent = message;
+      el.statusMsg.textContent = msg;
     }
 
-    function logInspector(title, payload) {
-      const time = new Date().toLocaleTimeString();
-      const body = typeof payload === "string" ? payload : JSON.stringify(payload, null, 2);
-      el.inspectorOutput.textContent = `[${time}] ${title}\n${body}`;
+    function logInspector(label, data) {
+      const ts = new Date().toLocaleTimeString();
+      const body = typeof data === "string" ? data : JSON.stringify(data, null, 2);
+      el.inspectorOutput.textContent = `[${ts}] ${label}\n${body}`;
     }
 
-    function setBusy(isBusy) {
-      state.busy = isBusy;
-      el.btnSignInPortal.disabled = isBusy;
-      el.btnRefreshRtdb.disabled = isBusy;
-      el.btnClearSession.disabled = isBusy;
-      el.btnSignInPortal.textContent = isBusy ? "Verifying Developer Record..." : "Sign In & Open Developer Portal";
+    function setBusy(busy) {
+      state.busy = busy;
+      el.btnSignInPortal.disabled = busy;
+      el.btnRefreshRtdb.disabled = busy;
+      el.btnClearSession.disabled = busy;
+      el.btnSavePageControls.disabled = busy;
+      el.btnSignInPortal.textContent = busy ? "Checking /developer.json..." : "Sign In & Unlock Command Deck";
     }
 
-    function normalizeDbBaseUrl(raw) {
-      const trimmed = (raw || DEFAULT_RTDB_URL).trim().replace(/\/+$/, "");
-      return trimmed || DEFAULT_RTDB_URL;
+    function getDbBase() {
+      return (el.rtdbUrlInput.value || DEFAULT_RTDB_URL).trim().replace(/\/+$/, "") || DEFAULT_RTDB_URL;
     }
 
-    // Safely parses /developer whether stored as a JSON object OR a JSON string
-    function parseDeveloperNode(rawValue) {
-      if (!rawValue) return null;
-      if (typeof rawValue === "object") return rawValue;
-      if (typeof rawValue === "string") {
-        let candidate = rawValue.trim();
-        // Handle accidental "developer:{...}" prefix if present
-        if (candidate.toLowerCase().startsWith("developer:")) {
-          candidate = candidate.slice("developer:".length).trim();
+    function parseDeveloperNode(raw) {
+      if (!raw) return null;
+      if (typeof raw === "object") return raw;
+      if (typeof raw === "string") {
+        let text = raw.trim();
+        if (text.toLowerCase().startsWith("developer:")) {
+          text = text.slice("developer:".length).trim();
         }
         try {
-          const parsed = JSON.parse(candidate);
+          const parsed = JSON.parse(text);
           return typeof parsed === "object" && parsed !== null ? parsed : null;
         } catch {
           return null;
@@ -516,20 +773,30 @@
       return null;
     }
 
-    async function fetchRtdbNode(nodePath) {
-      const base = normalizeDbBaseUrl(el.rtdbUrlInput.value);
-      state.rtdbBaseUrl = base;
-      const cleanPath = nodePath.replace(/^\/+/, "").replace(/\.json$/i, "");
-      const url = `${base}/${cleanPath}.json`;
+    async function rtdbRequest(path, method = "GET", body = null) {
+      const base = getDbBase();
+      const clean = path.replace(/^\/+/, "").replace(/\.json$/i, "");
+      const url = `${base}/${clean}.json`;
 
-      const res = await fetch(url, { cache: "no-store" });
+      const options = {
+        method,
+        cache: "no-store",
+        headers: {}
+      };
+
+      if (body !== null) {
+        options.headers["Content-Type"] = "application/json";
+        options.body = JSON.stringify(body);
+      }
+
+      const res = await fetch(url, options);
       if (!res.ok) {
-        throw new Error(`Firebase RTDB HTTP ${res.status} on /${cleanPath}.json`);
+        throw new Error(`RTDB ${method} /${clean}.json failed with HTTP ${res.status}`);
       }
       return await res.json();
     }
 
-    async function fetchFunctionsConfig() {
+    async function loadFunctionsConfig() {
       try {
         const res = await fetch("/functions/config.js", { cache: "no-store" });
         if (!res.ok) {
@@ -537,33 +804,57 @@
           el.configPill.textContent = `Config: HTTP ${res.status}`;
           return null;
         }
-        const data = await res.json();
+        const json = await res.json();
         el.configPill.className = "pill ok";
-        el.configPill.textContent = data.ok ? "Config: Loaded" : "Config: Partial";
-        return data;
-      } catch (err) {
+        el.configPill.textContent = json.ok ? "Config: Ready" : "Config: Check";
+        return json;
+      } catch {
         el.configPill.className = "pill warn";
-        el.configPill.textContent = "Config: Offline/Local";
+        el.configPill.textContent = "Config: Unavailable";
         return null;
       }
     }
 
-    async function inspectEnvironmentAndRtdb() {
+    function applyPageControlsToForm(controls) {
+      if (!controls || typeof controls !== "object") return;
+      el.flagMaintenance.checked = Boolean(controls.maintenanceMode);
+      el.flagSignups.checked = controls.allowNewSignups !== false;
+      el.flagChat.checked = controls.chatEnabled !== false;
+      el.flagGomoAi.checked = controls.gomoAiEnabled !== false;
+      el.flagStream.checked = controls.streamEnabled !== false;
+      el.globalNotice.value = controls.announcementBanner || "";
+      if (controls.targetHtml) {
+        el.targetHtmlSelect.value = controls.targetHtml;
+      }
+    }
+
+    function collectPageControlsFromForm() {
+      return {
+        maintenanceMode: el.flagMaintenance.checked,
+        allowNewSignups: el.flagSignups.checked,
+        chatEnabled: el.flagChat.checked,
+        gomoAiEnabled: el.flagGomoAi.checked,
+        streamEnabled: el.flagStream.checked,
+        announcementBanner: el.globalNotice.value.trim(),
+        targetHtml: el.targetHtmlSelect.value,
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    async function refreshInspector() {
       setBusy(true);
       try {
-        const [configData, developerRaw, gomutionRaw] = await Promise.all([
-          fetchFunctionsConfig(),
-          fetchRtdbNode("developer").catch((e) => ({ _error: e.message })),
-          fetchRtdbNode("gomution").catch((e) => ({ _error: e.message }))
+        const [cfg, devRaw, gomutionRaw] = await Promise.all([
+          loadFunctionsConfig(),
+          rtdbRequest("developer", "GET").catch((err) => ({ _error: err.message })),
+          rtdbRequest("gomution", "GET").catch((err) => ({ _error: err.message }))
         ]);
 
-        const parsedDev = developerRaw && !developerRaw._error ? parseDeveloperNode(developerRaw) : null;
-        const hasError = Boolean(developerRaw?._error);
-
-        if (hasError) {
+        const devParsed = devRaw && !devRaw._error ? parseDeveloperNode(devRaw) : null;
+        if (devRaw?._error) {
           el.rtdbPill.className = "pill err";
           el.rtdbPill.textContent = "RTDB: Error";
-        } else if (parsedDev) {
+        } else if (devParsed) {
           el.rtdbPill.className = "pill ok";
           el.rtdbPill.textContent = "RTDB: Connected";
         } else {
@@ -571,18 +862,23 @@
           el.rtdbPill.textContent = "RTDB: Empty /developer";
         }
 
-        logInspector("RTDB & Config Snapshot", {
-          rtdbBaseUrl: state.rtdbBaseUrl,
-          configEndpoint: configData ? { ok: configData.ok, hasParsedConfig: Boolean(configData.firebaseConfig) } : null,
-          developerParsed: parsedDev ? {
-            name: parsedDev.name || "",
-            DOB: parsedDev.DOB || "",
-            gender: parsedDev.gender || "",
-            status: parsedDev.status || "",
-            hasPassword: Boolean(parsedDev.password)
+        if (gomutionRaw && !gomutionRaw._error && gomutionRaw.pageControls) {
+          applyPageControlsToForm(gomutionRaw.pageControls);
+          localStorage.setItem(LOCAL_CONTROLS_KEY, JSON.stringify(gomutionRaw.pageControls));
+        }
+
+        logInspector("GOMUTION RTDB & Config State", {
+          database: getDbBase(),
+          configEndpointOk: Boolean(cfg && cfg.ok),
+          developerNode: devParsed ? {
+            name: devParsed.name || "",
+            DOB: devParsed.DOB || "",
+            gender: devParsed.gender || "",
+            status: devParsed.status || "",
+            passwordSet: Boolean(devParsed.password)
           } : null,
-          developerRawError: developerRaw?._error || null,
-          gomutionPresent: Boolean(gomutionRaw && !gomutionRaw._error)
+          developerError: devRaw?._error || null,
+          pageControls: gomutionRaw && !gomutionRaw._error ? (gomutionRaw.pageControls || null) : null
         });
       } finally {
         setBusy(false);
@@ -590,154 +886,232 @@
     }
 
     function checkLockout() {
-      const remainingMs = state.lockUntil - Date.now();
-      if (remainingMs > 0) {
-        const secs = Math.ceil(remainingMs / 1000);
-        el.lockNote.style.display = "block";
-        el.lockNote.textContent = `Too many failed attempts. Retry cooldown active: ${secs}s remaining.`;
+      const msLeft = state.lockUntil - Date.now();
+      if (msLeft > 0) {
+        el.lockBanner.style.display = "block";
+        el.lockBanner.textContent = `Too many failed sign-in attempts. Wait ${Math.ceil(msLeft / 1000)}s.`;
         return true;
       }
-      el.lockNote.style.display = "none";
-      el.lockNote.textContent = "";
+      el.lockBanner.style.display = "none";
+      el.lockBanner.textContent = "";
       return false;
     }
 
-    function applySessionState(sessionObj) {
-      if (sessionObj && sessionObj.authorized) {
+    function updateSessionBadge(session) {
+      if (session && session.authorized) {
         el.sessionPill.className = "pill ok";
-        el.sessionPill.textContent = `Session: Active (${sessionObj.name || "Developer"})`;
+        el.sessionPill.textContent = `Session: Active (${session.name || "Developer"})`;
       } else {
         el.sessionPill.className = "pill";
         el.sessionPill.textContent = "Session: Locked";
       }
     }
 
+    function renderHtmlDirectory() {
+      el.htmlDirectory.innerHTML = "";
+      HTML_PAGES.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "html-item";
+
+        const meta = document.createElement("div");
+        meta.className = "html-meta";
+        const strong = document.createElement("strong");
+        strong.textContent = item.file;
+        const span = document.createElement("span");
+        span.textContent = item.desc;
+        meta.append(strong, span);
+
+        const actions = document.createElement("div");
+        actions.className = "html-actions";
+
+        const selectBtn = document.createElement("button");
+        selectBtn.type = "button";
+        selectBtn.className = "mini-btn";
+        selectBtn.textContent = "Select";
+        selectBtn.addEventListener("click", () => {
+          state.selectedFile = `./${item.file}`;
+          state.selectedDesc = item.title;
+          el.selectedRouteInfo.textContent = `${state.selectedFile} — ${item.title}`;
+          document.querySelectorAll(".nav-item").forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.page === state.selectedFile);
+          });
+        });
+
+        const openBtn = document.createElement("button");
+        openBtn.type = "button";
+        openBtn.className = "mini-btn accent";
+        openBtn.textContent = "Open";
+        openBtn.addEventListener("click", () => {
+          window.location.href = `./${item.file}`;
+        });
+
+        actions.append(selectBtn, openBtn);
+        row.append(meta, actions);
+        el.htmlDirectory.appendChild(row);
+      });
+    }
+
+    document.querySelectorAll(".nav-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.selectedFile = btn.dataset.page;
+        state.selectedDesc = btn.dataset.desc;
+        el.selectedRouteInfo.textContent = `${state.selectedFile} — ${state.selectedDesc}`;
+        document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    el.btnOpenSelectedPage.addEventListener("click", () => {
+      window.location.href = state.selectedFile;
+    });
+
     el.togglePassword.addEventListener("click", () => {
-      const isPassword = el.devPassword.type === "password";
-      el.devPassword.type = isPassword ? "text" : "password";
-      el.togglePassword.textContent = isPassword ? "Hide" : "Show";
+      const hidden = el.devPassword.type === "password";
+      el.devPassword.type = hidden ? "text" : "password";
+      el.togglePassword.textContent = hidden ? "Hide" : "Show";
     });
 
     el.devSignInForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (state.busy || checkLockout()) return;
 
-      const enteredName = el.devName.value.trim();
-      const enteredPassword = el.devPassword.value;
-      const enteredDob = el.devDob.value.trim();
-      const enteredGender = el.devGender.value.trim().toLowerCase();
+      const nameInput = el.devName.value.trim();
+      const passInput = el.devPassword.value;
+      const dobInput = el.devDob.value.trim();
+      const genderInput = el.devGender.value.trim().toLowerCase();
 
-      if (!enteredName || !enteredPassword || !enteredDob) {
-        setStatus("Please fill in your full developer name, password, and date of birth.", "err");
+      if (!nameInput || !passInput || !dobInput) {
+        setStatus("Enter full developer name, password, and date of birth.", "err");
         return;
       }
 
       setBusy(true);
-      setStatus("Checking /developer record in Realtime Database...", "info");
+      setStatus("Verifying developer record in Realtime Database...", "info");
 
       try {
-        const rawDev = await fetchRtdbNode("developer");
-        const devRecord = parseDeveloperNode(rawDev);
-
-        if (!devRecord) {
-          throw new Error("Developer record at /developer is missing or malformed.");
+        const raw = await rtdbRequest("developer", "GET");
+        const dev = parseDeveloperNode(raw);
+        if (!dev) {
+          throw new Error("Could not parse /developer node. Check that valid JSON is saved there.");
         }
 
-        const expectedName = String(devRecord.name || "").trim().toLowerCase();
-        const expectedPassword = String(devRecord.password || "");
-        const expectedDob = String(devRecord.DOB || devRecord.dob || "").trim();
-        const expectedGender = String(devRecord.gender || "").trim().toLowerCase();
-        const status = String(devRecord.status || "approved").trim().toLowerCase();
+        const expectedName = String(dev.name || "").trim().toLowerCase();
+        const expectedPass = String(dev.password || "");
+        const expectedDob = String(dev.DOB || dev.dob || "").trim();
+        const expectedGender = String(dev.gender || "").trim().toLowerCase();
+        const status = String(dev.status || "approved").trim().toLowerCase();
 
         if (status && status !== "approved" && status !== "active") {
-          throw new Error(`Developer account status is "${status}". Access is not approved.`);
+          throw new Error(`Developer status is "${status}" (not approved).`);
         }
 
-        const nameMatches = enteredName.toLowerCase() === expectedName;
-        const passwordMatches = enteredPassword === expectedPassword;
-        const dobMatches = enteredDob === expectedDob;
-        const genderMatches = !expectedGender || enteredGender === expectedGender;
+        const matched =
+          nameInput.toLowerCase() === expectedName &&
+          passInput === expectedPass &&
+          dobInput === expectedDob &&
+          (!expectedGender || genderInput === expectedGender);
 
-        if (!nameMatches || !passwordMatches || !dobMatches || !genderMatches) {
+        if (!matched) {
           state.failedAttempts += 1;
-          const backoffMs = Math.min(30000, 1500 * Math.pow(2, state.failedAttempts - 1));
-          state.lockUntil = Date.now() + backoffMs;
+          const delayMs = Math.min(30000, 1500 * Math.pow(2, state.failedAttempts - 1));
+          state.lockUntil = Date.now() + delayMs;
           checkLockout();
-          throw new Error("Developer credentials do not match the approved /developer record.");
+          throw new Error("Developer details did not match /developer.json.");
         }
 
         state.failedAttempts = 0;
         state.lockUntil = 0;
         checkLockout();
 
-        const sessionData = {
+        const session = {
           authorized: true,
-          name: devRecord.name,
-          DOB: devRecord.DOB || devRecord.dob || "",
-          gender: devRecord.gender || enteredGender,
-          status: status || "approved",
+          name: dev.name,
+          DOB: dev.DOB || dev.dob || "",
+          gender: dev.gender || genderInput,
+          status,
           verifiedAt: Date.now()
         };
 
-        sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(sessionData));
-        state.channel?.postMessage({ type: "DEV_SESSION_ACTIVE", session: sessionData });
-        applySessionState(sessionData);
-        setStatus(`Verified: Welcome, ${devRecord.name}. Developer portal unlocked.`, "ok");
-        logInspector("Developer Verification Succeeded", sessionData);
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        state.channel?.postMessage({ type: "DEV_SESSION_ACTIVE", session });
+        updateSessionBadge(session);
+        setStatus(`Access granted for ${dev.name}.`, "ok");
+        logInspector("Developer Verified", session);
       } catch (err) {
-        setStatus(err.message || "Unable to verify developer credentials.", "err");
+        setStatus(err.message || "Verification failed.", "err");
         logInspector("Verification Error", { error: err.message || String(err) });
       } finally {
         setBusy(false);
       }
     });
 
+    el.btnSavePageControls.addEventListener("click", async () => {
+      if (state.busy) return;
+      const controls = collectPageControlsFromForm();
+      localStorage.setItem(LOCAL_CONTROLS_KEY, JSON.stringify(controls));
+      state.channel?.postMessage({ type: "PAGE_CONTROLS_UPDATED", controls });
+
+      setBusy(true);
+      setStatus("Saving page controls to /gomution/pageControls.json...", "info");
+      try {
+        await rtdbRequest("gomution/pageControls", "PUT", controls);
+        setStatus("Page controls saved to Realtime Database.", "ok");
+        logInspector("Saved /gomution/pageControls.json", controls);
+      } catch (err) {
+        setStatus(`Saved locally, but RTDB write failed: ${err.message}`, "err");
+      } finally {
+        setBusy(false);
+      }
+    });
+
     el.btnRefreshRtdb.addEventListener("click", () => {
-      setStatus("Refreshing Realtime Database & config state...", "info");
-      inspectEnvironmentAndRtdb().then(() => setStatus("Inspector refreshed.", "ok"));
+      setStatus("Refreshing RTDB & config...", "info");
+      refreshInspector().then(() => setStatus("Inspector up to date.", "ok"));
     });
 
     el.btnClearSession.addEventListener("click", () => {
-      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      sessionStorage.removeItem(SESSION_KEY);
       state.channel?.postMessage({ type: "DEV_SESSION_CLEARED" });
-      applySessionState(null);
-      setStatus("Developer session cleared and locked.", "info");
-    });
-
-    el.btnGoAuth.addEventListener("click", () => {
-      window.location.href = "./auth.html";
-    });
-
-    el.btnGoIndex.addEventListener("click", () => {
-      window.location.href = "./index.html";
+      updateSessionBadge(null);
+      setStatus("Developer session locked.", "info");
     });
 
     if (state.channel) {
-      state.channel.onmessage = (event) => {
-        if (event.data?.type === "DEV_SESSION_ACTIVE") {
-          applySessionState(event.data.session);
-        } else if (event.data?.type === "DEV_SESSION_CLEARED") {
-          sessionStorage.removeItem(SESSION_STORAGE_KEY);
-          applySessionState(null);
+      state.channel.onmessage = (ev) => {
+        if (ev.data?.type === "DEV_SESSION_ACTIVE") {
+          updateSessionBadge(ev.data.session);
+        } else if (ev.data?.type === "DEV_SESSION_CLEARED") {
+          sessionStorage.removeItem(SESSION_KEY);
+          updateSessionBadge(null);
+        } else if (ev.data?.type === "PAGE_CONTROLS_UPDATED") {
+          applyPageControlsToForm(ev.data.controls);
         }
       };
     }
 
-    // Restore saved session if present
+    // Restore local controls and session on load
     try {
-      const saved = sessionStorage.getItem(SESSION_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        applySessionState(parsed);
+      const savedControls = localStorage.getItem(LOCAL_CONTROLS_KEY);
+      if (savedControls) applyPageControlsToForm(JSON.parse(savedControls));
+    } catch {
+      localStorage.removeItem(LOCAL_CONTROLS_KEY);
+    }
+
+    try {
+      const savedSession = sessionStorage.getItem(SESSION_KEY);
+      if (savedSession) {
+        const parsed = JSON.parse(savedSession);
+        updateSessionBadge(parsed);
         if (parsed.name) el.devName.value = parsed.name;
         if (parsed.DOB) el.devDob.value = parsed.DOB;
         if (parsed.gender) el.devGender.value = parsed.gender;
       }
     } catch {
-      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      sessionStorage.removeItem(SESSION_KEY);
     }
 
-    inspectEnvironmentAndRtdb();
+    renderHtmlDirectory();
+    refreshInspector();
   </script>
 </body>
 </html>
