@@ -19,10 +19,10 @@
     content="Trusted by over 1.5 million builders worldwide. Discover authentic projects, creator spotlights, and a community built for real progress."
   />
   <meta property="og:url" content="https://gomution.pages.dev/" />
-  <meta property="og:image" content="https://gomution.pages.dev/167.png" />
-  <link rel="icon" type="image/png" href="./167.png" />
-  <link rel="stylesheet" href="./users_page_assets/All_css/global.css" />
-  <script src="./users_page_assets/All_js/core.js"></script>
+  <meta property="og:image" content="https://gomution.pages.dev/uploaded_asset/gallery/IMG_20261213_005206_467.png" />
+  <link rel="icon" type="image/png" href="./uploaded_asset/gallery/IMG_20261213_005206_467.png" />
+  <link rel="stylesheet" href="./users_page_assets/All_css/global.css" onerror="this.remove()" />
+  <script src="./users_page_assets/All_js/core.js" onerror="window.__gomutionCoreMissing=true"></script>
 
   <style>
     :root {
@@ -828,7 +828,7 @@
   <header class="idx-header">
     <div class="idx-header-inner">
       <a class="idx-brand" href="./index.html" aria-label="GOMUTION Home">
-        <img src="./167.png" alt="GOMUTION Logo" onerror="this.style.display='none'" />
+        <img src="./uploaded_asset/gallery/IMG_20261213_005206_467.png" alt="GOMUTION Logo" onerror="this.style.display='none'" />
         <span>GOMUTION</span>
       </a>
       <div class="header-actions">
@@ -1116,8 +1116,9 @@
     (function () {
       "use strict";
 
+      const DEFAULT_IMAGE = "./uploaded_asset/gallery/IMG_20261213_005206_467.png";
       const C = window.GomutionCore;
-      const FALLBACK_RTDB_URL = "https://gomution-default-rtdb.firebaseio.com";
+      const FALLBACK_RTDB_URL = "https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com";
       const LOCAL_CONTROLS_KEY = "gomution_page_controls_v1";
       const LOCAL_SPOTLIGHTS_KEY = "gomution_live_spotlights_v1";
       const CHANNEL_NAME = "gomution_dev_sync_v1";
@@ -1318,6 +1319,10 @@
         const vid = document.getElementById("bgVideo");
         if (!vid) return;
 
+        vid.addEventListener("error", () => {
+          vid.style.display = "none";
+        }, { once: true });
+
         let remoteUrl = "";
         const cfg = await readRtdb("gomution/config/introBackgroundVideo");
         if (typeof cfg === "string" && isSafeUrl(cfg)) {
@@ -1329,6 +1334,7 @@
         const nextSrc = remoteUrl || "./assets/gomution-intro.mp4";
         if (nextSrc !== currentBgVideoSrc) {
           currentBgVideoSrc = nextSrc;
+          vid.style.display = "";
           vid.src = nextSrc;
           vid.play().catch(() => {});
         }
@@ -1361,7 +1367,7 @@
                 title: stream.title || stream.name || "Active Creator Build",
                 creator: `@${handleRaw}`,
                 description: stream.description || stream.summary || stream.notes || "Published live on GOMUTION stream.",
-                imageUrl: stream.thumbnailUrl || stream.imageUrl || stream.coverUrl || "./167.png",
+                imageUrl: stream.thumbnailUrl || stream.imageUrl || stream.coverUrl || DEFAULT_IMAGE,
                 ctaText: "Open in Stream",
                 ctaUrl: "./stream.html"
               });
@@ -1402,7 +1408,7 @@
           const creator = escapeHtml(`@${rawCreator}`);
           const desc = escapeHtml(item.description || item.summary || "Live project shared by a GOMUTION member.");
           const badge = escapeHtml(item.badge || "Live Spotlight");
-          const rawImg = isSafeUrl(item.imageUrl) ? item.imageUrl.trim() : "./167.png";
+          const rawImg = isSafeUrl(item.imageUrl) ? item.imageUrl.trim() : DEFAULT_IMAGE;
           const img = escapeHtml(rawImg);
           const ctaText = escapeHtml(item.ctaText || "Explore");
           const rawHref = isSafeUrl(item.ctaUrl) ? item.ctaUrl.trim() : "./stream.html";
@@ -1410,7 +1416,7 @@
 
           return `
             <article class="spotlight-card">
-              <img class="spotlight-media" src="${img}" alt="${title}" onerror="this.src='./167.png'" />
+              <img class="spotlight-media" src="${img}" alt="${title}" onerror="this.onerror=null;this.src='${DEFAULT_IMAGE}'" />
               <div class="spotlight-body">
                 <span class="premium-pill">${badge}</span>
                 <h3>${title}</h3>
