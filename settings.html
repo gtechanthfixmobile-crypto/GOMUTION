@@ -107,7 +107,6 @@
       box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
     }
 
-    /* Patterned WhatsApp-style Hero Header */
     .wa-hero {
       position: relative;
       padding: 12px 16px 22px;
@@ -179,7 +178,6 @@
       background: var(--wa-amber);
     }
 
-    /* Thought / Status Bubble above Avatar */
     .wa-bubble-wrap {
       display: flex;
       justify-content: center;
@@ -223,7 +221,6 @@
       transform: rotate(45deg);
     }
 
-    /* Centered Circular Avatar */
     .wa-avatar-stage {
       display: flex;
       flex-direction: column;
@@ -281,7 +278,6 @@
       margin-top: 2px;
     }
 
-    /* Account Switcher Drawer Strip */
     .wa-switcher-drawer {
       display: none;
       margin: 12px auto 0;
@@ -311,7 +307,6 @@
       text-decoration: none;
     }
 
-    /* Toast Banner */
     .wa-toast {
       display: none;
       margin: 12px 16px 0;
@@ -340,7 +335,6 @@
       color: var(--wa-red);
     }
 
-    /* Quick Filter Bar (Hidden unless toggled via search icon) */
     .wa-filter-bar {
       display: none;
       margin: 12px 16px 0;
@@ -351,7 +345,6 @@
       animation: waPopUp 0.2s var(--ease-wa);
     }
 
-    /* Green Highlight Card */
     .wa-promo-card {
       margin: 14px 14px 10px;
       background: var(--wa-promo-bg);
@@ -424,7 +417,6 @@
       color: var(--wa-text);
     }
 
-    /* Main Menu List */
     .wa-menu-list {
       padding: 4px 0 12px;
     }
@@ -505,7 +497,6 @@
       color: var(--wa-subtext);
     }
 
-    /* Focused Sub-Area View */
     .wa-subview {
       display: none;
       padding: 14px 16px 24px;
@@ -619,7 +610,6 @@
       flex: 1;
     }
 
-    /* Custom Styled File Upload Card */
     .wa-file-card {
       background: var(--wa-elevated);
       border: 1.5px dashed var(--wa-divider);
@@ -664,7 +654,6 @@
       pointer-events: none;
     }
 
-    /* Backdrop Mood Chips & Live Image Wallpaper Preview */
     .wa-mood-row {
       display: flex;
       align-items: center;
@@ -703,7 +692,6 @@
       font-weight: 600;
     }
 
-    /* Switch Row */
     .wa-toggle-item {
       display: flex;
       align-items: center;
@@ -774,7 +762,6 @@
       background: #062112;
     }
 
-    /* Fingerprint Confirmation Box */
     .wa-bio-confirm {
       display: none;
       margin-top: 10px;
@@ -800,7 +787,12 @@
       transition: transform 0.18s var(--ease-pop), background 0.18s;
     }
 
-    .wa-btn:active {
+    .wa-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .wa-btn:active:not(:disabled) {
       transform: scale(0.95);
     }
 
@@ -815,7 +807,7 @@
       border: 1px solid var(--wa-divider);
     }
 
-    .wa-btn-chip:hover {
+    .wa-btn-chip:hover:not(:disabled) {
       background: var(--wa-hover);
     }
 
@@ -825,7 +817,6 @@
       border: 1px solid rgba(241, 92, 109, 0.35);
     }
 
-    /* Bottom Save Dock */
     .wa-bottom-dock {
       position: fixed;
       bottom: 0;
@@ -860,7 +851,6 @@
 </head>
 <body>
   <div class="wa-shell">
-    <!-- Top Header & Centered Profile Hero -->
     <header class="wa-hero">
       <div class="wa-top-bar">
         <a class="wa-icon-btn" href="./chat.html" title="Back" aria-label="Back">←</a>
@@ -1004,7 +994,7 @@
       </nav>
     </div>
 
-    <!-- FOCUSED SUB-VIEW 1: PROFILE (#profile) -->
+    <!-- FOCUSED SUB-VIEW 1: PROFILE -->
     <section class="wa-subview" id="view-profile" data-title="Profile">
       <div class="wa-sub-head">
         <button class="wa-icon-btn" type="button" data-back-menu aria-label="Back to settings">←</button>
@@ -1037,7 +1027,7 @@
       </div>
     </section>
 
-    <!-- FOCUSED SUB-VIEW 2: CHATS (#chats) -->
+    <!-- FOCUSED SUB-VIEW 2: CHATS -->
     <section class="wa-subview" id="view-chats" data-title="Chats">
       <div class="wa-sub-head">
         <button class="wa-icon-btn" type="button" data-back-menu aria-label="Back to settings">←</button>
@@ -1106,7 +1096,7 @@
       </div>
     </section>
 
-    <!-- FOCUSED SUB-VIEW 3: PRIVACY (#privacy) -->
+    <!-- FOCUSED SUB-VIEW 3: PRIVACY -->
     <section class="wa-subview" id="view-privacy" data-title="Privacy">
       <div class="wa-sub-head">
         <button class="wa-icon-btn" type="button" data-back-menu aria-label="Back to settings">←</button>
@@ -1171,7 +1161,7 @@
       </div>
     </section>
 
-    <!-- FOCUSED SUB-VIEW 4: APPEARANCE & DATA (#appearance) -->
+    <!-- FOCUSED SUB-VIEW 4: APPEARANCE & DATA -->
     <section class="wa-subview" id="view-appearance" data-title="Appearance & Data">
       <div class="wa-sub-head">
         <button class="wa-icon-btn" type="button" data-back-menu aria-label="Back to settings">←</button>
@@ -1211,7 +1201,7 @@
       </div>
     </section>
 
-    <!-- FOCUSED SUB-VIEW 5: BACKUP & ACCOUNT (#backup) -->
+    <!-- FOCUSED SUB-VIEW 5: BACKUP & ACCOUNT -->
     <section class="wa-subview" id="view-backup" data-title="Backup & Account">
       <div class="wa-sub-head">
         <button class="wa-icon-btn" type="button" data-back-menu aria-label="Back to settings">←</button>
@@ -1229,7 +1219,6 @@
       </div>
     </section>
 
-    <!-- Bottom Sticky Save Bar -->
     <footer class="wa-bottom-dock">
       <div class="wa-dock-inner">
         <span class="wa-dock-text" id="dockStatus">Tap Save when you make changes</span>
@@ -1258,7 +1247,9 @@
       let pendingAvatarUrl = "";
       let pendingWallpaperUrl = "";
       let hasUnsavedChanges = false;
+      let isSaving = false;
       let handleCheckTimer = null;
+      let handleCheckSeq = 0;
 
       let cfg = {
         username: C.cleanHandle(session.handle) || "member",
@@ -1328,6 +1319,7 @@
         theme: document.getElementById("selTheme"),
         dataSaver: document.getElementById("chkDataSaver"),
         voiceLock: document.getElementById("chkVoiceLock"),
+        dockSaveBtn: document.getElementById("dockSaveBtn"),
         dockStatus: document.getElementById("dockStatus")
       };
 
@@ -1339,6 +1331,12 @@
         hasUnsavedChanges = true;
         el.syncDot.classList.add("dirty");
         el.syncPillText.textContent = "Unsaved";
+        el.dockStatus.textContent = message;
+      }
+
+      function markSyncing(message = "Syncing settings...") {
+        el.syncDot.classList.add("dirty");
+        el.syncPillText.textContent = "Syncing";
         el.dockStatus.textContent = message;
       }
 
@@ -1570,20 +1568,24 @@
       }
 
       async function checkHandleAvailability(rawVal) {
+        const seq = ++handleCheckSeq;
         const clean = C.cleanHandle(rawVal);
         if (!clean || clean.length < 2) {
+          if (seq !== handleCheckSeq) return;
           el.handleCheckHint.textContent = "Handle should be at least 2 characters.";
           el.handleCheckHint.className = "wa-meta-hint warn";
           return;
         }
         const currentOwned = C.cleanHandle(cfg.username || session.handle);
         if (clean === currentOwned) {
+          if (seq !== handleCheckSeq) return;
           el.handleCheckHint.textContent = `Your active handle (@${clean})`;
           el.handleCheckHint.className = "wa-meta-hint ok";
           return;
         }
         try {
           const existing = await C.rtdb(`users/${clean}`, "GET");
+          if (seq !== handleCheckSeq) return;
           if (existing && (existing.handle || existing.uid || existing.email)) {
             el.handleCheckHint.textContent = `@${clean} is already in use by another account.`;
             el.handleCheckHint.className = "wa-meta-hint warn";
@@ -1592,6 +1594,7 @@
             el.handleCheckHint.className = "wa-meta-hint ok";
           }
         } catch (_e) {
+          if (seq !== handleCheckSeq) return;
           el.handleCheckHint.textContent = `Formatted as @${clean}`;
           el.handleCheckHint.className = "wa-meta-hint";
         }
@@ -1690,54 +1693,59 @@
       }
 
       async function saveAll() {
-        const nextH = getHandle();
-        cfg.username = nextH;
-        cfg.displayName = el.displayName.value.trim();
-        cfg.statusText = el.statusNote.value.trim() || "Building with GOMUTION";
-        cfg.disappearSec = parseInt(el.disappear.value, 10) || 0;
-        cfg.gameEnabled = Boolean(el.game.checked);
-        cfg.lockEnabled = Boolean(el.appLock.checked);
-        cfg.strongCrypto = Boolean(el.vault.checked);
-        cfg.secQuestion = el.secQuestion.value.trim();
-        cfg.secAnswer = el.secAnswer.value.trim();
-        cfg.theme = el.theme.value === "light" ? "light" : "dark";
-        cfg.dataSaver = Boolean(el.dataSaver.checked);
-        cfg.voiceLock = Boolean(el.voiceLock.checked);
+        if (isSaving) return;
+        isSaving = true;
+        el.dockSaveBtn.disabled = true;
+        markSyncing("Syncing settings...");
 
-        if (pendingAvatarUrl) {
-          cfg.avatarUrl = pendingAvatarUrl;
-          pendingAvatarUrl = "";
-          try { localStorage.setItem(`gomution_avatar_${nextH}`, cfg.avatarUrl); } catch (_e) {}
-        }
-        if (pendingWallpaperUrl) {
-          cfg.wallpaperImageUrl = pendingWallpaperUrl;
-          pendingWallpaperUrl = "";
-        }
         try {
-          if (cfg.wallpaperImageUrl) {
-            localStorage.setItem(`gomution_wallpaper_${nextH}`, cfg.wallpaperImageUrl);
-          } else {
-            localStorage.removeItem(`gomution_wallpaper_${nextH}`);
+          const nextH = getHandle();
+          cfg.username = nextH;
+          cfg.displayName = el.displayName.value.trim();
+          cfg.statusText = el.statusNote.value.trim() || "Building with GOMUTION";
+          cfg.disappearSec = parseInt(el.disappear.value, 10) || 0;
+          cfg.gameEnabled = Boolean(el.game.checked);
+          cfg.lockEnabled = Boolean(el.appLock.checked);
+          cfg.strongCrypto = Boolean(el.vault.checked);
+          cfg.secQuestion = el.secQuestion.value.trim();
+          cfg.secAnswer = el.secAnswer.value.trim();
+          cfg.theme = el.theme.value === "light" ? "light" : "dark";
+          cfg.dataSaver = Boolean(el.dataSaver.checked);
+          cfg.voiceLock = Boolean(el.voiceLock.checked);
+
+          if (pendingAvatarUrl) {
+            cfg.avatarUrl = pendingAvatarUrl;
+            pendingAvatarUrl = "";
+            try { localStorage.setItem(`gomution_avatar_${nextH}`, cfg.avatarUrl); } catch (_e) {}
           }
-        } catch (_e) {}
+          if (pendingWallpaperUrl) {
+            cfg.wallpaperImageUrl = pendingWallpaperUrl;
+            pendingWallpaperUrl = "";
+          }
+          try {
+            if (cfg.wallpaperImageUrl) {
+              localStorage.setItem(`gomution_wallpaper_${nextH}`, cfg.wallpaperImageUrl);
+            } else {
+              localStorage.removeItem(`gomution_wallpaper_${nextH}`);
+            }
+          } catch (_e) {}
 
-        if (cfg.strongCrypto) {
-          cfg.encryptedVault = await sealVault(nextH, {
-            secQuestion: cfg.secQuestion,
-            secAnswer: cfg.secAnswer
-          });
-        } else {
-          cfg.encryptedVault = null;
-        }
+          if (cfg.strongCrypto) {
+            cfg.encryptedVault = await sealVault(nextH, {
+              secQuestion: cfg.secQuestion,
+              secAnswer: cfg.secAnswer
+            });
+          } else {
+            cfg.encryptedVault = null;
+          }
 
-        const synced = {
-          ...cfg,
-          secAnswer: cfg.strongCrypto ? "" : cfg.secAnswer
-        };
+          const synced = {
+            ...cfg,
+            secAnswer: cfg.strongCrypto ? "" : cfg.secAnswer
+          };
 
-        syncUI();
+          syncUI();
 
-        try {
           await C.rtdb(`gomution/userSettings/${nextH}`, "PUT", synced);
           await C.rtdb(`users/${nextH}/handle`, "PUT", nextH);
           await C.rtdb(`users/${nextH}/displayName`, "PUT", cfg.displayName);
@@ -1761,10 +1769,12 @@
         } catch (err) {
           markDirty("Saved on device — retry sync");
           showToast("Saved on device; sync issue: " + (err && err.message ? err.message : "check connection"), "err");
+        } finally {
+          isSaving = false;
+          el.dockSaveBtn.disabled = false;
         }
       }
 
-      // Navigation & Search Filter
       document.querySelectorAll(".wa-menu-row[data-view]").forEach((row) => {
         row.addEventListener("click", () => showView(row.getAttribute("data-view")));
       });
@@ -1794,7 +1804,6 @@
         });
       });
 
-      // Live Dirty Tracking & Bubble Preview
       [el.displayName, el.statusNote, el.secQuestion, el.secAnswer].forEach((inp) => {
         inp.addEventListener("input", () => {
           if (inp === el.statusNote) {
@@ -1826,7 +1835,6 @@
         });
       });
 
-      // Header Actions
       el.heroNameTrigger.addEventListener("click", () => {
         el.accountDrawer.classList.toggle("open");
       });
@@ -1845,7 +1853,6 @@
         el.promoCard.classList.add("hidden-card");
       });
 
-      // Custom Image Pickers
       el.avatarPickerCard.addEventListener("click", () => el.avatarFileInput.click());
       el.avatarPickerCard.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.avatarFileInput.click(); }
@@ -1897,7 +1904,6 @@
         markDirty();
       });
 
-      // Theme Switchers
       el.theme.addEventListener("change", () => {
         cfg.theme = el.theme.value;
         applyThemeAndWallpaper();
@@ -1910,7 +1916,6 @@
         markDirty();
       });
 
-      // Privacy & Fingerprint
       el.toggleAnswerBtn.addEventListener("click", () => {
         const hidden = el.secAnswer.type === "password";
         el.secAnswer.type = hidden ? "text" : "password";
@@ -1950,7 +1955,6 @@
         }
       });
 
-      // Backup, Restore, Reset & Sign Out
       document.getElementById("exportBackupBtn").addEventListener("click", async () => {
         const h = getHandle();
         const sealed = await sealVault(h, {
@@ -1993,6 +1997,8 @@
         try {
           const data = JSON.parse(await f.text());
           const h = C.cleanHandle(data.handle || getHandle()) || getHandle();
+          pendingAvatarUrl = "";
+          pendingWallpaperUrl = "";
           cfg = {
             ...cfg,
             username: h,
@@ -2009,7 +2015,6 @@
             biometricEnabled: Boolean(data.biometricEnabled),
             dataSaver: Boolean(data.dataSaver)
           };
-          pendingWallpaperUrl = "";
           if (data.sealedVault && data.sealedVault.ct) {
             cfg.encryptedVault = data.sealedVault;
             if (data.sealedVault.salt) cfg.vaultKeySalt = data.sealedVault.salt;
@@ -2030,6 +2035,9 @@
 
       document.getElementById("resetDefaultsBtn").addEventListener("click", () => {
         const h = getHandle();
+        pendingAvatarUrl = "";
+        pendingWallpaperUrl = "";
+        try { localStorage.removeItem(`gomution_salt_v3_${h}`); } catch (_e) {}
         cfg = {
           username: h,
           displayName: "",
@@ -2043,21 +2051,20 @@
           secQuestion: "",
           secAnswer: "",
           encryptedVault: null,
-          vaultKeySalt: cfg.vaultKeySalt || "",
+          vaultKeySalt: "",
           biometricEnabled: false,
           voiceLock: false,
           gameEnabled: true,
           defaultChatBg: "#0b141a",
           wallpaperImageUrl: ""
         };
-        pendingAvatarUrl = "";
-        pendingWallpaperUrl = "";
         syncUI();
         markDirty("Defaults restored — tap Save");
         showToast("Defaults restored. Tap Save to keep them.", "ok");
       });
 
       document.getElementById("signOutBtn").addEventListener("click", async () => {
+        hasUnsavedChanges = false;
         try {
           if (typeof C.signOut === "function") await C.signOut();
           else { localStorage.clear(); sessionStorage.clear(); }
@@ -2065,7 +2072,7 @@
         window.location.href = "./auth.html";
       });
 
-      document.getElementById("dockSaveBtn").addEventListener("click", saveAll);
+      el.dockSaveBtn.addEventListener("click", saveAll);
 
       window.addEventListener("beforeunload", (e) => {
         if (hasUnsavedChanges) {
