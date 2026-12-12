@@ -2,1116 +2,1064 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <link rel="icon" type="image/png" href="./167.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b14" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://*.googleapis.com https://*.pages.dev data: blob:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';"
+  />
   <title>GOMUTION — Developer Command Deck</title>
+  <link rel="icon" type="image/png" href="./67.png" />
   <link rel="stylesheet" href="./css/global.css" />
+  <script src="./js/core.js"></script>
+
   <style>
     :root {
-      --bg: #04060a;
-      --surface: #0b0f18;
-      --surface-alt: #111827;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-active: rgba(6, 182, 212, 0.48);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --dim: #64748b;
-      --accent: #06b6d4;
-      --accent-2: #2563eb;
-      --ok: #10b981;
-      --warn: #f59e0b;
-      --err: #ef4444;
-      --radius: 14px;
+      --dev-bg: #070b14;
+      --dev-surface: #0e1526;
+      --dev-surface-2: #142038;
+      --dev-border: rgba(148, 163, 184, 0.18);
+      --dev-border-active: rgba(16, 185, 129, 0.52);
+      --dev-text: #f1f5f9;
+      --dev-secondary: #cbd5e1;
+      --dev-muted: #94a3b8;
+      --dev-emerald: #10b981;
+      --dev-cyan: #06b6d4;
+      --dev-amber: #f59e0b;
+      --dev-rose: #f43f5e;
+      --dev-radius: 14px;
+      --dev-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(6, 182, 212, 0.12), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.11), transparent 40%),
+        var(--dev-bg);
+      color: var(--dev-text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 14px;
-      line-height: 1.45;
-    }
-
-    .app {
-      max-width: 1120px;
-      margin: 0 auto;
+      line-height: 1.6;
       display: flex;
       flex-direction: column;
-      gap: 14px;
     }
 
-    .topbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
+    .dev-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.88);
+      border-bottom: 1px solid var(--dev-border);
+    }
+
+    .dev-header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent-2), var(--accent));
-      color: #041016;
-      font-weight: 800;
-      font-size: 0.9rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .pill-row {
-      display: flex;
       flex-wrap: wrap;
+    }
+
+    .dev-brand {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--dev-text);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      font-size: 1rem;
     }
 
-    .pill {
-      font-size: 0.75rem;
-      padding: 6px 10px;
+    .dev-brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .dev-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #67e8f9;
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      padding: 2px 8px;
       border-radius: 999px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--muted);
     }
 
-    .pill.ok {
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.4);
-      background: rgba(16, 185, 129, 0.12);
+    .header-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .pill.warn {
-      color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.4);
-      background: rgba(245, 158, 11, 0.12);
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--dev-secondary);
+      background: rgba(14, 21, 38, 0.9);
+      border: 1px solid var(--dev-border);
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
     }
 
-    .pill.err {
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.4);
-      background: rgba(239, 68, 68, 0.14);
+    .nav-pill:hover {
+      color: var(--dev-text);
+      border-color: rgba(103, 232, 249, 0.55);
     }
 
-    .layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
+    .nav-pill.lock-btn {
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.35);
     }
 
-    @media (min-width: 840px) {
-      .layout {
-        grid-template-columns: 260px 1fr;
-        align-items: start;
-      }
+    .nav-pill.lock-btn:hover {
+      background: rgba(244, 63, 94, 0.12);
     }
 
-    .sidebar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
+    .dev-main {
+      flex: 1 0 auto;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Login Gate */
+    .gate-wrap {
+      max-width: 440px;
+      margin: 36px auto;
+      background: rgba(14, 21, 38, 0.92);
+      border: 1px solid var(--dev-border);
+      border-radius: var(--dev-radius);
+      padding: 26px 24px;
+      box-shadow: var(--dev-shadow);
+    }
+
+    .gate-wrap h1 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .gate-wrap p {
+      font-size: 0.88rem;
+      color: var(--dev-muted);
+      margin-bottom: 18px;
+    }
+
+    .field-group {
       display: flex;
       flex-direction: column;
       gap: 6px;
-    }
-
-    .nav-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--dim);
-      padding: 6px 8px 2px;
-    }
-
-    .nav-item {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      padding: 9px 10px;
-      border-radius: 9px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      transition: 0.15s ease;
-    }
-
-    .nav-item:hover {
-      background: var(--surface-alt);
-      color: var(--text);
-    }
-
-    .nav-item.active {
-      background: rgba(6, 182, 212, 0.12);
-      border-color: var(--border-active);
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .main-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 720px) {
-      .grid-2 {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-    }
-
-    .card h2 {
-      font-size: 0.98rem;
-      margin-bottom: 4px;
-    }
-
-    .card .desc {
-      font-size: 0.82rem;
-      color: var(--muted);
       margin-bottom: 14px;
     }
 
-    .field {
-      margin-bottom: 12px;
-    }
-
-    label {
-      display: block;
+    .field-group label {
       font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 5px;
+      font-weight: 700;
+      color: var(--dev-secondary);
     }
 
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    input, select, textarea {
+    .field-input,
+    .field-textarea,
+    .field-select {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      font-size: 0.88rem;
+      border: 1px solid var(--dev-border);
+      background: rgba(7, 11, 20, 0.85);
+      color: var(--dev-text);
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .field-input:focus,
+    .field-textarea:focus,
+    .field-select:focus {
       outline: none;
+      border-color: var(--dev-emerald);
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
+    .field-textarea {
+      min-height: 76px;
+      resize: vertical;
     }
 
-    .toggle-eye {
-      position: absolute;
-      right: 10px;
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 0.82rem;
-      padding: 4px;
-    }
-
-    .btn {
-      width: 100%;
-      padding: 10px 14px;
-      border: none;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
+    .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: 0.16s ease;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--dev-emerald);
+      color: #041309;
+      font-weight: 850;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.15s ease;
     }
 
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #041016;
+    .btn-primary:hover {
+      background: #34d399;
+      transform: translateY(-1px);
     }
 
     .btn-secondary {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(6, 182, 212, 0.38);
+      background: rgba(6, 182, 212, 0.12);
+      color: #a5f3fc;
+      font-weight: 750;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(6, 182, 212, 0.22);
     }
 
     .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.38);
-    }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .html-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    @media (min-width: 600px) {
-      .html-list {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .html-item {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .html-meta strong {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--text);
-    }
-
-    .html-meta span {
-      display: block;
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    .html-actions {
-      display: flex;
+      justify-content: center;
       gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .mini-btn {
-      padding: 6px 9px;
+      padding: 7px 12px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.76rem;
-      font-weight: 600;
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
+      font-weight: 750;
+      font-size: 0.78rem;
       cursor: pointer;
     }
 
-    .mini-btn.accent {
-      background: rgba(6, 182, 212, 0.16);
-      border-color: var(--border-active);
-      color: #67e8f9;
-    }
-
-    .switch-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .switch-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.84rem;
-    }
-
-    .switch-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--accent);
-      cursor: pointer;
+    .btn-danger:hover {
+      background: rgba(244, 63, 94, 0.24);
     }
 
     .status-msg {
       margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.83rem;
-      display: none;
-      border: 1px solid transparent;
-    }
-
-    .status-msg.show {
-      display: block;
-    }
-
-    .status-msg.info {
-      background: rgba(6, 182, 212, 0.12);
-      border-color: rgba(6, 182, 212, 0.35);
-      color: #a5f3fc;
-    }
-
-    .status-msg.ok {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.4);
-      color: #a7f3d0;
+      font-size: 0.84rem;
+      min-height: 20px;
+      color: #67e8f9;
     }
 
     .status-msg.err {
-      background: rgba(239, 68, 68, 0.14);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fecaca;
+      color: #fda4af;
     }
 
-    .console-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.76rem;
-      color: #cbd5e1;
-      max-height: 250px;
-      overflow: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
+    .status-msg.ok {
+      color: #6ee7b7;
     }
 
-    .lock-banner {
-      margin-top: 8px;
-      font-size: 0.78rem;
-      color: var(--warn);
+    /* Command Deck */
+    .deck-shell {
       display: none;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .deck-shell.unlocked {
+      display: flex;
+    }
+
+    .deck-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--dev-border);
+    }
+
+    .deck-top-bar h1 {
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    .deck-top-bar p {
+      font-size: 0.86rem;
+      color: var(--dev-muted);
+    }
+
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: rgba(14, 21, 38, 0.9);
+      border: 1px solid var(--dev-border);
+      border-radius: var(--dev-radius);
+      padding: 20px;
+      box-shadow: var(--dev-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      padding-bottom: 10px;
+    }
+
+    .panel-head h2 {
+      font-size: 1.05rem;
+      font-weight: 850;
+    }
+
+    .node-tag {
+      font-size: 0.72rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .toggle-row strong {
+      display: block;
+      font-size: 0.88rem;
+    }
+
+    .toggle-row span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--dev-muted);
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--dev-emerald);
+      cursor: pointer;
+    }
+
+    .spotlight-editor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .spot-draft-card {
+      background: rgba(7, 11, 20, 0.75);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spot-draft-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .spot-draft-top strong {
+      font-size: 0.86rem;
+      color: #fcd34d;
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dev-footer {
+      border-top: 1px solid var(--dev-border);
+      background: rgba(5, 8, 17, 0.94);
+      color: var(--dev-muted);
+      padding: 16px 20px;
+      font-size: 0.82rem;
+    }
+
+    .dev-footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-badge" aria-hidden="true">GM</div>
+  <header class="dev-header">
+    <div class="dev-header-inner">
+      <a class="dev-brand" href="./developer.html" aria-label="GOMUTION Developer Portal">
+        <img src="./67.png" alt="GOMUTION Logo" onerror="this.style.display='none'" />
+        <span>GOMUTION</span>
+        <span class="dev-badge">Developer Deck</span>
+      </a>
+      <div class="header-nav">
+        <a class="nav-pill" href="./index.html">View index.html</a>
+        <a class="nav-pill" href="./auth.html">Auth Page</a>
+        <button type="button" class="nav-pill lock-btn" id="lockSessionBtn" style="display:none;">Lock Deck</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dev-main">
+    <!-- Gated Developer Login (Inputs Always Blank) -->
+    <section class="gate-wrap" id="devLoginGate" aria-labelledby="gateHeading">
+      <h1 id="gateHeading">Developer Command Gate</h1>
+      <p>Authenticate against Firebase RTDB to manage live spotlights, ads, background media, and page controls across <code>gomution.pages.dev</code>.</p>
+
+      <form id="devLoginForm" autocomplete="off">
+        <div class="field-group">
+          <label for="devHandleInput">Developer Handle / ID</label>
+          <input
+            class="field-input"
+            type="text"
+            id="devHandleInput"
+            name="dev_handle"
+            value=""
+            placeholder=""
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="devKeyInput">Access Key / Passphrase</label>
+          <input
+            class="field-input"
+            type="password"
+            id="devKeyInput"
+            name="dev_key"
+            value=""
+            placeholder=""
+            autocomplete="new-password"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-primary" id="devUnlockBtn">Unlock Command Deck</button>
+        <div class="status-msg" id="gateStatusMsg" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- Authenticated Developer Command Deck -->
+    <section class="deck-shell" id="devCommandDeck" aria-label="Site controls and live managers">
+      <div class="deck-top-bar">
         <div>
-          <div class="brand-title">GOMUTION — Developer Command Deck</div>
-          <div class="brand-sub">gomution.pages.dev • HTML Page Controller &amp; RTDB Sync</div>
+          <h1>GOMUTION Command Deck</h1>
+          <p id="activeDevBanner">Connected to Firebase Realtime Database</p>
+        </div>
+        <div class="action-row">
+          <button type="button" class="btn-secondary" id="reloadAllBtn">Sync From RTDB</button>
+          <button type="button" class="btn-primary" id="publishAllBtn">Publish All Live Changes</button>
         </div>
       </div>
 
-      <div class="pill-row">
-        <span id="rtdbPill" class="pill warn">RTDB: Checking...</span>
-        <span id="configPill" class="pill">Config: /functions/config.js</span>
-        <span id="sessionPill" class="pill">Session: Locked</span>
-      </div>
-    </header>
+      <div class="status-msg" id="deckGlobalStatus" role="status" aria-live="polite"></div>
 
-    <div class="layout">
-      <!-- Side Navigation for All HTML Pages -->
-      <aside class="sidebar" aria-label="GOMUTION HTML Pages Navigation">
-        <div class="nav-label">Site HTML Files</div>
-        <button class="nav-item active" type="button" data-page="./index.html" data-desc="Main Landing &amp; Navigation Hub">
-          <span>index.html</span>
-          <span>Hub</span>
-        </button>
-        <button class="nav-item" type="button" data-page="./auth.html" data-desc="User Sign-In &amp; Account Entry">
-          <span>auth.html</span>
-          <span>Auth</span>
-        </button>
-        <button class="nav-item" type="button" data-page="./chat.html" data-desc="Real-Time Messaging Interface">
-          <span>chat.html</span>
-          <span>Chat</span>
-        </button>
-        <button class="nav-item" type="button" data-page="./gomoai.html" data-desc="Gomo AI Assistant Workspace">
-          <span>gomoai.html</span>
-          <span>AI</span>
-        </button>
-        <button class="nav-item" type="button" data-page="./stream.html" data-desc="Creator Video &amp; Media Feed">
-          <span>stream.html</span>
-          <span>Stream</span>
-        </button>
-        <button class="nav-item" type="button" data-page="./settings.html" data-desc="Preferences, Profile &amp; Controls">
-          <span>settings.html</span>
-          <span>Config</span>
-        </button>
-        <button class="nav-item" type="button" data-page="./developer.html" data-desc="Developer Command Deck (Current)">
-          <span>developer.html</span>
-          <span>Dev</span>
-        </button>
+      <div class="deck-grid">
+        <!-- Page Controls (/gomution/pageControls) -->
+        <article class="panel-card">
+          <div class="panel-head">
+            <h2>Page Controls &amp; Global Banner</h2>
+            <span class="node-tag">/gomution/pageControls</span>
+          </div>
 
-        <div class="nav-label" style="margin-top: 8px;">Selected Route</div>
-        <div id="selectedRouteInfo" style="padding: 6px 8px; font-size: 0.78rem; color: var(--muted);">
-          ./index.html — Main Landing &amp; Navigation Hub
-        </div>
-        <div style="padding: 0 8px 6px;">
-          <button id="btnOpenSelectedPage" class="btn btn-secondary" type="button">
-            Open Selected HTML
-          </button>
-        </div>
-      </aside>
+          <div class="field-group">
+            <label for="ctrlTargetHtml">Target HTML Page</label>
+            <select class="field-select" id="ctrlTargetHtml">
+              <option value="all">All Pages (all)</option>
+              <option value="index.html">index.html</option>
+              <option value="auth.html">auth.html</option>
+              <option value="chat.html">chat.html</option>
+              <option value="gomoai.html">gomoai.html</option>
+              <option value="stream.html">stream.html</option>
+              <option value="settings.html">settings.html</option>
+            </select>
+          </div>
 
-      <!-- Main Command Panels -->
-      <main class="main-stack">
-        <div class="grid-2">
-          <!-- Developer Identity Gate -->
-          <section class="card">
-            <h2>Developer Identity Gate</h2>
-            <p class="desc">
-              Authenticates against <code>/developer.json</code> in Firebase Realtime Database.
-            </p>
-
-            <form id="devSignInForm" novalidate>
-              <div class="field">
-                <label for="devName">Full Developer Name</label>
-                <input
-                  id="devName"
-                  type="text"
-                  placeholder="Godfrey precious Ifeanyichukwu"
-                  autocomplete="name"
-                  required
-                />
-              </div>
-
-              <div class="field">
-                <label for="devPassword">Password</label>
-                <div class="input-wrap">
-                  <input
-                    id="devPassword"
-                    type="password"
-                    placeholder="Enter stored developer password"
-                    autocomplete="current-password"
-                    required
-                  />
-                  <button id="togglePassword" class="toggle-eye" type="button">Show</button>
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="devDob">Date of Birth (dd-mm-yyyy)</label>
-                <input
-                  id="devDob"
-                  type="text"
-                  placeholder="23-02-2008"
-                  required
-                />
-              </div>
-
-              <div class="field">
-                <label for="devGender">Gender</label>
-                <select id="devGender">
-                  <option value="male">Male</option>
-                  <option value="female">Female</option>
-                  <option value="other">Other</option>
-                </select>
-              </div>
-
-              <button id="btnSignInPortal" class="btn btn-primary" type="submit">
-                Sign In &amp; Unlock Command Deck
-              </button>
-            </form>
-
-            <div id="statusMsg" class="status-msg" role="alert"></div>
-            <div id="lockBanner" class="lock-banner"></div>
-
-            <div class="btn-row">
-              <button id="btnRefreshRtdb" class="btn btn-secondary" type="button">
-                Reload RTDB
-              </button>
-              <button id="btnClearSession" class="btn btn-danger" type="button">
-                Lock Session
-              </button>
-            </div>
-          </section>
-
-          <!-- Global HTML Page Controls -->
-          <section class="card">
-            <h2>Global HTML Page Controls</h2>
-            <p class="desc">
-              Pushes feature states and notices to <code>/gomution/pageControls.json</code> for all GOMUTION HTML pages.
-            </p>
-
-            <div class="switch-grid">
-              <label class="switch-row" for="flagMaintenance">
-                <span>Maintenance Mode (All HTML pages)</span>
-                <input id="flagMaintenance" type="checkbox" />
-              </label>
-              <label class="switch-row" for="flagSignups">
-                <span>Enable Sign-In / Auth (auth.html)</span>
-                <input id="flagSignups" type="checkbox" checked />
-              </label>
-              <label class="switch-row" for="flagChat">
-                <span>Enable Chat Module (chat.html)</span>
-                <input id="flagChat" type="checkbox" checked />
-              </label>
-              <label class="switch-row" for="flagGomoAi">
-                <span>Enable Gomo AI (gomoai.html)</span>
-                <input id="flagGomoAi" type="checkbox" checked />
-              </label>
-              <label class="switch-row" for="flagStream">
-                <span>Enable Stream Hub (stream.html)</span>
-                <input id="flagStream" type="checkbox" checked />
-              </label>
-            </div>
-
-            <div class="field">
-              <label for="globalNotice">Global Banner / Notice Text</label>
-              <input
-                id="globalNotice"
-                type="text"
-                placeholder="e.g. GOMUTION v2 live — all systems online"
-              />
-            </div>
-
-            <div class="field">
-              <label for="targetHtmlSelect">Target Page Override</label>
-              <select id="targetHtmlSelect">
-                <option value="all">All HTML Pages</option>
-                <option value="index.html">index.html</option>
-                <option value="auth.html">auth.html</option>
-                <option value="chat.html">chat.html</option>
-                <option value="gomoai.html">gomoai.html</option>
-                <option value="stream.html">stream.html</option>
-                <option value="settings.html">settings.html</option>
-              </select>
-            </div>
-
-            <button id="btnSavePageControls" class="btn btn-primary" type="button">
-              Save Page Controls to /gomution
-            </button>
-          </section>
-        </div>
-
-        <!-- All HTML Pages Quick Launcher & Inspector -->
-        <section class="card">
-          <h2>All GOMUTION HTML Pages Directory</h2>
-          <p class="desc">
-            Quickly inspect or open any HTML entry point under <code>gomution.pages.dev/</code>.
-          </p>
-
-          <div id="htmlDirectory" class="html-list"></div>
-        </section>
-
-        <!-- Live RTDB & Config Inspector -->
-        <section class="card">
-          <h2>Realtime Database &amp; Config Inspector</h2>
-          <p class="desc">
-            Reads <code>/developer.json</code>, <code>/gomution.json</code>, and <code>/functions/config.js</code>.
-          </p>
-
-          <div class="field">
-            <label for="rtdbUrlInput">Firebase Realtime Database URL</label>
+          <div class="field-group">
+            <label for="ctrlBannerText">Global Announcement / Ad Banner Text</label>
             <input
-              id="rtdbUrlInput"
-              type="url"
-              value="https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com"
+              class="field-input"
+              type="text"
+              id="ctrlBannerText"
+              placeholder="Leave blank to hide banner"
             />
           </div>
 
-          <div class="field">
-            <label>Inspector Output</label>
-            <div id="inspectorOutput" class="console-box">Initializing inspector...</div>
+          <div class="toggle-row">
+            <div>
+              <strong>Maintenance Mode</strong>
+              <span>Displays the maintenance notice on targeted pages.</span>
+            </div>
+            <input type="checkbox" id="ctrlMaintenanceMode" />
           </div>
-        </section>
-      </main>
+
+          <div class="toggle-row">
+            <div>
+              <strong>Allow New Sign-Ups</strong>
+              <span>Controls registration availability across entry links.</span>
+            </div>
+            <input type="checkbox" id="ctrlAllowSignups" checked />
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn-primary" id="savePageControlsBtn">Save Page Controls</button>
+          </div>
+        </article>
+
+        <!-- Background Video (/gomution/config/introBackgroundVideo) -->
+        <article class="panel-card">
+          <div class="panel-head">
+            <h2>Background Video &amp; Ad Media</h2>
+            <span class="node-tag">/gomution/config/introBackgroundVideo</span>
+          </div>
+
+          <div class="field-group">
+            <label for="bgVideoUrlInput">Background Video URL (.mp4 / stream URL)</label>
+            <input
+              class="field-input"
+              type="url"
+              id="bgVideoUrlInput"
+              placeholder="https://... or ./assets/gomution-intro.mp4"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="bgVideoCaptionInput">Optional Media Label / Notes</label>
+            <input
+              class="field-input"
+              type="text"
+              id="bgVideoCaptionInput"
+              placeholder="Front-page ambient showcase reel"
+            />
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn-primary" id="saveBgVideoBtn">Update Background Video</button>
+            <button type="button" class="btn-secondary" id="resetBgVideoBtn">Reset to Local Fallback</button>
+          </div>
+        </article>
+
+        <!-- Creator Spotlights & Premium Ads (/gomution/config/introSpotlights) -->
+        <article class="panel-card wide">
+          <div class="panel-head">
+            <h2>Premium Creator Spotlights &amp; Featured Ads</h2>
+            <span class="node-tag">/gomution/config/introSpotlights</span>
+          </div>
+
+          <p style="font-size:0.86rem;color:var(--dev-muted);">
+            Configure up to 3 featured spotlight cards rendered on <code>index.html</code>. Image URLs default to <code>./67.png</code> if omitted.
+          </p>
+
+          <div class="spotlight-editor-grid" id="spotlightEditorGrid"></div>
+
+          <div class="action-row">
+            <button type="button" class="btn-secondary" id="addSpotlightBtn">+ Add Spotlight Slot (Max 3)</button>
+            <button type="button" class="btn-primary" id="saveSpotlightsBtn">Push Spotlights to RTDB</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dev-footer">
+    <div class="dev-footer-inner">
+      <div>&copy; <span id="devYear">2026</span> GOMUTION Developer Console</div>
+      <div>RTDB: g-tech-anthoflock-security-web-default-rtdb</div>
     </div>
-  </div>
+  </footer>
 
   <script>
-    const DEFAULT_RTDB_URL = "https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com";
-    const SESSION_KEY = "gomution_dev_session_v1";
-    const LOCAL_CONTROLS_KEY = "gomution_page_controls_v1";
-    const CHANNEL_NAME = "gomution_dev_sync_v1";
+    (function () {
+      "use strict";
 
-    const HTML_PAGES = [
-      { file: "index.html", title: "Home & Navigation Hub", desc: "Main entry point for GOMUTION" },
-      { file: "auth.html", title: "Authentication Gate", desc: "Account sign-in and access flow" },
-      { file: "chat.html", title: "Messaging Room", desc: "Real-time chat interface" },
-      { file: "gomoai.html", title: "Gomo AI Assistant", desc: "AI chat and voice workspace" },
-      { file: "stream.html", title: "Media & Stream Hub", desc: "Video and creator feed" },
-      { file: "settings.html", title: "User & App Settings", desc: "Preferences and configuration" },
-      { file: "developer.html", title: "Developer Command Deck", desc: "Admin & RTDB control center" }
-    ];
+      const C = window.GomutionCore;
+      const RTDB_BASE = (C && C.rtdbUrl
+        ? String(C.rtdbUrl)
+        : "https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com"
+      ).replace(/\/+$/, "");
 
-    const el = {
-      rtdbPill: document.getElementById("rtdbPill"),
-      configPill: document.getElementById("configPill"),
-      sessionPill: document.getElementById("sessionPill"),
-      selectedRouteInfo: document.getElementById("selectedRouteInfo"),
-      btnOpenSelectedPage: document.getElementById("btnOpenSelectedPage"),
-      htmlDirectory: document.getElementById("htmlDirectory"),
-      devSignInForm: document.getElementById("devSignInForm"),
-      devName: document.getElementById("devName"),
-      devPassword: document.getElementById("devPassword"),
-      togglePassword: document.getElementById("togglePassword"),
-      devDob: document.getElementById("devDob"),
-      devGender: document.getElementById("devGender"),
-      btnSignInPortal: document.getElementById("btnSignInPortal"),
-      btnRefreshRtdb: document.getElementById("btnRefreshRtdb"),
-      btnClearSession: document.getElementById("btnClearSession"),
-      statusMsg: document.getElementById("statusMsg"),
-      lockBanner: document.getElementById("lockBanner"),
-      flagMaintenance: document.getElementById("flagMaintenance"),
-      flagSignups: document.getElementById("flagSignups"),
-      flagChat: document.getElementById("flagChat"),
-      flagGomoAi: document.getElementById("flagGomoAi"),
-      flagStream: document.getElementById("flagStream"),
-      globalNotice: document.getElementById("globalNotice"),
-      targetHtmlSelect: document.getElementById("targetHtmlSelect"),
-      btnSavePageControls: document.getElementById("btnSavePageControls"),
-      rtdbUrlInput: document.getElementById("rtdbUrlInput"),
-      inspectorOutput: document.getElementById("inspectorOutput")
-    };
+      const SESSION_STORAGE_KEY = "gomution_dev_deck_unlocked_v1";
+      const LOCAL_CONTROLS_KEY = "gomution_page_controls_v1";
+      const CHANNEL_NAME = "gomution_dev_sync_v1";
+      const syncChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(CHANNEL_NAME) : null;
 
-    const state = {
-      busy: false,
-      selectedFile: "./index.html",
-      selectedDesc: "Main Landing & Navigation Hub",
-      failedAttempts: 0,
-      lockUntil: 0,
-      channel: typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(CHANNEL_NAME) : null
-    };
+      document.getElementById("devYear").textContent = String(Math.max(2026, new Date().getFullYear()));
 
-    function setStatus(msg, type = "info") {
-      if (!msg) {
-        el.statusMsg.className = "status-msg";
-        el.statusMsg.textContent = "";
-        return;
+      const loginGate = document.getElementById("devLoginGate");
+      const commandDeck = document.getElementById("devCommandDeck");
+      const loginForm = document.getElementById("devLoginForm");
+      const handleInput = document.getElementById("devHandleInput");
+      const keyInput = document.getElementById("devKeyInput");
+      const gateStatus = document.getElementById("gateStatusMsg");
+      const lockBtn = document.getElementById("lockSessionBtn");
+      const deckStatus = document.getElementById("deckGlobalStatus");
+      const activeDevBanner = document.getElementById("activeDevBanner");
+      const spotlightEditorGrid = document.getElementById("spotlightEditorGrid");
+
+      let spotlightDrafts = [];
+
+      function clearLoginInputs() {
+        if (handleInput) handleInput.value = "";
+        if (keyInput) keyInput.value = "";
       }
-      el.statusMsg.className = `status-msg show ${type}`;
-      el.statusMsg.textContent = msg;
-    }
 
-    function logInspector(label, data) {
-      const ts = new Date().toLocaleTimeString();
-      const body = typeof data === "string" ? data : JSON.stringify(data, null, 2);
-      el.inspectorOutput.textContent = `[${ts}] ${label}\n${body}`;
-    }
+      function setStatus(el, msg, type) {
+        if (!el) return;
+        el.textContent = msg || "";
+        el.className = "status-msg" + (type ? " " + type : "");
+      }
 
-    function setBusy(busy) {
-      state.busy = busy;
-      el.btnSignInPortal.disabled = busy;
-      el.btnRefreshRtdb.disabled = busy;
-      el.btnClearSession.disabled = busy;
-      el.btnSavePageControls.disabled = busy;
-      el.btnSignInPortal.textContent = busy ? "Checking /developer.json..." : "Sign In & Unlock Command Deck";
-    }
-
-    function getDbBase() {
-      return (el.rtdbUrlInput.value || DEFAULT_RTDB_URL).trim().replace(/\/+$/, "") || DEFAULT_RTDB_URL;
-    }
-
-    function parseDeveloperNode(raw) {
-      if (!raw) return null;
-      if (typeof raw === "object") return raw;
-      if (typeof raw === "string") {
-        let text = raw.trim();
-        if (text.toLowerCase().startsWith("developer:")) {
-          text = text.slice("developer:".length).trim();
+      async function rtdbReq(path, method, payload) {
+        const clean = String(path || "").replace(/^\/+/, "").replace(/\.json$/i, "");
+        if (C && typeof C.rtdb === "function" && (!payload || method === "GET")) {
+          try {
+            return await C.rtdb(clean, method || "GET", payload);
+          } catch (_e) {}
         }
-        try {
-          const parsed = JSON.parse(text);
-          return typeof parsed === "object" && parsed !== null ? parsed : null;
-        } catch {
-          return null;
+        const opts = {
+          method: method || "GET",
+          headers: { "Content-Type": "application/json" },
+          cache: "no-store"
+        };
+        if (payload !== undefined && method !== "GET") {
+          opts.body = JSON.stringify(payload);
         }
-      }
-      return null;
-    }
-
-    async function rtdbRequest(path, method = "GET", body = null) {
-      const base = getDbBase();
-      const clean = path.replace(/^\/+/, "").replace(/\.json$/i, "");
-      const url = `${base}/${clean}.json`;
-
-      const options = {
-        method,
-        cache: "no-store",
-        headers: {}
-      };
-
-      if (body !== null) {
-        options.headers["Content-Type"] = "application/json";
-        options.body = JSON.stringify(body);
-      }
-
-      const res = await fetch(url, options);
-      if (!res.ok) {
-        throw new Error(`RTDB ${method} /${clean}.json failed with HTTP ${res.status}`);
-      }
-      return await res.json();
-    }
-
-    async function loadFunctionsConfig() {
-      try {
-        const res = await fetch("/functions/config.js", { cache: "no-store" });
+        const res = await fetch(`${RTDB_BASE}/${clean}.json`, opts);
         if (!res.ok) {
-          el.configPill.className = "pill warn";
-          el.configPill.textContent = `Config: HTTP ${res.status}`;
-          return null;
+          throw new Error(`RTDB ${method || "GET"} failed (${res.status})`);
         }
-        const json = await res.json();
-        el.configPill.className = "pill ok";
-        el.configPill.textContent = json.ok ? "Config: Ready" : "Config: Check";
-        return json;
-      } catch {
-        el.configPill.className = "pill warn";
-        el.configPill.textContent = "Config: Unavailable";
-        return null;
+        return await res.json();
       }
-    }
 
-    function applyPageControlsToForm(controls) {
-      if (!controls || typeof controls !== "object") return;
-      el.flagMaintenance.checked = Boolean(controls.maintenanceMode);
-      el.flagSignups.checked = controls.allowNewSignups !== false;
-      el.flagChat.checked = controls.chatEnabled !== false;
-      el.flagGomoAi.checked = controls.gomoAiEnabled !== false;
-      el.flagStream.checked = controls.streamEnabled !== false;
-      el.globalNotice.value = controls.announcementBanner || "";
-      if (controls.targetHtml) {
-        el.targetHtmlSelect.value = controls.targetHtml;
+      function normalizeHandle(raw) {
+        return String(raw || "").trim().replace(/^@+/, "").toLowerCase();
       }
-    }
 
-    function collectPageControlsFromForm() {
-      return {
-        maintenanceMode: el.flagMaintenance.checked,
-        allowNewSignups: el.flagSignups.checked,
-        chatEnabled: el.flagChat.checked,
-        gomoAiEnabled: el.flagGomoAi.checked,
-        streamEnabled: el.flagStream.checked,
-        announcementBanner: el.globalNotice.value.trim(),
-        targetHtml: el.targetHtmlSelect.value,
-        updatedAt: new Date().toISOString()
-      };
-    }
+      async function verifyDeveloperCredentials(rawHandle, rawKey) {
+        const handle = normalizeHandle(rawHandle);
+        const key = String(rawKey || "").trim();
+        if (!handle || !key) return { ok: false, reason: "Enter both developer handle and access key." };
 
-    async function refreshInspector() {
-      setBusy(true);
-      try {
-        const [cfg, devRaw, gomutionRaw] = await Promise.all([
-          loadFunctionsConfig(),
-          rtdbRequest("developer", "GET").catch((err) => ({ _error: err.message })),
-          rtdbRequest("gomution", "GET").catch((err) => ({ _error: err.message }))
-        ]);
-
-        const devParsed = devRaw && !devRaw._error ? parseDeveloperNode(devRaw) : null;
-        if (devRaw?._error) {
-          el.rtdbPill.className = "pill err";
-          el.rtdbPill.textContent = "RTDB: Error";
-        } else if (devParsed) {
-          el.rtdbPill.className = "pill ok";
-          el.rtdbPill.textContent = "RTDB: Connected";
-        } else {
-          el.rtdbPill.className = "pill warn";
-          el.rtdbPill.textContent = "RTDB: Empty /developer";
+        const devNode = await rtdbReq("developer", "GET");
+        if (!devNode || typeof devNode !== "object") {
+          return { ok: false, reason: "Developer credentials node (/developer) not found in RTDB." };
         }
 
-        if (gomutionRaw && !gomutionRaw._error && gomutionRaw.pageControls) {
-          applyPageControlsToForm(gomutionRaw.pageControls);
-          localStorage.setItem(LOCAL_CONTROLS_KEY, JSON.stringify(gomutionRaw.pageControls));
+        // Supports either /developer/{handle} object or /developer single-record object
+        let record = null;
+        if (devNode[handle] && typeof devNode[handle] === "object") {
+          record = devNode[handle];
+        } else if (
+          normalizeHandle(devNode.handle || devNode.username || devNode.id) === handle
+        ) {
+          record = devNode;
         }
 
-        logInspector("GOMUTION RTDB & Config State", {
-          database: getDbBase(),
-          configEndpointOk: Boolean(cfg && cfg.ok),
-          developerNode: devParsed ? {
-            name: devParsed.name || "",
-            DOB: devParsed.DOB || "",
-            gender: devParsed.gender || "",
-            status: devParsed.status || "",
-            passwordSet: Boolean(devParsed.password)
-          } : null,
-          developerError: devRaw?._error || null,
-          pageControls: gomutionRaw && !gomutionRaw._error ? (gomutionRaw.pageControls || null) : null
+        if (!record) {
+          return { ok: false, reason: "Developer account not recognized." };
+        }
+
+        const expectedKey = String(
+          record.accessKey ?? record.passphrase ?? record.key ?? record.password ?? record.pin ?? ""
+        ).trim();
+
+        if (!expectedKey || key !== expectedKey) {
+          return { ok: false, reason: "Invalid access key." };
+        }
+
+        return {
+          ok: true,
+          handle,
+          displayName: String(record.name || record.displayName || handle)
+        };
+      }
+
+      function showDeck(devInfo) {
+        clearLoginInputs();
+        if (loginGate) loginGate.style.display = "none";
+        if (commandDeck) commandDeck.classList.add("unlocked");
+        if (lockBtn) lockBtn.style.display = "inline-flex";
+        if (activeDevBanner) {
+          activeDevBanner.textContent = `Authenticated as ${devInfo.displayName} (@${devInfo.handle}) • RTDB Connected`;
+        }
+        loadAllConfigs();
+      }
+
+      function lockDeck() {
+        clearLoginInputs();
+        try {
+          window.sessionStorage?.removeItem(SESSION_STORAGE_KEY);
+        } catch (_e) {}
+        if (commandDeck) commandDeck.classList.remove("unlocked");
+        if (loginGate) loginGate.style.display = "block";
+        if (lockBtn) lockBtn.style.display = "none";
+        setStatus(gateStatus, "Command deck locked.", "");
+      }
+
+      if (loginForm) {
+        loginForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          setStatus(gateStatus, "Verifying developer credentials...", "");
+          try {
+            const res = await verifyDeveloperCredentials(handleInput.value, keyInput.value);
+            if (!res.ok) {
+              clearLoginInputs();
+              setStatus(gateStatus, res.reason, "err");
+              return;
+            }
+            try {
+              window.sessionStorage?.setItem(
+                SESSION_STORAGE_KEY,
+                JSON.stringify({ handle: res.handle, displayName: res.displayName, at: Date.now() })
+              );
+            } catch (_e) {}
+            showDeck(res);
+          } catch (err) {
+            clearLoginInputs();
+            setStatus(gateStatus, `Connection error: ${err.message}`, "err");
+          }
         });
-      } finally {
-        setBusy(false);
       }
-    }
 
-    function checkLockout() {
-      const msLeft = state.lockUntil - Date.now();
-      if (msLeft > 0) {
-        el.lockBanner.style.display = "block";
-        el.lockBanner.textContent = `Too many failed sign-in attempts. Wait ${Math.ceil(msLeft / 1000)}s.`;
-        return true;
+      if (lockBtn) {
+        lockBtn.addEventListener("click", lockDeck);
       }
-      el.lockBanner.style.display = "none";
-      el.lockBanner.textContent = "";
-      return false;
-    }
 
-    function updateSessionBadge(session) {
-      if (session && session.authorized) {
-        el.sessionPill.className = "pill ok";
-        el.sessionPill.textContent = `Session: Active (${session.name || "Developer"})`;
-      } else {
-        el.sessionPill.className = "pill";
-        el.sessionPill.textContent = "Session: Locked";
+      // Restore active tab session if already unlocked in sessionStorage
+      try {
+        const saved = window.sessionStorage?.getItem(SESSION_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.handle) {
+            showDeck(parsed);
+          } else {
+            clearLoginInputs();
+          }
+        } else {
+          clearLoginInputs();
+        }
+      } catch (_e) {
+        clearLoginInputs();
       }
-    }
 
-    function renderHtmlDirectory() {
-      el.htmlDirectory.innerHTML = "";
-      HTML_PAGES.forEach((item) => {
-        const row = document.createElement("div");
-        row.className = "html-item";
+      // Page Controls Logic
+      function populatePageControlsForm(ctrl) {
+        const c = ctrl && typeof ctrl === "object" ? ctrl : {};
+        document.getElementById("ctrlTargetHtml").value = c.targetHtml || "all";
+        document.getElementById("ctrlBannerText").value = c.announcementBanner || "";
+        document.getElementById("ctrlMaintenanceMode").checked = Boolean(c.maintenanceMode);
+        document.getElementById("ctrlAllowSignups").checked = c.allowNewSignups !== false;
+      }
 
-        const meta = document.createElement("div");
-        meta.className = "html-meta";
-        const strong = document.createElement("strong");
-        strong.textContent = item.file;
-        const span = document.createElement("span");
-        span.textContent = item.desc;
-        meta.append(strong, span);
+      async function savePageControls() {
+        const payload = {
+          targetHtml: document.getElementById("ctrlTargetHtml").value || "all",
+          announcementBanner: document.getElementById("ctrlBannerText").value.trim(),
+          maintenanceMode: Boolean(document.getElementById("ctrlMaintenanceMode").checked),
+          allowNewSignups: Boolean(document.getElementById("ctrlAllowSignups").checked),
+          updatedAt: Date.now()
+        };
+        await rtdbReq("gomution/pageControls", "PUT", payload);
+        try {
+          window.localStorage?.setItem(LOCAL_CONTROLS_KEY, JSON.stringify(payload));
+        } catch (_e) {}
+        syncChannel?.postMessage({ type: "PAGE_CONTROLS_UPDATED", controls: payload });
+        return payload;
+      }
 
-        const actions = document.createElement("div");
-        actions.className = "html-actions";
+      // Background Video Logic
+      function populateBgVideoForm(cfg) {
+        const urlEl = document.getElementById("bgVideoUrlInput");
+        const capEl = document.getElementById("bgVideoCaptionInput");
+        if (typeof cfg === "string") {
+          urlEl.value = cfg;
+          capEl.value = "";
+        } else if (cfg && typeof cfg === "object") {
+          urlEl.value = cfg.url || "";
+          capEl.value = cfg.caption || "";
+        } else {
+          urlEl.value = "";
+          capEl.value = "";
+        }
+      }
 
-        const selectBtn = document.createElement("button");
-        selectBtn.type = "button";
-        selectBtn.className = "mini-btn";
-        selectBtn.textContent = "Select";
-        selectBtn.addEventListener("click", () => {
-          state.selectedFile = `./${item.file}`;
-          state.selectedDesc = item.title;
-          el.selectedRouteInfo.textContent = `${state.selectedFile} — ${item.title}`;
-          document.querySelectorAll(".nav-item").forEach((btn) => {
-            btn.classList.toggle("active", btn.dataset.page === state.selectedFile);
+      async function saveBgVideo(resetToFallback) {
+        const url = resetToFallback
+          ? "./assets/gomution-intro.mp4"
+          : document.getElementById("bgVideoUrlInput").value.trim();
+        const caption = resetToFallback
+          ? "Default local intro video"
+          : document.getElementById("bgVideoCaptionInput").value.trim();
+
+        const payload = { url, caption, updatedAt: Date.now() };
+        await rtdbReq("gomution/config/introBackgroundVideo", "PUT", payload);
+        populateBgVideoForm(payload);
+        syncChannel?.postMessage({ type: "BG_VIDEO_UPDATED", video: payload });
+        return payload;
+      }
+
+      // Spotlights Editor Logic (Up to 3 cards)
+      function renderSpotlightEditor() {
+        if (!spotlightEditorGrid) return;
+        if (!Array.isArray(spotlightDrafts) || spotlightDrafts.length === 0) {
+          spotlightDrafts = [
+            {
+              badge: "Premium Spotlight",
+              title: "",
+              creator: "",
+              description: "",
+              imageUrl: "./67.png",
+              ctaText: "Join to Explore",
+              ctaUrl: "./auth.html?mode=register"
+            }
+          ];
+        }
+
+        spotlightEditorGrid.innerHTML = spotlightDrafts
+          .slice(0, 3)
+          .map((item, idx) => `
+            <div class="spot-draft-card" data-spot-idx="${idx}">
+              <div class="spot-draft-top">
+                <strong>Spotlight Slot #${idx + 1}</strong>
+                <button type="button" class="btn-danger" data-remove-spot="${idx}">Remove</button>
+              </div>
+              <div class="field-group" style="margin-bottom:4px;">
+                <label>Badge Label</label>
+                <input class="field-input spot-badge" type="text" value="${escapeAttr(item.badge)}" placeholder="Featured Builder" />
+              </div>
+              <div class="field-group" style="margin-bottom:4px;">
+                <label>Title / Product Name</label>
+                <input class="field-input spot-title" type="text" value="${escapeAttr(item.title)}" placeholder="Project or product title" />
+              </div>
+              <div class="field-group" style="margin-bottom:4px;">
+                <label>Creator Handle</label>
+                <input class="field-input spot-creator" type="text" value="${escapeAttr(item.creator)}" placeholder="@creator_handle" />
+              </div>
+              <div class="field-group" style="margin-bottom:4px;">
+                <label>Description</label>
+                <textarea class="field-textarea spot-desc" placeholder="Short description of the build or ad">${escapeText(item.description)}</textarea>
+              </div>
+              <div class="field-group" style="margin-bottom:4px;">
+                <label>Image URL</label>
+                <input class="field-input spot-img" type="text" value="${escapeAttr(item.imageUrl || "./67.png")}" placeholder="./67.png" />
+              </div>
+              <div class="field-group" style="margin-bottom:4px;">
+                <label>CTA Label &amp; Target URL</label>
+                <input class="field-input spot-cta-text" type="text" value="${escapeAttr(item.ctaText || "Join to Explore")}" placeholder="Join to Explore" style="margin-bottom:6px;" />
+                <input class="field-input spot-cta-url" type="text" value="${escapeAttr(item.ctaUrl || "./auth.html?mode=register")}" placeholder="./auth.html?mode=register" />
+              </div>
+            </div>
+          `)
+          .join("");
+
+        spotlightEditorGrid.querySelectorAll("[data-remove-spot]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            collectSpotlightDraftsFromDom();
+            const removeIdx = Number(btn.getAttribute("data-remove-spot"));
+            spotlightDrafts.splice(removeIdx, 1);
+            renderSpotlightEditor();
           });
         });
+      }
 
-        const openBtn = document.createElement("button");
-        openBtn.type = "button";
-        openBtn.className = "mini-btn accent";
-        openBtn.textContent = "Open";
-        openBtn.addEventListener("click", () => {
-          window.location.href = `./${item.file}`;
+      function escapeAttr(val) {
+        return String(val || "")
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function escapeText(val) {
+        return String(val || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function collectSpotlightDraftsFromDom() {
+        const cards = spotlightEditorGrid ? Array.from(spotlightEditorGrid.querySelectorAll(".spot-draft-card")) : [];
+        spotlightDrafts = cards.map((card) => ({
+          badge: card.querySelector(".spot-badge")?.value.trim() || "Premium Spotlight",
+          title: card.querySelector(".spot-title")?.value.trim() || "",
+          creator: card.querySelector(".spot-creator")?.value.trim() || "@gomution_creator",
+          description: card.querySelector(".spot-desc")?.value.trim() || "",
+          imageUrl: card.querySelector(".spot-img")?.value.trim() || "./67.png",
+          ctaText: card.querySelector(".spot-cta-text")?.value.trim() || "Join to Explore",
+          ctaUrl: card.querySelector(".spot-cta-url")?.value.trim() || "./auth.html?mode=register"
+        }));
+      }
+
+      async function saveSpotlights() {
+        collectSpotlightDraftsFromDom();
+        const cleaned = spotlightDrafts
+          .filter((item) => item.title || item.description)
+          .slice(0, 3);
+        await rtdbReq("gomution/config/introSpotlights", "PUT", cleaned);
+        spotlightDrafts = cleaned;
+        renderSpotlightEditor();
+        syncChannel?.postMessage({ type: "SPOTLIGHTS_UPDATED", spotlights: cleaned });
+        return cleaned;
+      }
+
+      document.getElementById("addSpotlightBtn")?.addEventListener("click", () => {
+        collectSpotlightDraftsFromDom();
+        if (spotlightDrafts.length >= 3) {
+          setStatus(deckStatus, "Maximum of 3 front-page spotlight cards reached.", "err");
+          return;
+        }
+        spotlightDrafts.push({
+          badge: "Premium Spotlight",
+          title: "",
+          creator: "",
+          description: "",
+          imageUrl: "./67.png",
+          ctaText: "Join to Explore",
+          ctaUrl: "./auth.html?mode=register"
         });
-
-        actions.append(selectBtn, openBtn);
-        row.append(meta, actions);
-        el.htmlDirectory.appendChild(row);
+        renderSpotlightEditor();
       });
-    }
 
-    document.querySelectorAll(".nav-item").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.selectedFile = btn.dataset.page;
-        state.selectedDesc = btn.dataset.desc;
-        el.selectedRouteInfo.textContent = `${state.selectedFile} — ${state.selectedDesc}`;
-        document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+      document.getElementById("savePageControlsBtn")?.addEventListener("click", async () => {
+        setStatus(deckStatus, "Saving page controls...", "");
+        try {
+          await savePageControls();
+          setStatus(deckStatus, "Page controls published to /gomution/pageControls.", "ok");
+        } catch (err) {
+          setStatus(deckStatus, `Save failed: ${err.message}`, "err");
+        }
       });
-    });
 
-    el.btnOpenSelectedPage.addEventListener("click", () => {
-      window.location.href = state.selectedFile;
-    });
-
-    el.togglePassword.addEventListener("click", () => {
-      const hidden = el.devPassword.type === "password";
-      el.devPassword.type = hidden ? "text" : "password";
-      el.togglePassword.textContent = hidden ? "Hide" : "Show";
-    });
-
-    el.devSignInForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (state.busy || checkLockout()) return;
-
-      const nameInput = el.devName.value.trim();
-      const passInput = el.devPassword.value;
-      const dobInput = el.devDob.value.trim();
-      const genderInput = el.devGender.value.trim().toLowerCase();
-
-      if (!nameInput || !passInput || !dobInput) {
-        setStatus("Enter full developer name, password, and date of birth.", "err");
-        return;
-      }
-
-      setBusy(true);
-      setStatus("Verifying developer record in Realtime Database...", "info");
-
-      try {
-        const raw = await rtdbRequest("developer", "GET");
-        const dev = parseDeveloperNode(raw);
-        if (!dev) {
-          throw new Error("Could not parse /developer node. Check that valid JSON is saved there.");
+      document.getElementById("saveBgVideoBtn")?.addEventListener("click", async () => {
+        setStatus(deckStatus, "Updating background video...", "");
+        try {
+          await saveBgVideo(false);
+          setStatus(deckStatus, "Background video saved to /gomution/config/introBackgroundVideo.", "ok");
+        } catch (err) {
+          setStatus(deckStatus, `Save failed: ${err.message}`, "err");
         }
+      });
 
-        const expectedName = String(dev.name || "").trim().toLowerCase();
-        const expectedPass = String(dev.password || "");
-        const expectedDob = String(dev.DOB || dev.dob || "").trim();
-        const expectedGender = String(dev.gender || "").trim().toLowerCase();
-        const status = String(dev.status || "approved").trim().toLowerCase();
-
-        if (status && status !== "approved" && status !== "active") {
-          throw new Error(`Developer status is "${status}" (not approved).`);
+      document.getElementById("resetBgVideoBtn")?.addEventListener("click", async () => {
+        setStatus(deckStatus, "Resetting background video to local fallback...", "");
+        try {
+          await saveBgVideo(true);
+          setStatus(deckStatus, "Background video reset to ./assets/gomution-intro.mp4.", "ok");
+        } catch (err) {
+          setStatus(deckStatus, `Reset failed: ${err.message}`, "err");
         }
+      });
 
-        const matched =
-          nameInput.toLowerCase() === expectedName &&
-          passInput === expectedPass &&
-          dobInput === expectedDob &&
-          (!expectedGender || genderInput === expectedGender);
-
-        if (!matched) {
-          state.failedAttempts += 1;
-          const delayMs = Math.min(30000, 1500 * Math.pow(2, state.failedAttempts - 1));
-          state.lockUntil = Date.now() + delayMs;
-          checkLockout();
-          throw new Error("Developer details did not match /developer.json.");
+      document.getElementById("saveSpotlightsBtn")?.addEventListener("click", async () => {
+        setStatus(deckStatus, "Pushing spotlights to RTDB...", "");
+        try {
+          await saveSpotlights();
+          setStatus(deckStatus, "Spotlights pushed to /gomution/config/introSpotlights.", "ok");
+        } catch (err) {
+          setStatus(deckStatus, `Push failed: ${err.message}`, "err");
         }
+      });
 
-        state.failedAttempts = 0;
-        state.lockUntil = 0;
-        checkLockout();
-
-        const session = {
-          authorized: true,
-          name: dev.name,
-          DOB: dev.DOB || dev.dob || "",
-          gender: dev.gender || genderInput,
-          status,
-          verifiedAt: Date.now()
-        };
-
-        sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
-        state.channel?.postMessage({ type: "DEV_SESSION_ACTIVE", session });
-        updateSessionBadge(session);
-        setStatus(`Access granted for ${dev.name}.`, "ok");
-        logInspector("Developer Verified", session);
-      } catch (err) {
-        setStatus(err.message || "Verification failed.", "err");
-        logInspector("Verification Error", { error: err.message || String(err) });
-      } finally {
-        setBusy(false);
-      }
-    });
-
-    el.btnSavePageControls.addEventListener("click", async () => {
-      if (state.busy) return;
-      const controls = collectPageControlsFromForm();
-      localStorage.setItem(LOCAL_CONTROLS_KEY, JSON.stringify(controls));
-      state.channel?.postMessage({ type: "PAGE_CONTROLS_UPDATED", controls });
-
-      setBusy(true);
-      setStatus("Saving page controls to /gomution/pageControls.json...", "info");
-      try {
-        await rtdbRequest("gomution/pageControls", "PUT", controls);
-        setStatus("Page controls saved to Realtime Database.", "ok");
-        logInspector("Saved /gomution/pageControls.json", controls);
-      } catch (err) {
-        setStatus(`Saved locally, but RTDB write failed: ${err.message}`, "err");
-      } finally {
-        setBusy(false);
-      }
-    });
-
-    el.btnRefreshRtdb.addEventListener("click", () => {
-      setStatus("Refreshing RTDB & config...", "info");
-      refreshInspector().then(() => setStatus("Inspector up to date.", "ok"));
-    });
-
-    el.btnClearSession.addEventListener("click", () => {
-      sessionStorage.removeItem(SESSION_KEY);
-      state.channel?.postMessage({ type: "DEV_SESSION_CLEARED" });
-      updateSessionBadge(null);
-      setStatus("Developer session locked.", "info");
-    });
-
-    if (state.channel) {
-      state.channel.onmessage = (ev) => {
-        if (ev.data?.type === "DEV_SESSION_ACTIVE") {
-          updateSessionBadge(ev.data.session);
-        } else if (ev.data?.type === "DEV_SESSION_CLEARED") {
-          sessionStorage.removeItem(SESSION_KEY);
-          updateSessionBadge(null);
-        } else if (ev.data?.type === "PAGE_CONTROLS_UPDATED") {
-          applyPageControlsToForm(ev.data.controls);
+      document.getElementById("publishAllBtn")?.addEventListener("click", async () => {
+        setStatus(deckStatus, "Publishing page controls, background video, and spotlights...", "");
+        try {
+          await Promise.all([savePageControls(), saveBgVideo(false), saveSpotlights()]);
+          setStatus(deckStatus, "All live updates published to Firebase RTDB.", "ok");
+        } catch (err) {
+          setStatus(deckStatus, `Publish error: ${err.message}`, "err");
         }
-      };
-    }
+      });
 
-    // Restore local controls and session on load
-    try {
-      const savedControls = localStorage.getItem(LOCAL_CONTROLS_KEY);
-      if (savedControls) applyPageControlsToForm(JSON.parse(savedControls));
-    } catch {
-      localStorage.removeItem(LOCAL_CONTROLS_KEY);
-    }
+      document.getElementById("reloadAllBtn")?.addEventListener("click", () => {
+        loadAllConfigs();
+      });
 
-    try {
-      const savedSession = sessionStorage.getItem(SESSION_KEY);
-      if (savedSession) {
-        const parsed = JSON.parse(savedSession);
-        updateSessionBadge(parsed);
-        if (parsed.name) el.devName.value = parsed.name;
-        if (parsed.DOB) el.devDob.value = parsed.DOB;
-        if (parsed.gender) el.devGender.value = parsed.gender;
+      async function loadAllConfigs() {
+        setStatus(deckStatus, "Syncing configuration nodes from Firebase RTDB...", "");
+        try {
+          const [controls, bgVid, rawSpots] = await Promise.all([
+            rtdbReq("gomution/pageControls", "GET").catch(() => null),
+            rtdbReq("gomution/config/introBackgroundVideo", "GET").catch(() => null),
+            rtdbReq("gomution/config/introSpotlights", "GET").catch(() => null)
+          ]);
+
+          populatePageControlsForm(controls);
+          populateBgVideoForm(bgVid);
+
+          if (Array.isArray(rawSpots)) {
+            spotlightDrafts = rawSpots.filter(Boolean).slice(0, 3);
+          } else if (rawSpots && typeof rawSpots === "object") {
+            spotlightDrafts = Object.values(rawSpots).filter(Boolean).slice(0, 3);
+          } else {
+            spotlightDrafts = [];
+          }
+          renderSpotlightEditor();
+          setStatus(deckStatus, "Synced latest values from Firebase RTDB.", "ok");
+        } catch (err) {
+          setStatus(deckStatus, `Sync warning: ${err.message}`, "err");
+          renderSpotlightEditor();
+        }
       }
-    } catch {
-      sessionStorage.removeItem(SESSION_KEY);
-    }
-
-    renderHtmlDirectory();
-    refreshInspector();
+    })();
   </script>
 </body>
 </html>
