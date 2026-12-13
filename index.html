@@ -832,8 +832,8 @@
         <span>GOMUTION</span>
       </a>
       <div class="header-actions">
-        <a class="dev-nav-link" href="./developer.html" id="headerDevPortalLink">Developer Portal</a>
-        <a class="signup-cta" href="./auth.html?mode=register" id="headerSignUpCta">Sign Up</a>
+        <a class="dev-nav-link" href="./users_page_assets/All_html/developer.html" id="headerDevPortalLink">Developer Portal</a>
+        <a class="signup-cta" href="./users_page_assets/All_html/auth.html?mode=register" id="headerSignUpCta">Sign Up</a>
       </div>
     </div>
     <div class="global-notice-bar" id="globalNoticeBar" role="status" aria-live="polite"></div>
@@ -869,7 +869,7 @@
       </div>
 
       <div class="hero-bar">
-        <a class="signup-cta md" href="./auth.html?mode=register" id="heroSignUpCta">Create Your Free Account</a>
+        <a class="signup-cta md" href="./users_page_assets/All_html/auth.html?mode=register" id="heroSignUpCta">Create Your Free Account</a>
         <span class="session-status-line" id="sessionHandshakeStatus">
           Membership: <strong>Open for new creators</strong>
         </span>
@@ -1107,7 +1107,7 @@
       <div>&copy; <span id="idxYear">2026</span> GOMUTION. All rights reserved.</div>
       <div class="footer-links">
         <span>Over 1.5 million people have trusted us</span>
-        <a href="./developer.html">Developer Portal</a>
+        <a href="./users_page_assets/All_html/developer.html">Developer Portal</a>
       </div>
     </div>
   </footer>
@@ -1117,6 +1117,8 @@
       "use strict";
 
       const DEFAULT_IMAGE = "./uploaded_asset/gallery/IMG_20261213_005206_467.png";
+      const AUTH_REGISTER_URL = "./users_page_assets/All_html/auth.html?mode=register";
+      const STREAM_PAGE_URL = "./users_page_assets/All_html/stream.html";
       const C = window.GomutionCore;
       const FALLBACK_RTDB_URL = "https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com";
       const LOCAL_CONTROLS_KEY = "gomution_page_controls_v1";
@@ -1166,6 +1168,25 @@
         return /^(https?:\/\/|\.\.?\/|\/|data:image\/|data:video\/|blob:)/i.test(s);
       }
 
+      function resolveAppPageUrl(rawUrl, fallbackUrl) {
+        const val = String(rawUrl || "").trim();
+        if (!val) return fallbackUrl;
+        if (/^(https?:\/\/|data:|blob:|\/)/i.test(val)) {
+          return isSafeUrl(val) ? val : fallbackUrl;
+        }
+        const stripped = val.replace(/^\.?\//, "");
+        const rootPages = ["index.html", "gomoai.html"];
+        if (rootPages.includes(stripped.split("?")[0])) {
+          return `./${stripped}`;
+        }
+        const allHtmlPages = ["auth.html", "chat.html", "developer.html", "settings.html", "stream.html"];
+        const baseName = stripped.split("?")[0];
+        if (allHtmlPages.includes(baseName)) {
+          return `./users_page_assets/All_html/${stripped}`;
+        }
+        return isSafeUrl(val) ? val : fallbackUrl;
+      }
+
       // 2. Developer Page Controls Integration (/gomution/pageControls & /gomution/siteControls)
       function applyPageControls(controls) {
         if (!controls || typeof controls !== "object") return;
@@ -1201,6 +1222,7 @@
         const signupsAllowed = controls.allowNewSignups !== false && controls.registrationOpen !== false;
         [headerCta, heroCta].forEach((btn) => {
           if (!btn) return;
+          btn.setAttribute("href", AUTH_REGISTER_URL);
           if (!signupsAllowed) {
             btn.setAttribute("aria-disabled", "true");
             btn.style.opacity = "0.6";
@@ -1369,7 +1391,7 @@
                 description: stream.description || stream.summary || stream.notes || "Published live on GOMUTION stream.",
                 imageUrl: stream.thumbnailUrl || stream.imageUrl || stream.coverUrl || DEFAULT_IMAGE,
                 ctaText: "Open in Stream",
-                ctaUrl: "./stream.html"
+                ctaUrl: STREAM_PAGE_URL
               });
             });
         }
@@ -1411,8 +1433,8 @@
           const rawImg = isSafeUrl(item.imageUrl) ? item.imageUrl.trim() : DEFAULT_IMAGE;
           const img = escapeHtml(rawImg);
           const ctaText = escapeHtml(item.ctaText || "Explore");
-          const rawHref = isSafeUrl(item.ctaUrl) ? item.ctaUrl.trim() : "./stream.html";
-          const href = escapeHtml(rawHref);
+          const resolvedHref = resolveAppPageUrl(item.ctaUrl, STREAM_PAGE_URL);
+          const href = escapeHtml(resolvedHref);
 
           return `
             <article class="spotlight-card">
