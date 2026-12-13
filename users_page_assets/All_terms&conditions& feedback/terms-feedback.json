@@ -1,159 +1,143 @@
 {
-  "meta": {
-    "brandName": "GOMUTION",
-    "version": "2026.12-interactive",
-    "effectiveDate": "2026-12-13",
-    "rtdbBaseUrl": "https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com",
-    "feedbackNode": "gomution/feedback",
-    "acknowledgmentsNode": "gomution/termsAcknowledgments"
+  "platform": "GOMUTION",
+  "version": "2.0",
+  "targetRedirect": "/index.html",
+  "firebasePaths": {
+    "feedbackAndReports": "gomution/feedbackReports",
+    "termsAcceptances": "gomution/termsAcceptances",
+    "platformStatus": "gomution/platformStatus"
   },
-  "officialChannels": {
-    "creatorDisplay": "Godfrey Anthony (@godfreyanthony682)",
-    "tiktokUrl": "https://www.tiktok.com/@godfreyanthony682",
-    "tiktokHandle": "@godfreyanthony682",
-    "githubAccount": "gtech-anthfix",
-    "githubRepo": "gtech-anthfixmobile-crypto",
-    "githubUrl": "https://github.com/gtech-anthfix",
-    "githubRepoUrl": "https://github.com/gtech-anthfix/gtech-anthfixmobile-crypto",
-    "featuredArtwork": "/uploaded_asset/gallery/IMG_20261201_144647.webp",
-    "brandEmblem": "/uploaded_asset/gallery/IMG_20261213_005206_467.png"
+  "creatorAttribution": {
+    "platformName": "GOMUTION",
+    "tiktokHandle": "@gomution",
+    "authorshipEnforced": true
   },
-  "presentationModes": [
+  "reportCategories": [
     {
-      "id": "scenario-first",
-      "label": "Scenario-First Mode",
-      "badge": "Dynamic Format A",
-      "intro": "Each clause starts with a real-world builder scenario before revealing the rule."
+      "id": "credit-theft",
+      "label": "Missing or Stolen Creator Credit",
+      "group": "Content & Credit",
+      "description": "Someone shared a build, idea, or media without proper credit or claimed original work as their own."
     },
     {
-      "id": "rule-first",
-      "label": "Direct Rule Mode",
-      "badge": "Dynamic Format B",
-      "intro": "Each clause presents the core commitment upfront, followed by practical examples."
+      "id": "tiktok-media-link",
+      "label": "TikTok & External Media Attribution Issue",
+      "group": "Content & Credit",
+      "description": "Linked TikTok videos, clips, or external builds need credit verification or source correction."
     },
     {
-      "id": "checklist-mode",
-      "label": "Builder Checklist Mode",
-      "badge": "Dynamic Format C",
-      "intro": "Each clause breaks down into actionable do's and protect-your-craft points."
+      "id": "spam-bot",
+      "label": "Spam, Repetitive Links, or Bot Activity",
+      "group": "Community Conduct",
+      "description": "Unwanted promotional links, repetitive flooding, or automated behavior."
+    },
+    {
+      "id": "harassment",
+      "label": "Harassment, Abuse, or Unfair Attacks",
+      "group": "Community Conduct",
+      "description": "Disrespectful behavior, personal attacks, or targeted hostility toward a creator."
+    },
+    {
+      "id": "thread-hijack",
+      "label": "Off-Topic Disruption or Thread Hijacking",
+      "group": "Community Conduct",
+      "description": "Derailing another builder's discussion or pushing unrelated self-promotion."
+    },
+    {
+      "id": "bug-ui",
+      "label": "Page Layout, Scroll, or Display Bug",
+      "group": "Platform & Stability",
+      "description": "Something on the page did not display, scroll, or respond properly on a device."
+    },
+    {
+      "id": "sync-delay",
+      "label": "Firebase Sync or Feed Delay",
+      "group": "Platform & Stability",
+      "description": "Live updates, spotlights, or submitted items did not sync as expected."
+    },
+    {
+      "id": "account-handle",
+      "label": "Account Handle or Identity Concern",
+      "group": "Account & Access",
+      "description": "Question or report involving handles, impersonation, or account access."
+    },
+    {
+      "id": "feature-idea",
+      "label": "Feature Suggestion or Improvement Idea",
+      "group": "Feedback & Ideas",
+      "description": "A constructive idea to make GOMUTION clearer, faster, or more helpful for builders."
+    },
+    {
+      "id": "other",
+      "label": "Other Feedback or Report",
+      "group": "Feedback & Ideas",
+      "description": "Any other helpful note or report you want reviewed."
     }
   ],
-  "termsSections": [
+  "termsCategories": [
     {
-      "id": "tc-authorship",
-      "code": "ART-01",
-      "category": "Authorship & Credit",
-      "title": "Original Craft & Creator Attribution",
-      "summary": "Every build, demo, and project shared on GOMUTION belongs to the creator who built and documented it.",
-      "ruleStatement": "Creators retain full credit for original hardware builds, circuits, software tools, and creative work published under their account.",
-      "scenarioExample": "Suppose you wire a custom circuit or write a web module and publish it on GOMUTION. Another member may learn from your design, but claiming your work as their own or stripping attribution violates community standards.",
-      "checklist": [
-        "Publish only work you created or have clear right to share.",
-        "Keep creator handles and project credit intact when referencing builds.",
-        "Report unauthorized copying or misattributed uploads through feedback."
-      ],
-      "verificationChallenge": {
-        "question": "When a builder shares an original project on GOMUTION, what is protected first?",
-        "options": [
-          "The original builder's credit and authorship",
-          "Anonymous copying without attribution",
-          "Removing creator details from shared work"
-        ],
-        "correctIndex": 0,
-        "explanation": "GOMUTION prioritizes protecting original creator credit and honest attribution."
-      }
+      "category": "Category 1: Account Access & Identity",
+      "rules": [
+        "1. You must meet the minimum age requirement or have appropriate permission to use GOMUTION.",
+        "2. Your chosen handle represents your creator identity and must not be used to impersonate others.",
+        "3. Keep your session and account details safe and do not share private access credentials.",
+        "4. Creating duplicate accounts to game visibility, ratings, or moderation is not allowed.",
+        "5. Automated scripts, scrapers, or abusive traffic patterns that strain the platform are prohibited.",
+        "6. Accounts involved in repeated disruption or rule violations may be restricted or suspended."
+      ]
     },
     {
-      "id": "tc-conduct",
-      "code": "ART-02",
-      "category": "Community Conduct",
-      "title": "Constructive Collaboration & Safe Use",
-      "summary": "Keep technical discussions, spotlights, and streams honest, respectful, and safe for real-world experimentation.",
-      "ruleStatement": "Users must avoid harmful instructions, misleading claims, spam, or abusive behavior across streams, spotlights, and feedback.",
-      "scenarioExample": "When sharing high-voltage, battery, or motor experiments, clearly note safety precautions and realistic operating limits so fellow makers do not risk damage or injury.",
-      "checklist": [
-        "Share accurate descriptions for projects, spotlights, and media.",
-        "Include safety notes on power, electronics, and hardware builds.",
-        "Keep feedback constructive, clear, and respectful."
-      ],
-      "verificationChallenge": {
-        "question": "What is expected when sharing hardware or electronics builds?",
-        "options": [
-          "Honest details and practical safety awareness",
-          "Exaggerated or unsafe electrical claims",
-          "Ignoring community feedback"
-        ],
-        "correctIndex": 0,
-        "explanation": "Accurate descriptions and safe hardware practices keep the builder community reliable."
-      }
+      "category": "Category 2: Content Ownership & Creator Credit",
+      "rules": [
+        "7. You keep ownership of your original projects, ideas, and creations shared on GOMUTION.",
+        "8. By sharing work on GOMUTION, you allow the platform to display and deliver it within the app and site.",
+        "9. Creator credit is mandatory—never remove, hide, or alter an original maker's credit.",
+        "10. Never claim another creator's build, circuit, design, code, or media as your own work.",
+        "11. Official TikTok attribution (@gomution and linked creator handles) is respected across shared media.",
+        "12. When referencing outside sources or tutorials, give clear and honest credit where due."
+      ]
     },
     {
-      "id": "tc-spotlights",
-      "code": "ART-03",
-      "category": "Spotlights & Data",
-      "title": "Live Spotlights, Storage & Platform Integrity",
-      "summary": "Understand how live spotlights, session data, and feedback entries are stored and synchronized.",
-      "ruleStatement": "GOMUTION uses browser storage and Firebase Realtime Database synchronization to display spotlights, preferences, and submitted feedback.",
-      "scenarioExample": "When you submit feedback or accept terms, your message can be stored locally on your device and synced to GOMUTION's database so maintainers can review and respond.",
-      "checklist": [
-        "Do not submit sensitive passwords or private financial credentials in feedback.",
-        "Allow local/RTDB sync only for legitimate feedback and session continuity.",
-        "Review updates whenever terms are revised."
-      ],
-      "verificationChallenge": {
-        "question": "What should you avoid putting inside public or platform feedback forms?",
-        "options": [
-          "Passwords or sensitive private credentials",
-          "Clear bug reports and feature suggestions",
-          "Your creator handle or contact link"
-        ],
-        "correctIndex": 0,
-        "explanation": "Never share passwords or sensitive security credentials in feedback submissions."
-      }
+      "category": "Category 3: Community Conduct & Fair Exchange",
+      "rules": [
+        "13. Keep discussions constructive, respectful, and focused on real building and learning.",
+        "14. Harassment, hate speech, threats, or personal attacks are strictly unacceptable.",
+        "15. Do not flood spaces with spam, misleading links, or repetitive promotional noise.",
+        "16. Offer critique to help builders improve rather than to belittle or discourage their effort.",
+        "17. Do not hijack another creator's space or post for unrelated self-promotion.",
+        "18. Respect intellectual property, safety standards, and lawful use across all shared items."
+      ]
     },
     {
-      "id": "tc-contact",
-      "code": "ART-04",
-      "category": "Official Contact",
-      "title": "Verified Contact Channels & Profile Links",
-      "summary": "Official contact and verification for GOMUTION runs through verified TikTok and GitHub channels.",
-      "ruleStatement": "If visitors or builders need to contact or verify the creator behind GOMUTION, use the official TikTok and GitHub profiles listed here.",
-      "scenarioExample": "A visitor wants to verify project history or reach out directly: they can check TikTok (@godfreyanthony682) or inspect repository history on GitHub.",
-      "checklist": [
-        "Official TikTok: tiktok.com/@godfreyanthony682",
-        "Official GitHub: gtech-anthfix / gtech-anthfixmobile-crypto",
-        "Cross-check links directly from official GOMUTION pages."
-      ],
-      "verificationChallenge": {
-        "question": "Which official TikTok handle is listed for contacting GOMUTION?",
-        "options": [
-          "@godfreyanthony682",
-          "@random_unverified_account",
-          "No contact channel is provided"
-        ],
-        "correctIndex": 0,
-        "explanation": "The official TikTok handle provided is @godfreyanthony682."
-      }
+      "category": "Category 4: Platform Operations & Stability",
+      "rules": [
+        "19. GOMUTION may update, refine, change, or pause features to keep the platform healthy and reliable.",
+        "20. Temporary maintenance or connection slowdowns may occur during updates or high traffic.",
+        "21. Content that breaks these rules or harms creator credit may be removed or limited.",
+        "22. Platform status indicators reflect current operational conditions and may update dynamically.",
+        "23. We do not guarantee uninterrupted uptime at every second, though we work steadily toward stability."
+      ]
+    },
+    {
+      "category": "Category 5: Interactive Feedback & Reports",
+      "rules": [
+        "24. Feedback and reports on GOMUTION are treated as an active way to improve the platform together.",
+        "25. Users can search or pick a report reason from the list and add an optional note before sending.",
+        "26. Submitted feedback and reports are stored in Firebase so they can be reviewed and responded to.",
+        "27. Suggestions shared through feedback may be used to shape future updates without payment claims.",
+        "28. Please keep reports truthful and clear so issues can be understood and addressed quickly."
+      ]
+    },
+    {
+      "category": "Category 6: Agreement, Enforcement & Review",
+      "rules": [
+        "29. Reading down to the end of the Terms & Conditions and confirming agreement is part of continuing.",
+        "30. Once you confirm the agreement prompt at the bottom, you are returned smoothly to /index.html.",
+        "31. Minor issues may receive a warning or content adjustment, while serious breaches face stricter action.",
+        "32. Decisions made to protect creators and platform integrity are applied consistently.",
+        "33. You may submit an appeal or follow-up note through feedback if you believe an action needs review.",
+        "34. Continuing to use GOMUTION means you accept the current Terms & Conditions in effect."
+      ]
     }
-  ],
-  "feedbackConfig": {
-    "categories": [
-      "General Feedback",
-      "Bug / Link Issue",
-      "Feature Idea",
-      "Spotlight / Showcase Inquiry",
-      "Terms & Credit Question"
-    ],
-    "moods": [
-      "Helpful & Constructive",
-      "Excited About a Build",
-      "Reporting an Issue",
-      "Suggesting an Improvement"
-    ],
-    "prompts": [
-      "What worked smoothly for you on GOMUTION today?",
-      "Which part of the site or terms could be clearer for new builders?",
-      "What project, hardware build, or feature would you love to see next?"
-    ]
-  }
+  ]
 }
