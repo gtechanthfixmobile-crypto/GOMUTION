@@ -20,9 +20,9 @@
   />
   <meta property="og:url" content="https://gomution.pages.dev/" />
   <meta property="og:image" content="https://gomution.pages.dev/uploaded_asset/gallery/IMG_20261213_005206_467.png" />
-  <link rel="icon" type="image/png" href="./uploaded_asset/gallery/IMG_20261213_005206_467.png" />
-  <link rel="stylesheet" href="./users_page_assets/All_css/global.css" onerror="this.remove()" />
-  <script src="./users_page_assets/All_js/core.js" onerror="window.__gomutionCoreMissing=true"></script>
+  <link rel="icon" type="image/png" href="/uploaded_asset/gallery/IMG_20261213_005206_467.png" />
+  <link rel="stylesheet" href="/users_page_assets/All_css/global.css" onerror="this.remove()" />
+  <script src="/users_page_assets/All_js/core.js" onerror="window.__gomutionCoreMissing=true"></script>
 
   <style>
     :root {
@@ -827,13 +827,13 @@
 
   <header class="idx-header">
     <div class="idx-header-inner">
-      <a class="idx-brand" href="./index.html" aria-label="GOMUTION Home">
-        <img src="./uploaded_asset/gallery/IMG_20261213_005206_467.png" alt="GOMUTION Logo" onerror="this.style.display='none'" />
+      <a class="idx-brand" href="/index.html" aria-label="GOMUTION Home">
+        <img src="/uploaded_asset/gallery/IMG_20261213_005206_467.png" alt="GOMUTION Logo" onerror="this.remove()" />
         <span>GOMUTION</span>
       </a>
       <div class="header-actions">
-        <a class="dev-nav-link" href="./users_page_assets/All_html/developer.html" id="headerDevPortalLink">Developer Portal</a>
-        <a class="signup-cta" href="./users_page_assets/All_html/auth.html?mode=register" id="headerSignUpCta">Sign Up</a>
+        <a class="dev-nav-link" href="/users_page_assets/All_html/developer.html" id="headerDevPortalLink">Developer Portal</a>
+        <a class="signup-cta" href="/users_page_assets/All_html/auth.html?mode=register" id="headerSignUpCta">Sign Up</a>
       </div>
     </div>
     <div class="global-notice-bar" id="globalNoticeBar" role="status" aria-live="polite"></div>
@@ -869,7 +869,7 @@
       </div>
 
       <div class="hero-bar">
-        <a class="signup-cta md" href="./users_page_assets/All_html/auth.html?mode=register" id="heroSignUpCta">Create Your Free Account</a>
+        <a class="signup-cta md" href="/users_page_assets/All_html/auth.html?mode=register" id="heroSignUpCta">Create Your Free Account</a>
         <span class="session-status-line" id="sessionHandshakeStatus">
           Membership: <strong>Open for new creators</strong>
         </span>
@@ -1107,7 +1107,7 @@
       <div>&copy; <span id="idxYear">2026</span> GOMUTION. All rights reserved.</div>
       <div class="footer-links">
         <span>Over 1.5 million people have trusted us</span>
-        <a href="./users_page_assets/All_html/developer.html">Developer Portal</a>
+        <a href="/users_page_assets/All_html/developer.html">Developer Portal</a>
       </div>
     </div>
   </footer>
@@ -1116,9 +1116,9 @@
     (function () {
       "use strict";
 
-      const DEFAULT_IMAGE = "./uploaded_asset/gallery/IMG_20261213_005206_467.png";
-      const AUTH_REGISTER_URL = "./users_page_assets/All_html/auth.html?mode=register";
-      const STREAM_PAGE_URL = "./users_page_assets/All_html/stream.html";
+      const DEFAULT_IMAGE = "/uploaded_asset/gallery/IMG_20261213_005206_467.png";
+      const AUTH_REGISTER_URL = "/users_page_assets/All_html/auth.html?mode=register";
+      const STREAM_PAGE_URL = "/users_page_assets/All_html/stream.html";
       const C = window.GomutionCore;
       const FALLBACK_RTDB_URL = "https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com";
       const LOCAL_CONTROLS_KEY = "gomution_page_controls_v1";
@@ -1177,12 +1177,12 @@
         const stripped = val.replace(/^\.?\//, "");
         const rootPages = ["index.html", "gomoai.html"];
         if (rootPages.includes(stripped.split("?")[0])) {
-          return `./${stripped}`;
+          return `/${stripped}`;
         }
         const allHtmlPages = ["auth.html", "chat.html", "developer.html", "settings.html", "stream.html"];
         const baseName = stripped.split("?")[0];
         if (allHtmlPages.includes(baseName)) {
-          return `./users_page_assets/All_html/${stripped}`;
+          return `/users_page_assets/All_html/${stripped}`;
         }
         return isSafeUrl(val) ? val : fallbackUrl;
       }
@@ -1353,7 +1353,7 @@
           remoteUrl = cfg.url.trim();
         }
 
-        const nextSrc = remoteUrl || "./assets/gomution-intro.mp4";
+        const nextSrc = remoteUrl || "/assets/gomution-intro.mp4";
         if (nextSrc !== currentBgVideoSrc) {
           currentBgVideoSrc = nextSrc;
           vid.style.display = "";
@@ -1438,7 +1438,7 @@
 
           return `
             <article class="spotlight-card">
-              <img class="spotlight-media" src="${img}" alt="${title}" onerror="this.onerror=null;this.src='${DEFAULT_IMAGE}'" />
+              <img class="spotlight-media" src="${img}" alt="${title}" />
               <div class="spotlight-body">
                 <span class="premium-pill">${badge}</span>
                 <h3>${title}</h3>
