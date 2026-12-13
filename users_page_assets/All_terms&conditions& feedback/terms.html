@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GOMUTION — Terms, Conditions, Contact &amp; Feedback</title>
+  <link rel="stylesheet" href="./terms.css" />
+</head>
+<body>
+  <div class="tc-wrap">
+    <header class="tc-topbar">
+      <a class="tc-brand" href="/index.html">
+        <img id="tcBrandLogo" src="/uploaded_asset/gallery/IMG_20261213_005206_467.png" alt="GOMUTION Emblem" onerror="this.style.display='none'" />
+        <span>GOMUTION TERMS &amp; FEEDBACK</span>
+      </a>
+      <nav class="tc-nav" aria-label="Page navigation">
+        <a class="tc-link" href="/index.html">Home</a>
+        <a class="tc-link" href="/users_page_assets/All_html/auth.html?mode=register">Sign Up</a>
+        <a class="tc-link" href="/users_page_assets/All_html/developer.html">Developer Portal</a>
+      </nav>
+    </header>
+
+    <section class="tc-panel tc-hero">
+      <h1>Interactive Terms &amp; Conditions</h1>
+      <p>
+        Explore GOMUTION's terms in multiple dynamic formats, verify each clause with quick checks,
+        confirm official contact channels, and send feedback directly to the team.
+      </p>
+      <div class="tc-progress-row">
+        <span id="tcProgressText">Verified Clauses: 0 / 4 (0%)</span>
+        <div class="tc-bar-track"><div class="tc-bar-fill" id="tcProgressFill"></div></div>
+      </div>
+      <div class="tc-row-2" style="margin-top: 14px;">
+        <input id="tcAckNameInput" class="tc-input" type="text" placeholder="Your name or @handle for acknowledgment" />
+        <button id="tcAckBtn" class="tc-btn primary" type="button">Confirm &amp; Accept Terms</button>
+      </div>
+      <div id="tcAckStatus" class="tc-status" style="margin-top: 8px;"></div>
+    </section>
+
+    <section class="tc-panel" aria-labelledby="clausesHeading">
+      <h2 id="clausesHeading" style="margin-bottom: 12px;">Dynamic Clauses</h2>
+      <div class="tc-controls">
+        <input id="tcSearchInput" class="tc-input" type="search" placeholder="Search clauses, credit, spotlights, contact..." />
+        <select id="tcCategorySelect" class="tc-select" aria-label="Filter by category">
+          <option value="ALL">All Categories</option>
+        </select>
+        <select id="tcModeSelect" class="tc-select" aria-label="Presentation format"></select>
+        <button id="tcShuffleBtn" class="tc-btn cyan" type="button">Shuffle Order</button>
+        <button id="tcDynamicRotateBtn" class="tc-btn" type="button">Switch Format</button>
+      </div>
+
+      <div id="tcModeBanner" class="tc-mode-banner"></div>
+      <div id="tcClausesContainer" class="tc-clauses"></div>
+    </section>
+
+    <section class="tc-two-col">
+      <section class="tc-panel" aria-labelledby="feedbackHeading">
+        <h2 id="feedbackHeading" style="margin-bottom: 6px;">Send Feedback</h2>
+        <p id="tcFbPromptHint" style="color: var(--tc-muted); font-size: 0.86rem; margin-bottom: 12px;"></p>
+
+        <form id="tcFeedbackForm" class="tc-form">
+          <div class="tc-row-2">
+            <input id="tcFbName" class="tc-input" type="text" placeholder="Your name" />
+            <input id="tcFbHandle" class="tc-input" type="text" placeholder="Your @handle or contact (optional)" />
+          </div>
+          <div class="tc-row-2">
+            <select id="tcFbCategory" class="tc-select" aria-label="Feedback category"></select>
+            <select id="tcFbMood" class="tc-select" aria-label="Feedback tone"></select>
+          </div>
+          <select id="tcFbRating" class="tc-select" aria-label="Rating out of 5">
+            <option value="5">5 / 5 — Excellent</option>
+            <option value="4">4 / 5 — Good</option>
+            <option value="3">3 / 5 — Fair</option>
+            <option value="2">2 / 5 — Needs Work</option>
+            <option value="1">1 / 5 — Poor</option>
+          </select>
+          <textarea id="tcFbMessage" class="tc-textarea" placeholder="Write your feedback, bug report, or idea..." required></textarea>
+          <button class="tc-btn primary" type="submit">Submit Feedback</button>
+          <div id="tcFbStatus" class="tc-status"></div>
+        </form>
+
+        <div id="tcRecentFeedbackList" class="recent-list"></div>
+      </section>
+
+      <aside class="tc-panel contact-card" aria-labelledby="contactHeading">
+        <h2 id="contactHeading">Official Contact &amp; Verification</h2>
+        <img id="tcContactArt" class="contact-art" src="/uploaded_asset/gallery/IMG_20261201_144647.webp" alt="GOMUTION Showcase Artwork" onerror="this.style.display='none'" />
+        <div class="contact-item">
+          <strong>Creator / Builder</strong>
+          <span id="tcContactCreator">Godfrey Anthony (@godfreyanthony682)</span>
+        </div>
+        <div class="contact-item">
+          <strong>Official TikTok</strong>
+          <a id="tcContactTiktok" href="https://www.tiktok.com/@godfreyanthony682" target="_blank" rel="noopener noreferrer">@godfreyanthony682</a>
+        </div>
+        <div class="contact-item">
+          <strong>GitHub Profile</strong>
+          <a id="tcContactGithub" href="https://github.com/gtech-anthfix" target="_blank" rel="noopener noreferrer">gtech-anthfix</a>
+        </div>
+        <div class="contact-item">
+          <strong>Repository</strong>
+          <a id="tcContactRepo" href="https://github.com/gtech-anthfix/gtech-anthfixmobile-crypto" target="_blank" rel="noopener noreferrer">gtech-anthfixmobile-crypto</a>
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <script src="./terms-engine.js"></script>
+  <script src="./terms-page.js"></script>
+</body>
+</html>
