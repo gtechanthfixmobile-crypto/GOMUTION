@@ -674,58 +674,50 @@
       text-decoration: underline;
     }
 
-    /* Spacious True 3D Cubic Stage at End of Page — Auto-Spinning, No Button, Rich Explanatory Prose */
-    .ending-cubic-stage {
-      padding: 44px 0 28px;
+    /* Spacious Ending Welcome Stage: 3 Fade-Out Shifts + 4 Slide-Out Shifts Across 7 Messages */
+    .ending-welcome-stage {
+      padding: 46px 0 32px;
       border-top: 1px solid var(--idx-border);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 28px;
     }
 
-    .cubic-viewport {
+    .welcome-motion-frame {
       width: min(94vw, 760px);
-      height: 390px;
-      perspective: 1500px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .cubic-rotor {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
-    }
-
-    .cubic-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
+      min-height: 360px;
+      padding: 32px 34px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.05) 65%, transparent 100%);
+      border: 1px solid rgba(148, 163, 184, 0.16);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 32px;
-      border-radius: 22px;
-      background:
-        radial-gradient(circle at 50% 15%, rgba(16, 185, 129, 0.16), rgba(6, 182, 212, 0.06) 60%, transparent 100%);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      transition: opacity 0.45s ease, transform 0.65s ease;
+      transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 1;
+      transform: translateX(0);
     }
 
-    .cubic-face.is-fading {
+    .welcome-motion-frame.anim-fade-out {
       opacity: 0;
-      transform: scale(0.96);
+      transform: translateX(0);
     }
 
-    .cubic-step-tag {
+    .welcome-motion-frame.anim-slide-out {
+      opacity: 0;
+      transform: translateX(-68px);
+    }
+
+    .welcome-motion-frame.anim-slide-in-prep {
+      transition: none;
+      opacity: 0;
+      transform: translateX(68px);
+    }
+
+    .welcome-kicker {
       font-size: 0.76rem;
       font-weight: 850;
       letter-spacing: 0.08em;
@@ -734,32 +726,26 @@
       margin-bottom: 10px;
     }
 
-    .cubic-face h3 {
-      font-size: clamp(1.3rem, 2.8vw, 1.72rem);
+    .welcome-motion-frame h2 {
+      font-size: clamp(1.35rem, 2.8vw, 1.78rem);
       font-weight: 900;
-      line-height: 1.25;
+      line-height: 1.24;
       color: var(--idx-text);
       margin-bottom: 14px;
       max-width: 34ch;
     }
 
-    .cubic-body-group {
+    .welcome-paragraphs {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       max-width: 64ch;
     }
 
-    .cubic-body-group p {
-      font-size: 0.96rem;
-      line-height: 1.72;
+    .welcome-paragraphs p {
+      font-size: 0.97rem;
+      line-height: 1.76;
       color: var(--idx-secondary);
-    }
-
-    .cubic-status-note {
-      font-size: 0.82rem;
-      color: var(--idx-muted);
-      letter-spacing: 0.02em;
     }
 
     .cookie-banner {
@@ -881,14 +867,12 @@
       .journey-narrative-pane {
         padding-left: 14px;
       }
-      .ending-cubic-stage {
-        padding: 36px 0 24px;
+      .ending-welcome-stage {
+        padding: 38px 0 26px;
       }
-      .cubic-viewport {
-        height: 430px;
-      }
-      .cubic-face {
-        padding: 22px 18px;
+      .welcome-motion-frame {
+        min-height: 400px;
+        padding: 24px 18px;
       }
     }
   </style>
@@ -1153,39 +1137,22 @@
       </div>
     </section>
 
-    <section class="ending-cubic-stage" id="endingCubicStage" aria-labelledby="cubicStageHeading">
-      <div class="open-section-head" style="text-align: center; margin-bottom: 4px;">
-        <h2 id="cubicStageHeading">
-          Inside the Craft of <span class="fancy-display">GOMUTION</span>
-        </h2>
-        <p>
-          A closer look at how this web space is shaped, styled, and wired to stay alive—told
-          through seven shifting 3D moments that turn on their own.
-        </p>
-      </div>
-
-      <div class="cubic-viewport" aria-live="polite">
-        <div class="cubic-rotor" id="cubicRotor">
-          <div class="cubic-face" id="cubicFace">
-            <span class="cubic-step-tag" id="cubicStepTag">MOMENT 1 OF 7 • CRAFTED INTERFACE</span>
-            <h3 id="cubicTitle">How a Calm, Focused Page Comes Together</h3>
-            <div class="cubic-body-group" id="cubicBodyGroup">
-              <p>
-                Every screen on GOMUTION is structured with clean spacing, readable contrast, and
-                layered depth so a visitor can settle in without feeling crowded by pop-ups or noisy
-                clutter.
-              </p>
-              <p>
-                Behind the scenes, carefully tuned layout rules and smooth transitions let sections
-                breathe naturally while keeping your attention on real work and meaningful ideas.
-              </p>
-            </div>
-          </div>
+    <section class="ending-welcome-stage" id="endingWelcomeStage" aria-live="polite">
+      <div class="welcome-motion-frame" id="welcomeMotionFrame">
+        <span class="welcome-kicker" id="welcomeKicker">WELCOME TO GOMUTION</span>
+        <h2 id="welcomeTitle">You Belong Where Real Ideas Are Welcomed</h2>
+        <div class="welcome-paragraphs" id="welcomeParagraphs">
+          <p>
+            Whether you are stepping onto GOMUTION for the very first time or returning with a fresh
+            spark of curiosity, you have found a space made for people who love creating something
+            meaningful. Take your time looking around, seeing what others are making, and imagining
+            what you can bring to life next.
+          </p>
+          <p>
+            Every builder brings a different perspective, a different pace, and a different story.
+            Here, your ideas are met with encouragement rather than rush or noise.
+          </p>
         </div>
-      </div>
-
-      <div class="cubic-status-note" id="cubicStatusNote">
-        Automatic 3D rotation active • Words vary with each shift
       </div>
     </section>
   </main>
@@ -1796,246 +1763,214 @@
         });
       }
 
-      // 7b. Ending 7-Moment Auto-Rotating 3D Cube with Dynamic Word Variants & Fade/Depth Motion
-      const CUBIC_MOMENTS_7 = [
+      // 7b. Ending 7-Item User-Welcoming Stage: 3 Fade-Out Shifts + 4 Slide-Out Shifts
+      const ENDING_WELCOME_ITEMS = [
         {
-          id: 1,
-          tagBase: "CRAFTED INTERFACE",
+          kicker: "A WARM WELCOME TO GOMUTION",
           titles: [
-            "How a Calm, Focused Page Comes Together",
-            "Shaping a Clean Page Around Real Builders",
-            "Why This Layout Feels Quiet and Intentional"
+            "You Belong Where Real Ideas Are Welcomed",
+            "Glad You're Here — Make Yourself at Home",
+            "A Quiet, Purposeful Place to Begin"
           ],
-          p1Variants: [
-            "Every screen on GOMUTION is structured with clean spacing, readable contrast, and layered depth so a visitor can settle in without feeling crowded by pop-ups or noisy clutter.",
-            "This page is written and arranged to guide you gently from the opening greeting to active showcases without forcing rushed clicks or distracting banners.",
-            "Careful visual hierarchy keeps headings clear, paragraphs easy to follow, and each section distinct as you move down the page."
+          p1: [
+            "Whether you are stepping onto GOMUTION for the very first time or returning with a fresh spark of curiosity, you have found a space made for people who love creating something meaningful. Take your time looking around, seeing what others are making, and imagining what you can bring to life next.",
+            "Every visit here is an invitation to slow down, explore honest creations, and feel right at home among people who care about what they build."
           ],
-          p2Variants: [
-            "Underneath the surface, responsive layout rules and smooth transitions let sections breathe naturally while keeping your attention on genuine work.",
-            "Every part of the page is put together so the atmosphere feels steady whether you are viewing on a compact phone screen or a wider display.",
-            "Instead of cramming everything into tiny boxes, open space lets ideas stand out clearly as you read."
+          p2: [
+            "Every builder brings a different perspective, a different pace, and a different story. Here, your ideas are met with encouragement rather than rush or noise.",
+            "You do not need to have everything figured out before arriving—starting where you are is more than enough."
           ]
         },
         {
-          id: 2,
-          tagBase: "LIVE FEED & SYNC",
+          kicker: "ROOM FOR YOUR CURIOSITY",
           titles: [
-            "How Fresh Spotlights Reach This Page Live",
-            "Keeping Showcases Current Without Reloading",
-            "Connecting Shared Builds to What You See Here"
+            "Every Great Project Starts With Wonder",
+            "Bring Your Questions, Sketches & Ideas",
+            "Where Curiosity Turns Into Real Progress"
           ],
-          p1Variants: [
-            "The spotlight cards on GOMUTION are wired to live data feeds so newly shared builds and featured showcases can appear smoothly without you having to hunt for them.",
-            "When creators publish updates or highlight new work, the page checks for fresh entries and updates the showcase grid cleanly.",
-            "Live synchronization keeps the front page connected to real activity happening across the platform."
+          p1: [
+            "Some of the best work starts as a simple thought jotted down after a long day or a small experiment tested just to see what happens. GOMUTION is built to welcome those early stages with warmth and patience.",
+            "You are always free to explore at your own rhythm, gather inspiration from real builds, and let your curiosity guide you."
           ],
-          p2Variants: [
-            "Local caching also keeps previously loaded spotlights ready right away, making repeat visits feel quick and dependable.",
-            "Every card pulls its title, creator handle, summary, and destination link together so you know what you are opening before you tap.",
-            "It is a practical way to keep a living page feeling active and honest rather than frozen in time."
+          p2: [
+            "Growth does not have to be loud or rushed to be real. Steady steps taken day by day are what shape work you can truly stand behind.",
+            "Whenever you feel ready to share a piece of what you're working on, this space is ready to receive it."
           ]
         },
         {
-          id: 3,
-          tagBase: "CREATOR CREDIT",
+          kicker: "HONORING YOUR EFFORT",
           titles: [
-            "Why Original Ownership Is Built Into the Design",
-            "Keeping Every Builder's Name Attached to Their Work",
-            "Built So Honest Effort Isn't Easily Erased"
+            "Your Effort Matters Here, From Day One",
+            "A Place That Respects What You Create",
+            "Built So Your Work Keeps Its True Name"
           ],
-          p1Variants: [
-            "A central reason GOMUTION exists is to keep a creator's identity tied to the projects they share, rather than letting good ideas drift away uncredited.",
-            "From how profiles are framed to how showcases display their makers, credit is treated as a core part of the page rather than an afterthought.",
-            "When someone builds something thoughtful, the platform is shaped so their name travels alongside the work."
+          p1: [
+            "Putting care and time into a project deserves a setting where that dedication is respected. On GOMUTION, we want every visitor and creator to feel that genuine work has a rightful home.",
+            "When someone shares something thoughtful, it should be easy to see who built it and appreciate the care that went into making it happen."
           ],
-          p2Variants: [
-            "That makes GOMUTION a more encouraging place for makers who care about craft, patience, and giving fair recognition.",
-            "Visitors can see who stood behind a build and follow creators whose work resonates with them.",
-            "Over time, consistent credit turns individual experiments into a recognizable body of work."
+          p2: [
+            "That sense of respect makes it easier to share openly, learn generously, and take pride in every milestone along the way.",
+            "Whether your work is big or small, practical or creative, it belongs in a supportive environment."
           ]
         },
         {
-          id: 4,
-          tagBase: "MOTION & DEPTH",
+          kicker: "GROWING TOGETHER",
           titles: [
-            "How Subtle Depth and Motion Bring the Page to Life",
-            "Blending Soft Ambient Motion With Clear Reading",
-            "Why Gentle Movement Makes a Web Page Feel Alive"
+            "Side by Side With Fellow Makers",
+            "You're Never Really Building Alone Here",
+            "Shared Encouragement Along the Way"
           ],
-          p1Variants: [
-            "Soft background particles, gentle scroll depth, and 3D rotational shifts give GOMUTION a tactile sense of space while staying out of the way of your reading.",
-            "Rather than flashing or jumping abruptly, transitions ease in and out so your eyes follow the change comfortably.",
-            "Three-dimensional perspective lets a single stage present multiple perspectives in the same spot without cluttering the page."
+          p1: [
+            "Finding people who understand the joy and occasional challenge of making things can change how you look at your next project. GOMUTION brings together everyday builders who enjoy learning and sharing together.",
+            "From discovering someone else's clever approach to trading encouraging words, community makes the journey richer."
           ],
-          p2Variants: [
-            "Each rotation fades out smoothly as the next face comes forward, giving each thought room to land.",
-            "Motion here is meant to feel like a quiet workshop turning a block over in the light—steady, purposeful, and calm.",
-            "Even the wording shifts across cycles so returning to a moment can still surprise you with fresh phrasing."
+          p2: [
+            "Everyone learns from someone along the road, and everyone has something helpful to contribute in their own way.",
+            "Step in, connect naturally, and enjoy being part of a welcoming circle of creators."
           ]
         },
         {
-          id: 5,
-          tagBase: "PRACTICAL ARCHITECTURE",
+          kicker: "CLARITY WITHOUT NOISE",
           titles: [
-            "Built Step by Step With Everyday Web Craft",
-            "How HTML, Styling, and Scripts Work Together Here",
-            "A Closer Look at What Powers This Experience"
+            "Space to Think, Explore & Breathe",
+            "Designed to Keep Your Focus Clear",
+            "A Calm Corner on the Wide Web"
           ],
-          p1Variants: [
-            "GOMUTION is crafted with standard web building blocks—semantic structure for clear meaning, expressive styling for mood and depth, and scripts that coordinate live updates.",
-            "Each section has a clear role: welcoming visitors at the top, highlighting real projects in the middle, and offering deeper stories and reflections as you scroll.",
-            "Keeping the structure modular makes it possible to refine individual parts without breaking the rest of the page."
+          p1: [
+            "Much of the web feels crowded, hurried, and distracting. GOMUTION is shaped to feel calmer and clearer so you can focus on ideas, projects, and people without feeling overwhelmed.",
+            "We want visiting this page to feel like walking into a clean, well-lit room where you can look around comfortably."
           ],
-          p2Variants: [
-            "Every detail—from header links and notices to footer policies and feedback—is connected cleanly so nothing feels like a dead end.",
-            "Thoughtful defaults ensure the page still looks composed and readable even while live data is loading.",
-            "It is all about building a dependable web home that holds together smoothly."
+          p2: [
+            "Clear spaces help good ideas breathe, making it easier to notice details and enjoy what you discover.",
+            "Take all the time you need as you browse through the stories and showcases."
           ]
         },
         {
-          id: 6,
-          tagBase: "OPEN CONVERSATION",
+          kicker: "YOUR NEXT CHAPTER",
           titles: [
-            "Why Your Voice and Feedback Matter Here",
-            "Shaping a Space That Listens to Builders",
-            "How Ideas and Notes Help the Platform Improve"
+            "Whenever You're Ready, We're Here",
+            "Your Next Creation Is Closer Than You Think",
+            "Open Doors for New Beginnings"
           ],
-          p1Variants: [
-            "A creative space stays useful when the people visiting and building on it can share honest thoughts, spot rough edges, and suggest better ways forward.",
-            "GOMUTION is meant to be an evolving place where real feedback helps refine how pages, features, and showcases work.",
-            "Whether you have a suggestion or want to share your perspective, your voice helps keep the platform grounded."
+          p1: [
+            "Whether you decide to create an account today, explore active spotlights, or simply take in the ideas around you, GOMUTION welcomes you without pressure.",
+            "Each new chapter starts with a single step—and you get to choose when and how you take it."
           ],
-          p2Variants: [
-            "You can always head to the Terms and Feedback area in the footer whenever you want to read guidelines or send notes.",
-            "Listening to everyday builders keeps the platform practical rather than overly complicated.",
-            "Good improvements often start from someone noticing a small detail and speaking up."
+          p2: [
+            "Keep holding onto the ideas that excite you, and let each build teach you something new for the next one.",
+            "We are glad you stopped by, and we hope you find plenty here to inspire you."
           ]
         },
         {
-          id: 7,
-          tagBase: "CONTINUOUS JOURNEY",
+          kicker: "ALWAYS WELCOME BACK",
           titles: [
-            "A Living Web Space That Grows With Every Build",
-            "Where Today's Idea Becomes Tomorrow's Showcase",
-            "Always Room for the Next Creation"
+            "Come Back Anytime Your Ideas Call",
+            "A Home Base for Your Creative Journey",
+            "Until Your Next Build Brings You Back"
           ],
-          p1Variants: [
-            "GOMUTION isn't meant to feel like a closed brochure; it is a living space built around people who keep testing, learning, and making new things.",
-            "Every project added, every connection made, and every update rolled out adds another layer to what this web page represents.",
-            "Whether you are just exploring today or ready to create an account and share your own work, the door is open."
+          p1: [
+            "Creative journeys move in seasons—sometimes you are building nonstop, and other times you are gathering thoughts and resting. GOMUTION is here whenever you want to check in, explore, or pick up where you left off.",
+            "Whenever you return, fresh builds, friendly faces, and an open welcome will be waiting for you."
           ],
-          p2Variants: [
-            "Great work rarely happens all at once—it grows through steady curiosity and a place that welcomes progress.",
-            "Whenever you return, new builds, fresh spotlights, and evolving details are waiting.",
-            "Thank you for spending time on GOMUTION and exploring what builders are making here."
+          p2: [
+            "Thank you for spending your time here and sharing in the spirit of making real things.",
+            "Wishing you steady progress, bright ideas, and joy in everything you create."
           ]
         }
       ];
 
-      function pickVariant(list, excludeIndex = -1) {
-        if (!Array.isArray(list) || list.length === 0) return "";
-        if (list.length === 1) return list[0];
+      function chooseFrom(list, prevIdx) {
+        if (!Array.isArray(list) || list.length === 0) return { text: "", idx: -1 };
+        if (list.length === 1) return { text: list[0], idx: 0 };
         let idx = Math.floor(Math.random() * list.length);
-        if (idx === excludeIndex) {
-          idx = (idx + 1) % list.length;
-        }
-        return list[idx];
+        if (idx === prevIdx) idx = (idx + 1) % list.length;
+        return { text: list[idx], idx };
       }
 
-      function initSevenFaceUnpredictableCube() {
-        const rotor = document.getElementById("cubicRotor");
-        const faceEl = document.getElementById("cubicFace");
-        const stepTagEl = document.getElementById("cubicStepTag");
-        const titleEl = document.getElementById("cubicTitle");
-        const bodyGroupEl = document.getElementById("cubicBodyGroup");
-        const statusNoteEl = document.getElementById("cubicStatusNote");
-        if (!rotor || !faceEl || !stepTagEl || !titleEl || !bodyGroupEl) return;
+      function initSevenItemWelcomeStage() {
+        const frame = document.getElementById("welcomeMotionFrame");
+        const kickerEl = document.getElementById("welcomeKicker");
+        const titleEl = document.getElementById("welcomeTitle");
+        const parasEl = document.getElementById("welcomeParagraphs");
+        if (!frame || !kickerEl || !titleEl || !parasEl) return;
 
-        let currentIndex = 0;
-        let spinX = 0;
-        let spinY = 0;
-        const lastP1Idx = new Array(CUBIC_MOMENTS_7.length).fill(-1);
-        const lastP2Idx = new Array(CUBIC_MOMENTS_7.length).fill(-1);
-        const lastTitleIdx = new Array(CUBIC_MOMENTS_7.length).fill(-1);
+        // Pattern across 7 items: first 3 shifts use fade-out, next 4 shifts use slide-out
+        const TRANSITION_MODES = [
+          "fade",
+          "fade",
+          "fade",
+          "slide",
+          "slide",
+          "slide",
+          "slide"
+        ];
 
-        function buildMomentContent(momentIndex) {
-          const m = CUBIC_MOMENTS_7[momentIndex];
-          const tIdx = Math.floor(Math.random() * m.titles.length);
-          const chosenTitle = m.titles[tIdx] !== m.titles[lastTitleIdx[momentIndex]]
-            ? m.titles[tIdx]
-            : m.titles[(tIdx + 1) % m.titles.length];
-          lastTitleIdx[momentIndex] = tIdx;
+        let currentIdx = 0;
+        let stepCount = 0;
+        const lastTitle = new Array(ENDING_WELCOME_ITEMS.length).fill(-1);
+        const lastP1 = new Array(ENDING_WELCOME_ITEMS.length).fill(-1);
+        const lastP2 = new Array(ENDING_WELCOME_ITEMS.length).fill(-1);
 
-          const p1Raw = pickVariant(m.p1Variants, lastP1Idx[momentIndex]);
-          const p2Raw = pickVariant(m.p2Variants, lastP2Idx[momentIndex]);
-          lastP1Idx[momentIndex] = m.p1Variants.indexOf(p1Raw);
-          lastP2Idx[momentIndex] = m.p2Variants.indexOf(p2Raw);
+        function renderItem(idx) {
+          const item = ENDING_WELCOME_ITEMS[idx];
+          const tPick = chooseFrom(item.titles, lastTitle[idx]);
+          const p1Pick = chooseFrom(item.p1, lastP1[idx]);
+          const p2Pick = chooseFrom(item.p2, lastP2[idx]);
+          lastTitle[idx] = tPick.idx;
+          lastP1[idx] = p1Pick.idx;
+          lastP2[idx] = p2Pick.idx;
 
-          return {
-            tag: `MOMENT ${m.id} OF 7 • ${m.tagBase}`,
-            title: chosenTitle,
-            p1: p1Raw,
-            p2: p2Raw
-          };
+          kickerEl.textContent = item.kicker;
+          titleEl.textContent = tPick.text;
+          parasEl.innerHTML = `<p>${escapeHtml(p1Pick.text)}</p><p>${escapeHtml(p2Pick.text)}</p>`;
         }
 
-        function renderMoment(content) {
-          stepTagEl.textContent = content.tag;
-          titleEl.textContent = content.title;
-          bodyGroupEl.innerHTML = `<p>${escapeHtml(content.p1)}</p><p>${escapeHtml(content.p2)}</p>`;
-        }
+        renderItem(currentIdx);
 
-        function pickNextMomentIndex() {
-          const jump = 1 + Math.floor(Math.random() * (CUBIC_MOMENTS_7.length - 1));
-          return (currentIndex + jump) % CUBIC_MOMENTS_7.length;
-        }
+        function advanceWelcomeItem() {
+          const mode = TRANSITION_MODES[stepCount % TRANSITION_MODES.length];
+          stepCount += 1;
 
-        function rotateAutomatically() {
-          const nextIdx = pickNextMomentIndex();
-          currentIndex = nextIdx;
-          const nextContent = buildMomentContent(nextIdx);
+          // Unpredictable jump across the 7 items
+          const jump = 1 + Math.floor(Math.random() * (ENDING_WELCOME_ITEMS.length - 1));
+          currentIdx = (currentIdx + jump) % ENDING_WELCOME_ITEMS.length;
 
-          const dir = Math.random() >= 0.5 ? 1 : -1;
-          const horizontalTurn = Math.random() >= 0.4;
-          const deltaDeg = (90 + Math.floor(Math.random() * 2) * 90) * dir;
-          const tiltZ = ((Math.random() * 7) - 3.5).toFixed(1);
+          if (mode === "fade") {
+            frame.classList.remove("anim-slide-out", "anim-slide-in-prep");
+            frame.classList.add("anim-fade-out");
 
-          if (horizontalTurn) {
-            spinY += deltaDeg;
+            window.setTimeout(() => {
+              renderItem(currentIdx);
+              frame.classList.remove("anim-fade-out");
+            }, 480);
           } else {
-            spinX += deltaDeg;
+            frame.classList.remove("anim-fade-out", "anim-slide-in-prep");
+            frame.classList.add("anim-slide-out");
+
+            window.setTimeout(() => {
+              renderItem(currentIdx);
+              frame.classList.remove("anim-slide-out");
+              frame.classList.add("anim-slide-in-prep");
+
+              void frame.offsetWidth;
+              requestAnimationFrame(() => {
+                frame.classList.remove("anim-slide-in-prep");
+              });
+            }, 480);
           }
-
-          faceEl.classList.add("is-fading");
-          rotor.style.transform = `translateZ(-36px) rotateX(${spinX}deg) rotateY(${spinY}deg) rotateZ(${tiltZ}deg)`;
-
-          window.setTimeout(() => {
-            renderMoment(nextContent);
-            rotor.style.transform = `translateZ(0px) rotateX(${spinX}deg) rotateY(${spinY}deg) rotateZ(0deg)`;
-            faceEl.classList.remove("is-fading");
-            if (statusNoteEl) {
-              statusNoteEl.textContent = horizontalTurn
-                ? "Automatic 3D rotation active • Horizontal cube shift with fresh wording"
-                : "Automatic 3D rotation active • Vertical cube shift with fresh wording";
-            }
-          }, 420);
         }
 
-        // Seed initial dynamic wording on load too
-        renderMoment(buildMomentContent(0));
-
-        function scheduleAutoSpin() {
-          const waitMs = 6200 + Math.floor(Math.random() * 3400);
+        function scheduleNext() {
+          const delay = 6400 + Math.floor(Math.random() * 3200);
           window.setTimeout(() => {
             if (!document.hidden) {
-              rotateAutomatically();
+              advanceWelcomeItem();
             }
-            scheduleAutoSpin();
-          }, waitMs);
+            scheduleNext();
+          }, delay);
         }
 
-        scheduleAutoSpin();
+        scheduleNext();
       }
 
       // 8. Interactive Ambient Particle Field + Subtle Scroll Parallax
@@ -2148,7 +2083,7 @@
       hydrateBackgroundVideo();
       hydrateDeveloperSpotlights();
       verifySessionHandshake();
-      initSevenFaceUnpredictableCube();
+      initSevenItemWelcomeStage();
       initHalfPageScrollCookiePrompt();
     })();
   </script>
