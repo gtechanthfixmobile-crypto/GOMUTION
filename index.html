@@ -9,14 +9,14 @@
   <title>GOMUTION — Where Builders &amp; Innovators Grow Together</title>
   <meta
     name="description"
-    content="GOMUTION is a trusted creative home where hardware builders, designers, and software creators share original projects, connect with peers, and showcase real work."
+    content="GOMUTION is a welcoming creative home where builders, makers, and creators share original projects, connect with peers, and showcase real work."
   />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="GOMUTION" />
   <meta property="og:title" content="GOMUTION — Where Builders &amp; Innovators Grow Together" />
   <meta
     property="og:description"
-    content="Trusted by over 1.5 million builders worldwide. Discover authentic projects, creator spotlights, and a community built for real progress."
+    content="Discover original projects, creator spotlights, and a welcoming space built for everyday makers."
   />
   <meta property="og:url" content="https://gomution.pages.dev/" />
   <meta property="og:image" content="https://gomution.pages.dev/uploaded_asset/gallery/IMG_20261213_005206_467.png" />
@@ -476,133 +476,6 @@
       margin-top: 10px;
     }
 
-    /* Expanded Interactive Builder Pillars & Description Directory */
-    .expanded-hub-section {
-      padding: 26px 0 10px;
-      border-top: 1px solid var(--idx-border);
-    }
-
-    .pillar-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .pillar-tab-btn {
-      background: rgba(14, 21, 38, 0.88);
-      color: var(--idx-secondary);
-      border: 1px solid var(--idx-border);
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-size: 0.86rem;
-      font-weight: 750;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .pillar-tab-btn.active {
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.55);
-    }
-
-    .pillar-detail-box {
-      background: rgba(14, 21, 38, 0.82);
-      border: 1px solid var(--idx-border);
-      border-radius: var(--idx-radius);
-      padding: 20px;
-      margin-bottom: 22px;
-    }
-
-    .pillar-detail-box h3 {
-      font-size: 1.18rem;
-      color: var(--idx-text);
-      margin-bottom: 8px;
-    }
-
-    .pillar-detail-box p {
-      color: var(--idx-secondary);
-      font-size: 0.94rem;
-      margin-bottom: 12px;
-      max-width: 74ch;
-    }
-
-    .builder-dl-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .builder-dl-card {
-      background: rgba(14, 21, 38, 0.78);
-      border: 1px solid var(--idx-border);
-      border-radius: var(--idx-radius);
-      padding: 16px;
-    }
-
-    .builder-dl-card dt {
-      font-size: 0.96rem;
-      font-weight: 850;
-      color: #67e8f9;
-      margin-bottom: 6px;
-    }
-
-    .builder-dl-card dd {
-      font-size: 0.88rem;
-      color: var(--idx-secondary);
-    }
-
-    .terms-feedback-strip {
-      margin-top: 22px;
-      padding: 20px;
-      border-radius: var(--idx-radius);
-      background: linear-gradient(135deg, rgba(14, 21, 38, 0.95), rgba(21, 32, 56, 0.85));
-      border: 1px solid rgba(6, 182, 212, 0.32);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .terms-feedback-strip h3 {
-      font-size: 1.12rem;
-      color: var(--idx-text);
-      margin-bottom: 4px;
-    }
-
-    .terms-feedback-strip p {
-      font-size: 0.9rem;
-      color: var(--idx-secondary);
-      max-width: 62ch;
-    }
-
-    .strip-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .secondary-pill-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: #67e8f9;
-      background: rgba(6, 182, 212, 0.14);
-      border: 1px solid rgba(6, 182, 212, 0.42);
-    }
-
-    .secondary-pill-link:hover {
-      background: rgba(6, 182, 212, 0.24);
-    }
-
     .journey-stage-area {
       position: relative;
       padding: 24px 0 12px;
@@ -801,6 +674,97 @@
       text-decoration: underline;
     }
 
+    /* Ending 7-Step Unpredictable 3D Cubic Stage (No Extra Box Containers) */
+    .ending-cubic-stage {
+      padding: 28px 0 12px;
+      border-top: 1px solid var(--idx-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .cubic-viewport {
+      width: min(92vw, 560px);
+      height: 220px;
+      perspective: 1100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cubic-rotor {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cubic-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.06) 65%, transparent 100%);
+    }
+
+    .cubic-step-tag {
+      font-size: 0.74rem;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #67e8f9;
+      margin-bottom: 6px;
+    }
+
+    .cubic-face h3 {
+      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+      font-weight: 900;
+      color: var(--idx-text);
+      margin-bottom: 8px;
+    }
+
+    .cubic-face p {
+      font-size: 0.92rem;
+      color: var(--idx-secondary);
+      max-width: 52ch;
+    }
+
+    .cubic-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--idx-muted);
+    }
+
+    .cubic-trigger-btn {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .cubic-trigger-btn:hover {
+      background: rgba(16, 185, 129, 0.24);
+      transform: translateY(-1px);
+    }
+
     .cookie-banner {
       position: fixed;
       bottom: 20px;
@@ -920,6 +884,9 @@
       .journey-narrative-pane {
         padding-left: 14px;
       }
+      .cubic-viewport {
+        height: 240px;
+      }
     }
   </style>
 </head>
@@ -951,7 +918,7 @@
     <section class="open-hero" aria-labelledby="heroHeading">
       <div class="eyebrow-line">
         <span class="pulse-dot"></span>
-        <span>Over 1.5 million people have trusted us</span>
+        <span>Built for creators, makers &amp; everyday problem solvers</span>
       </div>
 
       <h1 id="heroHeading">
@@ -980,13 +947,13 @@
       </div>
     </section>
 
-    <section class="open-trust-row" aria-label="Community trust highlights">
+    <section class="open-trust-row" aria-label="Community highlights">
       <div class="trust-item">
-        <div class="trust-num">1.5M+</div>
-        <div class="trust-label">Trusted Community</div>
+        <div class="trust-num">Welcoming Space</div>
+        <div class="trust-label">Made for Real Makers</div>
         <p class="trust-text">
-          Over 1.5 million people have trusted us to share projects, discover useful builds, and
-          connect with creators who care about genuine craftsmanship.
+          A clear, calm place to share hands-on projects, explore ideas from fellow builders, and
+          connect with people who value honest effort.
         </p>
       </div>
 
@@ -994,8 +961,8 @@
         <div class="trust-num fancy-accent">True Credit</div>
         <div class="trust-label">Authorship Protected</div>
         <p class="trust-text">
-          Your work stays connected to your name from the moment you publish it, protecting your
-          original effort against careless duplication.
+          Your work stays connected to your name from the moment you share it, helping protect your
+          original ideas and effort.
         </p>
       </div>
 
@@ -1003,8 +970,8 @@
         <div class="trust-num">Real Craft</div>
         <div class="trust-label">Practical &amp; Inspiring</div>
         <p class="trust-text">
-          Every corner of GOMUTION is designed to highlight real progress, clear demonstrations, and
-          helpful ideas you can learn from and apply.
+          Every part of GOMUTION highlights real progress, clear demonstrations, and useful ideas
+          you can learn from and apply.
         </p>
       </div>
     </section>
@@ -1015,21 +982,20 @@
           Featured <span class="fancy-display">Creator Spotlights</span>
         </h2>
         <p id="dynamicSpotlightIntro">
-          Live creator spotlights pulled directly from GOMUTION's database and spotlight
-          controls—displaying active projects, builds, and featured creators in real time.
+          Discover active builds, live showcases, and featured creations shared across GOMUTION in real time.
         </p>
       </div>
 
       <div class="spotlight-toolbar">
         <span class="live-indicator">
           <span class="pulse-dot"></span>
-          <span id="spotlightLiveStatus">Live RTDB Feed Active</span>
+          <span id="spotlightLiveStatus">Live Feed Active</span>
         </span>
         <span id="spotlightLastSync">Syncing...</span>
       </div>
 
       <div class="spotlight-grid" id="spotlightGrid">
-        <div class="spotlight-empty">Loading live creator spotlights...</div>
+        <div class="spotlight-empty">Loading creator spotlights...</div>
       </div>
     </section>
 
@@ -1039,10 +1005,9 @@
           Why We Built This, <span class="fancy-display">What We Do</span> &amp; Why It Matters
         </h2>
         <p id="dynamicPurposeIntro">
-          We sponsored and built GOMUTION because talented people deserve a dependable place where
-          real skill, patience, and creativity count. Our aim is not to overwhelm you with confusion,
-          but to give you a clear, encouraging environment where you can start small, improve steadily,
-          and share what you make with confidence.
+          We built GOMUTION because talented people deserve a dependable place where real skill,
+          patience, and creativity count. Our goal is to give you a clear, encouraging space where
+          you can start small, improve steadily, and share what you make with confidence.
         </p>
       </div>
 
@@ -1050,56 +1015,51 @@
         <div class="deep-story-item">
           <h3>Our Goal: Giving Genuine Creators a Fair Stage</h3>
           <p>
-            Many bright minds start with big ideas—a custom device built from salvaged parts, a
-            helpful tool written late at night, or a clever solution to a daily challenge—without a
-            clear place to show it off. Our goal is to bridge that gap so you do not have to shout
-            over endless distractions just to be noticed by people who appreciate quality.
+            Many people start with practical ideas—a custom device built from parts at hand, a
+            helpful tool made late at night, or a clever fix for an everyday task—without a clear
+            place to show it. Our goal is to give those projects a clean stage where people who care
+            about quality can discover them.
           </p>
           <p>
-            As you explore and grow on GOMUTION, every step is meant to help you turn rough concepts
-            into complete, shareable achievements that speak for themselves.
+            As you explore and grow on GOMUTION, every step helps you turn early ideas into complete,
+            shareable work you can be proud of.
           </p>
         </div>
 
         <div class="deep-story-item">
           <h3>Our Advantage: Credit That Belongs to the Builder</h3>
           <p>
-            One of the strongest advantages of being part of GOMUTION is how seriously we treat
-            original work. When you share a build or creation here, it is recorded with your identity
-            so others can see where the work came from and who put in the effort to bring it to life.
+            When you share a build or creation here, it stays linked to your identity so visitors can
+            see where the work came from and who put in the time to bring it together.
           </p>
           <p>
-            Instead of rewarding empty tricks or rushed copycats, our platform highlights thoughtful,
-            authentic work that helps both the creator and anyone learning from the project.
+            Instead of rewarding rushed copycats, GOMUTION highlights thoughtful, original work that
+            helps both the creator and anyone learning from the project.
           </p>
         </div>
 
         <div class="deep-story-item">
           <h3>What You Can Do Here: Watch, Learn, Connect &amp; Showcase</h3>
           <p>
-            GOMUTION brings together project viewing, direct community connection, and creator
-            visibility under one roof. Once you sign up, you can explore demonstrations, exchange
-            practical insights with fellow builders, and grow alongside a community that values
-            hands-on learning.
+            GOMUTION brings project showcases, community connection, and creator visibility together in
+            one place. Once you create your account, you can explore builds, exchange helpful notes
+            with peers, and grow alongside other makers.
           </p>
           <p>
-            For creators ready to promote their own products, services, or inventions, our premium
-            spotlight option lets your work stand out directly on the front page in front of new
-            visitors every day.
+            When you are ready to promote your own creations, products, or builds, featured spotlights
+            help your work stand out directly in front of visitors.
           </p>
         </div>
 
         <div class="deep-story-item">
-          <h3>Why We Sponsor &amp; Maintain This Platform</h3>
+          <h3>Why We Keep This Space Growing</h3>
           <p>
-            Building and running a reliable creative home takes steady care, ongoing improvements, and
-            a commitment to keeping the experience clean and welcoming. We invest in this platform
-            because strong communities grow when creators have a safe, organized space to test ideas,
-            encourage one another, and build a reputation they are proud of.
+            Keeping a creative platform helpful and welcoming takes steady care and regular updates.
+            We maintain GOMUTION so builders have a clear, organized place to test ideas, encourage
+            one another, and share work that matters.
           </p>
           <p>
-            Take your time reading through what is here, explore each part of the journey below, and
-            join us whenever you are ready to start building your mark.
+            Take your time exploring the journey below, and join in whenever you are ready to start.
           </p>
         </div>
       </div>
@@ -1113,9 +1073,8 @@
           Explore How <span class="fancy-display">Your Journey</span> Unfolds
         </h2>
         <p>
-          Select any stage along the path below to read a full breakdown of how a new visitor steps
-          into GOMUTION, shares original work, collaborates with fellow builders, and promotes
-          standout creations to the wider community.
+          Tap any step below to see how a new visitor joins GOMUTION, shares original work,
+          connects with fellow creators, and highlights standout projects.
         </p>
       </div>
 
@@ -1164,25 +1123,23 @@
           <div class="narrative-prose" id="stageProse">
             <p>
               Every meaningful journey on GOMUTION begins with creating your personal creator account.
-              Rather than wandering through crowded spaces anonymously, signing up gives you a
-              recognized home of your own—complete with your chosen handle, profile identity, and a
-              permanent record of everything you build.
+              Signing up gives you a recognized space of your own—complete with your chosen handle,
+              profile identity, and a record of what you build.
             </p>
             <p>
-              The registration flow is straightforward and welcoming. Within moments, your profile
-              is ready to carry your work across every section of the platform, ensuring that from
-              day one, people know who you are and what you stand for as a maker.
+              Getting started is simple and welcoming. Right away, your profile is ready to carry your
+              work across the platform so people know who you are and what you make.
             </p>
           </div>
 
           <div class="narrative-highlights" id="stageHighlights">
             <div class="highlight-point">
               <strong>Your Permanent Handle</strong>
-              <span>A single recognizable name tied to every project and conversation you start.</span>
+              <span>A clear name tied to every project and conversation you start.</span>
             </div>
             <div class="highlight-point">
-              <strong>Seamless Continuity</strong>
-              <span>Move effortlessly between exploring demonstrations, messaging peers, and managing builds.</span>
+              <strong>Smooth Continuity</strong>
+              <span>Move easily between exploring builds, chatting with peers, and managing your work.</span>
             </div>
           </div>
 
@@ -1193,72 +1150,33 @@
       </div>
     </section>
 
-    <section class="expanded-hub-section" id="expandedBuilderHub" aria-labelledby="expandedHubHeading">
-      <div class="open-section-head">
-        <h2 id="expandedHubHeading">
-          Inside the <span class="fancy-display">GOMUTION Builder</span> Ecosystem
+    <section class="ending-cubic-stage" id="endingCubicStage" aria-labelledby="cubicStageHeading">
+      <div class="open-section-head" style="text-align: center; margin-bottom: 4px;">
+        <h2 id="cubicStageHeading">
+          Seven <span class="fancy-display">Living Moments</span> in Motion
         </h2>
         <p>
-          Spend time exploring how makers test ideas, share practical builds, protect attribution,
-          and use live storage and community channels across GOMUTION.
+          Watch the 3D cubic display shift through seven distinct builder messages with unpredictable
+          next-step transitions as time passes.
         </p>
       </div>
 
-      <div class="pillar-tabs" role="tablist" aria-label="Builder ecosystem pillars">
-        <button type="button" class="pillar-tab-btn active" data-pillar="hardware">Hardware &amp; Electronics</button>
-        <button type="button" class="pillar-tab-btn" data-pillar="software">Software &amp; Web Craft</button>
-        <button type="button" class="pillar-tab-btn" data-pillar="attribution">Credit &amp; Trust</button>
-        <button type="button" class="pillar-tab-btn" data-pillar="feedback">Feedback &amp; Reach</button>
+      <div class="cubic-viewport" aria-live="polite">
+        <div class="cubic-rotor" id="cubicRotor">
+          <div class="cubic-face" id="cubicFace">
+            <span class="cubic-step-tag" id="cubicStepTag">CUBE 1 OF 7 • ORIGINAL WORK</span>
+            <h3 id="cubicTitle">Every Build Starts With a Spark</h3>
+            <p id="cubicBody">
+              Small experiments, rough sketches, and honest trial-and-error are where every great
+              project begins.
+            </p>
+          </div>
+        </div>
       </div>
 
-      <div class="pillar-detail-box" id="pillarDetailBox">
-        <h3 id="pillarTitle">Hardware &amp; Electronics Workbench Culture</h3>
-        <p id="pillarBody">
-          From testing circuits on breadboards and measuring voltage rails to building custom enclosures
-          and mechanical prototypes, GOMUTION celebrates practical engineering and honest documentation
-          of how a build actually works.
-        </p>
-        <p id="pillarExtra" style="color: var(--idx-muted); font-size: 0.88rem; margin-bottom: 0;">
-          Tip: Always share clear circuit notes, safe power limits, and real test observations so fellow
-          builders can learn safely.
-        </p>
-      </div>
-
-      <dl class="builder-dl-grid">
-        <div class="builder-dl-card">
-          <dt>Builder Identity &amp; Handles</dt>
-          <dd>Keep a consistent creator identity across streams, spotlights, and community discussions so followers always recognize your work.</dd>
-        </div>
-        <div class="builder-dl-card">
-          <dt>Real-Time Spotlights</dt>
-          <dd>Featured creations sync live from GOMUTION's database so new visitors can explore active builds and showcases.</dd>
-        </div>
-        <div class="builder-dl-card">
-          <dt>Storage &amp; Cookie Consent</dt>
-          <dd>Once you scroll past half of the page, our consent prompt lets you enable storage preferences smoothly across sessions.</dd>
-        </div>
-        <div class="builder-dl-card">
-          <dt>Transparent Rules &amp; Feedback</dt>
-          <dd>Read clear community terms and share suggestions, bug reports, or ideas anytime through our dedicated Terms &amp; Feedback page.</dd>
-        </div>
-      </dl>
-
-      <div class="terms-feedback-strip" id="termsAndFeedbackHub">
-        <div>
-          <h3>Terms, Conditions &amp; Community Feedback</h3>
-          <p>
-            Review GOMUTION's full interactive Terms &amp; Conditions, verify official contact channels,
-            or submit direct feedback to help improve the platform.
-          </p>
-        </div>
-        <div class="strip-actions">
-          <a class="secondary-pill-link" href="/users_page_assets/All_terms&conditions&%20feedback/terms.html">
-            Open Terms &amp; Conditions
-          </a>
-          <a class="signup-cta" href="/users_page_assets/All_terms&conditions&%20feedback/terms.html#feedbackHeading">
-            Send Feedback
-          </a>
-        </div>
+      <div class="cubic-meta-bar">
+        <span id="cubicMotionLabel">Next shift: Unpredictable</span>
+        <button type="button" class="cubic-trigger-btn" id="cubicNextBtn">Spin Next Face</button>
       </div>
     </section>
   </main>
@@ -1279,7 +1197,6 @@
     <div class="idx-footer-inner">
       <div>&copy; <span id="idxYear">2026</span> GOMUTION. All rights reserved.</div>
       <div class="footer-links">
-        <span>Over 1.5 million people have trusted us</span>
         <a href="/users_page_assets/All_terms&conditions&%20feedback/terms.html" id="footerTermsLink">Terms &amp; Conditions</a>
         <a href="/users_page_assets/All_terms&conditions&%20feedback/terms.html#feedbackHeading" id="footerFeedbackLink">Feedback</a>
       </div>
@@ -1310,7 +1227,6 @@
         try { C.ensureBrandAssets(); } catch (_e) {}
       }
 
-      // Unified RTDB reader: prefers GomutionCore.rtdb when available, with REST fallback
       async function readRtdb(path) {
         const clean = String(path || "").replace(/^\/+/, "").replace(/\.json$/i, "");
         if (C && typeof C.rtdb === "function") {
@@ -1432,7 +1348,7 @@
         }
       }
 
-      // 3. Dynamic Copy Rotation
+      // 3. Dynamic Copy Rotation (User-Friendly & Authentic)
       const COPY_VARIANTS = [
         {
           heroHtml: `
@@ -1449,43 +1365,43 @@
             </p>
           `,
           spotlightIntro:
-            "Live creator spotlights pulled directly from GOMUTION's database and spotlight controls—displaying active projects, builds, and featured creators in real time.",
+            "Explore active builds, live showcases, and featured creations shared across GOMUTION right now.",
           purposeIntro:
-            "We sponsored and built GOMUTION because talented people deserve a dependable place where real skill, patience, and creativity count. Our aim is not to overwhelm you with confusion, but to give you a clear, encouraging environment where you can start small, improve steadily, and share what you make with confidence."
+            "We built GOMUTION because talented people deserve a dependable place where real skill, patience, and creativity count. Our aim is to give you a clear, encouraging space where you can start small, improve steadily, and share what you make with confidence."
         },
         {
           heroHtml: `
             <p>
               Step into GOMUTION, a space created for builders, makers, and thinkers who care about
-              producing work that actually helps people. From practical hardware prototypes to clean,
-              useful web tools, this is where honest effort meets an attentive audience.
+              making things that genuinely help people. From hands-on builds to useful digital tools,
+              this is where honest effort meets an attentive audience.
             </p>
             <p>
-              We built this platform so original work keeps its rightful name and makers have a steady
-              place to share what they learn, trade helpful feedback, and grow step by step.
+              We built this space so original work keeps its rightful name and makers have a steady
+              place to share what they learn, exchange helpful notes, and grow step by step.
             </p>
           `,
           spotlightIntro:
-            "Discover active builds, live streams, and featured creator items synced straight from GOMUTION's real-time database.",
+            "See active creator builds and featured showcases appearing live on GOMUTION.",
           purposeIntro:
-            "GOMUTION exists to support dedicated creators who want a calm, trustworthy place to showcase what they build, gain fair recognition, and connect with others on the same journey."
+            "GOMUTION exists to support dedicated creators who want a calm, trustworthy place to share what they build, keep their credit intact, and connect with others."
         },
         {
           heroHtml: `
             <p>
-              GOMUTION is built for everyday inventors and creators who want their projects to be
-              understood, respected, and shared in the right place. Whether you are refining a new
-              build or launching a helpful creation, you belong in a community that values real work.
+              GOMUTION is made for everyday creators who want their projects understood, respected, and
+              seen by people who appreciate real craft. Whether you are finishing a new build or
+              starting fresh, you belong in a community that values real work.
             </p>
             <p>
-              Every project shared here stays linked to its creator, helping you build trust, attract
-              genuine interest, and move forward with confidence.
+              Every project shared here stays linked to its creator, helping you build trust and move
+              forward with confidence.
             </p>
           `,
           spotlightIntro:
-            "Explore live creator spotlights and active community builds updated continuously from GOMUTION's database.",
+            "Browse live creator spotlights and active work shared by members of the GOMUTION community.",
           purposeIntro:
-            "Our purpose in sponsoring and building GOMUTION is straightforward: protect original creators, highlight practical value, and make it easy for good ideas to find their place."
+            "Our purpose in building GOMUTION is straightforward: protect original creators, highlight practical value, and help good ideas be seen."
         }
       ];
 
@@ -1509,7 +1425,7 @@
         if (purposeIntroEl) purposeIntroEl.textContent = chosen.purposeIntro;
       }
 
-      // 4. Hydrate Background Video from Firebase RTDB with smooth fallback
+      // 4. Hydrate Background Video
       let currentBgVideoSrc = "";
       async function hydrateBackgroundVideo() {
         const vid = document.getElementById("bgVideo");
@@ -1536,7 +1452,7 @@
         }
       }
 
-      // 5. Live Creator Spotlights Engine (RTDB gomution/config/introSpotlights + gomution/streams)
+      // 5. Live Creator Spotlights Engine
       function normalizeSpotlightEntries(rawSpotlights, rawStreams) {
         const items = [];
 
@@ -1562,7 +1478,7 @@
                 badge: stream.badge || "Live Build",
                 title: stream.title || stream.name || "Active Creator Build",
                 creator: `@${handleRaw}`,
-                description: stream.description || stream.summary || stream.notes || "Published live on GOMUTION stream.",
+                description: stream.description || stream.summary || stream.notes || "Shared live on GOMUTION stream.",
                 imageUrl: stream.thumbnailUrl || stream.imageUrl || stream.coverUrl || DEFAULT_IMAGE,
                 ctaText: "Open in Stream",
                 ctaUrl: STREAM_PAGE_URL
@@ -1573,7 +1489,7 @@
         return items.slice(0, 6);
       }
 
-      function renderSpotlights(items, sourceLabel = "Live RTDB") {
+      function renderSpotlights(items, sourceLabel = "Live Feed") {
         const grid = document.getElementById("spotlightGrid");
         const statusEl = document.getElementById("spotlightLiveStatus");
         const syncEl = document.getElementById("spotlightLastSync");
@@ -1581,7 +1497,7 @@
 
         const list = Array.isArray(items) ? items : [];
         if (statusEl) {
-          statusEl.textContent = list.length > 0 ? `${sourceLabel} (${list.length} active)` : "Live RTDB Connected";
+          statusEl.textContent = list.length > 0 ? `${sourceLabel} (${list.length} active)` : "Live Feed Connected";
         }
         if (syncEl) {
           syncEl.textContent = `Updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
@@ -1590,8 +1506,8 @@
         if (list.length === 0) {
           grid.innerHTML = `
             <div class="spotlight-empty">
-              No spotlight items are currently published in Firebase RTDB yet. Publish a build on
-              <strong>stream.html</strong> or update <code>gomution/config/introSpotlights</code> to see it appear live here.
+              No spotlight items are published yet. New builds shared on <strong>stream.html</strong>
+              or featured spotlights will appear here automatically.
             </div>
           `;
           return;
@@ -1601,7 +1517,7 @@
           const title = escapeHtml(item.title || "Featured Creator Showcase");
           const rawCreator = String(item.creator || item.handle || "gomution_creator").replace(/^@+/, "");
           const creator = escapeHtml(`@${rawCreator}`);
-          const desc = escapeHtml(item.description || item.summary || "Live project shared by a GOMUTION member.");
+          const desc = escapeHtml(item.description || item.summary || "Project shared by a GOMUTION member.");
           const badge = escapeHtml(item.badge || "Live Spotlight");
           const rawImg = isSafeUrl(item.imageUrl) ? item.imageUrl.trim() : DEFAULT_IMAGE;
           const img = escapeHtml(rawImg);
@@ -1630,7 +1546,7 @@
           if (cachedRaw) {
             const cachedList = JSON.parse(cachedRaw);
             if (Array.isArray(cachedList) && cachedList.length > 0) {
-              renderSpotlights(cachedList, "Cached Live Feed");
+              renderSpotlights(cachedList, "Cached Feed");
             }
           }
         } catch (_e) {}
@@ -1641,14 +1557,13 @@
         ]);
 
         const combined = normalizeSpotlightEntries(rawSpotlights, rawStreams);
-        renderSpotlights(combined, "Live RTDB Feed");
+        renderSpotlights(combined, "Live Feed");
 
         try {
           window.localStorage?.setItem(LOCAL_SPOTLIGHTS_KEY, JSON.stringify(combined));
         } catch (_e) {}
       }
 
-      // Cross-tab BroadcastChannel + live polling when visible
       if (syncChannel) {
         syncChannel.onmessage = (ev) => {
           if (ev.data?.type === "PAGE_CONTROLS_UPDATED" && ev.data.controls) {
@@ -1697,7 +1612,7 @@
         if (session.sessionToken) {
           const remoteToken = await readRtdb(`users/${handle}/sessionToken`);
           if (remoteToken && String(remoteToken) === String(session.sessionToken)) {
-            statusEl.innerHTML = `Welcome back, <strong>@${escapeHtml(handle)}</strong> &bull; Session verified`;
+            statusEl.innerHTML = `Welcome back, <strong>@${escapeHtml(handle)}</strong> &bull; Session active`;
             return;
           }
         }
@@ -1713,17 +1628,17 @@
           title: "Claim Your Personal Builder Identity",
           glow: "radial-gradient(circle at 18% 35%, rgba(16, 185, 129, 0.16), transparent 64%)",
           prose: [
-            "Every meaningful journey on GOMUTION begins with creating your personal creator account. Rather than wandering through crowded spaces anonymously, signing up gives you a recognized home of your own—complete with your chosen handle, profile identity, and a permanent record of everything you build.",
-            "The registration flow is straightforward and welcoming. Within moments, your profile is ready to carry your work across every section of the platform, ensuring that from day one, people know who you are and what you stand for as a maker."
+            "Every meaningful journey on GOMUTION begins with creating your personal creator account. Signing up gives you a recognized space of your own—complete with your chosen handle, profile identity, and a record of what you build.",
+            "Getting started is simple and welcoming. Right away, your profile is ready to carry your work across the platform so people know who you are and what you make."
           ],
           highlights: [
             {
               title: "Your Permanent Handle",
-              detail: "A single recognizable name tied to every project and conversation you start."
+              detail: "A clear name tied to every project and conversation you start."
             },
             {
-              title: "Seamless Continuity",
-              detail: "Move effortlessly between exploring demonstrations, messaging peers, and managing builds."
+              title: "Smooth Continuity",
+              detail: "Move easily between exploring builds, chatting with peers, and managing your work."
             }
           ],
           nextKey: "share",
@@ -1732,20 +1647,20 @@
         share: {
           order: 1,
           kicker: "STAGE 02 • PUBLISHING CRAFT",
-          title: "Publish Your Work With Protected Credit",
+          title: "Publish Your Work With Full Credit",
           glow: "radial-gradient(circle at 45% 28%, rgba(6, 182, 212, 0.17), transparent 64%)",
           prose: [
-            "Once inside, you can showcase the projects you have built—whether that is a custom circuit wired on your workbench, a mechanical prototype, or a helpful software application. Each upload preserves your authorship clearly so viewers immediately recognize the original mind behind the creation.",
-            "Instead of letting thoughtful work get drowned out by recycled copies, GOMUTION protects your contribution and helps serious learners appreciate the steps, tools, and care that went into making it work."
+            "Once inside, you can share the projects you have built—whether that is a circuit wired on your bench, a hands-on prototype, or a helpful digital creation. Each post keeps your authorship clear so viewers see who made it.",
+            "Instead of letting original work get lost among copies, GOMUTION helps protect your credit and lets people appreciate the effort behind your build."
           ],
           highlights: [
             {
-              title: "Verified Authorship",
-              detail: "Your creations stay visibly linked to your profile whenever people watch or share them."
+              title: "Clear Authorship",
+              detail: "Your creations stay linked to your profile when people watch or share them."
             },
             {
-              title: "Clear Project Stories",
-              detail: "Present videos, photos, and practical build notes in a clean, distraction-free view."
+              title: "Honest Project Stories",
+              detail: "Share visuals and practical notes in a clean, easy-to-read view."
             }
           ],
           nextKey: "connect",
@@ -1757,17 +1672,17 @@
           title: "Exchange Ideas & Grow With Fellow Builders",
           glow: "radial-gradient(circle at 68% 45%, rgba(52, 211, 153, 0.16), transparent 64%)",
           prose: [
-            "Progress accelerates when you are surrounded by people who understand the effort behind real problem solving. On GOMUTION, you can follow active creators, ask practical questions about how a project was constructed, and receive constructive feedback on your own builds.",
-            "Whether you are troubleshooting a tricky design or celebrating a breakthrough milestone, direct community interaction turns solitary tinkering into shared momentum."
+            "Growing feels easier when you are around people who understand real problem solving. On GOMUTION, you can follow active creators, ask practical questions about how builds work, and trade helpful feedback.",
+            "Whether you are fixing a tricky design or finishing a new milestone, sharing notes with peers turns everyday effort into steady progress."
           ],
           highlights: [
             {
-              title: "Direct Builder Dialogue",
-              detail: "Reach out to fellow makers to compare methods, share tips, and spark new collaborations."
+              title: "Helpful Peer Exchange",
+              detail: "Compare ideas, ask questions, and learn from other makers."
             },
             {
-              title: "Supportive Recognition",
-              detail: "Helpful builds rise through genuine community appreciation rather than empty noise."
+              title: "Genuine Appreciation",
+              detail: "Useful projects stand out through real interest rather than empty noise."
             }
           ],
           nextKey: "promote",
@@ -1776,20 +1691,20 @@
         promote: {
           order: 3,
           kicker: "STAGE 04 • GROWTH & REACH",
-          title: "Showcase Standout Products Right on the Front Page",
+          title: "Showcase Standout Work Right on the Front Page",
           glow: "radial-gradient(circle at 82% 32%, rgba(245, 158, 11, 0.16), transparent 64%)",
           prose: [
-            "When you are ready to introduce a finished product, kit, or service to a wider audience, our premium creator spotlight gives your work prime visibility right here on the introduction page. Every new visitor arriving at GOMUTION sees featured creator offerings before they even step inside.",
-            "This turns your hard work into real opportunity—helping independent inventors, developers, and small studios reach genuine supporters without complicated marketing hurdles."
+            "When you are ready to share a finished build, product, or creation with more visitors, featured spotlights help put your work right in front of people arriving on the page.",
+            "That gives independent makers a clear way to be seen without complicated setup."
           ],
           highlights: [
             {
               title: "Front-Page Visibility",
-              detail: "Your product card appears directly to incoming visitors exploring the platform."
+              detail: "Featured items appear directly where new visitors can see them."
             },
             {
-              title: "Live Spotlight Updates",
-              detail: "Managed cleanly through spotlight controls so featured listings stay accurate."
+              title: "Fresh Live Updates",
+              detail: "Showcases stay current as new builds and spotlights are added."
             }
           ],
           nextKey: "join",
@@ -1872,48 +1787,114 @@
         });
       }
 
-      // 7b. Expanded Ecosystem Pillar Switcher
-      const ECOSYSTEM_PILLARS = {
-        hardware: {
-          title: "Hardware & Electronics Workbench Culture",
-          body: "From testing circuits on breadboards and measuring voltage rails to building custom enclosures and mechanical prototypes, GOMUTION celebrates practical engineering and honest documentation of how a build actually works.",
-          extra: "Tip: Always share clear circuit notes, safe power limits, and real test observations so fellow builders can learn safely."
+      // 7b. Ending 7-Face Unpredictable 3D Cubic Display Logic
+      const CUBIC_FACES_7 = [
+        {
+          tag: "CUBE 1 OF 7 • FIRST SPARK",
+          title: "Every Build Starts With a Spark",
+          body: "Small experiments, rough sketches, and honest trial-and-error are where real projects begin."
         },
-        software: {
-          title: "Software, Web & Mobile Craft",
-          body: "Whether you build fast single-file web interfaces, interactive tools, or real-time connected apps, GOMUTION gives creators a dedicated place to showcase working software and collaborate with peers.",
-          extra: "Tip: Keep interfaces responsive, clear, and accessible across both desktop and mobile screens."
+        {
+          tag: "CUBE 2 OF 7 • HONEST CREDIT",
+          title: "Your Name Stays With Your Work",
+          body: "Original ideas and practical builds belong to the creator who took the time to shape them."
         },
-        attribution: {
-          title: "Protected Credit & Builder Trust",
-          body: "Every project and showcase on GOMUTION is designed to keep your creator identity visible and respected so your effort, experiments, and original ideas stand on solid ground.",
-          extra: "Tip: Review our Terms & Conditions to see how authorship, community standards, and data sync work."
+        {
+          tag: "CUBE 3 OF 7 • HANDS-ON CRAFT",
+          title: "Learning by Doing Every Day",
+          body: "Testing, adjusting, and refining turns curiosity into real skill you can count on."
         },
-        feedback: {
-          title: "Community Feedback & Continuous Growth",
-          body: "Great platforms improve when builders share real observations, suggestions, and bug reports. Use our Feedback section to tell us what works well and what you want to see next.",
-          extra: "Tip: Include helpful details when reporting an issue or suggesting a new feature."
+        {
+          tag: "CUBE 4 OF 7 • SHARED GROWTH",
+          title: "Builders Lifting Builders Up",
+          body: "Helpful notes and shared lessons make the whole creative journey stronger."
+        },
+        {
+          tag: "CUBE 5 OF 7 • CLEAR SHOWCASES",
+          title: "Show Work Without the Clutter",
+          body: "Present what you make clearly so visitors can see your project at its best."
+        },
+        {
+          tag: "CUBE 6 OF 7 • OPEN VOICES",
+          title: "Your Feedback Shapes What Comes Next",
+          body: "Share ideas, spot rough edges, and help guide how the platform grows."
+        },
+        {
+          tag: "CUBE 7 OF 7 • KEEP MOVING",
+          title: "From First Idea to Next Creation",
+          body: "Every finished build opens the door to your next project, discovery, and milestone."
         }
-      };
+      ];
 
-      const pillarTitleEl = document.getElementById("pillarTitle");
-      const pillarBodyEl = document.getElementById("pillarBody");
-      const pillarExtraEl = document.getElementById("pillarExtra");
+      function initSevenFaceUnpredictableCube() {
+        const rotor = document.getElementById("cubicRotor");
+        const stepTagEl = document.getElementById("cubicStepTag");
+        const titleEl = document.getElementById("cubicTitle");
+        const bodyEl = document.getElementById("cubicBody");
+        const motionLabelEl = document.getElementById("cubicMotionLabel");
+        const nextBtn = document.getElementById("cubicNextBtn");
+        if (!rotor || !stepTagEl || !titleEl || !bodyEl) return;
 
-      document.querySelectorAll(".pillar-tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const key = btn.dataset.pillar;
-          const info = ECOSYSTEM_PILLARS[key];
-          if (!info) return;
+        let currentIndex = 0;
+        let spinAngleX = 0;
+        let spinAngleY = 0;
 
-          document.querySelectorAll(".pillar-tab-btn").forEach((b) => {
-            b.classList.toggle("active", b === btn);
+        function pickUnpredictableNextIndex() {
+          if (CUBIC_FACES_7.length <= 1) return 0;
+          // Non-linear / unpredictable step jump (avoids simple +1 loop)
+          const jump = 1 + Math.floor(Math.random() * (CUBIC_FACES_7.length - 1));
+          return (currentIndex + jump) % CUBIC_FACES_7.length;
+        }
+
+        function spinToFace(targetIndex) {
+          currentIndex = ((targetIndex % CUBIC_FACES_7.length) + CUBIC_FACES_7.length) % CUBIC_FACES_7.length;
+          const face = CUBIC_FACES_7[currentIndex];
+
+          const useVerticalAxis = Math.random() >= 0.45;
+          const direction = Math.random() >= 0.5 ? 1 : -1;
+          const stepDeg = (90 + Math.floor(Math.random() * 3) * 90) * direction;
+
+          if (useVerticalAxis) {
+            spinAngleY += stepDeg;
+          } else {
+            spinAngleX += stepDeg;
+          }
+
+          const tiltZ = ((Math.random() * 8) - 4).toFixed(1);
+          rotor.style.transform = `scale(0.95) rotateX(${spinAngleX}deg) rotateY(${spinAngleY}deg) rotateZ(${tiltZ}deg)`;
+
+          window.setTimeout(() => {
+            stepTagEl.textContent = face.tag;
+            titleEl.textContent = face.title;
+            bodyEl.textContent = face.body;
+            rotor.style.transform = `scale(1) rotateX(${spinAngleX}deg) rotateY(${spinAngleY}deg) rotateZ(0deg)`;
+            if (motionLabelEl) {
+              motionLabelEl.textContent = useVerticalAxis
+                ? "Axis shift: Horizontal 3D turn"
+                : "Axis shift: Vertical 3D flip";
+            }
+          }, 260);
+        }
+
+        if (nextBtn) {
+          nextBtn.addEventListener("click", () => {
+            spinToFace(pickUnpredictableNextIndex());
           });
-          if (pillarTitleEl) pillarTitleEl.textContent = info.title;
-          if (pillarBodyEl) pillarBodyEl.textContent = info.body;
-          if (pillarExtraEl) pillarExtraEl.textContent = info.extra;
-        });
-      });
+        }
+
+        // Unpredictable interval between 3.6s and 6.4s so timing is never fixed
+        function scheduleNextUnpredictableSpin() {
+          const delayMs = 3600 + Math.floor(Math.random() * 2800);
+          window.setTimeout(() => {
+            if (!document.hidden) {
+              spinToFace(pickUnpredictableNextIndex());
+            }
+            scheduleNextUnpredictableSpin();
+          }, delayMs);
+        }
+
+        scheduleNextUnpredictableSpin();
+      }
 
       // 8. Interactive Ambient Particle Field + Subtle Scroll Parallax
       function initAmbientVisuals() {
@@ -2025,6 +2006,7 @@
       hydrateBackgroundVideo();
       hydrateDeveloperSpotlights();
       verifySessionHandshake();
+      initSevenFaceUnpredictableCube();
       initHalfPageScrollCookiePrompt();
     })();
   </script>
