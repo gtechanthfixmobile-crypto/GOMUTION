@@ -1,142 +1,183 @@
 {
   "platform": "GOMUTION",
-  "version": "2.0",
+  "version": "3.0",
   "targetRedirect": "/index.html",
   "firebasePaths": {
     "feedbackAndReports": "gomution/feedbackReports",
     "termsAcceptances": "gomution/termsAcceptances",
     "platformStatus": "gomution/platformStatus"
   },
-  "creatorAttribution": {
-    "platformName": "GOMUTION",
-    "tiktokHandle": "@gomution",
-    "authorshipEnforced": true
+  "tiktok": {
+    "handle": "@gomution",
+    "profileUrl": "https://www.tiktok.com/@gomution"
   },
   "reportCategories": [
     {
-      "id": "credit-theft",
-      "label": "Missing or Stolen Creator Credit",
-      "group": "Content & Credit",
-      "description": "Someone shared a build, idea, or media without proper credit or claimed original work as their own."
+      "id": "credit-missing",
+      "label": "Missing or Uncredited Creator Work",
+      "group": "Creator Credit",
+      "description": "A project, video, or idea was shared without naming the original creator."
     },
     {
-      "id": "tiktok-media-link",
-      "label": "TikTok & External Media Attribution Issue",
-      "group": "Content & Credit",
-      "description": "Linked TikTok videos, clips, or external builds need credit verification or source correction."
+      "id": "stolen-work",
+      "label": "Someone Claimed My Work as Theirs",
+      "group": "Creator Credit",
+      "description": "Someone posted your build, design, or video and presented it as their own."
     },
     {
-      "id": "spam-bot",
-      "label": "Spam, Repetitive Links, or Bot Activity",
-      "group": "Community Conduct",
-      "description": "Unwanted promotional links, repetitive flooding, or automated behavior."
+      "id": "tiktok-link-issue",
+      "label": "TikTok Video or Profile Link Issue",
+      "group": "Creator Credit",
+      "description": "A shared TikTok clip or profile link needs proper credit or a corrected link."
+    },
+    {
+      "id": "spam-links",
+      "label": "Spam or Repeated Unwanted Posts",
+      "group": "Community Safety",
+      "description": "Someone is flooding the space with repeated messages or unrelated links."
     },
     {
       "id": "harassment",
-      "label": "Harassment, Abuse, or Unfair Attacks",
-      "group": "Community Conduct",
-      "description": "Disrespectful behavior, personal attacks, or targeted hostility toward a creator."
+      "label": "Rude Behavior or Personal Attacks",
+      "group": "Community Safety",
+      "description": "Insults, bullying, or disrespectful comments aimed at a member."
     },
     {
-      "id": "thread-hijack",
-      "label": "Off-Topic Disruption or Thread Hijacking",
-      "group": "Community Conduct",
-      "description": "Derailing another builder's discussion or pushing unrelated self-promotion."
+      "id": "off-topic-hijack",
+      "label": "Derailing a Creator's Discussion",
+      "group": "Community Safety",
+      "description": "Taking over someone else's post to advertise unrelated things."
     },
     {
-      "id": "bug-ui",
-      "label": "Page Layout, Scroll, or Display Bug",
-      "group": "Platform & Stability",
-      "description": "Something on the page did not display, scroll, or respond properly on a device."
+      "id": "impersonation",
+      "label": "Fake Account or Name Impersonation",
+      "group": "Account & Profile",
+      "description": "An account is pretending to be you or another known creator."
     },
     {
-      "id": "sync-delay",
-      "label": "Firebase Sync or Feed Delay",
-      "group": "Platform & Stability",
-      "description": "Live updates, spotlights, or submitted items did not sync as expected."
+      "id": "account-access",
+      "label": "Trouble Accessing My Profile",
+      "group": "Account & Profile",
+      "description": "You need help signing back in or keeping your profile details safe."
     },
     {
-      "id": "account-handle",
-      "label": "Account Handle or Identity Concern",
-      "group": "Account & Access",
-      "description": "Question or report involving handles, impersonation, or account access."
+      "id": "page-display",
+      "label": "Page Display or Button Not Working",
+      "group": "Experience & Speed",
+      "description": "A button, scroll action, or section looks off or did not respond on your phone."
     },
     {
-      "id": "feature-idea",
-      "label": "Feature Suggestion or Improvement Idea",
-      "group": "Feedback & Ideas",
-      "description": "A constructive idea to make GOMUTION clearer, faster, or more helpful for builders."
+      "id": "slow-loading",
+      "label": "Slow Loading or Delayed Updates",
+      "group": "Experience & Speed",
+      "description": "Posts, replies, or status updates took longer than usual to appear."
     },
     {
-      "id": "other",
-      "label": "Other Feedback or Report",
-      "group": "Feedback & Ideas",
-      "description": "Any other helpful note or report you want reviewed."
+      "id": "unsafe-content",
+      "label": "Unsafe or Harmful Content",
+      "group": "Community Safety",
+      "description": "Content that promotes harm, danger, or breaks community trust."
+    },
+    {
+      "id": "misleading-info",
+      "label": "False or Misleading Project Claims",
+      "group": "Community Safety",
+      "description": "Information shared to trick or mislead other builders and visitors."
+    },
+    {
+      "id": "feature-request",
+      "label": "Idea for a New Feature",
+      "group": "Ideas & Praise",
+      "description": "Share an idea that would make GOMUTION even better for everyone."
+    },
+    {
+      "id": "design-compliment",
+      "label": "Share Appreciation or What You Love",
+      "group": "Ideas & Praise",
+      "description": "Let the team know which parts of GOMUTION you enjoy most."
+    },
+    {
+      "id": "other-topic",
+      "label": "Something Else on Your Mind",
+      "group": "Ideas & Praise",
+      "description": "Any other question, concern, or note you want our team to read."
     }
   ],
   "termsCategories": [
     {
-      "category": "Category 1: Account Access & Identity",
+      "id": "cat-account",
+      "category": "1. Your Account & Personal Identity",
+      "subtitle": "How your profile, name, and access stay safe and authentic on GOMUTION.",
       "rules": [
-        "1. You must meet the minimum age requirement or have appropriate permission to use GOMUTION.",
-        "2. Your chosen handle represents your creator identity and must not be used to impersonate others.",
-        "3. Keep your session and account details safe and do not share private access credentials.",
-        "4. Creating duplicate accounts to game visibility, ratings, or moderation is not allowed.",
-        "5. Automated scripts, scrapers, or abusive traffic patterns that strain the platform are prohibited.",
-        "6. Accounts involved in repeated disruption or rule violations may be restricted or suspended."
+        "1. Welcome to GOMUTION. To create an account or participate, you should meet the minimum age required in your region or have permission from a parent or guardian.",
+        "2. Your username represents your identity across GOMUTION, so choose a name that genuinely reflects you.",
+        "3. Never impersonate another creator, brand, or community member, and do not copy someone else's official handle.",
+        "4. You are responsible for keeping your sign-in details private and protecting access to your device.",
+        "5. Please maintain only your genuine profile rather than creating duplicate accounts to boost likes, views, or votes.",
+        "6. Automated bots or mass-posting tools that disrupt normal browsing are not permitted on GOMUTION."
       ]
     },
     {
-      "category": "Category 2: Content Ownership & Creator Credit",
+      "id": "cat-credit",
+      "category": "2. Your Creations & Creator Credit",
+      "subtitle": "Protecting original makers, builds, videos, and official TikTok attribution.",
       "rules": [
-        "7. You keep ownership of your original projects, ideas, and creations shared on GOMUTION.",
-        "8. By sharing work on GOMUTION, you allow the platform to display and deliver it within the app and site.",
-        "9. Creator credit is mandatory—never remove, hide, or alter an original maker's credit.",
-        "10. Never claim another creator's build, circuit, design, code, or media as your own work.",
-        "11. Official TikTok attribution (@gomution and linked creator handles) is respected across shared media.",
-        "12. When referencing outside sources or tutorials, give clear and honest credit where due."
+        "7. Everything original you create and share on GOMUTION remains yours—you keep full ownership of your ideas, builds, and media.",
+        "8. When you post on GOMUTION, you give us permission to display and share your work within the community so others can discover and appreciate it.",
+        "9. Giving proper credit is a core rule here: never erase, crop out, or hide the name of the person who originally made a project.",
+        "10. Never upload another creator's work, design, or video and present it as your own creation.",
+        "11. Official GOMUTION updates and featured creator showcases are linked with our TikTok presence (@gomution); please respect those attributions when sharing.",
+        "12. Whenever your project builds upon someone else's tutorial, circuit, or inspiration, mention them clearly so credit flows fairly."
       ]
     },
     {
-      "category": "Category 3: Community Conduct & Fair Exchange",
+      "id": "cat-community",
+      "category": "3. Respectful Community & Positive Exchange",
+      "subtitle": "Keeping every conversation helpful, welcoming, and focused on real creativity.",
       "rules": [
-        "13. Keep discussions constructive, respectful, and focused on real building and learning.",
-        "14. Harassment, hate speech, threats, or personal attacks are strictly unacceptable.",
-        "15. Do not flood spaces with spam, misleading links, or repetitive promotional noise.",
-        "16. Offer critique to help builders improve rather than to belittle or discourage their effort.",
-        "17. Do not hijack another creator's space or post for unrelated self-promotion.",
-        "18. Respect intellectual property, safety standards, and lawful use across all shared items."
+        "13. Treat fellow builders and visitors with kindness and respect, even when sharing different opinions.",
+        "14. Bullying, insults, hate speech, threats, or targeted harassment have no place on GOMUTION.",
+        "15. Keep discussions relevant and helpful—do not flood comment sections with spam, repetitive links, or unrelated ads.",
+        "16. When offering advice on someone's project, keep your feedback constructive so it helps them grow.",
+        "17. Respect each creator's space by not hijacking their posts to promote unrelated links.",
+        "18. Only share safe, lawful, and trustworthy content that you would feel proud standing behind."
       ]
     },
     {
-      "category": "Category 4: Platform Operations & Stability",
+      "id": "cat-experience",
+      "category": "4. Platform Care & Smooth Experience",
+      "subtitle": "How we keep GOMUTION fresh, reliable, and responsive for everyone.",
       "rules": [
-        "19. GOMUTION may update, refine, change, or pause features to keep the platform healthy and reliable.",
-        "20. Temporary maintenance or connection slowdowns may occur during updates or high traffic.",
-        "21. Content that breaks these rules or harms creator credit may be removed or limited.",
-        "22. Platform status indicators reflect current operational conditions and may update dynamically.",
-        "23. We do not guarantee uninterrupted uptime at every second, though we work steadily toward stability."
+        "19. We regularly improve GOMUTION by adding helpful features, refining visuals, and keeping pages fast and clear.",
+        "20. From time to time, brief updates or maintenance may occur while we roll out improvements.",
+        "21. A subtle status light at the top of the page lets you know at a glance that live services are active.",
+        "22. If any post or link violates community trust or removes creator credit, we may hide or remove it to protect members.",
+        "23. While we work hard for smooth performance every day, occasional network delays outside our control can happen."
       ]
     },
     {
-      "category": "Category 5: Interactive Feedback & Reports",
+      "id": "cat-feedback",
+      "category": "5. Interactive Feedback & Reporting",
+      "subtitle": "How your ideas and reports help shape GOMUTION directly.",
       "rules": [
-        "24. Feedback and reports on GOMUTION are treated as an active way to improve the platform together.",
-        "25. Users can search or pick a report reason from the list and add an optional note before sending.",
-        "26. Submitted feedback and reports are stored in Firebase so they can be reviewed and responded to.",
-        "27. Suggestions shared through feedback may be used to shape future updates without payment claims.",
-        "28. Please keep reports truthful and clear so issues can be understood and addressed quickly."
+        "24. Your voice helps shape GOMUTION—our feedback and reporting space makes it simple to tell us what works or what needs attention.",
+        "25. You can search or choose from fifteen clear topics, add your own note, and receive a personal tracking ID right away.",
+        "26. Your typed note stays saved safely on your device while you write so an accidental refresh never erases your message.",
+        "27. Every report or suggestion you send is logged for our team to review and respond to.",
+        "28. When you share an idea for improving GOMUTION, you allow us to bring that idea to life for the whole community."
       ]
     },
     {
-      "category": "Category 6: Agreement, Enforcement & Review",
+      "id": "cat-agreement",
+      "category": "6. Your Choice, Agreement & Fairness",
+      "subtitle": "Clear terms, fair decisions, and how acceptance works when you finish reading.",
       "rules": [
-        "29. Reading down to the end of the Terms & Conditions and confirming agreement is part of continuing.",
-        "30. Once you confirm the agreement prompt at the bottom, you are returned smoothly to /index.html.",
-        "31. Minor issues may receive a warning or content adjustment, while serious breaches face stricter action.",
-        "32. Decisions made to protect creators and platform integrity are applied consistently.",
-        "33. You may submit an appeal or follow-up note through feedback if you believe an action needs review.",
-        "34. Continuing to use GOMUTION means you accept the current Terms & Conditions in effect."
+        "29. Please take a moment to read through each section carefully so you know what to expect on GOMUTION.",
+        "30. When you reach the bottom of this page, a confirmation prompt lets you choose whether to Accept or Decline these terms.",
+        "31. Selecting Accept records your agreement and takes you smoothly back to the GOMUTION home page.",
+        "32. Selecting Decline closes the prompt so you can review the terms again or step back anytime you wish.",
+        "33. If an account repeatedly ignores community rules, access may be limited or paused to keep the space welcoming for everyone.",
+        "34. If you ever feel a decision was made in error, reach out through the feedback section so our team can take another look."
       ]
     }
   ]
