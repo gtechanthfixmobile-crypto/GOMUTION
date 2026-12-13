@@ -4,88 +4,141 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070b14" />
-  <title>GOMUTION — Terms, Conditions &amp; Interactive Feedback</title>
+  <title>GOMUTION — Terms, Conditions &amp; Community Feedback</title>
   <link rel="icon" type="image/png" href="/uploaded_asset/gallery/IMG_20261213_005206_467.png" />
   <link rel="stylesheet" href="./terms.css" />
   <script src="/users_page_assets/All_js/core.js" onerror="window.__gomutionCoreMissing=true"></script>
 </head>
 <body>
-  <header class="terms-topbar">
-    <div class="terms-topbar-inner">
-      <a class="terms-brand-link" href="/index.html">
+  <header class="t-topbar">
+    <div class="t-topbar-inner">
+      <a class="t-brand-group" href="/index.html">
         <img src="/uploaded_asset/gallery/IMG_20261213_005206_467.png" alt="GOMUTION" onerror="this.remove()" />
         <span>GOMUTION</span>
+        <span class="t-live-dot" id="liveStatusDot" aria-label="Live service active" title="Live service active"></span>
       </a>
-      <span class="terms-status-chip" id="platformStatusBadge">System Status: Checking...</span>
+
+      <div class="t-top-actions">
+        <a class="t-tiktok-link" data-tiktok-link href="https://www.tiktok.com/@gomution" target="_blank" rel="noopener noreferrer" aria-label="Visit GOMUTION on TikTok">
+          <svg class="t-tiktok-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+          </svg>
+          <span data-tiktok-handle>@gomution</span>
+        </a>
+      </div>
+    </div>
+    <div class="t-progress-track" aria-hidden="true">
+      <div class="t-progress-fill" id="readingProgressBar"></div>
     </div>
   </header>
 
-  <main class="terms-container">
-    <section class="terms-hero-box">
+  <main class="t-main">
+    <section class="t-hero">
+      <div class="t-eyebrow">Community Standards &amp; Trust</div>
       <h1>Terms, Conditions &amp; Feedback</h1>
       <p>
-        Review our structured platform rules below, search or select a topic to send feedback or a
-        report directly to Firebase, and confirm at the bottom to return to the home page.
+        Clear, friendly guidelines built to protect every creator's work, keep conversations welcoming,
+        and let you share feedback or reports effortlessly.
       </p>
-      <div class="terms-meta-row">
-        <span class="terms-meta-pill" id="rulesCountBadge">34 Conditions Across 6 Categories</span>
-        <span class="terms-meta-pill">TikTok Attribution: @gomution</span>
-        <span class="terms-meta-pill">Redirect Target: /index.html</span>
+      <div class="t-hero-bar">
+        <span class="t-reading-pill" id="rulesCountBadge">34 Clear Guidelines Across 6 Sections</span>
+        <a class="t-tiktok-link" data-tiktok-link href="https://www.tiktok.com/@gomution" target="_blank" rel="noopener noreferrer">
+          <svg class="t-tiktok-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+          </svg>
+          <span>Follow <strong data-tiktok-handle>@gomution</strong></span>
+        </a>
       </div>
     </section>
 
-    <section class="terms-section-card" aria-labelledby="termsHeading">
-      <h2 id="termsHeading">GOMUTION Terms &amp; Conditions</h2>
-      <div class="terms-categories-list" id="termsCategoriesList"></div>
+    <section aria-labelledby="termsSectionTitle">
+      <div class="t-section-header">
+        <h2 id="termsSectionTitle">Community Guidelines &amp; Terms</h2>
+        <span class="t-section-hint">Tap any category title to expand or fold</span>
+      </div>
+      <div class="t-terms-stream" id="termsCategoriesList"></div>
     </section>
 
-    <section class="terms-section-card" id="feedbackHeading" aria-labelledby="feedbackSectionTitle">
-      <h2 id="feedbackSectionTitle">Search, Select &amp; Send Feedback or Report</h2>
+    <section class="t-feedback-section" id="feedbackHeading" aria-labelledby="feedbackSectionTitle">
+      <div class="t-feedback-top">
+        <h2 id="feedbackSectionTitle">Share Feedback or Report an Issue</h2>
+        <span class="t-section-hint">15 quick topics · Instant tracking ID</span>
+      </div>
+
       <form id="feedbackReportForm">
         <input
           type="search"
           id="reportSearchInput"
-          class="terms-search-box"
-          placeholder="Search options (e.g. credit, TikTok, spam, bug, feature)..."
-          aria-label="Search report and feedback options"
+          class="t-search-input"
+          placeholder="Search a topic (e.g. creator credit, TikTok, spam, new idea)..."
+          aria-label="Search feedback and report topics"
         />
 
-        <div class="terms-report-options-list" id="reportOptionsList"></div>
+        <div class="t-chip-scroller" id="reportOptionsList"></div>
 
-        <div class="terms-selected-summary" id="selectedOptionSummary">
-          Selected item: None tapped yet (tap an item above or write a note below)
-        </div>
+        <p class="t-topic-detail" id="selectedOptionSummary">
+          Tap any topic above to highlight what you are sharing, or write a note below.
+        </p>
 
         <textarea
           id="feedbackNoteInput"
-          class="terms-note-textarea"
-          placeholder="Optional note: add extra details, links, or feedback for the developer..."
+          class="t-note-box"
+          placeholder="Add an optional note with any helpful details..."
         ></textarea>
 
-        <button type="submit" class="terms-primary-btn" id="submitFeedbackBtn">Send to Firebase</button>
-        <div class="terms-submit-status" id="feedbackSubmitStatus"></div>
+        <div class="t-form-footer">
+          <span class="t-draft-hint" id="draftStatusHint">Your note saves automatically as you type</span>
+          <button type="submit" class="t-btn-primary" id="submitFeedbackBtn">Send Feedback</button>
+        </div>
       </form>
 
-      <div class="terms-recent-feed" id="recentFeedbackFeed"></div>
+      <div class="t-tracker-strip" id="liveTrackerStrip" aria-live="polite">
+        <div class="t-tracker-head">
+          <span class="t-tracker-id" id="trackerIdLabel">Tracking ID: #GOMU-0000</span>
+          <button type="button" class="t-copy-btn" id="copyTrackerBtn">Copy ID</button>
+        </div>
+        <div class="t-timeline">
+          <span class="t-step done"><span class="t-step-dot"></span>Submitted</span>
+          <span class="t-step-line"></span>
+          <span class="t-step done"><span class="t-step-dot"></span>In Review</span>
+          <span class="t-step-line"></span>
+          <span class="t-step" id="stepResponded"><span class="t-step-dot"></span>Responded</span>
+        </div>
+      </div>
+
+      <div class="t-feed-list" id="recentFeedbackFeed"></div>
     </section>
 
-    <div class="terms-end-sentinel" id="termsEndSentinel" aria-hidden="true"></div>
+    <div class="t-end-sentinel" id="termsEndSentinel" aria-hidden="true"></div>
   </main>
 
-  <div class="terms-modal-backdrop" id="termsEndModal" role="dialog" aria-modal="true" aria-labelledby="endModalTitle" aria-hidden="true">
-    <div class="terms-modal-box">
-      <h3 id="endModalTitle">Confirm Terms &amp; Conditions</h3>
+  <footer class="t-footer">
+    <span>&copy; 2026 GOMUTION. All rights reserved.</span>
+    <a class="t-tiktok-link" data-tiktok-link href="https://www.tiktok.com/@gomution" target="_blank" rel="noopener noreferrer" aria-label="GOMUTION TikTok Profile">
+      <svg class="t-tiktok-svg" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+      </svg>
+      <span data-tiktok-handle>@gomution</span>
+    </a>
+  </footer>
+
+  <div class="t-consent-backdrop" id="termsEndModal" role="dialog" aria-modal="true" aria-labelledby="consentTitle" aria-hidden="true">
+    <div class="t-consent-sheet">
+      <div class="t-consent-kicker">GOMUTION Community Agreement</div>
+      <h3 id="consentTitle">Ready to Continue?</h3>
       <p>
-        You have reached the end of the Terms &amp; Conditions. Confirm below to accept and return
-        to <strong>/index.html</strong>.
+        You have reached the end of our Terms &amp; Conditions. Choose <strong>Accept</strong> to
+        confirm your agreement and return to the GOMUTION home page, or <strong>Decline</strong> to
+        step back and review.
       </p>
-      <div class="terms-modal-actions">
-        <button type="button" class="terms-secondary-btn" id="reviewAgainBtn">Keep Reading</button>
-        <button type="button" class="terms-primary-btn" id="confirmTermsBtn">Accept &amp; Go to Home</button>
+      <div class="t-consent-buttons">
+        <button type="button" class="t-btn-decline" id="declineTermsBtn">Decline</button>
+        <button type="button" class="t-btn-accept" id="confirmTermsBtn">Accept &amp; Continue</button>
       </div>
-      <div class="terms-modal-status" id="modalActionStatus"></div>
     </div>
   </div>
+
+  <div class="t-toast-stack" id="toastStack" aria-live="polite"></div>
 
   <script src="./terms-page.js"></script>
 </body>
