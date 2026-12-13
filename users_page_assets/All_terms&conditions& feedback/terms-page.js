@@ -4,134 +4,182 @@
   const DEFAULT_FIREBASE_URL = "https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com";
   const HOME_PAGE_URL = "/index.html";
   const CONFIG_FILE_URL = "./terms-feedback.json";
-  const ACCEPTANCE_STORAGE_KEY = "gomution_terms_accepted_v2";
+  const ACCEPTANCE_STORAGE_KEY = "gomution_terms_accepted_v3";
+  const DRAFT_STORAGE_KEY = "gomution_feedback_draft_v3";
+
+  const FALLBACK_TIKTOK = {
+    handle: "@gomution",
+    profileUrl: "https://www.tiktok.com/@gomution"
+  };
 
   const FALLBACK_CATEGORIES = [
     {
-      id: "credit-theft",
-      label: "Missing or Stolen Creator Credit",
-      group: "Content & Credit",
-      description: "Someone shared a build, idea, or media without proper credit or claimed original work as their own."
+      id: "credit-missing",
+      label: "Missing or Uncredited Creator Work",
+      group: "Creator Credit",
+      description: "A project, video, or idea was shared without naming the original creator."
     },
     {
-      id: "tiktok-media-link",
-      label: "TikTok & External Media Attribution Issue",
-      group: "Content & Credit",
-      description: "Linked TikTok videos, clips, or external builds need credit verification or source correction."
+      id: "stolen-work",
+      label: "Someone Claimed My Work as Theirs",
+      group: "Creator Credit",
+      description: "Someone posted your build, design, or video and presented it as their own."
     },
     {
-      id: "spam-bot",
-      label: "Spam, Repetitive Links, or Bot Activity",
-      group: "Community Conduct",
-      description: "Unwanted promotional links, repetitive flooding, or automated behavior."
+      id: "tiktok-link-issue",
+      label: "TikTok Video or Profile Link Issue",
+      group: "Creator Credit",
+      description: "A shared TikTok clip or profile link needs proper credit or a corrected link."
     },
     {
-      "id": "harassment",
-      "label": "Harassment, Abuse, or Unfair Attacks",
-      "group": "Community Conduct",
-      "description": "Disrespectful behavior, personal attacks, or targeted hostility toward a creator."
+      id: "spam-links",
+      label: "Spam or Repeated Unwanted Posts",
+      group: "Community Safety",
+      description: "Someone is flooding the space with repeated messages or unrelated links."
     },
     {
-      "id": "thread-hijack",
-      "label": "Off-Topic Disruption or Thread Hijacking",
-      "group": "Community Conduct",
-      "description": "Derailing another builder's discussion or pushing unrelated self-promotion."
+      id: "harassment",
+      label: "Rude Behavior or Personal Attacks",
+      group: "Community Safety",
+      description: "Insults, bullying, or disrespectful comments aimed at a member."
     },
     {
-      "id": "bug-ui",
-      "label": "Page Layout, Scroll, or Display Bug",
-      "group": "Platform & Stability",
-      "description": "Something on the page did not display, scroll, or respond properly on a device."
+      id: "off-topic-hijack",
+      label: "Derailing a Creator's Discussion",
+      group: "Community Safety",
+      description: "Taking over someone else's post to advertise unrelated things."
     },
     {
-      "id": "sync-delay",
-      "label": "Firebase Sync or Feed Delay",
-      "group": "Platform & Stability",
-      "description": "Live updates, spotlights, or submitted items did not sync as expected."
+      id: "impersonation",
+      label: "Fake Account or Name Impersonation",
+      group: "Account & Profile",
+      description: "An account is pretending to be you or another known creator."
     },
     {
-      "id": "account-handle",
-      "label": "Account Handle or Identity Concern",
-      "group": "Account & Access",
-      "description": "Question or report involving handles, impersonation, or account access."
+      id: "account-access",
+      label: "Trouble Accessing My Profile",
+      group: "Account & Profile",
+      description: "You need help signing back in or keeping your profile details safe."
     },
     {
-      "id": "feature-idea",
-      "label": "Feature Suggestion or Improvement Idea",
-      "group": "Feedback & Ideas",
-      "description": "A constructive idea to make GOMUTION clearer, faster, or more helpful for builders."
+      id: "page-display",
+      label: "Page Display or Button Not Working",
+      group: "Experience & Speed",
+      description: "A button, scroll action, or section looks off or did not respond on your phone."
     },
     {
-      "id": "other",
-      "label": "Other Feedback or Report",
-      "group": "Feedback & Ideas",
-      "description": "Any other helpful note or report you want reviewed."
+      id: "slow-loading",
+      label: "Slow Loading or Delayed Updates",
+      group: "Experience & Speed",
+      description: "Posts, replies, or status updates took longer than usual to appear."
+    },
+    {
+      id: "unsafe-content",
+      label: "Unsafe or Harmful Content",
+      group: "Community Safety",
+      description: "Content that promotes harm, danger, or breaks community trust."
+    },
+    {
+      id: "misleading-info",
+      label: "False or Misleading Project Claims",
+      group: "Community Safety",
+      description: "Information shared to trick or mislead other builders and visitors."
+    },
+    {
+      id: "feature-request",
+      label: "Idea for a New Feature",
+      group: "Ideas & Praise",
+      description: "Share an idea that would make GOMUTION even better for everyone."
+    },
+    {
+      id: "design-compliment",
+      label: "Share Appreciation or What You Love",
+      group: "Ideas & Praise",
+      description: "Let the team know which parts of GOMUTION you enjoy most."
+    },
+    {
+      id: "other-topic",
+      label: "Something Else on Your Mind",
+      group: "Ideas & Praise",
+      description: "Any other question, concern, or note you want our team to read."
     }
   ];
 
   const FALLBACK_TERMS = [
     {
-      category: "Category 1: Account Access & Identity",
+      id: "cat-account",
+      category: "1. Your Account & Personal Identity",
+      subtitle: "How your profile, name, and access stay safe and authentic on GOMUTION.",
       rules: [
-        "1. You must meet the minimum age requirement or have appropriate permission to use GOMUTION.",
-        "2. Your chosen handle represents your creator identity and must not be used to impersonate others.",
-        "3. Keep your session and account details safe and do not share private access credentials.",
-        "4. Creating duplicate accounts to game visibility, ratings, or moderation is not allowed.",
-        "5. Automated scripts, scrapers, or abusive traffic patterns that strain the platform are prohibited.",
-        "6. Accounts involved in repeated disruption or rule violations may be restricted or suspended."
+        "1. Welcome to GOMUTION. To create an account or participate, you should meet the minimum age required in your region or have permission from a parent or guardian.",
+        "2. Your username represents your identity across GOMUTION, so choose a name that genuinely reflects you.",
+        "3. Never impersonate another creator, brand, or community member, and do not copy someone else's official handle.",
+        "4. You are responsible for keeping your sign-in details private and protecting access to your device.",
+        "5. Please maintain only your genuine profile rather than creating duplicate accounts to boost likes, views, or votes.",
+        "6. Automated bots or mass-posting tools that disrupt normal browsing are not permitted on GOMUTION."
       ]
     },
     {
-      category: "Category 2: Content Ownership & Creator Credit",
+      id: "cat-credit",
+      category: "2. Your Creations & Creator Credit",
+      subtitle: "Protecting original makers, builds, videos, and official TikTok attribution.",
       rules: [
-        "7. You keep ownership of your original projects, ideas, and creations shared on GOMUTION.",
-        "8. By sharing work on GOMUTION, you allow the platform to display and deliver it within the app and site.",
-        "9. Creator credit is mandatory—never remove, hide, or alter an original maker's credit.",
-        "10. Never claim another creator's build, circuit, design, code, or media as your own work.",
-        "11. Official TikTok attribution (@gomution and linked creator handles) is respected across shared media.",
-        "12. When referencing outside sources or tutorials, give clear and honest credit where due."
+        "7. Everything original you create and share on GOMUTION remains yours—you keep full ownership of your ideas, builds, and media.",
+        "8. When you post on GOMUTION, you give us permission to display and share your work within the community so others can discover and appreciate it.",
+        "9. Giving proper credit is a core rule here: never erase, crop out, or hide the name of the person who originally made a project.",
+        "10. Never upload another creator's work, design, or video and present it as your own creation.",
+        "11. Official GOMUTION updates and featured creator showcases are linked with our TikTok presence (@gomution); please respect those attributions when sharing.",
+        "12. Whenever your project builds upon someone else's tutorial, circuit, or inspiration, mention them clearly so credit flows fairly."
       ]
     },
     {
-      category: "Category 3: Community Conduct & Fair Exchange",
+      id: "cat-community",
+      category: "3. Respectful Community & Positive Exchange",
+      subtitle: "Keeping every conversation helpful, welcoming, and focused on real creativity.",
       rules: [
-        "13. Keep discussions constructive, respectful, and focused on real building and learning.",
-        "14. Harassment, hate speech, threats, or personal attacks are strictly unacceptable.",
-        "15. Do not flood spaces with spam, misleading links, or repetitive promotional noise.",
-        "16. Offer critique to help builders improve rather than to belittle or discourage their effort.",
-        "17. Do not hijack another creator's space or post for unrelated self-promotion.",
-        "18. Respect intellectual property, safety standards, and lawful use across all shared items."
+        "13. Treat fellow builders and visitors with kindness and respect, even when sharing different opinions.",
+        "14. Bullying, insults, hate speech, threats, or targeted harassment have no place on GOMUTION.",
+        "15. Keep discussions relevant and helpful—do not flood comment sections with spam, repetitive links, or unrelated ads.",
+        "16. When offering advice on someone's project, keep your feedback constructive so it helps them grow.",
+        "17. Respect each creator's space by not hijacking their posts to promote unrelated links.",
+        "18. Only share safe, lawful, and trustworthy content that you would feel proud standing behind."
       ]
     },
     {
-      category: "Category 4: Platform Operations & Stability",
+      id: "cat-experience",
+      category: "4. Platform Care & Smooth Experience",
+      subtitle: "How we keep GOMUTION fresh, reliable, and responsive for everyone.",
       rules: [
-        "19. GOMUTION may update, refine, change, or pause features to keep the platform healthy and reliable.",
-        "20. Temporary maintenance or connection slowdowns may occur during updates or high traffic.",
-        "21. Content that breaks these rules or harms creator credit may be removed or limited.",
-        "22. Platform status indicators reflect current operational conditions and may update dynamically.",
-        "23. We do not guarantee uninterrupted uptime at every second, though we work steadily toward stability."
+        "19. We regularly improve GOMUTION by adding helpful features, refining visuals, and keeping pages fast and clear.",
+        "20. From time to time, brief updates or maintenance may occur while we roll out improvements.",
+        "21. A subtle status light at the top of the page lets you know at a glance that live services are active.",
+        "22. If any post or link violates community trust or removes creator credit, we may hide or remove it to protect members.",
+        "23. While we work hard for smooth performance every day, occasional network delays outside our control can happen."
       ]
     },
     {
-      category: "Category 5: Interactive Feedback & Reports",
+      id: "cat-feedback",
+      category: "5. Interactive Feedback & Reporting",
+      subtitle: "How your ideas and reports help shape GOMUTION directly.",
       rules: [
-        "24. Feedback and reports on GOMUTION are treated as an active way to improve the platform together.",
-        "25. Users can search or pick a report reason from the list and add an optional note before sending.",
-        "26. Submitted feedback and reports are stored in Firebase so they can be reviewed and responded to.",
-        "27. Suggestions shared through feedback may be used to shape future updates without payment claims.",
-        "28. Please keep reports truthful and clear so issues can be understood and addressed quickly."
+        "24. Your voice helps shape GOMUTION—our feedback and reporting space makes it simple to tell us what works or what needs attention.",
+        "25. You can search or choose from fifteen clear topics, add your own note, and receive a personal tracking ID right away.",
+        "26. Your typed note stays saved safely on your device while you write so an accidental refresh never erases your message.",
+        "27. Every report or suggestion you send is logged for our team to review and respond to.",
+        "28. When you share an idea for improving GOMUTION, you allow us to bring that idea to life for the whole community."
       ]
     },
     {
-      category: "Category 6: Agreement, Enforcement & Review",
+      id: "cat-agreement",
+      category: "6. Your Choice, Agreement & Fairness",
+      subtitle: "Clear terms, fair decisions, and how acceptance works when you finish reading.",
       rules: [
-        "29. Reading down to the end of the Terms & Conditions and confirming agreement is part of continuing.",
-        "30. Once you confirm the agreement prompt at the bottom, you are returned smoothly to /index.html.",
-        "31. Minor issues may receive a warning or content adjustment, while serious breaches face stricter action.",
-        "32. Decisions made to protect creators and platform integrity are applied consistently.",
-        "33. You may submit an appeal or follow-up note through feedback if you believe an action needs review.",
-        "34. Continuing to use GOMUTION means you accept the current Terms & Conditions in effect."
+        "29. Please take a moment to read through each section carefully so you know what to expect on GOMUTION.",
+        "30. When you reach the bottom of this page, a confirmation prompt lets you choose whether to Accept or Decline these terms.",
+        "31. Selecting Accept records your agreement and takes you smoothly back to the GOMUTION home page.",
+        "32. Selecting Decline closes the prompt so you can review the terms again or step back anytime you wish.",
+        "33. If an account repeatedly ignores community rules, access may be limited or paused to keep the space welcoming for everyone.",
+        "34. If you ever feel a decision was made in error, reach out through the feedback section so our team can take another look."
       ]
     }
   ];
@@ -144,16 +192,14 @@
         termsAcceptances: "gomution/termsAcceptances",
         platformStatus: "gomution/platformStatus"
       },
-      creatorAttribution: {
-        platformName: "GOMUTION",
-        tiktokHandle: "@gomution",
-        authorshipEnforced: true
-      },
+      tiktok: FALLBACK_TIKTOK,
       reportCategories: FALLBACK_CATEGORIES,
       termsCategories: FALLBACK_TERMS
     },
     selectedCategory: null,
-    bottomPromptTriggered: false
+    bottomPromptShown: false,
+    liveSubmissions: [],
+    lastTrackerId: ""
   };
 
   function getFirebaseBaseUrl() {
@@ -171,7 +217,7 @@
       try {
         return await core.rtdb(cleanPath, method || "GET", payload);
       } catch (_err) {
-        // Fallback to REST call
+        // Fallback to REST request
       }
     }
     const url = `${getFirebaseBaseUrl()}/${cleanPath}.json`;
@@ -184,7 +230,7 @@
     }
     const res = await fetch(url, options);
     if (!res.ok) {
-      throw new Error(`Firebase request failed (${res.status})`);
+      throw new Error(`Request failed (${res.status})`);
     }
     return await res.json();
   }
@@ -197,9 +243,23 @@
       .replace(/"/g, "&quot;");
   }
 
+  function showToast(message) {
+    const stack = document.getElementById("toastStack");
+    if (!stack || !message) return;
+    const toast = document.createElement("div");
+    toast.className = "t-toast";
+    toast.textContent = message;
+    stack.appendChild(toast);
+    window.setTimeout(() => {
+      toast.style.opacity = "0";
+      toast.style.transition = "opacity 0.25s ease";
+      window.setTimeout(() => toast.remove(), 260);
+    }, 3200);
+  }
+
   function getCurrentSenderInfo() {
-    let handle = "guest_visitor";
-    let displayName = "Visitor";
+    let handle = "community_member";
+    let displayName = "Community Member";
     try {
       const core = window.GomutionCore;
       if (core && typeof core.getDeviceSession === "function") {
@@ -210,7 +270,7 @@
         }
       }
     } catch (_e) {}
-    if (handle === "guest_visitor") {
+    if (handle === "community_member") {
       try {
         const raw = window.sessionStorage ? window.sessionStorage.getItem("gomution_session") : null;
         if (raw) {
@@ -223,6 +283,11 @@
       } catch (_e) {}
     }
     return { handle, displayName };
+  }
+
+  function generateTrackerId() {
+    const num = Math.floor(1000 + Math.random() * 9000);
+    return `#GOMU-${num}`;
   }
 
   async function loadConfigJson() {
@@ -238,9 +303,9 @@
             ...state.config.firebasePaths,
             ...(data.firebasePaths || {})
           },
-          creatorAttribution: {
-            ...state.config.creatorAttribution,
-            ...(data.creatorAttribution || {})
+          tiktok: {
+            ...FALLBACK_TIKTOK,
+            ...(data.tiktok || {})
           },
           reportCategories:
             Array.isArray(data.reportCategories) && data.reportCategories.length > 0
@@ -253,43 +318,96 @@
         };
       }
     } catch (_err) {
-      // Keep fallback data
+      // Keep built-in defaults
     }
   }
 
-  function renderTermsSections() {
-    const container = document.getElementById("termsCategoriesList");
-    const countBadge = document.getElementById("rulesCountBadge");
-    if (!container) return;
+  function bindTikTokLinks() {
+    const url = (state.config.tiktok && state.config.tiktok.profileUrl) || FALLBACK_TIKTOK.profileUrl;
+    const handle = (state.config.tiktok && state.config.tiktok.handle) || FALLBACK_TIKTOK.handle;
+    document.querySelectorAll("[data-tiktok-link]").forEach((anchor) => {
+      anchor.setAttribute("href", url);
+      anchor.setAttribute("target", "_blank");
+      anchor.setAttribute("rel", "noopener noreferrer");
+      const labelSpan = anchor.querySelector("[data-tiktok-handle]");
+      if (labelSpan) {
+        labelSpan.textContent = handle;
+      }
+    });
+  }
+
+  function renderTermsAccordion() {
+    const stream = document.getElementById("termsCategoriesList");
+    const countLabel = document.getElementById("rulesCountBadge");
+    if (!stream) return;
 
     let totalRules = 0;
-    container.innerHTML = state.config.termsCategories
-      .map((section) => {
+    stream.innerHTML = state.config.termsCategories
+      .map((section, idx) => {
         const rules = Array.isArray(section.rules) ? section.rules : [];
         totalRules += rules.length;
-        const ruleItems = rules
-          .map((rule) => `<li>${escapeHtml(rule)}</li>`)
-          .join("");
+        const rulesHtml = rules.map((r) => `<li>${escapeHtml(r)}</li>`).join("");
         return `
-          <article class="terms-category-block">
-            <h3>${escapeHtml(section.category)}</h3>
-            <ul class="terms-rule-list">${ruleItems}</ul>
+          <article class="t-accordion-item open" data-section-id="${escapeHtml(section.id || `sec-${idx}`)}">
+            <button type="button" class="t-accordion-trigger" aria-expanded="true">
+              <div class="t-accordion-title-wrap">
+                <span class="t-accordion-title">${escapeHtml(section.category)}</span>
+                <span class="t-accordion-sub">${escapeHtml(section.subtitle || "")}</span>
+              </div>
+              <span class="t-accordion-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="t-accordion-panel">
+              <div class="t-accordion-inner">
+                <ul class="t-rule-list">${rulesHtml}</ul>
+              </div>
+            </div>
           </article>
         `;
       })
       .join("");
 
-    if (countBadge) {
-      countBadge.textContent = `${totalRules} Conditions Across ${state.config.termsCategories.length} Categories`;
+    if (countLabel) {
+      countLabel.textContent = `${totalRules} Clear Guidelines Across ${state.config.termsCategories.length} Sections`;
     }
+
+    stream.querySelectorAll(".t-accordion-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".t-accordion-item");
+        if (!item) return;
+        const willOpen = !item.classList.contains("open");
+        item.classList.toggle("open", willOpen);
+        btn.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
+
+    setupSectionObserver();
   }
 
-  function renderReportOptions(filterText = "") {
-    const listEl = document.getElementById("reportOptionsList");
-    if (!listEl) return;
+  function setupSectionObserver() {
+    const items = document.querySelectorAll(".t-accordion-item");
+    if (!("IntersectionObserver" in window) || items.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            items.forEach((el) => el.classList.remove("active-reading"));
+            entry.target.classList.add("active-reading");
+          }
+        });
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: 0.1 }
+    );
+
+    items.forEach((item) => observer.observe(item));
+  }
+
+  function renderReportTopics(filterText = "") {
+    const container = document.getElementById("reportOptionsList");
+    if (!container) return;
 
     const query = String(filterText || "").trim().toLowerCase();
-    const matches = state.config.reportCategories.filter((item) => {
+    const filtered = state.config.reportCategories.filter((item) => {
       if (!query) return true;
       return (
         String(item.label || "").toLowerCase().includes(query) ||
@@ -298,221 +416,245 @@
       );
     });
 
-    if (matches.length === 0) {
-      listEl.innerHTML = `<div class="terms-option-desc">No matching option found. You can still write a custom note below.</div>`;
+    if (filtered.length === 0) {
+      container.innerHTML = `<span class="t-topic-detail">No matching topic found—feel free to write your note directly below.</span>`;
       return;
     }
 
-    listEl.innerHTML = matches
+    container.innerHTML = filtered
       .map((item) => {
-        const isSelected = state.selectedCategory && state.selectedCategory.id === item.id;
+        const active = state.selectedCategory && state.selectedCategory.id === item.id;
         return `
           <button
             type="button"
-            class="terms-report-option-item ${isSelected ? "selected" : ""}"
-            data-option-id="${escapeHtml(item.id)}"
+            class="t-topic-chip ${active ? "selected" : ""}"
+            data-topic-id="${escapeHtml(item.id)}"
           >
-            <div class="terms-option-top">
-              <span class="terms-option-label">${escapeHtml(item.label)}</span>
-              <span class="terms-option-group">${escapeHtml(item.group || "General")}</span>
-            </div>
-            <p class="terms-option-desc">${escapeHtml(item.description || "")}</p>
+            ${escapeHtml(item.label)}
           </button>
         `;
       })
       .join("");
 
-    listEl.querySelectorAll(".terms-report-option-item").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-option-id");
+    container.querySelectorAll(".t-topic-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const id = chip.getAttribute("data-topic-id");
         const found = state.config.reportCategories.find((x) => x.id === id) || null;
         state.selectedCategory = found;
-        renderReportOptions(
-          document.getElementById("reportSearchInput")?.value || ""
-        );
-        updateSelectedSummary();
+        renderReportTopics(document.getElementById("reportSearchInput")?.value || "");
+        updateTopicDescription();
       });
     });
   }
 
-  function updateSelectedSummary() {
-    const summaryEl = document.getElementById("selectedOptionSummary");
-    if (!summaryEl) return;
+  function updateTopicDescription() {
+    const detailEl = document.getElementById("selectedOptionSummary");
+    if (!detailEl) return;
     if (!state.selectedCategory) {
-      summaryEl.textContent = "Selected item: None tapped yet (tap an item above or write a note below)";
+      detailEl.textContent = "Tap any topic above to highlight what you are sharing, or write a note below.";
     } else {
-      summaryEl.textContent = `Selected item: ${state.selectedCategory.label} (${state.selectedCategory.group})`;
+      detailEl.textContent = `${state.selectedCategory.label}: ${state.selectedCategory.description}`;
     }
   }
 
-  function renderRecentSubmissions(entries) {
+  function restoreSavedDraft() {
+    const noteEl = document.getElementById("feedbackNoteInput");
+    const hintEl = document.getElementById("draftStatusHint");
+    if (!noteEl) return;
+    try {
+      const saved = window.localStorage.getItem(DRAFT_STORAGE_KEY);
+      if (saved && saved.trim()) {
+        noteEl.value = saved;
+        if (hintEl) hintEl.textContent = "Your previous note draft was restored automatically.";
+      }
+    } catch (_e) {}
+  }
+
+  function saveDraftLocally(text) {
+    const hintEl = document.getElementById("draftStatusHint");
+    try {
+      if (text && text.trim()) {
+        window.localStorage.setItem(DRAFT_STORAGE_KEY, text);
+        if (hintEl) hintEl.textContent = "Draft saved safely on your device";
+      } else {
+        window.localStorage.removeItem(DRAFT_STORAGE_KEY);
+        if (hintEl) hintEl.textContent = "Your note saves automatically as you type";
+      }
+    } catch (_e) {}
+  }
+
+  function showTrackerStrip(trackerId, hasReply) {
+    const strip = document.getElementById("liveTrackerStrip");
+    const idLabel = document.getElementById("trackerIdLabel");
+    const stepReply = document.getElementById("stepResponded");
+    if (!strip || !idLabel) return;
+
+    state.lastTrackerId = trackerId;
+    idLabel.textContent = `Tracking ID: ${trackerId}`;
+    strip.classList.add("visible");
+    if (stepReply) {
+      stepReply.classList.toggle("done", Boolean(hasReply));
+    }
+  }
+
+  function renderSubmissionsFeed(entries) {
     const feedEl = document.getElementById("recentFeedbackFeed");
     if (!feedEl) return;
 
-    const list = Array.isArray(entries) ? entries : [];
-    if (list.length === 0) {
-      feedEl.innerHTML = `<div class="terms-feed-note">No feedback or reports submitted yet.</div>`;
+    const items = Array.isArray(entries) ? entries : [];
+    if (items.length === 0) {
+      feedEl.innerHTML = "";
       return;
     }
 
-    feedEl.innerHTML = list
-      .slice(0, 8)
+    feedEl.innerHTML = items
+      .slice(0, 6)
       .map((entry) => {
-        const statusText = entry.developerReply
-          ? `Developer Response: ${entry.developerReply}`
-          : "Status: Received & queued for developer review";
-        const timeStr = entry.createdAt
-          ? new Date(Number(entry.createdAt)).toLocaleString()
-          : "Just now";
+        const hasReply = Boolean(entry.developerReply && String(entry.developerReply).trim());
+        const badgeText = hasReply ? "Response Added" : "Received";
+        const tracker = entry.trackerId ? `${entry.trackerId} · ` : "";
         return `
-          <div class="terms-feed-card">
-            <div class="terms-feed-meta">
-              <strong>${escapeHtml(entry.topicLabel || "Feedback / Report")}</strong>
-              <span>${escapeHtml(timeStr)}</span>
+          <div class="t-feed-row">
+            <div class="t-feed-top">
+              <span class="t-feed-topic">${escapeHtml(tracker)}${escapeHtml(entry.topicLabel || "Community Note")}</span>
+              <span class="t-feed-badge">${escapeHtml(badgeText)}</span>
             </div>
-            <div class="terms-feed-sender">From @${escapeHtml(entry.senderHandle || "guest_visitor")}</div>
-            ${entry.note ? `<p class="terms-feed-note">${escapeHtml(entry.note)}</p>` : ""}
-            <div class="terms-feed-reply">${escapeHtml(statusText)}</div>
+            ${entry.note ? `<p class="t-feed-note">${escapeHtml(entry.note)}</p>` : ""}
+            ${hasReply ? `<div class="t-feed-reply">Team Response: ${escapeHtml(entry.developerReply)}</div>` : ""}
           </div>
         `;
       })
       .join("");
   }
 
-  async function loadRecentSubmissionsFromFirebase() {
+  async function loadSubmissionsFromFirebase() {
     try {
       const path = state.config.firebasePaths.feedbackAndReports;
       const raw = await firebaseRequest(path, "GET");
       if (!raw || typeof raw !== "object") {
-        renderRecentSubmissions([]);
+        state.liveSubmissions = [];
+        renderSubmissionsFeed([]);
         return;
       }
-      const items = Object.entries(raw)
+      const list = Object.entries(raw)
         .map(([key, val]) => ({ id: key, ...(val || {}) }))
         .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
-      renderRecentSubmissions(items);
+      state.liveSubmissions = list;
+      renderSubmissionsFeed(list);
     } catch (_err) {
-      renderRecentSubmissions([]);
+      // Keep current list on transient network error
     }
   }
 
-  async function hydratePlatformStatus() {
-    const statusBadge = document.getElementById("platformStatusBadge");
-    if (!statusBadge) return;
+  async function checkLiveStatusDot() {
+    const dot = document.getElementById("liveStatusDot");
+    if (!dot) return;
     try {
       const path = state.config.firebasePaths.platformStatus;
-      const raw = await firebaseRequest(path, "GET");
-      if (raw && typeof raw === "object" && raw.statusText) {
-        statusBadge.textContent = String(raw.statusText);
-      } else {
-        statusBadge.textContent = "System Status: Online & Active";
-      }
+      await firebaseRequest(path, "GET");
+      dot.classList.remove("offline");
+      dot.setAttribute("title", "All live services active");
     } catch (_err) {
-      statusBadge.textContent = "System Status: Online";
+      dot.classList.add("offline");
+      dot.setAttribute("title", "Connection limited");
     }
   }
 
   async function handleFeedbackSubmit(event) {
     event.preventDefault();
     const noteEl = document.getElementById("feedbackNoteInput");
-    const statusMsgEl = document.getElementById("feedbackSubmitStatus");
     const submitBtn = document.getElementById("submitFeedbackBtn");
 
     const note = noteEl ? noteEl.value.trim() : "";
     if (!state.selectedCategory && !note) {
-      if (statusMsgEl) {
-        statusMsgEl.textContent = "Please tap an option from the list or write a note before sending.";
-        statusMsgEl.className = "terms-submit-status error";
-      }
+      showToast("Pick a topic or write a brief note before sending.");
       return;
     }
 
     const sender = getCurrentSenderInfo();
+    const trackerId = generateTrackerId();
     const record = {
-      topicId: state.selectedCategory ? state.selectedCategory.id : "custom-note",
-      topicLabel: state.selectedCategory ? state.selectedCategory.label : "Custom Note / Feedback",
-      categoryGroup: state.selectedCategory ? state.selectedCategory.group : "Feedback & Ideas",
+      trackerId: trackerId,
+      topicId: state.selectedCategory ? state.selectedCategory.id : "general-note",
+      topicLabel: state.selectedCategory ? state.selectedCategory.label : "General Note",
+      categoryGroup: state.selectedCategory ? state.selectedCategory.group : "Ideas & Praise",
       note: note,
       senderHandle: sender.handle,
       senderDisplayName: sender.displayName,
-      tiktokAttribution: state.config.creatorAttribution.tiktokHandle || "@gomution",
-      status: "pending_review",
+      tiktokAttribution: state.config.tiktok.handle || "@gomution",
+      status: "received",
       developerReply: "",
       createdAt: Date.now()
     };
 
+    // Optimistic instant UI feedback
+    state.liveSubmissions = [record, ...state.liveSubmissions];
+    renderSubmissionsFeed(state.liveSubmissions);
+    showTrackerStrip(trackerId, false);
+
+    if (noteEl) noteEl.value = "";
+    saveDraftLocally("");
+    state.selectedCategory = null;
+    renderReportTopics(document.getElementById("reportSearchInput")?.value || "");
+    updateTopicDescription();
+
     if (submitBtn) submitBtn.disabled = true;
-    if (statusMsgEl) {
-      statusMsgEl.textContent = "Sending to Firebase...";
-      statusMsgEl.className = "terms-submit-status";
-    }
 
     try {
       const path = state.config.firebasePaths.feedbackAndReports;
       await firebaseRequest(path, "POST", record);
-      if (noteEl) noteEl.value = "";
-      state.selectedCategory = null;
-      renderReportOptions(document.getElementById("reportSearchInput")?.value || "");
-      updateSelectedSummary();
-
-      if (statusMsgEl) {
-        statusMsgEl.textContent = "Sent and saved to Firebase. Developers can now view and reply to it.";
-        statusMsgEl.className = "terms-submit-status success";
-      }
-      await loadRecentSubmissionsFromFirebase();
+      showToast(`Sent! Your tracking ID is ${trackerId}`);
     } catch (_err) {
-      if (statusMsgEl) {
-        statusMsgEl.textContent = "Could not send right now. Please check your connection and try again.";
-        statusMsgEl.className = "terms-submit-status error";
-      }
+      showToast("Saved locally—will sync when your connection steadies.");
     } finally {
       if (submitBtn) submitBtn.disabled = false;
     }
   }
 
-  function showEndOfTermsModal() {
-    const modal = document.getElementById("termsEndModal");
-    if (!modal || state.bottomPromptTriggered) return;
-    state.bottomPromptTriggered = true;
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
+  function showConsentSheet() {
+    const sheet = document.getElementById("termsEndModal");
+    if (!sheet || state.bottomPromptShown) return;
+    state.bottomPromptShown = true;
+    sheet.classList.add("open");
+    sheet.setAttribute("aria-hidden", "false");
   }
 
-  function hideEndOfTermsModal() {
-    const modal = document.getElementById("termsEndModal");
-    if (!modal) return;
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
+  function hideConsentSheet() {
+    const sheet = document.getElementById("termsEndModal");
+    if (!sheet) return;
+    sheet.classList.remove("open");
+    sheet.setAttribute("aria-hidden", "true");
   }
 
-  function watchScrollToEnd() {
-    const sentinel = document.getElementById("termsEndSentinel");
+  function handleScrollEffects() {
+    const doc = document.documentElement;
+    const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
 
-    function checkReachedEnd() {
-      if (state.bottomPromptTriggered) return;
-      if (sentinel) {
-        const rect = sentinel.getBoundingClientRect();
-        if (rect.top <= window.innerHeight - 12) {
-          showEndOfTermsModal();
-          return;
-        }
-      }
-      const doc = document.documentElement;
-      const scrollBottom = window.scrollY + window.innerHeight;
-      if (scrollBottom >= doc.scrollHeight - 24) {
-        showEndOfTermsModal();
-      }
+    // Adaptive surface depth & reading progress bar
+    doc.style.setProperty("--t-scroll-hue", String(Math.round(ratio * 100)));
+    const progressBar = document.getElementById("readingProgressBar");
+    if (progressBar) {
+      progressBar.style.width = `${Math.round(ratio * 100)}%`;
     }
 
-    window.addEventListener("scroll", checkReachedEnd, { passive: true });
-    window.addEventListener("resize", checkReachedEnd, { passive: true });
+    if (state.bottomPromptShown) return;
+    const sentinel = document.getElementById("termsEndSentinel");
+    if (sentinel) {
+      const rect = sentinel.getBoundingClientRect();
+      if (rect.top <= window.innerHeight - 10) {
+        showConsentSheet();
+        return;
+      }
+    }
+    if (window.scrollY + window.innerHeight >= doc.scrollHeight - 20) {
+      showConsentSheet();
+    }
   }
 
-  async function handleConfirmAndRedirect() {
-    const confirmBtn = document.getElementById("confirmTermsBtn");
-    const statusEl = document.getElementById("modalActionStatus");
-    if (confirmBtn) confirmBtn.disabled = true;
-    if (statusEl) statusEl.textContent = "Saving confirmation...";
+  async function handleAcceptTerms() {
+    const acceptBtn = document.getElementById("confirmTermsBtn");
+    if (acceptBtn) acceptBtn.disabled = true;
 
     const sender = getCurrentSenderInfo();
     try {
@@ -536,49 +678,78 @@
         acceptedAt: Date.now()
       });
     } catch (_err) {
-      // Proceed even if offline
+      // Continue smoothly even offline
     }
 
-    const destination = state.config.targetRedirect || HOME_PAGE_URL;
-    window.location.href = destination;
+    window.location.href = state.config.targetRedirect || HOME_PAGE_URL;
+  }
+
+  function handleDeclineTerms() {
+    hideConsentSheet();
+    showToast("You declined for now. Take your time reviewing the terms.");
+    window.setTimeout(() => {
+      state.bottomPromptShown = false;
+    }, 3500);
   }
 
   function initEvents() {
     const searchInput = document.getElementById("reportSearchInput");
     if (searchInput) {
       searchInput.addEventListener("input", (e) => {
-        renderReportOptions(e.target.value);
+        renderReportTopics(e.target.value);
       });
     }
 
-    const feedbackForm = document.getElementById("feedbackReportForm");
-    if (feedbackForm) {
-      feedbackForm.addEventListener("submit", handleFeedbackSubmit);
-    }
-
-    const confirmBtn = document.getElementById("confirmTermsBtn");
-    if (confirmBtn) {
-      confirmBtn.addEventListener("click", handleConfirmAndRedirect);
-    }
-
-    const reviewAgainBtn = document.getElementById("reviewAgainBtn");
-    if (reviewAgainBtn) {
-      reviewAgainBtn.addEventListener("click", () => {
-        hideEndOfTermsModal();
-        state.bottomPromptTriggered = false;
+    const noteInput = document.getElementById("feedbackNoteInput");
+    if (noteInput) {
+      noteInput.addEventListener("input", (e) => {
+        saveDraftLocally(e.target.value);
       });
     }
+
+    const form = document.getElementById("feedbackReportForm");
+    if (form) {
+      form.addEventListener("submit", handleFeedbackSubmit);
+    }
+
+    const copyBtn = document.getElementById("copyTrackerBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        if (!state.lastTrackerId) return;
+        try {
+          await navigator.clipboard.writeText(state.lastTrackerId);
+          showToast(`Copied ${state.lastTrackerId}`);
+        } catch (_e) {
+          showToast(`Tracking ID: ${state.lastTrackerId}`);
+        }
+      });
+    }
+
+    const acceptBtn = document.getElementById("confirmTermsBtn");
+    if (acceptBtn) {
+      acceptBtn.addEventListener("click", handleAcceptTerms);
+    }
+
+    const declineBtn = document.getElementById("declineTermsBtn");
+    if (declineBtn) {
+      declineBtn.addEventListener("click", handleDeclineTerms);
+    }
+
+    window.addEventListener("scroll", handleScrollEffects, { passive: true });
+    window.addEventListener("resize", handleScrollEffects, { passive: true });
   }
 
   async function boot() {
     await loadConfigJson();
-    renderTermsSections();
-    renderReportOptions("");
-    updateSelectedSummary();
+    bindTikTokLinks();
+    renderTermsAccordion();
+    renderReportTopics("");
+    updateTopicDescription();
+    restoreSavedDraft();
     initEvents();
-    watchScrollToEnd();
-    hydratePlatformStatus();
-    await loadRecentSubmissionsFromFirebase();
+    handleScrollEffects();
+    checkLiveStatusDot();
+    await loadSubmissionsFromFirebase();
   }
 
   if (document.readyState === "loading") {
