@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "brandName": "GOMUTION",
+    "version": "2026.12-interactive",
+    "effectiveDate": "2026-12-13",
+    "rtdbBaseUrl": "https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com",
+    "feedbackNode": "gomution/feedback",
+    "acknowledgmentsNode": "gomution/termsAcknowledgments"
+  },
+  "officialChannels": {
+    "creatorDisplay": "Godfrey Anthony (@godfreyanthony682)",
+    "tiktokUrl": "https://www.tiktok.com/@godfreyanthony682",
+    "tiktokHandle": "@godfreyanthony682",
+    "githubAccount": "gtech-anthfix",
+    "githubRepo": "gtech-anthfixmobile-crypto",
+    "githubUrl": "https://github.com/gtech-anthfix",
+    "githubRepoUrl": "https://github.com/gtech-anthfix/gtech-anthfixmobile-crypto",
+    "featuredArtwork": "/uploaded_asset/gallery/IMG_20261201_144647.webp",
+    "brandEmblem": "/uploaded_asset/gallery/IMG_20261213_005206_467.png"
+  },
+  "presentationModes": [
+    {
+      "id": "scenario-first",
+      "label": "Scenario-First Mode",
+      "badge": "Dynamic Format A",
+      "intro": "Each clause starts with a real-world builder scenario before revealing the rule."
+    },
+    {
+      "id": "rule-first",
+      "label": "Direct Rule Mode",
+      "badge": "Dynamic Format B",
+      "intro": "Each clause presents the core commitment upfront, followed by practical examples."
+    },
+    {
+      "id": "checklist-mode",
+      "label": "Builder Checklist Mode",
+      "badge": "Dynamic Format C",
+      "intro": "Each clause breaks down into actionable do's and protect-your-craft points."
+    }
+  ],
+  "termsSections": [
+    {
+      "id": "tc-authorship",
+      "code": "ART-01",
+      "category": "Authorship & Credit",
+      "title": "Original Craft & Creator Attribution",
+      "summary": "Every build, demo, and project shared on GOMUTION belongs to the creator who built and documented it.",
+      "ruleStatement": "Creators retain full credit for original hardware builds, circuits, software tools, and creative work published under their account.",
+      "scenarioExample": "Suppose you wire a custom circuit or write a web module and publish it on GOMUTION. Another member may learn from your design, but claiming your work as their own or stripping attribution violates community standards.",
+      "checklist": [
+        "Publish only work you created or have clear right to share.",
+        "Keep creator handles and project credit intact when referencing builds.",
+        "Report unauthorized copying or misattributed uploads through feedback."
+      ],
+      "verificationChallenge": {
+        "question": "When a builder shares an original project on GOMUTION, what is protected first?",
+        "options": [
+          "The original builder's credit and authorship",
+          "Anonymous copying without attribution",
+          "Removing creator details from shared work"
+        ],
+        "correctIndex": 0,
+        "explanation": "GOMUTION prioritizes protecting original creator credit and honest attribution."
+      }
+    },
+    {
+      "id": "tc-conduct",
+      "code": "ART-02",
+      "category": "Community Conduct",
+      "title": "Constructive Collaboration & Safe Use",
+      "summary": "Keep technical discussions, spotlights, and streams honest, respectful, and safe for real-world experimentation.",
+      "ruleStatement": "Users must avoid harmful instructions, misleading claims, spam, or abusive behavior across streams, spotlights, and feedback.",
+      "scenarioExample": "When sharing high-voltage, battery, or motor experiments, clearly note safety precautions and realistic operating limits so fellow makers do not risk damage or injury.",
+      "checklist": [
+        "Share accurate descriptions for projects, spotlights, and media.",
+        "Include safety notes on power, electronics, and hardware builds.",
+        "Keep feedback constructive, clear, and respectful."
+      ],
+      "verificationChallenge": {
+        "question": "What is expected when sharing hardware or electronics builds?",
+        "options": [
+          "Honest details and practical safety awareness",
+          "Exaggerated or unsafe electrical claims",
+          "Ignoring community feedback"
+        ],
+        "correctIndex": 0,
+        "explanation": "Accurate descriptions and safe hardware practices keep the builder community reliable."
+      }
+    },
+    {
+      "id": "tc-spotlights",
+      "code": "ART-03",
+      "category": "Spotlights & Data",
+      "title": "Live Spotlights, Storage & Platform Integrity",
+      "summary": "Understand how live spotlights, session data, and feedback entries are stored and synchronized.",
+      "ruleStatement": "GOMUTION uses browser storage and Firebase Realtime Database synchronization to display spotlights, preferences, and submitted feedback.",
+      "scenarioExample": "When you submit feedback or accept terms, your message can be stored locally on your device and synced to GOMUTION's database so maintainers can review and respond.",
+      "checklist": [
+        "Do not submit sensitive passwords or private financial credentials in feedback.",
+        "Allow local/RTDB sync only for legitimate feedback and session continuity.",
+        "Review updates whenever terms are revised."
+      ],
+      "verificationChallenge": {
+        "question": "What should you avoid putting inside public or platform feedback forms?",
+        "options": [
+          "Passwords or sensitive private credentials",
+          "Clear bug reports and feature suggestions",
+          "Your creator handle or contact link"
+        ],
+        "correctIndex": 0,
+        "explanation": "Never share passwords or sensitive security credentials in feedback submissions."
+      }
+    },
+    {
+      "id": "tc-contact",
+      "code": "ART-04",
+      "category": "Official Contact",
+      "title": "Verified Contact Channels & Profile Links",
+      "summary": "Official contact and verification for GOMUTION runs through verified TikTok and GitHub channels.",
+      "ruleStatement": "If visitors or builders need to contact or verify the creator behind GOMUTION, use the official TikTok and GitHub profiles listed here.",
+      "scenarioExample": "A visitor wants to verify project history or reach out directly: they can check TikTok (@godfreyanthony682) or inspect repository history on GitHub.",
+      "checklist": [
+        "Official TikTok: tiktok.com/@godfreyanthony682",
+        "Official GitHub: gtech-anthfix / gtech-anthfixmobile-crypto",
+        "Cross-check links directly from official GOMUTION pages."
+      ],
+      "verificationChallenge": {
+        "question": "Which official TikTok handle is listed for contacting GOMUTION?",
+        "options": [
+          "@godfreyanthony682",
+          "@random_unverified_account",
+          "No contact channel is provided"
+        ],
+        "correctIndex": 0,
+        "explanation": "The official TikTok handle provided is @godfreyanthony682."
+      }
+    }
+  ],
+  "feedbackConfig": {
+    "categories": [
+      "General Feedback",
+      "Bug / Link Issue",
+      "Feature Idea",
+      "Spotlight / Showcase Inquiry",
+      "Terms & Credit Question"
+    ],
+    "moods": [
+      "Helpful & Constructive",
+      "Excited About a Build",
+      "Reporting an Issue",
+      "Suggesting an Improvement"
+    ],
+    "prompts": [
+      "What worked smoothly for you on GOMUTION today?",
+      "Which part of the site or terms could be clearer for new builders?",
+      "What project, hardware build, or feature would you love to see next?"
+    ]
+  }
+}
