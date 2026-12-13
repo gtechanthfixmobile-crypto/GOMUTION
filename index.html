@@ -56,6 +56,7 @@
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+      scroll-behavior: smooth;
     }
 
     .fancy-display {
@@ -149,26 +150,6 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-    }
-
-    .dev-nav-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(14, 21, 38, 0.9);
-      color: #67e8f9;
-      font-weight: 700;
-      font-size: 0.82rem;
-      text-decoration: none;
-      border: 1px solid rgba(6, 182, 212, 0.35);
-      transition: background 0.16s ease, border-color 0.16s ease;
-    }
-
-    .dev-nav-link:hover {
-      background: rgba(6, 182, 212, 0.14);
-      border-color: rgba(6, 182, 212, 0.65);
     }
 
     .signup-cta {
@@ -495,6 +476,133 @@
       margin-top: 10px;
     }
 
+    /* Expanded Interactive Builder Pillars & Description Directory */
+    .expanded-hub-section {
+      padding: 26px 0 10px;
+      border-top: 1px solid var(--idx-border);
+    }
+
+    .pillar-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pillar-tab-btn {
+      background: rgba(14, 21, 38, 0.88);
+      color: var(--idx-secondary);
+      border: 1px solid var(--idx-border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.86rem;
+      font-weight: 750;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pillar-tab-btn.active {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+
+    .pillar-detail-box {
+      background: rgba(14, 21, 38, 0.82);
+      border: 1px solid var(--idx-border);
+      border-radius: var(--idx-radius);
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .pillar-detail-box h3 {
+      font-size: 1.18rem;
+      color: var(--idx-text);
+      margin-bottom: 8px;
+    }
+
+    .pillar-detail-box p {
+      color: var(--idx-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+      max-width: 74ch;
+    }
+
+    .builder-dl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .builder-dl-card {
+      background: rgba(14, 21, 38, 0.78);
+      border: 1px solid var(--idx-border);
+      border-radius: var(--idx-radius);
+      padding: 16px;
+    }
+
+    .builder-dl-card dt {
+      font-size: 0.96rem;
+      font-weight: 850;
+      color: #67e8f9;
+      margin-bottom: 6px;
+    }
+
+    .builder-dl-card dd {
+      font-size: 0.88rem;
+      color: var(--idx-secondary);
+    }
+
+    .terms-feedback-strip {
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: var(--idx-radius);
+      background: linear-gradient(135deg, rgba(14, 21, 38, 0.95), rgba(21, 32, 56, 0.85));
+      border: 1px solid rgba(6, 182, 212, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .terms-feedback-strip h3 {
+      font-size: 1.12rem;
+      color: var(--idx-text);
+      margin-bottom: 4px;
+    }
+
+    .terms-feedback-strip p {
+      font-size: 0.9rem;
+      color: var(--idx-secondary);
+      max-width: 62ch;
+    }
+
+    .strip-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .secondary-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #67e8f9;
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(6, 182, 212, 0.42);
+    }
+
+    .secondary-pill-link:hover {
+      background: rgba(6, 182, 212, 0.24);
+    }
+
     .journey-stage-area {
       position: relative;
       padding: 24px 0 12px;
@@ -790,7 +898,8 @@
     .footer-links {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
     .footer-links a {
@@ -811,10 +920,6 @@
       .journey-narrative-pane {
         padding-left: 14px;
       }
-      .dev-nav-link {
-        padding: 7px 11px;
-        font-size: 0.78rem;
-      }
     }
   </style>
 </head>
@@ -832,7 +937,6 @@
         <span>GOMUTION</span>
       </a>
       <div class="header-actions">
-        <a class="dev-nav-link" href="/users_page_assets/All_html/developer.html" id="headerDevPortalLink">Developer Portal</a>
         <a class="signup-cta" href="/users_page_assets/All_html/auth.html?mode=register" id="headerSignUpCta">Sign Up</a>
       </div>
     </div>
@@ -911,7 +1015,7 @@
           Featured <span class="fancy-display">Creator Spotlights</span>
         </h2>
         <p id="dynamicSpotlightIntro">
-          Live creator spotlights pulled directly from GOMUTION's database and developer spotlight
+          Live creator spotlights pulled directly from GOMUTION's database and spotlight
           controls—displaying active projects, builds, and featured creators in real time.
         </p>
       </div>
@@ -1088,13 +1192,82 @@
         </article>
       </div>
     </section>
+
+    <section class="expanded-hub-section" id="expandedBuilderHub" aria-labelledby="expandedHubHeading">
+      <div class="open-section-head">
+        <h2 id="expandedHubHeading">
+          Inside the <span class="fancy-display">GOMUTION Builder</span> Ecosystem
+        </h2>
+        <p>
+          Spend time exploring how makers test ideas, share practical builds, protect attribution,
+          and use live storage and community channels across GOMUTION.
+        </p>
+      </div>
+
+      <div class="pillar-tabs" role="tablist" aria-label="Builder ecosystem pillars">
+        <button type="button" class="pillar-tab-btn active" data-pillar="hardware">Hardware &amp; Electronics</button>
+        <button type="button" class="pillar-tab-btn" data-pillar="software">Software &amp; Web Craft</button>
+        <button type="button" class="pillar-tab-btn" data-pillar="attribution">Credit &amp; Trust</button>
+        <button type="button" class="pillar-tab-btn" data-pillar="feedback">Feedback &amp; Reach</button>
+      </div>
+
+      <div class="pillar-detail-box" id="pillarDetailBox">
+        <h3 id="pillarTitle">Hardware &amp; Electronics Workbench Culture</h3>
+        <p id="pillarBody">
+          From testing circuits on breadboards and measuring voltage rails to building custom enclosures
+          and mechanical prototypes, GOMUTION celebrates practical engineering and honest documentation
+          of how a build actually works.
+        </p>
+        <p id="pillarExtra" style="color: var(--idx-muted); font-size: 0.88rem; margin-bottom: 0;">
+          Tip: Always share clear circuit notes, safe power limits, and real test observations so fellow
+          builders can learn safely.
+        </p>
+      </div>
+
+      <dl class="builder-dl-grid">
+        <div class="builder-dl-card">
+          <dt>Builder Identity &amp; Handles</dt>
+          <dd>Keep a consistent creator identity across streams, spotlights, and community discussions so followers always recognize your work.</dd>
+        </div>
+        <div class="builder-dl-card">
+          <dt>Real-Time Spotlights</dt>
+          <dd>Featured creations sync live from GOMUTION's database so new visitors can explore active builds and showcases.</dd>
+        </div>
+        <div class="builder-dl-card">
+          <dt>Storage &amp; Cookie Consent</dt>
+          <dd>Once you scroll past half of the page, our consent prompt lets you enable storage preferences smoothly across sessions.</dd>
+        </div>
+        <div class="builder-dl-card">
+          <dt>Transparent Rules &amp; Feedback</dt>
+          <dd>Read clear community terms and share suggestions, bug reports, or ideas anytime through our dedicated Terms &amp; Feedback page.</dd>
+        </div>
+      </dl>
+
+      <div class="terms-feedback-strip" id="termsAndFeedbackHub">
+        <div>
+          <h3>Terms, Conditions &amp; Community Feedback</h3>
+          <p>
+            Review GOMUTION's full interactive Terms &amp; Conditions, verify official contact channels,
+            or submit direct feedback to help improve the platform.
+          </p>
+        </div>
+        <div class="strip-actions">
+          <a class="secondary-pill-link" href="/users_page_assets/All_terms&conditions&%20feedback/terms.html">
+            Open Terms &amp; Conditions
+          </a>
+          <a class="signup-cta" href="/users_page_assets/All_terms&conditions&%20feedback/terms.html#feedbackHeading">
+            Send Feedback
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <aside class="cookie-banner" id="cookieConsentBanner" role="dialog" aria-labelledby="cookieTitle">
-    <h3 id="cookieTitle">Keep Your Progress Smooth Across Pages</h3>
+    <h3 id="cookieTitle">Allow Cookies &amp; Storage for Your Session</h3>
     <p>
-      You have been exploring GOMUTION for 20 minutes. Accepting cookies lets us remember your
-      preferences and carry your details smoothly as you move into sign-up and other pages.
+      You have scrolled past halfway down GOMUTION. Accepting cookies and storage lets us remember
+      your preferences and keep your experience smooth across pages.
     </p>
     <div class="cookie-actions">
       <button type="button" class="btn-ghost" id="declineCookiesBtn">Not Now</button>
@@ -1107,7 +1280,8 @@
       <div>&copy; <span id="idxYear">2026</span> GOMUTION. All rights reserved.</div>
       <div class="footer-links">
         <span>Over 1.5 million people have trusted us</span>
-        <a href="/users_page_assets/All_html/developer.html">Developer Portal</a>
+        <a href="/users_page_assets/All_terms&conditions&%20feedback/terms.html" id="footerTermsLink">Terms &amp; Conditions</a>
+        <a href="/users_page_assets/All_terms&conditions&%20feedback/terms.html#feedbackHeading" id="footerFeedbackLink">Feedback</a>
       </div>
     </div>
   </footer>
@@ -1179,7 +1353,7 @@
         if (rootPages.includes(stripped.split("?")[0])) {
           return `/${stripped}`;
         }
-        const allHtmlPages = ["auth.html", "chat.html", "developer.html", "settings.html", "stream.html"];
+        const allHtmlPages = ["auth.html", "chat.html", "settings.html", "stream.html"];
         const baseName = stripped.split("?")[0];
         if (allHtmlPages.includes(baseName)) {
           return `/users_page_assets/All_html/${stripped}`;
@@ -1187,7 +1361,7 @@
         return isSafeUrl(val) ? val : fallbackUrl;
       }
 
-      // 2. Developer Page Controls Integration (/gomution/pageControls & /gomution/siteControls)
+      // 2. Page Controls Integration (/gomution/pageControls & /gomution/siteControls)
       function applyPageControls(controls) {
         if (!controls || typeof controls !== "object") return;
         const noticeBar = document.getElementById("globalNoticeBar");
@@ -1275,7 +1449,7 @@
             </p>
           `,
           spotlightIntro:
-            "Live creator spotlights pulled directly from GOMUTION's database and developer spotlight controls—displaying active projects, builds, and featured creators in real time.",
+            "Live creator spotlights pulled directly from GOMUTION's database and spotlight controls—displaying active projects, builds, and featured creators in real time.",
           purposeIntro:
             "We sponsored and built GOMUTION because talented people deserve a dependable place where real skill, patience, and creativity count. Our aim is not to overwhelm you with confusion, but to give you a clear, encouraging environment where you can start small, improve steadily, and share what you make with confidence."
         },
@@ -1416,9 +1590,8 @@
         if (list.length === 0) {
           grid.innerHTML = `
             <div class="spotlight-empty">
-              No spotlight items are currently published in Firebase RTDB yet. Push items via
-              <strong>Developer Portal</strong> (<code>gomution/config/introSpotlights</code>) or publish a build on
-              <strong>stream.html</strong> to see it appear live here.
+              No spotlight items are currently published in Firebase RTDB yet. Publish a build on
+              <strong>stream.html</strong> or update <code>gomution/config/introSpotlights</code> to see it appear live here.
             </div>
           `;
           return;
@@ -1616,7 +1789,7 @@
             },
             {
               title: "Live Spotlight Updates",
-              detail: "Managed cleanly through developer spotlight controls so featured listings stay accurate."
+              detail: "Managed cleanly through spotlight controls so featured listings stay accurate."
             }
           ],
           nextKey: "join",
@@ -1699,6 +1872,49 @@
         });
       }
 
+      // 7b. Expanded Ecosystem Pillar Switcher
+      const ECOSYSTEM_PILLARS = {
+        hardware: {
+          title: "Hardware & Electronics Workbench Culture",
+          body: "From testing circuits on breadboards and measuring voltage rails to building custom enclosures and mechanical prototypes, GOMUTION celebrates practical engineering and honest documentation of how a build actually works.",
+          extra: "Tip: Always share clear circuit notes, safe power limits, and real test observations so fellow builders can learn safely."
+        },
+        software: {
+          title: "Software, Web & Mobile Craft",
+          body: "Whether you build fast single-file web interfaces, interactive tools, or real-time connected apps, GOMUTION gives creators a dedicated place to showcase working software and collaborate with peers.",
+          extra: "Tip: Keep interfaces responsive, clear, and accessible across both desktop and mobile screens."
+        },
+        attribution: {
+          title: "Protected Credit & Builder Trust",
+          body: "Every project and showcase on GOMUTION is designed to keep your creator identity visible and respected so your effort, experiments, and original ideas stand on solid ground.",
+          extra: "Tip: Review our Terms & Conditions to see how authorship, community standards, and data sync work."
+        },
+        feedback: {
+          title: "Community Feedback & Continuous Growth",
+          body: "Great platforms improve when builders share real observations, suggestions, and bug reports. Use our Feedback section to tell us what works well and what you want to see next.",
+          extra: "Tip: Include helpful details when reporting an issue or suggesting a new feature."
+        }
+      };
+
+      const pillarTitleEl = document.getElementById("pillarTitle");
+      const pillarBodyEl = document.getElementById("pillarBody");
+      const pillarExtraEl = document.getElementById("pillarExtra");
+
+      document.querySelectorAll(".pillar-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.pillar;
+          const info = ECOSYSTEM_PILLARS[key];
+          if (!info) return;
+
+          document.querySelectorAll(".pillar-tab-btn").forEach((b) => {
+            b.classList.toggle("active", b === btn);
+          });
+          if (pillarTitleEl) pillarTitleEl.textContent = info.title;
+          if (pillarBodyEl) pillarBodyEl.textContent = info.body;
+          if (pillarExtraEl) pillarExtraEl.textContent = info.extra;
+        });
+      });
+
       // 8. Interactive Ambient Particle Field + Subtle Scroll Parallax
       function initAmbientVisuals() {
         const pCanvas = document.getElementById("ambientParticles");
@@ -1757,8 +1973,8 @@
         requestAnimationFrame(step);
       }
 
-      // 9. 20-Minute Engagement Timer for Cookie & Cross-Page Continuity Consent
-      function initTwentyMinuteCookiePrompt() {
+      // 9. Half-Page (50%+) Scroll Trigger for Cookie & Storage Consent Prompt
+      function initHalfPageScrollCookiePrompt() {
         const banner = document.getElementById("cookieConsentBanner");
         const acceptBtn = document.getElementById("acceptCookiesBtn");
         const declineBtn = document.getElementById("declineCookiesBtn");
@@ -1768,22 +1984,24 @@
           if (window.localStorage.getItem("gomution_cookie_consent")) return;
         } catch (_e) {}
 
-        const TWENTY_MINUTES_MS = 20 * 60 * 1000;
-        let activeMs = 0;
-        let lastTick = Date.now();
+        let triggeredAtHalf = false;
 
-        const intervalId = window.setInterval(() => {
-          const now = Date.now();
-          if (!document.hidden) {
-            activeMs += now - lastTick;
-          }
-          lastTick = now;
+        function evaluateScrollDepth() {
+          if (triggeredAtHalf) return;
+          const docEl = document.documentElement;
+          const scrollableHeight = Math.max(1, docEl.scrollHeight - window.innerHeight);
+          const currentScroll = Math.max(window.scrollY || window.pageYOffset || 0, 0);
+          const scrollRatio = currentScroll / scrollableHeight;
 
-          if (activeMs >= TWENTY_MINUTES_MS) {
-            window.clearInterval(intervalId);
+          if (scrollRatio >= 0.5) {
+            triggeredAtHalf = true;
             banner.classList.add("visible");
           }
-        }, 15000);
+        }
+
+        window.addEventListener("scroll", evaluateScrollDepth, { passive: true });
+        window.addEventListener("resize", evaluateScrollDepth, { passive: true });
+        evaluateScrollDepth();
 
         acceptBtn.addEventListener("click", () => {
           try {
@@ -1807,7 +2025,7 @@
       hydrateBackgroundVideo();
       hydrateDeveloperSpotlights();
       verifySessionHandshake();
-      initTwentyMinuteCookiePrompt();
+      initHalfPageScrollCookiePrompt();
     })();
   </script>
 </body>
