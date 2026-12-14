@@ -1,0 +1,2401 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://*.googleapis.com https://*.youtube.com https://*.ytimg.com https://www.tiktok.com https://*.pages.dev; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';" />
+  <link rel="icon" type="image/png" href="./167.png" />
+  <title>GOMUTION — Pro Feed</title>
+  <script>
+    (function enforceImmediateProGate() {
+      try {
+        var valid = false;
+        var timedRaw = window.localStorage.getItem("gomution_timed_auth");
+        if (timedRaw) {
+          var timed = JSON.parse(timedRaw);
+          if (timed && timed.email && Number(timed.expiresAt) > Date.now()) valid = true;
+        }
+        if (!valid) {
+          var sessRaw = window.localStorage.getItem("gomution_device_session") ||
+                        window.sessionStorage.getItem("gomution_device_session") ||
+                        window.localStorage.getItem("gomution_session");
+          if (sessRaw) {
+            var sess = JSON.parse(sessRaw);
+            if (sess && sess.email) valid = true;
+          }
+        }
+        if (!valid) {
+          window.location.replace("./auth.html?mode=signin&next=feed-pro.html");
+        }
+      } catch (_err) {
+        window.location.replace("./auth.html?mode=signin&next=feed-pro.html");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/global.css" />
+  <style>
+    :root {
+      --bg: #080b11;
+      --surface: #0e131e;
+      --surface-elev: #151c2c;
+      --line: #1f293d;
+      --line-bright: #334263;
+      --fg: #f8fafc;
+      --muted: #8b9bb4;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Security Verification Lock Screen (Shown only if Pro Authorization is missing) */
+    .access-gate-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--bg);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .access-gate-overlay.active {
+      display: flex;
+    }
+
+    .access-gate-card {
+      max-width: 440px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line-bright);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    /* Sticky Pro Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 11, 17, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-slot {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-slot img {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .brand-wordmark {
+      font-size: 0.95rem;
+      font-weight: 850;
+      letter-spacing: 0.07em;
+    }
+
+    .pro-badge {
+      font-size: 0.68rem;
+      font-weight: 850;
+      letter-spacing: 0.06em;
+      color: #031317;
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .shield-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .shield-pill.offline {
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.25);
+    }
+
+    .search-shell {
+      flex: 1;
+      min-width: 210px;
+      max-width: 420px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--fg);
+      padding: 7px 34px 7px 14px;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    .search-clear.show {
+      display: block;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .flat-btn {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--fg);
+      padding: 6px 13px;
+      font-size: 0.79rem;
+      font-weight: 650;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .flat-btn:hover {
+      border-color: var(--line-bright);
+    }
+
+    .flat-btn.primary {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #03151a;
+      font-weight: 800;
+    }
+
+    .flat-btn.emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #03150c;
+      font-weight: 800;
+    }
+
+    /* Recent Intent Search Strip */
+    .intent-strip {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .intent-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .intent-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .intent-chip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .intent-chip:hover {
+      border-color: var(--cyan);
+    }
+
+    /* Curated Control Bar */
+    .control-bar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pill-scroll {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .pill-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.78rem;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill.active {
+      background: var(--fg);
+      border-color: var(--fg);
+      color: var(--bg);
+      font-weight: 800;
+    }
+
+    /* High-Velocity Cinema Tile Grid */
+    .pro-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 16px 92px;
+    }
+
+    .pro-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .pro-title {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .pro-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .cinema-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 480px) {
+      .cinema-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cinema-tile {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .cinema-tile:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .cinema-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0a0e17;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .cinema-stage img,
+    .cinema-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cinema-top-badges {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .verified-chip {
+      background: rgba(16, 185, 129, 0.92);
+      color: #03150c;
+      font-size: 0.65rem;
+      font-weight: 850;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .preview-hint {
+      background: rgba(8, 11, 17, 0.84);
+      color: var(--cyan);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      font-size: 0.65rem;
+      font-weight: 750;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .cinema-bottom-bar {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .format-chip {
+      background: rgba(8, 11, 17, 0.88);
+      color: var(--fg);
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .speed-toggle-btn {
+      background: rgba(8, 11, 17, 0.9);
+      border: 1px solid var(--line-bright);
+      color: var(--cyan);
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .tile-body {
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .tile-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--fg);
+      cursor: pointer;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tile-title:hover {
+      color: var(--cyan);
+    }
+
+    .builder-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      width: fit-content;
+    }
+
+    .builder-avatar-sm {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--surface-elev);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-size: 0.64rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .builder-avatar-sm img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .builder-label {
+      font-size: 0.78rem;
+      font-weight: 650;
+      color: var(--muted);
+    }
+
+    .builder-strip:hover .builder-label {
+      color: var(--fg);
+      text-decoration: underline;
+    }
+
+    /* Clear Component & Assembly Summary Box */
+    .assembly-box {
+      background: var(--surface-elev);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.77rem;
+      color: #cbd5e1;
+    }
+
+    .parts-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .part-chip {
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.28);
+      color: #a5f3fc;
+      font-size: 0.68rem;
+      font-weight: 650;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .tile-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .mini-btn {
+      background: var(--surface-elev);
+      border: 1px solid var(--line);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.73rem;
+      font-weight: 650;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--line-bright);
+    }
+
+    .mini-btn.liked {
+      border-color: var(--danger);
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .mini-btn.following {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .mini-btn.studio {
+      border-color: rgba(6, 182, 212, 0.45);
+      color: var(--cyan);
+      background: rgba(6, 182, 212, 0.08);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(8, 11, 17, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 650;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      padding: 2px 10px;
+    }
+
+    .nav-tab.active {
+      color: var(--cyan);
+    }
+
+    .nav-tab-icon {
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .nav-plus-btn {
+      width: 40px;
+      height: 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      border: none;
+      color: #031517;
+      font-size: 1.2rem;
+      font-weight: 850;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Drawers */
+    .full-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--bg);
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .full-drawer.open {
+      display: block;
+    }
+
+    .drawer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Builder Profile & Build Tree */
+    .builder-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .builder-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .builder-lg-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--surface-elev);
+      border: 2px solid var(--cyan);
+      font-size: 1.2rem;
+      font-weight: 850;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .builder-lg-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .builder-tree-list {
+      position: relative;
+      padding-left: 18px;
+      border-left: 2px solid var(--line-bright);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .tree-node {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .tree-node::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 16px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid var(--bg);
+    }
+
+    .code-preview {
+      margin-top: 8px;
+      background: #05070c;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      white-space: pre-wrap;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    /* Watch Stage & Speed Controls */
+    .watch-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0b0f19;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .watch-stage video,
+    .watch-stage img,
+    .watch-stage iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: none;
+      display: block;
+    }
+
+    .watch-controls-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .form-row {
+      margin-bottom: 14px;
+    }
+
+    .form-row label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--fg);
+      padding: 9px 11px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    /* Shorts Vertical Snap */
+    .snap-viewer {
+      height: calc(100dvh - 64px);
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+    }
+
+    .snap-item {
+      height: calc(100dvh - 64px);
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .snap-stage {
+      position: relative;
+      height: 100%;
+      aspect-ratio: 9 / 16;
+      max-width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #0d111a;
+      overflow: hidden;
+    }
+
+    .snap-stage video,
+    .snap-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .snap-rail {
+      position: absolute;
+      right: 10px;
+      bottom: 82px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 4;
+    }
+
+    .snap-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(transparent, rgba(8, 11, 17, 0.95));
+      padding: 18px 12px 12px;
+      z-index: 3;
+    }
+
+    .empty-note {
+      padding: 32px 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .sync-banner {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(8, 11, 17, 0.88);
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .sync-banner.on {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+  <div id="syncBanner" class="sync-banner">Verifying Pro Access...</div>
+
+  <!-- Pro Access Verification Gate (Triggered only if user lacks Pro / Prime Authority) -->
+  <div id="proAccessGate" class="access-gate-overlay" role="dialog" aria-modal="true">
+    <div class="access-gate-card">
+      <div class="pro-badge" style="display:inline-block; margin-bottom:10px;">PRO ACCESS REQUIRED</div>
+      <h2 style="font-size:1.15rem; font-weight:850; margin-bottom:8px;">Unlock GOMUTION Pro Feed</h2>
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:16px;">
+        Your account is currently on the Standard tier. Pro Feed is unlocked automatically once your Pro membership or creator authorization is activated.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <a href="./feed-normal.html" class="flat-btn primary" style="justify-content:center;">Return to Standard Feed</a>
+        <a href="./chat.html?from=feed-pro.html" class="flat-btn" style="justify-content:center;">Request Pro Activation</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Pro Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-slot">
+        <img src="./167.png" alt="GOMUTION" onerror="this.style.display='none'" />
+        <span class="brand-wordmark">GOMUTION</span>
+        <span class="pro-badge">PRO</span>
+        <span id="shieldStatus" class="shield-pill">Protected</span>
+      </div>
+
+      <div class="search-shell">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search builds, parts, creators..." autocomplete="off" />
+        <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search">&times;</button>
+      </div>
+
+      <div class="top-actions">
+        <a href="./feed-normal.html" class="flat-btn" title="Switch to Standard Feed">Standard Feed</a>
+        <a href="./gomoai.html?from=feed-pro.html&tier=pro" class="flat-btn">Priority AI</a>
+        <a href="./chat.html?from=feed-pro.html" class="flat-btn">Chat</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Saved Search Intent Strip (Synced with Firebase RTDB) -->
+  <section class="intent-strip" id="intentStrip" style="display:none;" aria-label="Your saved search focus">
+    <span class="intent-label">Your Focus:</span>
+    <div id="intentChipsWrap" style="display:flex; gap:6px; align-items:center;"></div>
+  </section>
+
+  <!-- Curated Control Bar -->
+  <section class="control-bar" aria-label="Curated controls">
+    <div class="pill-scroll" id="categoryPills">
+      <button type="button" class="cat-pill active" data-cat="all">All Builds</button>
+      <button type="button" class="cat-pill" data-cat="verified">Verified Builds</button>
+      <button type="button" class="cat-pill" data-cat="robotics">Robotics</button>
+      <button type="button" class="cat-pill" data-cat="circuits">Circuits</button>
+      <button type="button" class="cat-pill" data-cat="software">Software</button>
+      <button type="button" class="cat-pill" data-cat="shorts">Shorts</button>
+      <button type="button" class="cat-pill" data-cat="following">Following</button>
+    </div>
+    <span class="pro-sub" id="feedCountLabel">0 builds</span>
+  </section>
+
+  <!-- High-Velocity Cinema Tile Feed -->
+  <main class="pro-container">
+    <div class="pro-header-row">
+      <div>
+        <h1 class="pro-title" id="feedHeading">Pro Build Stream</h1>
+        <span class="pro-sub">Hover or tap any card to preview build steps, parts, and workspace files.</span>
+      </div>
+      <span class="pro-sub" id="userIdentityTag">Pro Member</span>
+    </div>
+
+    <div id="cinemaGrid" class="cinema-grid"></div>
+    <div id="feedEmpty" class="empty-note" style="display:none;">No matching builds found. Adjust your filters or publish a new build.</div>
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <button type="button" class="nav-tab active" id="navHomeBtn">
+      <span class="nav-tab-icon">&#8962;</span>
+      <span>Pro Feed</span>
+    </button>
+    <button type="button" class="nav-tab" id="navShortsBtn">
+      <span class="nav-tab-icon">&#9654;</span>
+      <span>Shorts</span>
+    </button>
+    <button type="button" class="nav-plus-btn" id="navUploadBtn" aria-label="Publish Build">+</button>
+    <button type="button" class="nav-tab" id="navFollowingBtn">
+      <span class="nav-tab-icon">&#9733;</span>
+      <span>Following</span>
+    </button>
+    <button type="button" class="nav-tab" id="navYouBtn">
+      <span class="nav-tab-icon">&#9786;</span>
+      <span>My Tree</span>
+    </button>
+  </nav>
+
+  <!-- Builder Account & Complete Build Tree History Drawer -->
+  <section id="builderDrawer" class="full-drawer" role="dialog" aria-modal="true">
+    <div class="drawer-inner">
+      <div class="drawer-head">
+        <button type="button" class="flat-btn" id="closeBuilderBtn">&larr; Back to Pro Feed</button>
+        <span class="pro-sub">Builder Profile &amp; Complete Build Tree</span>
+      </div>
+
+      <div class="builder-hero">
+        <div class="builder-hero-left">
+          <div class="builder-lg-avatar" id="bProfileAvatar">GM</div>
+          <div>
+            <h2 id="bProfileName" style="font-size:1.12rem; font-weight:850;">Builder Name</h2>
+            <div id="bProfileHandle" class="pro-sub">@builder</div>
+            <div id="bProfileStats" class="pro-sub" style="margin-top:3px;">0 builds &bull; 0 files</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="flat-btn emerald" id="bProfileFollowBtn">Follow Builder</button>
+          <button type="button" class="flat-btn" id="bProfileChatBtn">Message</button>
+        </div>
+      </div>
+
+      <div class="pill-scroll" style="margin-bottom:14px;">
+        <button type="button" class="cat-pill active" data-btab="all">Complete Build Tree</button>
+        <button type="button" class="cat-pill" data-btab="videos">Videos &amp; Shorts</button>
+        <button type="button" class="cat-pill" data-btab="files">Shared Files &amp; Code</button>
+      </div>
+
+      <div id="builderTreeContainer" class="builder-tree-list"></div>
+    </div>
+  </section>
+
+  <!-- Watch Build Drawer with Playback Speed Controls & Workspace Handoff -->
+  <section id="watchDrawer" class="full-drawer" role="dialog" aria-modal="true">
+    <div class="drawer-inner">
+      <div class="drawer-head">
+        <button type="button" class="flat-btn" id="closeWatchBtn">&larr; Back</button>
+        <div class="top-actions">
+          <button type="button" class="flat-btn primary" id="watchOpenWorkspaceBtn">Open in Workspace</button>
+          <button type="button" class="flat-btn" id="watchBuilderBtn">View Builder</button>
+          <button type="button" class="flat-btn" id="watchFollowBtn">Follow</button>
+        </div>
+      </div>
+
+      <div class="watch-stage" id="watchMount"></div>
+
+      <div class="watch-controls-strip">
+        <span class="pro-sub">Playback Speed:</span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="mini-btn" data-watch-speed="1">1.0x</button>
+          <button type="button" class="mini-btn" data-watch-speed="1.25">1.25x</button>
+          <button type="button" class="mini-btn" data-watch-speed="1.5">1.5x</button>
+          <button type="button" class="mini-btn" data-watch-speed="2">2.0x</button>
+        </div>
+      </div>
+
+      <h1 id="watchTitle" style="font-size:1.12rem; font-weight:800; margin-top:12px;"></h1>
+      <div id="watchMeta" class="pro-sub" style="margin-top:3px;"></div>
+      <p id="watchDesc" style="font-size:0.86rem; color:#cbd5e1; margin-top:8px;"></p>
+
+      <div style="margin-top:12px;">
+        <div style="font-size:0.82rem; font-weight:750; margin-bottom:6px;">Parts &amp; Materials Checklist</div>
+        <ul id="watchBom" style="list-style:none; font-size:0.82rem; display:flex; flex-direction:column; gap:5px;"></ul>
+      </div>
+
+      <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--line);">
+        <div style="font-size:0.85rem; font-weight:750; margin-bottom:8px;">Ask Priority AI About This Build</div>
+        <form id="watchAiForm" style="display:flex; gap:8px;">
+          <input id="watchAiInput" class="search-input" type="text" placeholder="Ask for improvements, wiring steps, or code..." required style="max-width:none;" />
+          <button type="submit" class="flat-btn primary">Ask AI</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shorts Vertical Swipe Drawer -->
+  <section id="shortsDrawer" class="full-drawer" style="padding:0;" role="dialog" aria-modal="true">
+    <div class="drawer-head" style="padding:10px 16px; margin:0;">
+      <button type="button" class="flat-btn" id="closeShortsDrawerBtn">&larr; Back</button>
+      <span style="font-size:0.86rem; font-weight:800;">PRO SHORTS</span>
+      <button type="button" class="flat-btn primary" id="shortsDrawerUploadBtn">+ Short</button>
+    </div>
+    <div id="snapFeed" class="snap-viewer"></div>
+  </section>
+
+  <!-- Publish Build Drawer -->
+  <section id="publishDrawer" class="full-drawer" role="dialog" aria-modal="true">
+    <div class="drawer-inner" style="max-width:580px;">
+      <div class="drawer-head">
+        <h2 style="font-size:1.02rem; font-weight:800;">Publish to Pro Feed</h2>
+        <button type="button" class="flat-btn" id="closePublishBtn">&larr; Back</button>
+      </div>
+
+      <form id="publishForm">
+        <div class="form-row">
+          <label for="pubType">Build Type</label>
+          <select id="pubType">
+            <option value="video">Video Build</option>
+            <option value="short">Short Clip</option>
+            <option value="code">Project File / Code</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="pubFile">Select File (Video, Code, or Document)</label>
+          <input id="pubFile" type="file" />
+          <div id="pubFileInfo" class="pro-sub" style="margin-top:4px;"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="pubYtUrl">Or Paste YouTube Link</label>
+          <div style="display:flex; gap:8px;">
+            <input id="pubYtUrl" type="url" placeholder="https://www.youtube.com/watch?v=... or /shorts/..." />
+            <button type="button" class="flat-btn" id="fetchYtBtn">Fetch</button>
+          </div>
+          <div id="pubYtStatus" class="pro-sub" style="margin-top:4px;"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="pubTitle">Title</label>
+          <input id="pubTitle" type="text" required />
+        </div>
+
+        <div class="form-row">
+          <label for="pubCategory">Category</label>
+          <input id="pubCategory" type="text" placeholder="Robotics, Circuits, Software..." required />
+        </div>
+
+        <div class="form-row">
+          <label for="pubParts">Parts Used (comma-separated)</label>
+          <input id="pubParts" type="text" placeholder="ESP32, L298N, 12V Motor..." />
+        </div>
+
+        <div class="form-row">
+          <label for="pubSummary">Build Notes &amp; Assembly Steps</label>
+          <textarea id="pubSummary" rows="3" required></textarea>
+        </div>
+
+        <button type="submit" class="flat-btn primary" style="width:100%; justify-content:center;">Publish Build</button>
+      </form>
+    </div>
+  </section>
+
+  <script src="./js/core.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const C = window.GomutionCore;
+      if (C && typeof C.ensureBrandAssets === "function") {
+        try { C.ensureBrandAssets(); } catch (_e) {}
+      }
+
+      const FALLBACK_RTDB_URL = "https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com";
+      const OWNER_EMAIL = "godfreyanthony3245.eng@gmail.com";
+
+      function esc(v) {
+        return String(v || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function safeMedia(url, fallback) {
+        const s = String(url || "").trim();
+        if (!s) return fallback || "";
+        if (C && typeof C.isSafeMediaUrl === "function") {
+          return C.isSafeMediaUrl(s) ? s : (fallback || "");
+        }
+        if (/^(https?:\/\/|data:image\/|data:video\/|blob:|\.?\/)/i.test(s) && !/^javascript:/i.test(s)) {
+          return s;
+        }
+        return fallback || "";
+      }
+
+      function setBusy(on, text) {
+        const el = document.getElementById("syncBanner");
+        if (text) el.textContent = text;
+        el.classList.toggle("on", Boolean(on));
+      }
+
+      function timeAgo(ts) {
+        const diff = Math.max(1, Math.floor((Date.now() - Number(ts || Date.now())) / 1000));
+        if (diff < 60) return "just now";
+        if (diff < 3600) return Math.floor(diff / 60) + "m ago";
+        if (diff < 86400) return Math.floor(diff / 3600) + "h ago";
+        if (diff < 2592000) return Math.floor(diff / 86400) + "d ago";
+        if (diff < 31536000) return Math.floor(diff / 2592000) + "mo ago";
+        return Math.floor(diff / 31536000) + "y ago";
+      }
+
+      function initialsOf(name) {
+        const parts = String(name || "GM").trim().split(/\s+/);
+        return parts.length > 1
+          ? (parts[0][0] + parts[1][0]).toUpperCase()
+          : parts[0].slice(0, 2).toUpperCase();
+      }
+
+      async function rtdbCall(path, method = "GET", body = null) {
+        const cleanPath = String(path || "").replace(/^\/+/, "");
+        if (C && typeof C.rtdb === "function") {
+          try {
+            return await C.rtdb(cleanPath, method, body);
+          } catch (_e) {}
+        }
+        const base = (C && C.databaseURL) ? String(C.databaseURL).replace(/\/+$/, "") : FALLBACK_RTDB_URL;
+        const opts = { method, cache: "no-store" };
+        if (body !== null && method !== "GET" && method !== "DELETE") {
+          opts.headers = { "Content-Type": "application/json" };
+          opts.body = JSON.stringify(body);
+        }
+        const res = await fetch(`${base}/${cleanPath}.json`, opts);
+        if (!res.ok) throw new Error("Sync error");
+        return await res.json();
+      }
+
+      /* Resolve Active User Session */
+      const user = {
+        storageKey: "",
+        email: "",
+        fullName: "",
+        handle: "",
+        avatarUrl: "",
+        isProAuthorized: false
+      };
+
+      (function resolveSession() {
+        try {
+          if (C && typeof C.getDeviceSession === "function") {
+            const s = C.getDeviceSession();
+            if (s && s.email) {
+              user.storageKey = s.storageKey || ("usr_" + s.email.toLowerCase().replace(/[^a-z0-9]/g, "_"));
+              user.email = s.email;
+              user.fullName = s.fullName || "";
+            }
+          }
+          const sessRaw = window.localStorage.getItem("gomution_session");
+          if (sessRaw) {
+            const sp = JSON.parse(sessRaw);
+            if (sp && sp.email) {
+              user.storageKey = sp.storageKey || sp.userKey || user.storageKey;
+              user.email = sp.email;
+              user.fullName = sp.fullName || sp.name || user.fullName;
+              user.handle = sp.uniqueHandle || sp.handle || "";
+              if (sp.tier === "pro" || sp.isPro === true) user.isProAuthorized = true;
+            }
+          }
+          const tr = window.localStorage.getItem("gomution_timed_auth");
+          if (tr) {
+            const t = JSON.parse(tr);
+            if (t && t.email && Number(t.expiresAt) > Date.now()) {
+              user.storageKey = t.storageKey || user.storageKey;
+              user.email = t.email;
+            }
+          }
+        } catch (_e) {}
+
+        if (!user.email || !user.storageKey) {
+          window.location.replace("./auth.html?mode=signin&next=feed-pro.html");
+        }
+        if (user.email.toLowerCase() === OWNER_EMAIL) {
+          user.isProAuthorized = true;
+        }
+      })();
+
+      /* Persistent State & Offline Queue */
+      let videos = [];
+      let repos = [];
+      let usersDirectory = {};
+      let activeCategory = "all";
+      let currentWatch = null;
+      let currentBuilderKey = null;
+      let currentBuilderTab = "all";
+
+      const likesSet = new Set(JSON.parse(window.localStorage.getItem("gm_likes_" + user.storageKey) || "[]"));
+      const followSet = new Set(JSON.parse(window.localStorage.getItem("gm_follow_" + user.storageKey) || "[]"));
+      let searchHistoryList = JSON.parse(window.localStorage.getItem("gm_search_hist_" + user.storageKey) || "[]");
+      let watchHistoryList = JSON.parse(window.localStorage.getItem("gm_hist_" + user.storageKey) || "[]");
+      const tileSpeedMap = {};
+
+      function updateShield() {
+        const el = document.getElementById("shieldStatus");
+        if (navigator.onLine) {
+          el.textContent = "Protected";
+          el.classList.remove("offline");
+        } else {
+          el.textContent = "Queued";
+          el.classList.add("offline");
+        }
+      }
+      window.addEventListener("online", () => { updateShield(); flushQueue(); });
+      window.addEventListener("offline", updateShield);
+      updateShield();
+
+      function queueOp(op) {
+        try {
+          const k = "gm_q_" + user.storageKey;
+          const arr = JSON.parse(window.localStorage.getItem(k) || "[]");
+          arr.push(op);
+          window.localStorage.setItem(k, JSON.stringify(arr));
+        } catch (_e) {}
+      }
+
+      async function flushQueue() {
+        if (!navigator.onLine) return;
+        const k = "gm_q_" + user.storageKey;
+        let arr = [];
+        try { arr = JSON.parse(window.localStorage.getItem(k) || "[]"); } catch (_e) {}
+        if (!arr.length) return;
+        window.localStorage.removeItem(k);
+        for (const item of arr) {
+          try { await rtdbCall(item.path, item.method, item.payload); } catch (_e) { queueOp(item); }
+        }
+      }
+
+      /* =========================================================================
+         ENGINE 1: Pro Authorization Handshake (Validates Developer/Admin Grant)
+         ========================================================================= */
+      function evaluateProAccess(profileObj) {
+        if (user.email.toLowerCase() === OWNER_EMAIL) return true;
+        if (user.isProAuthorized) return true;
+        if (!profileObj || typeof profileObj !== "object") return false;
+
+        const tier = String(profileObj.tier || profileObj.plan || profileObj.role || "").toLowerCase();
+        if (tier === "pro" || tier === "prime" || tier === "admin" || tier === "creator_pro") return true;
+        if (profileObj.isPro === true || profileObj.proAccess === true || profileObj.authorizedPro === true) return true;
+        if (Number(profileObj.proExpiresAt || 0) > Date.now()) return true;
+
+        return false;
+      }
+
+      /* =========================================================================
+         ENGINE 2: Persistent Search Intent Graph (RTDB Synced)
+         ========================================================================= */
+      let searchSaveTimer = null;
+
+      function normalizeQuery(q) {
+        return String(q || "").trim().replace(/\s+/g, " ");
+      }
+
+      function renderIntentStrip() {
+        const strip = document.getElementById("intentStrip");
+        const wrap = document.getElementById("intentChipsWrap");
+        if (!searchHistoryList.length) {
+          strip.style.display = "none";
+          return;
+        }
+        strip.style.display = "flex";
+        wrap.innerHTML = searchHistoryList.slice(0, 8).map((item) => `
+          <button type="button" class="intent-chip" data-intent-q="${esc(item.query)}">
+            &#128269; ${esc(item.query)}
+          </button>
+        `).join("");
+
+        wrap.querySelectorAll("[data-intent-q]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const q = btn.getAttribute("data-intent-q");
+            const input = document.getElementById("searchInput");
+            input.value = q;
+            document.getElementById("searchClearBtn").classList.add("show");
+            renderCinemaGrid();
+          });
+        });
+      }
+
+      async function persistSearchIntent(rawQuery) {
+        const clean = normalizeQuery(rawQuery);
+        if (clean.length < 3) return;
+        const lower = clean.toLowerCase();
+
+        const existing = searchHistoryList.find((x) => x.query.toLowerCase() === lower);
+        const updatedEntry = {
+          query: clean,
+          count: existing ? Number(existing.count || 1) + 1 : 1,
+          updatedAt: Date.now()
+        };
+
+        searchHistoryList = [
+          updatedEntry,
+          ...searchHistoryList.filter((x) => x.query.toLowerCase() !== lower)
+        ].slice(0, 20);
+
+        try {
+          window.localStorage.setItem("gm_search_hist_" + user.storageKey, JSON.stringify(searchHistoryList));
+        } catch (_e) {}
+
+        renderIntentStrip();
+
+        const dbPath = `gomution/userSearchHistory/${user.storageKey}`;
+        if (navigator.onLine) {
+          rtdbCall(dbPath, "PUT", {
+            userKey: user.storageKey,
+            queries: searchHistoryList,
+            updatedAt: Date.now()
+          }).catch(() => {});
+        } else {
+          queueOp({
+            path: dbPath,
+            method: "PUT",
+            payload: { userKey: user.storageKey, queries: searchHistoryList, updatedAt: Date.now() }
+          });
+        }
+      }
+
+      function computeIntentScore(build) {
+        let score = 0;
+        const hay = `${build.title || ""} ${build.category || ""} ${build.summary || ""} ${(build.components || []).join(" ")}`.toLowerCase();
+
+        searchHistoryList.forEach((entry, idx) => {
+          const term = String(entry.query || "").toLowerCase();
+          if (!term) return;
+          const recencyWeight = Math.max(1, 10 - idx);
+          const freqWeight = Math.min(5, Number(entry.count || 1));
+          if (hay.includes(term)) {
+            score += recencyWeight * freqWeight * 4;
+          } else {
+            const tokens = term.split(/\s+/).filter((t) => t.length >= 3);
+            tokens.forEach((tok) => {
+              if (hay.includes(tok)) score += recencyWeight * 2;
+            });
+          }
+        });
+
+        const cid = build.ownerKey || build.creatorEmail || "";
+        if (cid && followSet.has(cid)) score += 12;
+        return score;
+      }
+
+      /* =========================================================================
+         ENGINE 3: Clear Component & Assembly Breakdown Helper
+         ========================================================================= */
+      function extractPartsList(item) {
+        if (Array.isArray(item.components)) return item.components.map((s) => String(s).trim()).filter(Boolean);
+        if (typeof item.components === "string") {
+          return item.components.split(",").map((s) => s.trim()).filter(Boolean);
+        }
+        return [];
+      }
+
+      function buildClearAssemblySummary(item) {
+        const rawSummary = String(item.summary || "").trim();
+        const parts = extractPartsList(item);
+        const cat = String(item.category || "project").trim();
+
+        if (rawSummary.length >= 20) {
+          const firstSentence = rawSummary.split(/[.!?]\s/)[0].trim();
+          return firstSentence.length > 110 ? firstSentence.slice(0, 107) + "..." : firstSentence + ".";
+        }
+        if (parts.length) {
+          return `Assembled ${cat} build featuring ${parts.slice(0, 3).join(", ")}.`;
+        }
+        return `Complete ${cat} build walkthrough ready for workspace inspection.`;
+      }
+
+      function isVerifiedBuild(item) {
+        const parts = extractPartsList(item);
+        return Boolean(item.verified === true || (parts.length >= 2 && String(item.summary || "").length >= 25));
+      }
+
+      /* =========================================================================
+         Load Profile, Pro Access Check, Saved Search History & Builds
+         ========================================================================= */
+      async function loadAllData() {
+        await flushQueue();
+        try {
+          const [prof, savedSearchNode, vNode, rNode, allUsersNode] = await Promise.all([
+            rtdbCall("users/" + user.storageKey, "GET").catch(() => null),
+            rtdbCall("gomution/userSearchHistory/" + user.storageKey, "GET").catch(() => null),
+            rtdbCall("gomution/streamVideos", "GET").catch(() => null),
+            rtdbCall("gomution/streamRepos", "GET").catch(() => null),
+            rtdbCall("users", "GET").catch(() => null)
+          ]);
+
+          if (prof && typeof prof === "object") {
+            user.fullName = prof.fullName || `${prof.firstName || ""} ${prof.lastName || ""}`.trim() || user.email;
+            user.handle = prof.uniqueHandle || prof.handle || user.handle;
+            user.avatarUrl = prof.avatarUrl || prof.photoURL || "";
+          }
+
+          user.isProAuthorized = evaluateProAccess(prof);
+          if (!user.isProAuthorized) {
+            document.getElementById("proAccessGate").classList.add("active");
+            return;
+          }
+
+          if (allUsersNode && typeof allUsersNode === "object") {
+            usersDirectory = allUsersNode;
+          }
+
+          if (savedSearchNode && Array.isArray(savedSearchNode.queries)) {
+            const merged = [...savedSearchNode.queries];
+            searchHistoryList.forEach((localItem) => {
+              if (!merged.some((m) => String(m.query).toLowerCase() === String(localItem.query).toLowerCase())) {
+                merged.push(localItem);
+              }
+            });
+            searchHistoryList = merged.slice(0, 20);
+            window.localStorage.setItem("gm_search_hist_" + user.storageKey, JSON.stringify(searchHistoryList));
+          }
+
+          videos = vNode && typeof vNode === "object"
+            ? Object.keys(vNode).map((k) => ({ id: k, kind: "video", ...vNode[k] })).filter((x) => x && x.title)
+            : [];
+
+          repos = rNode && typeof rNode === "object"
+            ? Object.keys(rNode).map((k) => ({
+                id: k,
+                kind: "code",
+                title: rNode[k].filename || rNode[k].title || "Project File",
+                creator: rNode[k].author || rNode[k].creator || "Builder",
+                ...rNode[k]
+              })).filter((x) => x && x.title)
+            : [];
+        } catch (_e) {}
+
+        const tagEl = document.getElementById("userIdentityTag");
+        if (tagEl) {
+          tagEl.textContent = user.handle ? `@${user.handle} • Pro` : `${user.fullName || user.email} • Pro`;
+        }
+
+        renderIntentStrip();
+        renderCinemaGrid();
+      }
+
+      function isShort(v) {
+        return Boolean(v && (v.isShort === true || String(v.fileFormat || "").toLowerCase() === "short"));
+      }
+
+      function thumbOf(v) {
+        if (v.poster && v.poster !== "./167.png") return safeMedia(v.poster, "./167.png");
+        if (v.youtubeId && /^[a-zA-Z0-9_-]{11}$/.test(v.youtubeId)) {
+          return "https://i.ytimg.com/vi/" + v.youtubeId + "/hqdefault.jpg";
+        }
+        return "./167.png";
+      }
+
+      /* =========================================================================
+         ENGINE 4: Cinema Tile Grid Renderer + Adaptive Hover Media Virtualization
+         ========================================================================= */
+      function renderCinemaGrid() {
+        const gridEl = document.getElementById("cinemaGrid");
+        const emptyEl = document.getElementById("feedEmpty");
+        const q = normalizeQuery(document.getElementById("searchInput").value).toLowerCase();
+
+        const combined = [...videos, ...repos].map((item) => ({
+          ...item,
+          _intentScore: computeIntentScore(item),
+          _verified: isVerifiedBuild(item)
+        }));
+
+        const filtered = combined.filter((item) => {
+          const cid = item.ownerKey || item.creatorEmail || item.creator || "";
+          const catStr = String(item.category || "").toLowerCase();
+          const titleStr = String(item.title || "").toLowerCase();
+          const creatorStr = String(item.creator || "").toLowerCase();
+          const summaryStr = String(item.summary || "").toLowerCase();
+          const partsStr = extractPartsList(item).join(" ").toLowerCase();
+
+          if (activeCategory === "verified" && !item._verified) return false;
+          if (activeCategory === "shorts" && !isShort(item)) return false;
+          if (activeCategory === "following" && !followSet.has(cid)) return false;
+          if (
+            activeCategory !== "all" &&
+            activeCategory !== "verified" &&
+            activeCategory !== "shorts" &&
+            activeCategory !== "following"
+          ) {
+            if (!catStr.includes(activeCategory) && !titleStr.includes(activeCategory)) return false;
+          }
+
+          if (q) {
+            return (
+              titleStr.includes(q) ||
+              catStr.includes(q) ||
+              creatorStr.includes(q) ||
+              summaryStr.includes(q) ||
+              partsStr.includes(q)
+            );
+          }
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          if (b._intentScore !== a._intentScore) return b._intentScore - a._intentScore;
+          return Number(b.createdAt || 0) - Number(a.createdAt || 0);
+        });
+
+        document.getElementById("feedCountLabel").textContent = `${filtered.length} build${filtered.length === 1 ? "" : "s"}`;
+
+        if (!filtered.length) {
+          gridEl.innerHTML = "";
+          emptyEl.style.display = "block";
+          return;
+        }
+        emptyEl.style.display = "none";
+
+        gridEl.innerHTML = filtered.map((item) => {
+          const cid = item.ownerKey || item.creatorEmail || item.creator || "";
+          const builderProf = usersDirectory[cid] || {};
+          const builderName = builderProf.fullName || item.creator || "Builder";
+          const builderAvatar = safeMedia(builderProf.avatarUrl || builderProf.photoURL || "", "");
+          const liked = likesSet.has(item.id);
+          const likesCount = Number(item.likes || 0) + (liked ? 1 : 0);
+          const following = followSet.has(cid);
+          const th = thumbOf(item);
+          const vUrl = safeMedia(item.videoUrl, "");
+          const hasDirectVideo = Boolean(vUrl && !item.youtubeId);
+          const speedVal = tileSpeedMap[item.id] || 1;
+          const parts = extractPartsList(item);
+          const assemblyText = buildClearAssemblySummary(item);
+
+          const formatLabel = item.kind === "code"
+            ? (item.fileFormat || "FILE")
+            : (isShort(item) ? "SHORT" : (item.youtubeId ? "VIDEO" : (item.fileFormat || "BUILD")));
+
+          return `
+            <article class="cinema-tile" data-tile-id="${esc(item.id)}">
+              <div class="cinema-stage" data-open-item="${esc(item.id)}" ${hasDirectVideo ? `data-hover-video="${esc(vUrl)}"` : ""}>
+                <img src="${esc(th)}" alt="${esc(item.title)}" loading="lazy" />
+                <div class="cinema-top-badges">
+                  ${item._verified ? `<span class="verified-chip">&#10003; Verified Build</span>` : `<span></span>`}
+                  ${hasDirectVideo ? `<span class="preview-hint">Hover Preview</span>` : ""}
+                </div>
+                <div class="cinema-bottom-bar">
+                  <span class="format-chip">${esc(formatLabel)} &bull; ${timeAgo(item.createdAt)}</span>
+                  ${hasDirectVideo
+                    ? `<button type="button" class="speed-toggle-btn" data-tile-speed="${esc(item.id)}">${speedVal}x</button>`
+                    : ""
+                  }
+                </div>
+              </div>
+
+              <div class="tile-body">
+                <h2 class="tile-title" data-open-item="${esc(item.id)}">${esc(item.title)}</h2>
+
+                <div class="builder-strip" data-open-builder="${esc(cid)}" data-builder-name="${esc(builderName)}">
+                  <span class="builder-avatar-sm">
+                    ${builderAvatar ? `<img src="${esc(builderAvatar)}" alt="${esc(builderName)}" />` : esc(initialsOf(builderName))}
+                  </span>
+                  <span class="builder-label">${esc(builderName)} &bull; ${esc(item.category || "Build")}</span>
+                </div>
+
+                <div class="assembly-box">
+                  <div>${esc(assemblyText)}</div>
+                  ${parts.length
+                    ? `<div class="parts-tag-row">${parts.slice(0, 4).map((p) => `<span class="part-chip">${esc(p)}</span>`).join("")}</div>`
+                    : ""
+                  }
+                </div>
+
+                <div class="tile-actions">
+                  <button type="button" class="mini-btn studio" data-workspace-id="${esc(item.id)}">
+                    Open Workspace
+                  </button>
+                  <button type="button" class="mini-btn ${liked ? "liked" : ""}" data-like-id="${esc(item.id)}">
+                    &#9829; ${likesCount}
+                  </button>
+                  <button type="button" class="mini-btn ${following ? "following" : ""}" data-follow-cid="${esc(cid)}">
+                    ${following ? "Following" : "Follow"}
+                  </button>
+                  <button type="button" class="mini-btn" data-ask-ai="${esc(item.id)}">
+                    Ask AI
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        wireCinemaEvents(gridEl);
+      }
+
+      function wireCinemaEvents(root) {
+        /* Adaptive Media Virtualization: Initialize video element only on pointer hover */
+        root.querySelectorAll("[data-hover-video]").forEach((stage) => {
+          const tileId = stage.getAttribute("data-open-item");
+          const videoSrc = stage.getAttribute("data-hover-video");
+
+          stage.addEventListener("pointerenter", () => {
+            if (stage.querySelector("video")) return;
+            const v = document.createElement("video");
+            v.src = videoSrc;
+            v.muted = true;
+            v.loop = true;
+            v.playsInline = true;
+            v.playbackRate = tileSpeedMap[tileId] || 1;
+            v.style.position = "absolute";
+            v.style.inset = "0";
+            v.style.zIndex = "1";
+            stage.insertBefore(v, stage.firstChild.nextSibling);
+            v.play().catch(() => {});
+          });
+
+          stage.addEventListener("pointerleave", () => {
+            const v = stage.querySelector("video");
+            if (v) {
+              v.pause();
+              v.removeAttribute("src");
+              v.load();
+              v.remove();
+            }
+          });
+        });
+
+        /* Direct Playback Speed Toggle on Tile */
+        root.querySelectorAll("[data-tile-speed]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute("data-tile-speed");
+            const order = [1, 1.25, 1.5, 2];
+            const cur = tileSpeedMap[id] || 1;
+            const next = order[(order.indexOf(cur) + 1) % order.length];
+            tileSpeedMap[id] = next;
+            btn.textContent = next + "x";
+            const stage = btn.closest(".cinema-stage");
+            const vid = stage && stage.querySelector("video");
+            if (vid) vid.playbackRate = next;
+          });
+        });
+
+        root.querySelectorAll("[data-open-item]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const id = el.getAttribute("data-open-item");
+            const vid = videos.find((x) => x.id === id);
+            if (vid) {
+              if (isShort(vid)) openShortsSwipe(vid.id);
+              else openWatch(vid);
+              return;
+            }
+            const repo = repos.find((x) => x.id === id);
+            if (repo) {
+              openBuilderProfile(repo.ownerKey || repo.creatorEmail || repo.creator, repo.creator);
+            }
+          });
+        });
+
+        root.querySelectorAll("[data-open-builder]").forEach((el) => {
+          el.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openBuilderProfile(el.getAttribute("data-open-builder"), el.getAttribute("data-builder-name"));
+          });
+        });
+
+        root.querySelectorAll("[data-workspace-id]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute("data-workspace-id");
+            const item = videos.find((x) => x.id === id) || repos.find((x) => x.id === id);
+            if (item) launchWorkspace(item);
+          });
+        });
+
+        root.querySelectorAll("[data-like-id]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute("data-like-id");
+            if (likesSet.has(id)) likesSet.delete(id);
+            else likesSet.add(id);
+            window.localStorage.setItem("gm_likes_" + user.storageKey, JSON.stringify(Array.from(likesSet)));
+            renderCinemaGrid();
+          });
+        });
+
+        root.querySelectorAll("[data-follow-cid]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const cid = btn.getAttribute("data-follow-cid");
+            if (!cid) return;
+            if (followSet.has(cid)) followSet.delete(cid);
+            else followSet.add(cid);
+            window.localStorage.setItem("gm_follow_" + user.storageKey, JSON.stringify(Array.from(followSet)));
+            renderCinemaGrid();
+          });
+        });
+
+        root.querySelectorAll("[data-ask-ai]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute("data-ask-ai");
+            const item = videos.find((x) => x.id === id) || repos.find((x) => x.id === id);
+            if (item) sendToPriorityAi(item, "Provide a complete step-by-step build guide and optimization tips.");
+          });
+        });
+      }
+
+      /* =========================================================================
+         ENGINE 5: Seamless Collaborative Workspace Handoff & Priority AI Routing
+         ========================================================================= */
+      function launchWorkspace(item) {
+        const workspaceContext = {
+          buildId: item.id,
+          title: item.title,
+          creator: item.creator || "Builder",
+          category: item.category || "Build",
+          parts: extractPartsList(item),
+          summary: item.summary || "",
+          content: item.content || "",
+          openedFrom: "feed-pro.html",
+          openedAt: Date.now()
+        };
+        try {
+          window.localStorage.setItem("gomution_active_workspace_build", JSON.stringify(workspaceContext));
+          window.sessionStorage.setItem("gomution_active_workspace_build", JSON.stringify(workspaceContext));
+        } catch (_e) {}
+        window.location.href = `./developer.html?from=feed-pro.html&buildId=${encodeURIComponent(item.id)}`;
+      }
+
+      function sendToPriorityAi(item, q) {
+        const promptText = `[PRO BUILD ANALYSIS] Project: ${item.title} by ${item.creator || "Builder"} — ${q}`;
+        try {
+          window.localStorage.setItem("gomution_ai_handoff_prompt", JSON.stringify({
+            prompt: promptText,
+            target: "gomoai",
+            tier: "pro",
+            videoId: item.id,
+            videoTitle: item.title,
+            createdAt: Date.now()
+          }));
+          window.sessionStorage.setItem("gomution_ai_handoff_prompt", promptText);
+        } catch (_e) {}
+        window.location.href = `./gomoai.html?from=feed-pro.html&tier=pro&aiPrompt=${encodeURIComponent(promptText)}`;
+      }
+
+      /* Category Pills & Search Wiring */
+      document.querySelectorAll("#categoryPills [data-cat]").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll("#categoryPills [data-cat]").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          activeCategory = pill.getAttribute("data-cat") || "all";
+          renderCinemaGrid();
+        });
+      });
+
+      const searchInputEl = document.getElementById("searchInput");
+      const searchClearEl = document.getElementById("searchClearBtn");
+
+      searchInputEl.addEventListener("input", (e) => {
+        const val = e.target.value;
+        searchClearEl.classList.toggle("show", val.trim().length > 0);
+        renderCinemaGrid();
+
+        if (searchSaveTimer) clearTimeout(searchSaveTimer);
+        searchSaveTimer = setTimeout(() => {
+          persistSearchIntent(val);
+        }, 1200);
+      });
+
+      searchInputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          if (searchSaveTimer) clearTimeout(searchSaveTimer);
+          persistSearchIntent(searchInputEl.value);
+        }
+      });
+
+      searchClearEl.addEventListener("click", () => {
+        searchInputEl.value = "";
+        searchClearEl.classList.remove("show");
+        renderCinemaGrid();
+      });
+
+      /* =========================================================================
+         Builder Account & Complete Build Tree History Drawer
+         ========================================================================= */
+      function openBuilderProfile(builderKey, fallbackName) {
+        currentBuilderKey = String(builderKey || "").trim();
+        currentBuilderTab = "all";
+
+        const prof = usersDirectory[currentBuilderKey] || {};
+        const name = prof.fullName || fallbackName || "GOMUTION Builder";
+        const handle = prof.uniqueHandle || prof.handle || name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+        const avUrl = safeMedia(prof.avatarUrl || prof.photoURL || "", "");
+
+        document.getElementById("bProfileName").textContent = name;
+        document.getElementById("bProfileHandle").textContent = `@${handle}`;
+
+        const avEl = document.getElementById("bProfileAvatar");
+        if (avUrl) {
+          avEl.innerHTML = `<img src="${esc(avUrl)}" alt="${esc(name)}" />`;
+        } else {
+          avEl.textContent = initialsOf(name);
+        }
+
+        const matchesBuilder = (item) => {
+          if (!item) return false;
+          if (item.ownerKey && item.ownerKey === currentBuilderKey) return true;
+          if (item.creatorEmail && item.creatorEmail.toLowerCase() === currentBuilderKey.toLowerCase()) return true;
+          if (item.creator && item.creator === fallbackName) return true;
+          return false;
+        };
+
+        const bVideos = videos.filter(matchesBuilder);
+        const bRepos = repos.filter(matchesBuilder);
+        document.getElementById("bProfileStats").textContent = `${bVideos.length} video builds • ${bRepos.length} shared files`;
+
+        const fBtn = document.getElementById("bProfileFollowBtn");
+        fBtn.textContent = followSet.has(currentBuilderKey) ? "Following Builder" : "Follow Builder";
+        fBtn.onclick = () => {
+          if (!currentBuilderKey) return;
+          if (followSet.has(currentBuilderKey)) followSet.delete(currentBuilderKey);
+          else followSet.add(currentBuilderKey);
+          window.localStorage.setItem("gm_follow_" + user.storageKey, JSON.stringify(Array.from(followSet)));
+          fBtn.textContent = followSet.has(currentBuilderKey) ? "Following Builder" : "Follow Builder";
+          renderCinemaGrid();
+        };
+
+        document.getElementById("bProfileChatBtn").onclick = () => {
+          const emailTarget = prof.email || currentBuilderKey;
+          window.location.href = `./chat.html?to=${encodeURIComponent(emailTarget)}&name=${encodeURIComponent(name)}`;
+        };
+
+        document.querySelectorAll("[data-btab]").forEach((t) => {
+          t.classList.toggle("active", t.getAttribute("data-btab") === "all");
+          t.onclick = () => {
+            document.querySelectorAll("[data-btab]").forEach((x) => x.classList.remove("active"));
+            t.classList.add("active");
+            currentBuilderTab = t.getAttribute("data-btab") || "all";
+            renderBuilderTree(bVideos, bRepos);
+          };
+        });
+
+        renderBuilderTree(bVideos, bRepos);
+        document.getElementById("builderDrawer").classList.add("open");
+      }
+
+      function renderBuilderTree(bVideos, bRepos) {
+        const treeEl = document.getElementById("builderTreeContainer");
+        let combined = [];
+
+        if (currentBuilderTab === "all" || currentBuilderTab === "videos") combined.push(...bVideos);
+        if (currentBuilderTab === "all" || currentBuilderTab === "files") combined.push(...bRepos);
+
+        combined.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+
+        if (!combined.length) {
+          treeEl.innerHTML = `<div class="empty-note">No published builds or files in this category yet.</div>`;
+          return;
+        }
+
+        treeEl.innerHTML = combined.map((node) => {
+          const isCode = node.kind === "code";
+          return `
+            <div class="tree-node">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+                <div>
+                  <strong style="font-size:0.92rem;">${esc(node.title)}</strong>
+                  <div class="pro-sub">${isCode ? "Shared File / Code" : (isShort(node) ? "Short Clip" : "Video Build")} &bull; ${esc(node.category || "Project")} &bull; ${timeAgo(node.createdAt)}</div>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="mini-btn studio" data-tree-ws="${esc(node.id)}">Workspace</button>
+                  ${!isCode
+                    ? `<button type="button" class="mini-btn" data-tree-watch="${esc(node.id)}">Watch</button>`
+                    : `<button type="button" class="mini-btn" data-tree-copy="${esc(node.id)}">Copy File</button>`
+                  }
+                </div>
+              </div>
+              <p style="font-size:0.82rem; color:#cbd5e1; margin-top:6px;">${esc(node.summary || "")}</p>
+              ${isCode && (node.content || node.summary)
+                ? `<pre class="code-preview">${esc(node.content || node.summary)}</pre>`
+                : ""
+              }
+            </div>
+          `;
+        }).join("");
+
+        treeEl.querySelectorAll("[data-tree-ws]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-tree-ws");
+            const item = videos.find((x) => x.id === id) || repos.find((x) => x.id === id);
+            if (item) launchWorkspace(item);
+          });
+        });
+
+        treeEl.querySelectorAll("[data-tree-watch]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const item = videos.find((x) => x.id === btn.getAttribute("data-tree-watch"));
+            if (item) {
+              document.getElementById("builderDrawer").classList.remove("open");
+              if (isShort(item)) openShortsSwipe(item.id);
+              else openWatch(item);
+            }
+          });
+        });
+
+        treeEl.querySelectorAll("[data-tree-copy]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const item = repos.find((x) => x.id === btn.getAttribute("data-tree-copy"));
+            if (item && navigator.clipboard) {
+              await navigator.clipboard.writeText(item.content || item.summary || "");
+              btn.textContent = "Copied!";
+              setTimeout(() => { btn.textContent = "Copy File"; }, 1800);
+            }
+          });
+        });
+      }
+
+      document.getElementById("closeBuilderBtn").addEventListener("click", () => {
+        document.getElementById("builderDrawer").classList.remove("open");
+      });
+
+      /* =========================================================================
+         Watch Drawer & Playback Speed Controls
+         ========================================================================= */
+      function recordWatchHistory(v) {
+        watchHistoryList = [
+          {
+            id: v.id,
+            title: v.title,
+            creator: v.creator || "Builder",
+            category: v.category || "Build",
+            poster: thumbOf(v),
+            watchedAt: Date.now()
+          },
+          ...watchHistoryList.filter((h) => h.id !== v.id)
+        ].slice(0, 60);
+        try {
+          window.localStorage.setItem("gm_hist_" + user.storageKey, JSON.stringify(watchHistoryList));
+        } catch (_e) {}
+      }
+
+      function closeWatchDrawer() {
+        const mount = document.getElementById("watchMount");
+        mount.querySelectorAll("video").forEach((v) => v.pause());
+        mount.innerHTML = "";
+        document.getElementById("watchDrawer").classList.remove("open");
+        currentWatch = null;
+      }
+
+      function openWatch(v) {
+        currentWatch = v;
+        recordWatchHistory(v);
+
+        const mount = document.getElementById("watchMount");
+        const vUrl = safeMedia(v.videoUrl, "");
+        const th = thumbOf(v);
+
+        if (v.youtubeId && /^[a-zA-Z0-9_-]{11}$/.test(v.youtubeId)) {
+          mount.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtubeId)}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        } else if (vUrl) {
+          mount.innerHTML = `<video src="${esc(vUrl)}" poster="${esc(th)}" controls autoplay playsinline></video>`;
+        } else {
+          mount.innerHTML = `<img src="${esc(th)}" alt="${esc(v.title)}" />`;
+        }
+
+        document.getElementById("watchTitle").textContent = v.title;
+        document.getElementById("watchMeta").textContent = `${v.creator || "Builder"} • ${v.category || "Build"} • ${timeAgo(v.createdAt)}`;
+        document.getElementById("watchDesc").textContent = v.summary || "";
+
+        const parts = extractPartsList(v);
+        document.getElementById("watchBom").innerHTML = parts.length
+          ? parts.map((p) => `<li><label><input type="checkbox" /> ${esc(p)}</label></li>`).join("")
+          : `<li class="pro-sub">No parts listed for this build.</li>`;
+
+        const cid = v.ownerKey || v.creatorEmail || v.creator || "";
+        document.getElementById("watchOpenWorkspaceBtn").onclick = () => launchWorkspace(v);
+        document.getElementById("watchBuilderBtn").onclick = () => {
+          closeWatchDrawer();
+          openBuilderProfile(cid, v.creator);
+        };
+
+        const fBtn = document.getElementById("watchFollowBtn");
+        fBtn.textContent = followSet.has(cid) ? "Following" : "Follow";
+        fBtn.onclick = () => {
+          if (!cid) return;
+          if (followSet.has(cid)) followSet.delete(cid);
+          else followSet.add(cid);
+          window.localStorage.setItem("gm_follow_" + user.storageKey, JSON.stringify(Array.from(followSet)));
+          fBtn.textContent = followSet.has(cid) ? "Following" : "Follow";
+          renderCinemaGrid();
+        };
+
+        document.getElementById("watchDrawer").classList.add("open");
+      }
+
+      document.querySelectorAll("[data-watch-speed]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const spd = Number(btn.getAttribute("data-watch-speed") || 1);
+          const vid = document.getElementById("watchMount").querySelector("video");
+          if (vid) vid.playbackRate = spd;
+        });
+      });
+
+      document.getElementById("closeWatchBtn").addEventListener("click", closeWatchDrawer);
+
+      document.getElementById("watchAiForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = document.getElementById("watchAiInput").value.trim();
+        if (q && currentWatch) sendToPriorityAi(currentWatch, q);
+      });
+
+      /* =========================================================================
+         Shorts Vertical Swipe Drawer
+         ========================================================================= */
+      function closeShortsDrawer() {
+        document.getElementById("shortsDrawer").querySelectorAll("video").forEach((v) => v.pause());
+        document.getElementById("shortsDrawer").classList.remove("open");
+      }
+
+      function openShortsSwipe(startId) {
+        const shortsOnly = videos.filter((v) => isShort(v));
+        const pool = shortsOnly.length ? shortsOnly : videos;
+        if (!pool.length) return openPublish("short");
+
+        const feed = document.getElementById("snapFeed");
+        feed.innerHTML = pool.map((v) => {
+          const liked = likesSet.has(v.id);
+          const cid = v.ownerKey || v.creatorEmail || v.creator || "";
+          const following = followSet.has(cid);
+          const vUrl = safeMedia(v.videoUrl, "");
+          const th = thumbOf(v);
+
+          return `
+            <div class="snap-item" data-sitem="${esc(v.id)}">
+              <div class="snap-stage">
+                ${vUrl && !v.youtubeId
+                  ? `<video src="${esc(vUrl)}" poster="${esc(th)}" loop playsinline controls></video>`
+                  : `<img src="${esc(th)}" alt="${esc(v.title)}" />`
+                }
+                <div class="snap-rail">
+                  <button type="button" class="flat-btn" data-slike="${esc(v.id)}">&#9829; ${Number(v.likes || 0) + (liked ? 1 : 0)}</button>
+                  <button type="button" class="flat-btn" data-sfol="${esc(cid)}">${following ? "Following" : "Follow"}</button>
+                  <button type="button" class="flat-btn" data-sbuild="${esc(cid)}" data-sname="${esc(v.creator || "Builder")}">Tree</button>
+                  <button type="button" class="flat-btn primary" data-sws="${esc(v.id)}">Studio</button>
+                </div>
+                <div class="snap-caption">
+                  <div style="font-size:0.88rem; font-weight:800;">${esc(v.title)}</div>
+                  <div class="pro-sub">${esc(v.creator || "Builder")} &bull; ${esc(v.category || "Short")}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("shortsDrawer").classList.add("open");
+
+        if (startId) {
+          const target = feed.querySelector('[data-sitem="' + CSS.escape(startId) + '"]');
+          if (target) target.scrollIntoView({ behavior: "instant" });
+        }
+
+        if ("IntersectionObserver" in window) {
+          const obs = new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+              const vid = en.target.querySelector("video");
+              const id = en.target.getAttribute("data-sitem");
+              if (en.isIntersecting && en.intersectionRatio >= 0.7) {
+                const item = videos.find((x) => x.id === id);
+                if (item) recordWatchHistory(item);
+                if (vid) vid.play().catch(() => {});
+              } else if (vid) {
+                vid.pause();
+              }
+            });
+          }, { root: feed, threshold: 0.7 });
+          feed.querySelectorAll(".snap-item").forEach((el) => obs.observe(el));
+        }
+
+        feed.querySelectorAll("[data-slike]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const id = b.getAttribute("data-slike");
+            if (likesSet.has(id)) likesSet.delete(id);
+            else likesSet.add(id);
+            window.localStorage.setItem("gm_likes_" + user.storageKey, JSON.stringify(Array.from(likesSet)));
+            openShortsSwipe(id);
+            renderCinemaGrid();
+          });
+        });
+
+        feed.querySelectorAll("[data-sfol]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const cid = b.getAttribute("data-sfol");
+            if (!cid) return;
+            if (followSet.has(cid)) followSet.delete(cid);
+            else followSet.add(cid);
+            window.localStorage.setItem("gm_follow_" + user.storageKey, JSON.stringify(Array.from(followSet)));
+            renderCinemaGrid();
+          });
+        });
+
+        feed.querySelectorAll("[data-sbuild]").forEach((b) => {
+          b.addEventListener("click", () => {
+            closeShortsDrawer();
+            openBuilderProfile(b.getAttribute("data-sbuild"), b.getAttribute("data-sname"));
+          });
+        });
+
+        feed.querySelectorAll("[data-sws]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const item = videos.find((x) => x.id === b.getAttribute("data-sws"));
+            if (item) launchWorkspace(item);
+          });
+        });
+      }
+
+      document.getElementById("closeShortsDrawerBtn").addEventListener("click", closeShortsDrawer);
+      document.getElementById("shortsDrawerUploadBtn").addEventListener("click", () => {
+        closeShortsDrawer();
+        openPublish("short");
+      });
+
+      /* Bottom Nav Bar Wiring */
+      document.getElementById("navHomeBtn").addEventListener("click", () => {
+        activeCategory = "all";
+        document.querySelectorAll("#categoryPills [data-cat]").forEach((p) => {
+          p.classList.toggle("active", p.getAttribute("data-cat") === "all");
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        renderCinemaGrid();
+      });
+
+      document.getElementById("navShortsBtn").addEventListener("click", () => openShortsSwipe(""));
+      document.getElementById("navUploadBtn").addEventListener("click", () => openPublish("video"));
+
+      document.getElementById("navFollowingBtn").addEventListener("click", () => {
+        activeCategory = "following";
+        document.querySelectorAll("#categoryPills [data-cat]").forEach((p) => {
+          p.classList.toggle("active", p.getAttribute("data-cat") === "following");
+        });
+        renderCinemaGrid();
+      });
+
+      document.getElementById("navYouBtn").addEventListener("click", () => {
+        openBuilderProfile(user.storageKey, user.fullName || user.email);
+      });
+
+      /* =========================================================================
+         Publish Build Drawer
+         ========================================================================= */
+      let filePack = null;
+      let ytPack = null;
+
+      function openPublish(mode) {
+        if (mode) document.getElementById("pubType").value = mode;
+        document.getElementById("publishDrawer").classList.add("open");
+      }
+
+      function closePublishDrawer() {
+        filePack = null;
+        ytPack = null;
+        document.getElementById("publishDrawer").classList.remove("open");
+      }
+
+      document.getElementById("closePublishBtn").addEventListener("click", closePublishDrawer);
+
+      function inspectVideo(file) {
+        return new Promise((res) => {
+          if (!file || !file.type.startsWith("video/")) return res({ poster: "", vertical: false });
+          const u = URL.createObjectURL(file);
+          const v = document.createElement("video");
+          v.muted = true;
+          v.playsInline = true;
+          v.preload = "metadata";
+          v.src = u;
+          let vertical = false;
+          const done = (poster) => { URL.revokeObjectURL(u); res({ poster, vertical }); };
+          v.onloadeddata = () => {
+            vertical = (v.videoHeight || 0) > (v.videoWidth || 1);
+            v.currentTime = Math.min(1.0, (v.duration || 1) * 0.25);
+          };
+          v.onseeked = () => {
+            try {
+              const c = document.createElement("canvas");
+              c.width = vertical ? 270 : 480;
+              c.height = vertical ? 480 : 270;
+              c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+              done(c.toDataURL("image/jpeg", 0.78));
+            } catch (_e) { done(""); }
+          };
+          v.onerror = () => done("");
+          setTimeout(() => done(""), 3000);
+        });
+      }
+
+      document.getElementById("pubFile").addEventListener("change", async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const ext = f.name.includes(".") ? f.name.split(".").pop().toUpperCase() : "FILE";
+        document.getElementById("pubFileInfo").textContent = `${ext} • ${f.name}`;
+        if (!document.getElementById("pubTitle").value) {
+          document.getElementById("pubTitle").value = f.name.replace(/\.[^/.]+$/, "");
+        }
+        const info = await inspectVideo(f);
+        if (f.type.startsWith("video/")) {
+          document.getElementById("pubType").value = info.vertical ? "short" : "video";
+        } else {
+          document.getElementById("pubType").value = "code";
+        }
+        const rd = new FileReader();
+        rd.onload = () => {
+          filePack = {
+            name: f.name,
+            ext,
+            mime: f.type || "application/octet-stream",
+            vertical: info.vertical,
+            poster: info.poster,
+            data: typeof rd.result === "string" ? rd.result : ""
+          };
+        };
+        if (f.type.startsWith("text/") || /\.(js|html|css|py|ino|c|cpp|md|txt|json)$/i.test(f.name)) rd.readAsText(f);
+        else rd.readAsDataURL(f);
+      });
+
+      document.getElementById("fetchYtBtn").addEventListener("click", async () => {
+        const url = document.getElementById("pubYtUrl").value.trim();
+        const isSh = /youtube\.com\/shorts\//i.test(url);
+        const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        const st = document.getElementById("pubYtStatus");
+        if (!m) { st.textContent = "Invalid YouTube link."; return; }
+        let title = isSh ? "YouTube Short" : "YouTube Video";
+        try {
+          const r = await fetch("https://www.youtube.com/oembed?url=" + encodeURIComponent(url) + "&format=json");
+          if (r.ok) {
+            const j = await r.json();
+            if (j && j.title) title = j.title;
+          }
+        } catch (_e) {}
+        ytPack = { id: m[1], isShort: isSh, poster: "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg" };
+        if (isSh) document.getElementById("pubType").value = "short";
+        document.getElementById("pubTitle").value = title;
+        st.textContent = "Fetched: " + title;
+      });
+
+      document.getElementById("publishForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const mode = document.getElementById("pubType").value;
+        const title = document.getElementById("pubTitle").value.trim();
+        const category = document.getElementById("pubCategory").value.trim();
+        const parts = document.getElementById("pubParts").value.split(",").map((s) => s.trim()).filter(Boolean);
+        const summary = document.getElementById("pubSummary").value.trim();
+
+        setBusy(true, "Publishing...");
+        try {
+          const asMedia = mode === "video" || mode === "short" || Boolean(ytPack) || (filePack && filePack.mime.startsWith("video/"));
+          if (asMedia) {
+            const vidId = "vid_" + Date.now();
+            const shortFlag = mode === "short" || (ytPack && ytPack.isShort) || (filePack && filePack.vertical);
+            const item = {
+              id: vidId,
+              kind: "video",
+              ownerKey: user.storageKey,
+              creatorEmail: user.email,
+              creator: user.fullName || user.email,
+              title,
+              category,
+              components: parts,
+              summary,
+              verified: parts.length >= 2 && summary.length >= 25,
+              isShort: Boolean(shortFlag),
+              fileFormat: shortFlag ? "Short" : (ytPack ? "YouTube" : (filePack ? filePack.ext : "Video")),
+              youtubeId: ytPack ? ytPack.id : "",
+              videoUrl: filePack ? filePack.data : "",
+              poster: ytPack ? ytPack.poster : ((filePack && filePack.poster) || "./167.png"),
+              likes: 0,
+              createdAt: Date.now()
+            };
+            if (navigator.onLine) await rtdbCall("gomution/streamVideos/" + vidId, "PUT", item);
+            else queueOp({ path: "gomution/streamVideos/" + vidId, method: "PUT", payload: item });
+            videos.unshift(item);
+          } else {
+            const repoId = "repo_" + Date.now();
+            const item = {
+              id: repoId,
+              kind: "code",
+              ownerKey: user.storageKey,
+              creatorEmail: user.email,
+              author: user.fullName || user.email,
+              creator: user.fullName || user.email,
+              filename: filePack ? filePack.name : (title.toLowerCase().replace(/\s+/g, "_") + ".txt"),
+              title: filePack ? filePack.name : title,
+              category,
+              components: parts,
+              summary,
+              verified: parts.length >= 2 && summary.length >= 25,
+              fileFormat: filePack ? filePack.ext : "TEXT",
+              content: filePack && filePack.data && !filePack.data.startsWith("data:") ? filePack.data : summary,
+              createdAt: Date.now()
+            };
+            if (navigator.onLine) await rtdbCall("gomution/streamRepos/" + repoId, "PUT", item);
+            else queueOp({ path: "gomution/streamRepos/" + repoId, method: "PUT", payload: item });
+            repos.unshift(item);
+          }
+
+          filePack = null;
+          ytPack = null;
+          document.getElementById("publishForm").reset();
+          document.getElementById("pubFileInfo").textContent = "";
+          document.getElementById("pubYtStatus").textContent = "";
+          closePublishDrawer();
+          renderCinemaGrid();
+        } finally {
+          setBusy(false);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (document.getElementById("publishDrawer").classList.contains("open")) closePublishDrawer();
+        else if (document.getElementById("shortsDrawer").classList.contains("open")) closeShortsDrawer();
+        else if (document.getElementById("watchDrawer").classList.contains("open")) closeWatchDrawer();
+        else if (document.getElementById("builderDrawer").classList.contains("open")) {
+          document.getElementById("builderDrawer").classList.remove("open");
+        }
+      });
+
+      loadAllData();
+    })();
+  </script>
+</body>
+</html>
