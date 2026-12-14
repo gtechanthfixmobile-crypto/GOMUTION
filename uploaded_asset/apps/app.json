@@ -1,0 +1,48 @@
+(function () {
+  const GomutionVideoGuide = {
+    guideType: "video",
+    title: "GOMUTION Videos & Digital Books Collection",
+    folder: "uploaded_asset/videos_Books",
+    welcomeMessage:
+      "Welcome to the GOMUTION Videos & Digital Books Collection. Watch short clips, walkthroughs, and read helpful digital books in one place.",
+    whatBelongsHere: [
+      "Short clips, reels, and project highlights",
+      "Step-by-step videos, stories, and community sessions",
+      "Digital books, guides, and readable booklets"
+    ],
+    supportedFileTypes: [".mp4", ".webm", ".mov", ".pdf", ".epub"],
+    creatorCreditRule:
+      "Always credit the original creator when sharing videos or excerpts from digital books.",
+    social: {
+      tiktokHandle: "@godfreyanthony6821",
+      tiktokUrl: "https://www.tiktok.com/@godfreyanthony682",
+      discordUrl: "https://discord.gg/F3eXk3BA4"
+    },
+    copyright: "© 2026 GOMUTION. All rights reserved.",
+    toMarkdown() {
+      return [
+        `# ${this.title}`,
+        "",
+        this.welcomeMessage,
+        "",
+        "## What Belongs Here",
+        ...this.whatBelongsHere.map((item) => `* ${item}`),
+        "",
+        "## Creator Credit",
+        this.creatorCreditRule,
+        "",
+        `* TikTok: ${this.social.tiktokHandle} (${this.social.tiktokUrl})`,
+        `* Discord: ${this.social.discordUrl}`,
+        "",
+        this.copyright
+      ].join("\n");
+    }
+  };
+
+  if (typeof window !== "undefined") {
+    window.GomutionVideoGuide = GomutionVideoGuide;
+  }
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = GomutionVideoGuide;
+  }
+})();
