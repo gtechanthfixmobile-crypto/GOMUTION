@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://*.googleapis.com https://*.youtube.com https://*.ytimg.com https://*.pages.dev; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';" />
+  <link rel="icon" type="image/png" href="./167.png" />
+  <title>GOMUTION — Creator Studio</title>
+  <script>
+    (function enforceImmediateAuthGate() {
+      try {
+        var valid = false;
+        var timedRaw = window.localStorage.getItem("gomution_timed_auth");
+        if (timedRaw) {
+          var timed = JSON.parse(timedRaw);
+          if (timed && timed.email && Number(timed.expiresAt) > Date.now()) valid = true;
+        }
+        if (!valid) {
+          var sessRaw = window.localStorage.getItem("gomution_device_session") ||
+                        window.sessionStorage.getItem("gomution_device_session") ||
+                        window.localStorage.getItem("gomution_session");
+          if (sessRaw) {
+            var sess = JSON.parse(sessRaw);
+            if (sess && sess.email) valid = true;
+          }
+        }
+        if (!valid) {
+          window.location.replace("./auth.html?mode=signin&next=studio.html");
+        }
+      } catch (_err) {
+        window.location.replace("./auth.html?mode=signin&next=studio.html");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/global.css" />
+  <style>
+    :root {
+      --bg: #070a10;
+      --surface: #0d121d;
+      --surface-elev: #141c2b;
+      --line: #1f293d;
+      --line-bright: #334363;
+      --fg: #f8fafc;
+      --muted: #8b9bb4;
+      --accent: #10b981;
+      --cyan: #06b6d4;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 10, 16, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-slot {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-slot img {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .brand-wordmark {
+      font-size: 0.95rem;
+      font-weight: 850;
+      letter-spacing: 0.06em;
+    }
+
+    .studio-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #03150c;
+      background: var(--accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .flat-btn {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--fg);
+      padding: 6px 13px;
+      font-size: 0.79rem;
+      font-weight: 650;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease;
+    }
+
+    .flat-btn:hover {
+      border-color: var(--line-bright);
+    }
+
+    .flat-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #03150c;
+      font-weight: 800;
+    }
+
+    .flat-btn.cyan {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #03151a;
+      font-weight: 800;
+    }
+
+    /* Main Container */
+    .studio-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 16px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Hidden Until 75% Storage Quota Alert Banner */
+    .quota-alert {
+      display: none;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      padding: 12px 15px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quota-alert.show {
+      display: flex;
+    }
+
+    .quota-alert.critical {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    /* Studio Mode Tabs */
+    .mode-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mode-tab {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mode-tab.active {
+      background: var(--fg);
+      border-color: var(--fg);
+      color: var(--bg);
+      font-weight: 800;
+    }
+
+    /* Card Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .panel-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .panel-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Form Grid & Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-row {
+      margin-bottom: 12px;
+    }
+
+    .form-row label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 650;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+
+    .form-row input[type="text"],
+    .form-row input[type="url"],
+    .form-row input[type="number"],
+    .form-row input[type="date"],
+    .form-row select,
+    .form-row textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--fg);
+      padding: 9px 11px;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .form-row input:focus,
+    .form-row select:focus,
+    .form-row textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 8px 0 12px;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.81rem;
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    /* Optional Certificate Documentation Accordion */
+    .cert-toggle-box {
+      background: var(--surface-elev);
+      border: 1px solid var(--line-bright);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-top: 8px;
+    }
+
+    .cert-fields {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .cert-fields.open {
+      display: block;
+    }
+
+    .stage-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+
+    /* External Creator Toolkit Strip */
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .tool-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .tool-card:hover {
+      border-color: var(--cyan);
+    }
+
+    /* Certificate Preview Canvas & Card */
+    .cert-preview-wrap {
+      margin-top: 12px;
+      border: 1px solid var(--line-bright);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #05080f;
+    }
+
+    .cert-preview-wrap canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* My Projects & Status List */
+    .project-item {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .status-pill.published {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent);
+    }
+
+    .status-pill.review {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--amber);
+    }
+
+    .status-pill.signed {
+      background: rgba(6, 182, 212, 0.16);
+      color: var(--cyan);
+    }
+
+    /* Storage Upgrade & Virtual Account Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(7, 10, 16, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      max-width: 460px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line-bright);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .acct-box {
+      background: var(--bg);
+      border: 1px dashed var(--cyan);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+
+    /* Non-Intrusive Bottom Toast */
+    .toast-msg {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--surface-elev);
+      border: 1px solid var(--accent);
+      color: var(--fg);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 120;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div id="toastMsg" class="toast-msg">Saved</div>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-slot">
+        <img src="./167.png" alt="GOMUTION" onerror="this.style.display='none'" />
+        <span class="brand-wordmark">GOMUTION</span>
+        <span class="studio-tag">STUDIO</span>
+      </div>
+
+      <div class="top-actions">
+        <a href="./feed-normal.html" class="flat-btn">Standard Feed</a>
+        <a href="./feed-pro.html" class="flat-btn">Pro Feed</a>
+        <button type="button" class="flat-btn cyan" id="openUpgradeBtn">Add Storage Space</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="studio-wrap">
+    <!-- Storage Warning (Remains hidden until usage reaches 75% of 800 MB) -->
+    <section id="quotaAlertBanner" class="quota-alert" role="status">
+      <div>
+        <strong id="quotaAlertTitle" style="font-size:0.86rem;">Storage Space Running Low</strong>
+        <div id="quotaAlertText" style="font-size:0.78rem; color:#cbd5e1;">You have used 75% of your included space.</div>
+      </div>
+      <button type="button" class="flat-btn primary" id="bannerUpgradeBtn">Get +1 GB (₦550/mo)</button>
+    </section>
+
+    <!-- Studio Navigation Tabs -->
+    <div class="mode-tabs">
+      <button type="button" class="mode-tab active" data-tab="create">Create &amp; Publish</button>
+      <button type="button" class="mode-tab" data-tab="builds">My Published Builds</button>
+      <button type="button" class="mode-tab" data-tab="tools">Creator Tools</button>
+    </div>
+
+    <!-- TAB 1: Create & Publish Project (With Optional Official Certificate Documentation) -->
+    <section id="tabCreate" class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div>
+          <h1 class="panel-title">Publish a New Project</h1>
+          <p class="panel-sub">Share your video, short clip, or project files directly to the feed. Auto-saved as you type.</p>
+        </div>
+        <button type="button" class="flat-btn" id="clearDraftBtn">Clear Draft</button>
+      </div>
+
+      <form id="studioPublishForm">
+        <div class="form-grid">
+          <div class="form-row">
+            <label for="buildType">What are you sharing?</label>
+            <select id="buildType">
+              <option value="video">Video Build</option>
+              <option value="short">Short Clip</option>
+              <option value="code">Code / Circuit File</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="buildCategory">Category</label>
+            <input id="buildCategory" type="text" placeholder="Robotics, Circuits, Software, DIY..." required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="buildTitle">Project Title</label>
+          <input id="buildTitle" type="text" placeholder="e.g., Dual-Motor Solar Rover Build" required />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-row">
+            <label for="buildFile">Upload Video or File</label>
+            <input id="buildFile" type="file" />
+            <div id="buildFileNote" style="font-size:0.75rem; color:var(--muted); margin-top:4px;"></div>
+          </div>
+
+          <div class="form-row">
+            <label for="buildYtUrl">Or Paste YouTube Link</label>
+            <div style="display:flex; gap:6px;">
+              <input id="buildYtUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+              <button type="button" class="flat-btn" id="fetchYtBtn">Fetch</button>
+            </div>
+            <div id="buildYtNote" style="font-size:0.75rem; color:var(--muted); margin-top:4px;"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="buildParts">Parts &amp; Materials Used (comma-separated)</label>
+          <input id="buildParts" type="text" placeholder="ESP32, 12V DC Motor, L298N Driver, Li-ion Battery..." />
+        </div>
+
+        <div class="form-row">
+          <label for="buildSummary">How It Works &amp; Build Notes</label>
+          <textarea id="buildSummary" rows="3" placeholder="Explain how you built it, wiring notes, or key results..." required></textarea>
+        </div>
+
+        <!-- Optional Official Project Documentation & Certificate Pattern -->
+        <div class="cert-toggle-box">
+          <label class="check-label" style="font-weight:750;">
+            <input type="checkbox" id="enableOfficialDoc" />
+            Request Official Project Certificate &amp; Approval Signature (Optional — for Inventions &amp; Technical Projects)
+          </label>
+          <div style="font-size:0.76rem; color:var(--muted); margin-top:3px;">
+            Fill in the full build record below to generate an official project certificate image and submit it for review and signature approval.
+          </div>
+
+          <div id="certDocFields" class="cert-fields">
+            <h3 style="font-size:0.88rem; font-weight:800; color:var(--cyan); margin-bottom:10px;">1. Project Overview &amp; Bill of Materials</h3>
+
+            <div class="check-row">
+              <label class="check-label"><input type="checkbox" id="docMatAvail" /> Materials Available</label>
+              <label class="check-label"><input type="checkbox" id="docProjExists" /> Working Prototype Exists</label>
+              <label class="check-label"><input type="checkbox" id="docIsInvention" /> Original Invention</label>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-row">
+                <label for="docMaterialCount">Total Number of Materials</label>
+                <input id="docMaterialCount" type="number" min="1" placeholder="e.g., 8" />
+              </div>
+              <div class="form-row">
+                <label for="docDateBegin">Start Date</label>
+                <input id="docDateBegin" type="date" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-row">
+                <label for="docDifficulty">Level of Operation</label>
+                <select id="docDifficulty">
+                  <option value="Easy">Easy</option>
+                  <option value="Complex">Complex</option>
+                  <option value="Team-Up">Team-Up</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="docBomCost">Total Cost of Materials (₦)</label>
+                <input id="docBomCost" type="text" placeholder="e.g., 15,500" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="docMainMaterials">Main Requirements / Materials List</label>
+              <textarea id="docMainMaterials" rows="2" placeholder="(i) Component 1, (ii) Component 2, (iii) Component 3..."></textarea>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-row">
+                <label for="docTools">Tools &amp; Apparatus Used</label>
+                <input id="docTools" type="text" placeholder="(i) Soldering iron, (ii) Multimeter, (iii) Drill..." />
+              </div>
+              <div class="form-row">
+                <label for="docSafety">Safety Measures &amp; Protective Gear</label>
+                <input id="docSafety" type="text" placeholder="(i) Insulated gloves, (ii) Fuse protection, (iii) Goggles..." />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="docGoal">Goal &amp; Purpose of Project</label>
+              <textarea id="docGoal" rows="2" placeholder="What problem does this project solve?"></textarea>
+            </div>
+
+            <div class="form-row">
+              <label for="docPrevious">Previous Related Work (Optional)</label>
+              <input id="docPrevious" type="text" placeholder="Reference earlier versions or tests..." />
+            </div>
+
+            <h3 style="font-size:0.88rem; font-weight:800; color:var(--cyan); margin:14px 0 10px;">2. Documentation of Mistakes &amp; Fixes (Before, While, After)</h3>
+
+            <div class="stage-box">
+              <div class="form-row" style="margin-bottom:6px;">
+                <label for="dmfBeforeNote">Stage 01 — Before Starting (Plan &amp; Sketch Notes)</label>
+                <input id="dmfBeforeNote" type="text" placeholder="Initial sketch notes and expected setup..." />
+              </div>
+              <input id="dmfBeforeMedia" type="file" accept="image/*,video/*" />
+            </div>
+
+            <div class="stage-box">
+              <div class="form-row" style="margin-bottom:6px;">
+                <label for="dmfWhileNote">Stage 02 — While Building (Challenges &amp; Adjustments)</label>
+                <input id="dmfWhileNote" type="text" placeholder="Issues encountered during assembly..." />
+              </div>
+              <input id="dmfWhileMedia" type="file" accept="image/*,video/*" />
+            </div>
+
+            <div class="stage-box">
+              <div class="form-row" style="margin-bottom:6px;">
+                <label for="dmfAfterNote">Stage 03 — After Completion (Final Result &amp; Fixes Applied)</label>
+                <input id="dmfAfterNote" type="text" placeholder="How mistakes were fixed and final test result..." />
+              </div>
+              <input id="dmfAfterMedia" type="file" accept="image/*,video/*" />
+            </div>
+
+            <div class="form-row">
+              <label for="docLimitations">Project Limitations &amp; Creator Corrections</label>
+              <textarea id="docLimitations" rows="2" placeholder="Note any known limits and how you resolved them..."></textarea>
+            </div>
+
+            <div class="form-row">
+              <label for="docValueNote">Project Value &amp; Real-World Impact (Optional)</label>
+              <input id="docValueNote" type="text" placeholder="How people or industries can use this project..." />
+            </div>
+
+            <h3 style="font-size:0.88rem; font-weight:800; color:var(--cyan); margin:14px 0 10px;">3. Project Identity &amp; Creator Sign-Off</h3>
+
+            <div class="form-grid">
+              <div class="form-row">
+                <label for="docBrandName">Project Brand Name</label>
+                <input id="docBrandName" type="text" placeholder="e.g., GOMUTION Lab" />
+              </div>
+              <div class="form-row">
+                <label for="docGlobalName">Project Global Name</label>
+                <input id="docGlobalName" type="text" placeholder="Official public title of the invention" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-row">
+                <label for="docCreatorMode">Creator Type</label>
+                <select id="docCreatorMode">
+                  <option value="Single Creator">Single Creator</option>
+                  <option value="Team Build">Team Build</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="docCreatorNames">Creator / Team Names</label>
+                <input id="docCreatorNames" type="text" placeholder="Full name(s) of creator(s)" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-row">
+                <label for="docNameMeaning">Meaning of Project Name</label>
+                <input id="docNameMeaning" type="text" placeholder="Why did you choose this name?" />
+              </div>
+              <div class="form-row">
+                <label for="docConclusionDate">Date of Completion</label>
+                <input id="docConclusionDate" type="date" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="docCreatorSign">Creator Signature (Type Full Name)</label>
+              <input id="docCreatorSign" type="text" placeholder="Type your full name as your creator sign-off" />
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="flat-btn cyan" id="previewCertBtn">Preview Project Certificate Image</button>
+              <button type="button" class="flat-btn" id="downloadCertBtn" style="display:none;">Download Certificate Image</button>
+            </div>
+
+            <div id="certPreviewBox" class="cert-preview-wrap" style="display:none;">
+              <canvas id="certCanvas" width="900" height="560"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="submit" class="flat-btn primary" id="publishSubmitBtn" style="flex:1; justify-content:center; padding:11px 16px;">
+            Publish to Feed
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- TAB 2: My Published Builds & Certificate Approvals -->
+    <section id="tabBuilds" class="panel" style="display:none;">
+      <h2 class="panel-title">My Projects &amp; Certificates</h2>
+      <p class="panel-sub">Track your published builds, certificate approval status, and official signatures.</p>
+      <div id="myBuildsList"></div>
+    </section>
+
+    <!-- TAB 3: External Creator Tools Bridge -->
+    <section id="tabTools" class="panel" style="display:none;">
+      <h2 class="panel-title">Helpful Creator Tools</h2>
+      <p class="panel-sub">Need to edit a video, draw a circuit diagram, or prepare files before publishing? Open a tool below, finish your edit, and return here to publish.</p>
+
+      <div class="toolkit-grid">
+        <div class="tool-card">
+          <strong style="font-size:0.86rem;">CapCut Web Video Editor</strong>
+          <span style="font-size:0.76rem; color:var(--muted);">Trim clips, add captions, and export project videos.</span>
+          <a href="https://www.capcut.com" target="_blank" rel="noopener noreferrer" class="flat-btn" style="margin-top:4px; width:fit-content;">Open Tool &nearr;</a>
+        </div>
+
+        <div class="tool-card">
+          <strong style="font-size:0.86rem;">Photopea Image &amp; Diagram Editor</strong>
+          <span style="font-size:0.76rem; color:var(--muted);">Edit thumbnails, labels, and project photos in your browser.</span>
+          <a href="https://www.photopea.com" target="_blank" rel="noopener noreferrer" class="flat-btn" style="margin-top:4px; width:fit-content;">Open Tool &nearr;</a>
+        </div>
+
+        <div class="tool-card">
+          <strong style="font-size:0.86rem;">Cirkit / Wokwi Circuit Simulator</strong>
+          <span style="font-size:0.76rem; color:var(--muted);">Draw wiring diagrams and test microcontroller builds.</span>
+          <a href="https://wokwi.com" target="_blank" rel="noopener noreferrer" class="flat-btn" style="margin-top:4px; width:fit-content;">Open Tool &nearr;</a>
+        </div>
+
+        <div class="tool-card">
+          <strong style="font-size:0.86rem;">GOMUTION AI Assistant</strong>
+          <span style="font-size:0.76rem; color:var(--muted);">Ask Gomo AI to organize your parts list or refine build steps.</span>
+          <a href="./gomoai.html?from=studio.html" class="flat-btn primary" style="margin-top:4px; width:fit-content;">Open Gomo AI &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Storage Upgrade & Session-Bound Virtual Account Modal -->
+  <div id="upgradeModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-size:1rem; font-weight:850;">Expand Your Storage Space</h3>
+        <button type="button" class="flat-btn" id="closeUpgradeModalBtn">&times;</button>
+      </div>
+
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">
+        Every creator starts with <strong>800 MB</strong> included. Add <strong>+1 GB</strong> anytime for larger videos and project files.
+      </p>
+
+      <div class="form-row">
+        <label for="planCycleSelect">Choose Billing Plan</label>
+        <select id="planCycleSelect">
+          <option value="monthly">Monthly (+1 GB) — ₦500 + ₦50 fee = ₦550</option>
+          <option value="annual">Annual (+1 GB) — ₦5,000 + ₦50 fee = ₦5,050 (Save 2 Months)</option>
+        </select>
+      </div>
+
+      <div class="acct-box">
+        <div style="font-size:0.72rem; color:var(--cyan); font-weight:750;">ONE-TIME TRANSFER ACCOUNT FOR THIS REQUEST</div>
+        <div id="virtualAcctNumber" style="font-size:1.22rem; font-weight:850; letter-spacing:0.06em; margin:4px 0;">Generating...</div>
+        <div id="virtualAcctBank" style="font-size:0.78rem; color:#cbd5e1;">GOMUTION Pay Virtual Account</div>
+        <div id="virtualAcctAmount" style="font-size:0.8rem; font-weight:750; color:var(--accent); margin-top:4px;">Amount to Pay: ₦550</div>
+        <div style="font-size:0.71rem; color:var(--muted); margin-top:4px;">
+          This account number is generated uniquely for your current payment request and expires after transfer.
+        </div>
+      </div>
+
+      <button type="button" class="flat-btn primary" id="confirmTransferBtn" style="width:100%; justify-content:center; padding:10px;">
+        I Have Completed Transfer
+      </button>
+    </div>
+  </div>
+
+  <script src="./js/core.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const C = window.GomutionCore;
+      if (C && typeof C.ensureBrandAssets === "function") {
+        try { C.ensureBrandAssets(); } catch (_e) {}
+      }
+
+      const FALLBACK_RTDB_URL = "https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com";
+      const DEFAULT_QUOTA_MB = 800;
+
+      function esc(v) {
+        return String(v || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toastMsg");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      async function rtdbCall(path, method = "GET", body = null) {
+        const cleanPath = String(path || "").replace(/^\/+/, "");
+        if (C && typeof C.rtdb === "function") {
+          try { return await C.rtdb(cleanPath, method, body); } catch (_e) {}
+        }
+        const base = (C && C.databaseURL) ? String(C.databaseURL).replace(/\/+$/, "") : FALLBACK_RTDB_URL;
+        const opts = { method, cache: "no-store" };
+        if (body !== null && method !== "GET" && method !== "DELETE") {
+          opts.headers = { "Content-Type": "application/json" };
+          opts.body = JSON.stringify(body);
+        }
+        const res = await fetch(`${base}/${cleanPath}.json`, opts);
+        if (!res.ok) throw new Error("Sync error");
+        return await res.json();
+      }
+
+      /* Resolve User Session */
+      const user = {
+        storageKey: "",
+        email: "",
+        fullName: "",
+        extraQuotaMb: 0
+      };
+
+      (function resolveSession() {
+        try {
+          if (C && typeof C.getDeviceSession === "function") {
+            const s = C.getDeviceSession();
+            if (s && s.email) {
+              user.storageKey = s.storageKey || ("usr_" + s.email.toLowerCase().replace(/[^a-z0-9]/g, "_"));
+              user.email = s.email;
+              user.fullName = s.fullName || "";
+            }
+          }
+          const sessRaw = window.localStorage.getItem("gomution_session");
+          if (sessRaw) {
+            const sp = JSON.parse(sessRaw);
+            if (sp && sp.email) {
+              user.storageKey = sp.storageKey || sp.userKey || user.storageKey;
+              user.email = sp.email;
+              user.fullName = sp.fullName || sp.name || user.fullName;
+            }
+          }
+          const tr = window.localStorage.getItem("gomution_timed_auth");
+          if (tr) {
+            const t = JSON.parse(tr);
+            if (t && t.email && Number(t.expiresAt) > Date.now()) {
+              user.storageKey = t.storageKey || user.storageKey;
+              user.email = t.email;
+            }
+          }
+        } catch (_e) {}
+
+        if (!user.email || !user.storageKey) {
+          window.location.replace("./auth.html?mode=signin&next=studio.html");
+        }
+      })();
+
+      /* =========================================================================
+         1. IndexedDB Draft Autosave (Supports Large Project Guides without 5MB Limit)
+         ========================================================================= */
+      const DB_NAME = "gomution_studio_drafts";
+      const STORE_NAME = "drafts";
+
+      function openDraftDb() {
+        return new Promise((resolve, reject) => {
+          if (!("indexedDB" in window)) return reject(new Error("No IndexedDB"));
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveDraftToIdb(data) {
+        try {
+          const db = await openDraftDb();
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          tx.objectStore(STORE_NAME).put(data, user.storageKey);
+        } catch (_e) {
+          try {
+            window.localStorage.setItem("gm_studio_draft_" + user.storageKey, JSON.stringify(data));
+          } catch (_err) {}
+        }
+      }
+
+      async function loadDraftFromIdb() {
+        try {
+          const db = await openDraftDb();
+          return await new Promise((resolve) => {
+            const tx = db.transaction(STORE_NAME, "readonly");
+            const req = tx.objectStore(STORE_NAME).get(user.storageKey);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          });
+        } catch (_e) {
+          try {
+            return JSON.parse(window.localStorage.getItem("gm_studio_draft_" + user.storageKey) || "null");
+          } catch (_err) {
+            return null;
+          }
+        }
+      }
+
+      const DRAFT_FIELD_IDS = [
+        "buildType", "buildCategory", "buildTitle", "buildParts", "buildSummary",
+        "docMaterialCount", "docDateBegin", "docDifficulty", "docBomCost",
+        "docMainMaterials", "docTools", "docSafety", "docGoal", "docPrevious",
+        "dmfBeforeNote", "dmfWhileNote", "dmfAfterNote", "docLimitations",
+        "docValueNote", "docBrandName", "docGlobalName", "docCreatorMode",
+        "docCreatorNames", "docNameMeaning", "docConclusionDate", "docCreatorSign"
+      ];
+
+      let draftTimer = null;
+      function scheduleDraftSave() {
+        clearTimeout(draftTimer);
+        draftTimer = setTimeout(() => {
+          const payload = {
+            enableOfficialDoc: document.getElementById("enableOfficialDoc").checked,
+            docMatAvail: document.getElementById("docMatAvail").checked,
+            docProjExists: document.getElementById("docProjExists").checked,
+            docIsInvention: document.getElementById("docIsInvention").checked,
+            fields: {}
+          };
+          DRAFT_FIELD_IDS.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) payload.fields[id] = el.value;
+          });
+          saveDraftToIdb(payload);
+        }, 700);
+      }
+
+      async function restoreSavedDraft() {
+        const saved = await loadDraftFromIdb();
+        if (!saved || !saved.fields) return;
+        DRAFT_FIELD_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && saved.fields[id] !== undefined) el.value = saved.fields[id];
+        });
+        document.getElementById("enableOfficialDoc").checked = Boolean(saved.enableOfficialDoc);
+        document.getElementById("docMatAvail").checked = Boolean(saved.docMatAvail);
+        document.getElementById("docProjExists").checked = Boolean(saved.docProjExists);
+        document.getElementById("docIsInvention").checked = Boolean(saved.docIsInvention);
+        document.getElementById("certDocFields").classList.toggle("open", Boolean(saved.enableOfficialDoc));
+      }
+
+      document.getElementById("studioPublishForm").addEventListener("input", scheduleDraftSave);
+      document.getElementById("studioPublishForm").addEventListener("change", scheduleDraftSave);
+
+      document.getElementById("clearDraftBtn").addEventListener("click", async () => {
+        document.getElementById("studioPublishForm").reset();
+        document.getElementById("certDocFields").classList.remove("open");
+        document.getElementById("certPreviewBox").style.display = "none";
+        document.getElementById("downloadCertBtn").style.display = "none";
+        await saveDraftToIdb({});
+        showToast("Draft cleared");
+      });
+
+      /* =========================================================================
+         2. User-Centered Storage Quota Tracker (Hidden until >= 75% of 800 MB)
+         ========================================================================= */
+      let myVideos = [];
+      let myRepos = [];
+      let myCerts = [];
+
+      function calculateUsedMb() {
+        let totalBytes = 0;
+        const measure = (obj) => {
+          try { totalBytes += new Blob([JSON.stringify(obj)]).size; } catch (_e) {}
+        };
+        myVideos.forEach(measure);
+        myRepos.forEach(measure);
+        myCerts.forEach(measure);
+        return Math.round((totalBytes / (1024 * 1024)) * 10) / 10;
+      }
+
+      function evaluateUserStorageBanner() {
+        const totalLimitMb = DEFAULT_QUOTA_MB + Number(user.extraQuotaMb || 0);
+        const usedMb = calculateUsedMb();
+        const pct = (usedMb / totalLimitMb) * 100;
+
+        const banner = document.getElementById("quotaAlertBanner");
+        if (pct < 75) {
+          banner.classList.remove("show");
+          return;
+        }
+
+        banner.classList.add("show");
+        banner.classList.toggle("critical", pct >= 92);
+        document.getElementById("quotaAlertTitle").textContent =
+          pct >= 95 ? "Storage Almost Full" : "Storage Space Running Low";
+        document.getElementById("quotaAlertText").textContent =
+          `You have used ${usedMb} MB of your ${totalLimitMb} MB space (${Math.min(100, Math.round(pct))}%). Add +1 GB to keep publishing.`;
+      }
+
+      /* =========================================================================
+         3. Client-Side Image Scaling & Video Frame Extraction
+         ========================================================================= */
+      function compressImageFile(file, maxWidth = 960, quality = 0.78) {
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+              const c = document.createElement("canvas");
+              c.width = Math.round((img.width || maxWidth) * scale);
+              c.height = Math.round((img.height || 540) * scale);
+              c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+              resolve(c.toDataURL("image/jpeg", quality));
+            };
+            img.onerror = () => resolve(typeof reader.result === "string" ? reader.result : "");
+            img.src = reader.result;
+          };
+          reader.onerror = () => resolve("");
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function inspectVideo(file) {
+        return new Promise((res) => {
+          if (!file || !file.type.startsWith("video/")) return res({ poster: "", vertical: false });
+          const u = URL.createObjectURL(file);
+          const v = document.createElement("video");
+          v.muted = true;
+          v.playsInline = true;
+          v.preload = "metadata";
+          v.src = u;
+          let vertical = false;
+          const done = (poster) => { URL.revokeObjectURL(u); res({ poster, vertical }); };
+          v.onloadeddata = () => {
+            vertical = (v.videoHeight || 0) > (v.videoWidth || 1);
+            v.currentTime = Math.min(1.0, (v.duration || 1) * 0.25);
+          };
+          v.onseeked = () => {
+            try {
+              const c = document.createElement("canvas");
+              c.width = vertical ? 270 : 480;
+              c.height = vertical ? 480 : 270;
+              c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+              done(c.toDataURL("image/jpeg", 0.78));
+            } catch (_e) { done(""); }
+          };
+          v.onerror = () => done("");
+          setTimeout(() => done(""), 3000);
+        });
+      }
+
+      let uploadedFilePack = null;
+      let fetchedYtPack = null;
+
+      document.getElementById("buildFile").addEventListener("change", async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const ext = f.name.includes(".") ? f.name.split(".").pop().toUpperCase() : "FILE";
+        document.getElementById("buildFileNote").textContent = `Selected: ${f.name} (${ext})`;
+        if (!document.getElementById("buildTitle").value) {
+          document.getElementById("buildTitle").value = f.name.replace(/\.[^/.]+$/, "");
+        }
+
+        if (f.type.startsWith("image/")) {
+          const compressed = await compressImageFile(f);
+          uploadedFilePack = { name: f.name, ext, mime: f.type, poster: compressed, data: compressed, vertical: false };
+          return;
+        }
+
+        const info = await inspectVideo(f);
+        if (f.type.startsWith("video/")) {
+          document.getElementById("buildType").value = info.vertical ? "short" : "video";
+        } else {
+          document.getElementById("buildType").value = "code";
+        }
+
+        const rd = new FileReader();
+        rd.onload = () => {
+          uploadedFilePack = {
+            name: f.name,
+            ext,
+            mime: f.type || "application/octet-stream",
+            vertical: info.vertical,
+            poster: info.poster,
+            data: typeof rd.result === "string" ? rd.result : ""
+          };
+        };
+        if (f.type.startsWith("text/") || /\.(js|html|css|py|ino|c|cpp|md|txt|json)$/i.test(f.name)) rd.readAsText(f);
+        else rd.readAsDataURL(f);
+      });
+
+      document.getElementById("fetchYtBtn").addEventListener("click", async () => {
+        const url = document.getElementById("buildYtUrl").value.trim();
+        const isSh = /youtube\.com\/shorts\//i.test(url);
+        const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        const noteEl = document.getElementById("buildYtNote");
+        if (!m) { noteEl.textContent = "Please enter a valid YouTube link."; return; }
+        let title = isSh ? "YouTube Short" : "YouTube Video";
+        try {
+          const r = await fetch("https://www.youtube.com/oembed?url=" + encodeURIComponent(url) + "&format=json");
+          if (r.ok) {
+            const j = await r.json();
+            if (j && j.title) title = j.title;
+          }
+        } catch (_e) {}
+        fetchedYtPack = { id: m[1], isShort: isSh, poster: "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg" };
+        if (isSh) document.getElementById("buildType").value = "short";
+        document.getElementById("buildTitle").value = title;
+        noteEl.textContent = "Fetched: " + title;
+      });
+
+      /* =========================================================================
+         4. Official Certificate Image Stamp Generator (Preview + Developer Sign-Off)
+         ========================================================================= */
+      document.getElementById("enableOfficialDoc").addEventListener("change", (e) => {
+        document.getElementById("certDocFields").classList.toggle("open", e.target.checked);
+        scheduleDraftSave();
+      });
+
+      function buildCertificateId() {
+        const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
+        return `GM-CERT-${new Date().getFullYear()}-${rand}`;
+      }
+
+      function renderCertificateCanvas(certObj) {
+        const canvas = document.getElementById("certCanvas");
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width;
+        const h = canvas.height;
+
+        /* Deep Navy & Emerald Border */
+        ctx.fillStyle = "#060911";
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = "#10b981";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(18, 18, w - 36, h - 36);
+
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(28, 28, w - 56, h - 56);
+
+        /* Header */
+        ctx.fillStyle = "#10b981";
+        ctx.font = "bold 15px system-ui, sans-serif";
+        ctx.fillText("GOMUTION OFFICIAL PROJECT RECORD", 48, 64);
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "13px monospace";
+        ctx.fillText(`Record ID: ${certObj.certId}`, w - 280, 64);
+
+        /* Project Title */
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "bold 26px system-ui, sans-serif";
+        ctx.fillText((certObj.globalName || certObj.title || "Untitled Project").slice(0, 44), 48, 110);
+
+        ctx.fillStyle = "#06b6d4";
+        ctx.font = "bold 14px system-ui, sans-serif";
+        ctx.fillText(
+          `${certObj.isInvention ? "VERIFIED INVENTION RECORD" : "TECHNICAL BUILD RECORD"} • ${certObj.difficulty || "Standard"} • ${certObj.creatorMode || "Single Creator"}`,
+          48,
+          138
+        );
+
+        /* Details Block */
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "14px system-ui, sans-serif";
+        const rows = [
+          `Creator(s): ${certObj.creatorNames || user.fullName || user.email}`,
+          `Brand Name: ${certObj.brandName || "GOMUTION Creator"}`,
+          `Category: ${certObj.category || "Engineering"}   |   Materials Cost: ₦${certObj.bomCost || "N/A"}`,
+          `Goal: ${(certObj.goal || certObj.summary || "").slice(0, 74)}`,
+          `Safety Gear: ${(certObj.safety || "Standard workshop precautions").slice(0, 68)}`,
+          `Mistakes & Fixes Logged: Before, While & After Stages Documented`
+        ];
+        rows.forEach((line, i) => {
+          ctx.fillText(line, 48, 182 + i * 30);
+        });
+
+        /* Official Authorization Stamp Box */
+        ctx.fillStyle = "#0d1422";
+        ctx.fillRect(48, 385, w - 96, 122);
+        ctx.strokeStyle = certObj.approvedSignature ? "#06b6d4" : "#334155";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(48, 385, w - 96, 122);
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "bold 12px system-ui, sans-serif";
+        ctx.fillText("CREATOR SIGN-OFF", 68, 415);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "italic 18px Georgia, serif";
+        ctx.fillText(certObj.creatorSign || user.fullName || user.email, 68, 446);
+        ctx.fillStyle = "#64748b";
+        ctx.font = "12px system-ui, sans-serif";
+        ctx.fillText(`Date: ${certObj.conclusionDate || new Date().toISOString().slice(0, 10)}`, 68, 476);
+
+        /* Developer Portal Approval Signature Slot */
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "bold 12px system-ui, sans-serif";
+        ctx.fillText("OFFICIAL APPROVAL SIGNATURE", 470, 415);
+
+        if (certObj.approvedSignature) {
+          ctx.fillStyle = "#10b981";
+          ctx.font = "italic bold 20px Georgia, serif";
+          ctx.fillText(certObj.approvedSignature, 470, 448);
+          ctx.fillStyle = "#06b6d4";
+          ctx.font = "bold 12px system-ui, sans-serif";
+          ctx.fillText("STAMPED & AUTHORIZED FOR OPPORTUNITIES", 470, 478);
+        } else {
+          ctx.fillStyle = "#f59e0b";
+          ctx.font = "bold 14px system-ui, sans-serif";
+          ctx.fillText("STATUS: SET ON PREVIEW (AWAITING SIGNATURE)", 470, 448);
+          ctx.fillStyle = "#64748b";
+          ctx.font = "12px system-ui, sans-serif";
+          ctx.fillText("Will be stamped upon approval", 470, 478);
+        }
+
+        return canvas.toDataURL("image/png");
+      }
+
+      function gatherCertificateFormObject(certId) {
+        return {
+          certId: certId || buildCertificateId(),
+          title: document.getElementById("buildTitle").value.trim(),
+          category: document.getElementById("buildCategory").value.trim(),
+          summary: document.getElementById("buildSummary").value.trim(),
+          materialsAvailable: document.getElementById("docMatAvail").checked,
+          projectExists: document.getElementById("docProjExists").checked,
+          isInvention: document.getElementById("docIsInvention").checked,
+          materialCount: document.getElementById("docMaterialCount").value.trim(),
+          dateBegin: document.getElementById("docDateBegin").value,
+          difficulty: document.getElementById("docDifficulty").value,
+          bomCost: document.getElementById("docBomCost").value.trim(),
+          mainMaterials: document.getElementById("docMainMaterials").value.trim(),
+          tools: document.getElementById("docTools").value.trim(),
+          safety: document.getElementById("docSafety").value.trim(),
+          goal: document.getElementById("docGoal").value.trim(),
+          previousWork: document.getElementById("docPrevious").value.trim(),
+          dmfBefore: document.getElementById("dmfBeforeNote").value.trim(),
+          dmfWhile: document.getElementById("dmfWhileNote").value.trim(),
+          dmfAfter: document.getElementById("dmfAfterNote").value.trim(),
+          limitations: document.getElementById("docLimitations").value.trim(),
+          valueNote: document.getElementById("docValueNote").value.trim(),
+          brandName: document.getElementById("docBrandName").value.trim(),
+          globalName: document.getElementById("docGlobalName").value.trim(),
+          creatorMode: document.getElementById("docCreatorMode").value,
+          creatorNames: document.getElementById("docCreatorNames").value.trim(),
+          nameMeaning: document.getElementById("docNameMeaning").value.trim(),
+          conclusionDate: document.getElementById("docConclusionDate").value,
+          creatorSign: document.getElementById("docCreatorSign").value.trim(),
+          approvedSignature: "",
+          status: "preview_pending"
+        };
+      }
+
+      document.getElementById("previewCertBtn").addEventListener("click", () => {
+        const certObj = gatherCertificateFormObject();
+        renderCertificateCanvas(certObj);
+        document.getElementById("certPreviewBox").style.display = "block";
+        document.getElementById("downloadCertBtn").style.display = "inline-flex";
+        showToast("Certificate preview generated");
+      });
+
+      document.getElementById("downloadCertBtn").addEventListener("click", () => {
+        const canvas = document.getElementById("certCanvas");
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = "GOMUTION-Project-Certificate.png";
+        a.click();
+      });
+
+      /* =========================================================================
+         5. Publish Project + Optional Certificate Record to Firebase RTDB
+         ========================================================================= */
+      document.getElementById("studioPublishForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("publishSubmitBtn");
+        btn.disabled = true;
+        btn.textContent = "Publishing...";
+
+        try {
+          const mode = document.getElementById("buildType").value;
+          const title = document.getElementById("buildTitle").value.trim();
+          const category = document.getElementById("buildCategory").value.trim();
+          const parts = document.getElementById("buildParts").value.split(",").map((s) => s.trim()).filter(Boolean);
+          const summary = document.getElementById("buildSummary").value.trim();
+          const hasOfficialDoc = document.getElementById("enableOfficialDoc").checked;
+
+          let certRecord = null;
+          let certImageDataUrl = "";
+          if (hasOfficialDoc) {
+            certRecord = gatherCertificateFormObject();
+            certImageDataUrl = renderCertificateCanvas(certRecord);
+            certRecord.certificateImage = certImageDataUrl;
+          }
+
+          const asMedia = mode === "video" || mode === "short" || Boolean(fetchedYtPack) || (uploadedFilePack && uploadedFilePack.mime.startsWith("video/"));
+          const buildId = (asMedia ? "vid_" : "repo_") + Date.now();
+
+          if (asMedia) {
+            const shortFlag = mode === "short" || (fetchedYtPack && fetchedYtPack.isShort) || (uploadedFilePack && uploadedFilePack.vertical);
+            const item = {
+              id: buildId,
+              kind: "video",
+              ownerKey: user.storageKey,
+              creatorEmail: user.email,
+              creator: user.fullName || user.email,
+              title,
+              category,
+              components: parts,
+              summary,
+              verified: hasOfficialDoc || (parts.length >= 2 && summary.length >= 25),
+              certificateId: certRecord ? certRecord.certId : "",
+              isShort: Boolean(shortFlag),
+              fileFormat: shortFlag ? "Short" : (fetchedYtPack ? "YouTube" : (uploadedFilePack ? uploadedFilePack.ext : "Video")),
+              youtubeId: fetchedYtPack ? fetchedYtPack.id : "",
+              videoUrl: uploadedFilePack ? uploadedFilePack.data : "",
+              poster: fetchedYtPack ? fetchedYtPack.poster : ((uploadedFilePack && uploadedFilePack.poster) || "./167.png"),
+              likes: 0,
+              createdAt: Date.now()
+            };
+            await rtdbCall("gomution/streamVideos/" + buildId, "PUT", item);
+            myVideos.unshift(item);
+          } else {
+            const item = {
+              id: buildId,
+              kind: "code",
+              ownerKey: user.storageKey,
+              creatorEmail: user.email,
+              author: user.fullName || user.email,
+              creator: user.fullName || user.email,
+              filename: uploadedFilePack ? uploadedFilePack.name : (title.toLowerCase().replace(/\s+/g, "_") + ".txt"),
+              title: uploadedFilePack ? uploadedFilePack.name : title,
+              category,
+              components: parts,
+              summary,
+              verified: hasOfficialDoc || (parts.length >= 2 && summary.length >= 25),
+              certificateId: certRecord ? certRecord.certId : "",
+              fileFormat: uploadedFilePack ? uploadedFilePack.ext : "FILE",
+              content: uploadedFilePack && uploadedFilePack.data && !uploadedFilePack.data.startsWith("data:") ? uploadedFilePack.data : summary,
+              createdAt: Date.now()
+            };
+            await rtdbCall("gomution/streamRepos/" + buildId, "PUT", item);
+            myRepos.unshift(item);
+          }
+
+          if (certRecord) {
+            certRecord.buildId = buildId;
+            certRecord.ownerKey = user.storageKey;
+            certRecord.creatorEmail = user.email;
+            certRecord.createdAt = Date.now();
+            await rtdbCall(`gomution/projectCertificates/${certRecord.certId}`, "PUT", certRecord);
+            myCerts.unshift(certRecord);
+          }
+
+          uploadedFilePack = null;
+          fetchedYtPack = null;
+          document.getElementById("studioPublishForm").reset();
+          document.getElementById("certDocFields").classList.remove("open");
+          document.getElementById("buildFileNote").textContent = "";
+          document.getElementById("buildYtNote").textContent = "";
+          await saveDraftToIdb({});
+
+          evaluateUserStorageBanner();
+          renderMyBuildsList();
+          showToast(hasOfficialDoc ? "Published & submitted for approval signature!" : "Published to feed!");
+        } catch (_err) {
+          showToast("Could not publish right now. Check connection.");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Publish to Feed";
+        }
+      });
+
+      /* =========================================================================
+         6. Storage Upgrade & Session-Bound One-Time Virtual Account Generator
+         ========================================================================= */
+      function generateSessionVirtualAccount() {
+        const cycle = document.getElementById("planCycleSelect").value;
+        const amount = cycle === "annual" ? 5050 : 550;
+        const seed = `${user.storageKey}_${Date.now()}_${Math.floor(Math.random() * 900000 + 100000)}`;
+        let digits = "";
+        for (let i = 0; i < seed.length; i++) {
+          digits += String(seed.charCodeAt(i) % 10);
+        }
+        const acctNum = ("90" + digits.replace(/\D/g, "")).slice(0, 10);
+
+        document.getElementById("virtualAcctNumber").textContent = acctNum;
+        document.getElementById("virtualAcctAmount").textContent = `Amount to Pay: ₦${amount.toLocaleString()} (Includes ₦50 processing fee)`;
+
+        rtdbCall(`gomution/storageRequests/${user.storageKey}_${Date.now()}`, "PUT", {
+          userKey: user.storageKey,
+          email: user.email,
+          plan: cycle,
+          amountNaira: amount,
+          virtualAccount: acctNum,
+          status: "awaiting_transfer",
+          createdAt: Date.now()
+        }).catch(() => {});
+      }
+
+      function openUpgradeModal() {
+        generateSessionVirtualAccount();
+        document.getElementById("upgradeModal").classList.add("open");
+      }
+
+      document.getElementById("openUpgradeBtn").addEventListener("click", openUpgradeModal);
+      document.getElementById("bannerUpgradeBtn").addEventListener("click", openUpgradeModal);
+      document.getElementById("planCycleSelect").addEventListener("change", generateSessionVirtualAccount);
+      document.getElementById("closeUpgradeModalBtn").addEventListener("click", () => {
+        document.getElementById("upgradeModal").classList.remove("open");
+      });
+
+      document.getElementById("confirmTransferBtn").addEventListener("click", () => {
+        document.getElementById("upgradeModal").classList.remove("open");
+        showToast("Transfer submitted! Your +1 GB space activates once confirmed.");
+      });
+
+      /* =========================================================================
+         7. Tabs & My Builds / Certificates Renderer
+         ========================================================================= */
+      document.querySelectorAll(".mode-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".mode-tab").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          const target = tab.getAttribute("data-tab");
+          document.getElementById("tabCreate").style.display = target === "create" ? "block" : "none";
+          document.getElementById("tabBuilds").style.display = target === "builds" ? "block" : "none";
+          document.getElementById("tabTools").style.display = target === "tools" ? "block" : "none";
+        });
+      });
+
+      function renderMyBuildsList() {
+        const listEl = document.getElementById("myBuildsList");
+        const allItems = [...myVideos, ...myRepos].sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+
+        if (!allItems.length) {
+          listEl.innerHTML = `<div style="padding:24px; text-align:center; color:var(--muted); font-size:0.85rem;">You haven't published any projects yet.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = allItems.map((item) => {
+          const cert = myCerts.find((c) => c.certId === item.certificateId || c.buildId === item.id);
+          const isSigned = cert && Boolean(cert.approvedSignature);
+          const badgeClass = isSigned ? "signed" : (cert ? "review" : "published");
+          const badgeText = isSigned
+            ? `Signed & Approved (${cert.approvedSignature})`
+            : (cert ? "Certificate Under Review" : "Live on Feed");
+
+          return `
+            <div class="project-item">
+              <div>
+                <strong style="font-size:0.92rem;">${esc(item.title)}</strong>
+                <div style="font-size:0.76rem; color:var(--muted); margin-top:2px;">
+                  ${esc(item.category || "Build")} &bull; ${new Date(item.createdAt || Date.now()).toLocaleDateString()}
+                </div>
+                ${cert ? `<div style="font-size:0.74rem; color:var(--cyan); margin-top:4px;">Certificate ID: ${esc(cert.certId)}</div>` : ""}
+              </div>
+              <span class="status-pill ${badgeClass}">${esc(badgeText)}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      /* Initial Load */
+      async function initStudio() {
+        await restoreSavedDraft();
+        try {
+          const [prof, vNode, rNode, cNode] = await Promise.all([
+            rtdbCall("users/" + user.storageKey, "GET").catch(() => null),
+            rtdbCall("gomution/streamVideos", "GET").catch(() => null),
+            rtdbCall("gomution/streamRepos", "GET").catch(() => null),
+            rtdbCall("gomution/projectCertificates", "GET").catch(() => null)
+          ]);
+
+          if (prof && typeof prof === "object") {
+            user.fullName = prof.fullName || user.fullName || user.email;
+            user.extraQuotaMb = Number(prof.extraStorageMb || 0);
+          }
+
+          const belongsToMe = (x) =>
+            x && ((x.ownerKey && x.ownerKey === user.storageKey) || (x.creatorEmail && x.creatorEmail.toLowerCase() === user.email.toLowerCase()));
+
+          myVideos = vNode && typeof vNode === "object"
+            ? Object.keys(vNode).map((k) => ({ id: k, ...vNode[k] })).filter(belongsToMe)
+            : [];
+
+          myRepos = rNode && typeof rNode === "object"
+            ? Object.keys(rNode).map((k) => ({ id: k, ...rNode[k] })).filter(belongsToMe)
+            : [];
+
+          myCerts = cNode && typeof cNode === "object"
+            ? Object.keys(cNode).map((k) => ({ certId: k, ...cNode[k] })).filter(belongsToMe)
+            : [];
+        } catch (_e) {}
+
+        evaluateUserStorageBanner();
+        renderMyBuildsList();
+      }
+
+      initStudio();
+    })();
+  </script>
+</body>
+</html>
