@@ -946,7 +946,7 @@
         </div>
         <div class="story-point">
           <strong>Smart Feed Routing</strong>
-          <span>New members start in the standard feed; verified developers enter the pro feed.</span>
+          <span>New members start in the normal feed; validated developers enter the pro feed.</span>
         </div>
       </div>
     </section>
@@ -1133,7 +1133,7 @@
       <div class="terms-sheet-body">
         <div class="terms-mini-block">
           <h4>1. Authentic Accounts &amp; Feed Access</h4>
-          <p>Use accurate profile details and protect your login credentials. New accounts begin in the standard feed, while accounts granted developer authority and validation access the pro feed.</p>
+          <p>Use accurate profile details and protect your login credentials. New accounts begin in the normal feed, while accounts granted developer authority and validation access the pro feed.</p>
         </div>
         <div class="terms-mini-block">
           <h4>2. Original Builds &amp; Fair Credit</h4>
@@ -1177,6 +1177,10 @@
       const BUBBLE_FADE_INTERVAL_MS = 30 * 1000;
       const SHORT_COOLDOWN_MS = 60 * 1000;      /* 3 strikes -> 1 minute */
       const LONG_COOLDOWN_MS = 15 * 60 * 1000; /* 6 strikes -> 15 minutes */
+
+      /* Stream feed paths relative to users_page_assets/All_html/auth.html */
+      const FEED_NORMAL_PATH = "./streams/feed-normal.html";
+      const FEED_PRO_PATH = "./streams/feed-pro.html";
 
       const BIO_MAP_STORAGE_KEY = "gomution_biometric_email_map_v2";
       const LAST_EMAIL_KEY = "gomution_last_auth_email_v2";
@@ -1301,7 +1305,7 @@
         setSafeText(el.topFeedback, "");
       }
 
-      /* ---------- Post-Auth Legitimacy & Feed Routing ---------- */
+      /* ---------- Post-Auth Legitimacy & Stream Feed Routing ---------- */
       function isValidatedDeveloper(profile) {
         if (!profile || typeof profile !== "object") return false;
         const role = String(profile.role || "").toLowerCase();
@@ -1314,16 +1318,28 @@
         );
       }
 
+      function normalizeStreamPath(targetPath, fallbackPath) {
+        const clean = String(targetPath || "").trim();
+        if (!clean || clean.includes("auth.html") || clean.includes("index.html")) {
+          return fallbackPath;
+        }
+        if (clean.startsWith("./streams/")) return clean;
+        if (clean === "./feed-normal.html" || clean === "feed-normal.html") return FEED_NORMAL_PATH;
+        if (clean === "./feed-pro.html" || clean === "feed-pro.html") return FEED_PRO_PATH;
+        if (clean.startsWith("./")) return clean;
+        return fallbackPath;
+      }
+
       function resolvePostAuthDestination(isNewRegistration, profile) {
         if (isNewRegistration) {
-          return "./feed-normal.html";
+          return FEED_NORMAL_PATH;
         }
-        return isValidatedDeveloper(profile) ? "./feed-pro.html" : "./feed-normal.html";
+        return isValidatedDeveloper(profile) ? FEED_PRO_PATH : FEED_NORMAL_PATH;
       }
 
       /* ---------- Word-by-Word Fading Guide ---------- */
       const USER_GUIDE_MESSAGES = [
-        "Create your account to enter the standard feed right away, or sign in to reach your feed based on your account status.",
+        "Create your account to enter the normal feed right away, or sign in to reach your feed based on your account status.",
         "Use Google or Facebook, or register with your email and a strong passcode.",
         "Forgot your passcode? Request a verification code to your email and set a new one."
       ];
@@ -1641,7 +1657,8 @@
             if (typeof C.saveDeviceSession === "function") {
               C.saveDeviceSession(saved.storageKey, saved.email, saved.sessionToken, true);
             }
-            const dest = saved.dest || (isValidatedDeveloper(saved) ? "./feed-pro.html" : "./feed-normal.html");
+            const expectedStream = isValidatedDeveloper(saved) ? FEED_PRO_PATH : FEED_NORMAL_PATH;
+            const dest = normalizeStreamPath(saved.dest, expectedStream);
             isRedirectingToStream = true;
             window.location.replace(dest);
           } else {
@@ -2276,7 +2293,6 @@
           return;
         }
 
-        const activeBtn = providerName === "Facebook" ? el.facebookAuthBtn : el.googleAuthBtn;
         const activeLabel = providerName === "Facebook" ? el.facebookAuthLabel : el.googleAuthLabel;
         el.googleAuthBtn.disabled = true;
         el.facebookAuthBtn.disabled = true;
@@ -2705,7 +2721,6 @@
           pendingResetEmail = targetEmail;
           pendingResetExpiresAt = expiresAt;
 
-          /* Trigger Firebase reset email if Firebase Auth is initialized */
           const fbConfig = getFirebaseConfigObject();
           if (window.firebase && fbConfig) {
             if (!firebase.apps || firebase.apps.length === 0) firebase.initializeApp(fbConfig);
