@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <link rel="icon" type="image/png" href="/167.png" />
   <title>GOMO Ai Workspace &amp; Gomo Live — GOMUTION</title>
-  <script src="https://js.puter.com/v2/"></script>
   <link rel="stylesheet" href="./css/global.css" />
   <style>
     :root {
@@ -821,13 +820,29 @@
       margin-bottom: 4px;
     }
 
-    .msg-code {
+    .code-block-wrap {
       margin-top: 8px;
-      padding: 10px 12px;
       border-radius: 10px;
       background: #05070a;
-      color: #e2e8f0;
       border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .code-block-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.69rem;
+      color: var(--text-secondary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .msg-code {
+      padding: 10px 12px;
+      color: #e2e8f0;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.78rem;
       overflow-x: auto;
@@ -956,7 +971,7 @@
       color: #04101e;
     }
 
-    /* Modals (Onboarding Terms & Voice Settings) */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1175,7 +1190,7 @@
           </svg>
           <div>
             <div class="brand-title">GOMO Ai Workspace</div>
-            <div class="brand-sub" id="userHandleSub">@member • Adam Turbo v2.5</div>
+            <div class="brand-sub" id="userHandleSub">@member • Groq + Adam Turbo v2.5</div>
           </div>
         </div>
 
@@ -1223,7 +1238,7 @@
           </button>
           <div>
             <div style="font-weight:800; font-size:0.95rem;" id="activeThreadTitle">GOMO Ai Workspace</div>
-            <div style="font-size:0.72rem; color:var(--text-secondary);" id="activeThreadSub">GOMO Ai Workspace • ElevenLabs Turbo v2.5 • Policy Guard Active</div>
+            <div style="font-size:0.72rem; color:var(--text-secondary);" id="activeThreadSub">Groq Engine • ElevenLabs Turbo v2.5 • Firebase Sync</div>
           </div>
         </div>
 
@@ -1232,6 +1247,10 @@
             <option value="gomo-core">GOMO Core (All-Around)</option>
             <option value="robotics">Robotics &amp; Electronics</option>
             <option value="builder">Full-Stack &amp; Cloud Builder</option>
+          </select>
+          <select class="mode-select" id="groqModelSelect" aria-label="Groq Model">
+            <option value="llama-3.3-70b-versatile">Groq 70B Versatile</option>
+            <option value="llama-3.1-8b-instant">Groq 8B Instant</option>
           </select>
           <button class="live-pill-btn" id="openLiveOverlayBtn" type="button">
             <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
@@ -1435,9 +1454,9 @@
         <p>
           Gomo Live keeps your microphone active for low-latency conversation and barge-in interruption. Heavy code or image generation requests automatically exit Live Mode into the Standard Workspace so audio remains smooth and responsive.
         </p>
-        <h4>3. Encrypted Local Storage &amp; Settings Sync</h4>
+        <h4>3. Encrypted Local Storage &amp; Firebase Sync</h4>
         <p>
-          Your API credentials, thread history, and policy acceptance are protected with Web Crypto AES-GCM encryption in local storage and synced with your GOMUTION profile settings.
+          Your preferences, thread history, and policy acceptance are protected with Web Crypto AES-GCM encryption in local storage and synced with your GOMUTION Firebase profile.
         </p>
       </div>
 
@@ -1478,10 +1497,6 @@
         <button class="icon-btn" id="closeVoiceModalBtn" aria-label="Close Voice Modal" type="button">
           <svg class="ui-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
-      </div>
-      <div class="field-row">
-        <label for="adamApiKeyInput">ElevenLabs API Key (Encrypted at Rest)</label>
-        <input type="password" id="adamApiKeyInput" placeholder="sk_..." />
       </div>
       <div class="field-row">
         <label for="adamVoiceIdInput">Adam Voice ID</label>
@@ -1527,11 +1542,7 @@
       const localStoreKey = `gomo_ai_workspace_enc_${handle}`;
       const rtdbThreadsPath = `gomution/gomoAiThreads/${handle}`;
       const POLICY_VERSION = "2026.12.1";
-
-      const Gomution_ai_voice = {
-        evenlab_apikey: "sk_452471f7c129f3e9396ead83d159db0aff16dd8dc08d52a5",
-        Adam_vioce_id: "QAmlwgbPtjxpk7u98Qs9"
-      };
+      const DEFAULT_ADAM_VOICE_ID = "QAmlwgbPtjxpk7u98Qs9";
 
       const SVG_ICONS = {
         mic: `<svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`,
@@ -1548,7 +1559,7 @@
         { name: "Cyber Violet", a: "#c084fc", b: "#8b5cf6", c: "#ec4899", bg: "#130a1c" }
       ];
 
-      // Web Crypto AES-GCM Vault for sensitive state & keys
+      // Web Crypto AES-GCM Vault for sensitive state & preferences
       const CryptoVault = (() => {
         const encoder = new TextEncoder();
         const decoder = new TextDecoder();
@@ -1672,8 +1683,7 @@
       })();
 
       let adamVoiceConfig = {
-        apiKey: String(Gomution_ai_voice.evenlab_apikey || "").trim(),
-        voiceId: String(Gomution_ai_voice.Adam_vioce_id || "").trim(),
+        voiceId: DEFAULT_ADAM_VOICE_ID,
         modelId: "eleven_turbo_v2_5",
         stability: 0.5,
         similarityBoost: 0.75
@@ -1687,6 +1697,7 @@
         paletteIdx: 0,
         lastPaletteShift: performance.now(),
         theme: "dark",
+        groqModel: "llama-3.3-70b-versatile",
         threads: [],
         activeThreadId: "",
         isBusy: false,
@@ -1720,6 +1731,7 @@
         adamVoiceStatusLabel: document.getElementById("adamVoiceStatusLabel"),
         activeThreadTitle: document.getElementById("activeThreadTitle"),
         personaSelect: document.getElementById("personaSelect"),
+        groqModelSelect: document.getElementById("groqModelSelect"),
         messagesArea: document.getElementById("messagesArea"),
         composer: document.getElementById("aiComposer"),
         promptInput: document.getElementById("promptInput"),
@@ -1760,14 +1772,13 @@
 
         // Voice Modal elements
         voiceConfigModal: document.getElementById("voiceConfigModal"),
-        adamApiKeyInput: document.getElementById("adamApiKeyInput"),
         adamVoiceIdInput: document.getElementById("adamVoiceIdInput"),
         adamModelSelect: document.getElementById("adamModelSelect"),
         adamStabilityInput: document.getElementById("adamStabilityInput"),
         adamSimilarityInput: document.getElementById("adamSimilarityInput")
       };
 
-      el.userHandleSub.textContent = `@${handle} • Adam Turbo v2.5`;
+      el.userHandleSub.textContent = `@${handle} • Groq + Adam Turbo v2.5`;
 
       function setEnginePhase(phase) {
         state.enginePhase = phase;
@@ -1823,30 +1834,10 @@
       async function speakWithFallback(text, token) {
         if (token !== state.ttsToken) return;
         const snippet = String(text || "").slice(0, 700);
-        if (!snippet) return;
-
-        if (window.puter?.ai?.txt2speech && navigator.onLine) {
-          try {
-            const pAudio = await window.puter.ai.txt2speech(snippet, {
-              voice: "Matthew",
-              engine: "neural",
-              language: "en-US"
-            });
-            if (token !== state.ttsToken) return;
-            if (pAudio && typeof pAudio.play === "function") {
-              state.activeAudio = pAudio;
-              state.isAISpeaking = true;
-              setEnginePhase("SPEAKING");
-              pAudio.onended = () => {
-                if (state.activeAudio === pAudio) cleanupAudioPlayer();
-              };
-              await pAudio.play();
-              return;
-            }
-          } catch (_e) {}
+        if (!snippet || !("speechSynthesis" in window)) {
+          cleanupAudioPlayer();
+          return;
         }
-
-        if (token !== state.ttsToken || !("speechSynthesis" in window)) return;
         try {
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(snippet);
@@ -1861,7 +1852,7 @@
         }
       }
 
-      // ElevenLabs Turbo v2.5 voice playback with isAISpeaking state & 402 circuit-breaker
+      // ElevenLabs Turbo v2.5 voice playback via /api/groq (uses GOMUTION_ElevenLab_Vioce_Config)
       async function speakWithAdamVoice(text) {
         if (!state.liveVoiceEnabled) return;
         const cleanText = String(text || "")
@@ -1876,13 +1867,10 @@
         refreshAdamBadge();
         state.lastSpokenSnippet = cleanText.toLowerCase();
 
-        const apiKey = String(adamVoiceConfig.apiKey || Gomution_ai_voice.evenlab_apikey || "").trim();
-        const voiceId = String(adamVoiceConfig.voiceId || Gomution_ai_voice.Adam_vioce_id || "").trim();
-
         state.burstUntil = performance.now() + 2600;
         state.waveEnergy = Math.max(state.waveEnergy, 0.85);
 
-        if (!apiKey || !voiceId || state.voiceQuotaExhausted || !navigator.onLine) {
+        if (state.voiceQuotaExhausted || !navigator.onLine) {
           await speakWithFallback(cleanText, token);
           return;
         }
@@ -1893,25 +1881,19 @@
         setEnginePhase("SPEAKING");
 
         try {
-          const resp = await fetch(
-            `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}`,
-            {
-              method: "POST",
-              signal: controller.signal,
-              headers: {
-                "Content-Type": "application/json",
-                "xi-api-key": apiKey
-              },
-              body: JSON.stringify({
-                text: cleanText.slice(0, 500),
-                model_id: adamVoiceConfig.modelId || "eleven_turbo_v2_5",
-                voice_settings: {
-                  stability: Number.isFinite(Number(adamVoiceConfig.stability)) ? Number(adamVoiceConfig.stability) : 0.5,
-                  similarity_boost: Number.isFinite(Number(adamVoiceConfig.similarityBoost)) ? Number(adamVoiceConfig.similarityBoost) : 0.75
-                }
-              })
-            }
-          );
+          const resp = await fetch("/api/groq", {
+            method: "POST",
+            signal: controller.signal,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "tts",
+              text: cleanText.slice(0, 500),
+              voiceId: String(adamVoiceConfig.voiceId || DEFAULT_ADAM_VOICE_ID).trim(),
+              modelId: adamVoiceConfig.modelId || "eleven_turbo_v2_5",
+              stability: Number.isFinite(Number(adamVoiceConfig.stability)) ? Number(adamVoiceConfig.stability) : 0.5,
+              similarityBoost: Number.isFinite(Number(adamVoiceConfig.similarityBoost)) ? Number(adamVoiceConfig.similarityBoost) : 0.75
+            })
+          });
 
           if (token !== state.ttsToken) return;
 
@@ -1922,7 +1904,7 @@
               state.hasLogged402 = true;
               appendLiveCaption(
                 "Gomo",
-                "ElevenLabs returned 402 (credits/plan limit). Using fallback voice for this session.",
+                "ElevenLabs returned 402 (credits/plan limit). Using device voice fallback for this session.",
                 true
               );
             }
@@ -1936,7 +1918,10 @@
           }
 
           const blob = await resp.blob();
-          if (token !== state.ttsToken) return;
+          if (token !== state.ttsToken || !blob.size) {
+            await speakWithFallback(cleanText, token);
+            return;
+          }
 
           const audioUrl = URL.createObjectURL(blob);
           state.activeAudioUrl = audioUrl;
@@ -1999,7 +1984,7 @@
               id: "msg_" + Date.now(),
               role: "assistant",
               sender: "GOMO Ai Workspace",
-              text: "GOMO Ai Workspace is online with AES-GCM encrypted storage, safety policy guardrails, and ElevenLabs Adam Turbo v2.5.",
+              text: "GOMO Ai Workspace is online with Groq chat, Firebase sync, AES-GCM local storage, and ElevenLabs Adam Turbo v2.5.",
               createdAt: Date.now()
             }
           ]
@@ -2014,6 +1999,7 @@
         try {
           const sealed = await CryptoVault.seal({
             theme: state.theme,
+            groqModel: state.groqModel,
             termsAcceptedVersion: state.termsAcceptedVersion,
             activeThreadId: state.activeThreadId,
             adamVoiceConfig,
@@ -2039,6 +2025,9 @@
           const parsed = await CryptoVault.unseal(rawSealed);
           if (parsed && typeof parsed === "object") {
             if (parsed.theme === "light" || parsed.theme === "dark") state.theme = parsed.theme;
+            if (typeof parsed.groqModel === "string" && parsed.groqModel.trim()) {
+              state.groqModel = parsed.groqModel.trim();
+            }
             if (typeof parsed.termsAcceptedVersion === "string") {
               state.termsAcceptedVersion = parsed.termsAcceptedVersion;
             }
@@ -2046,8 +2035,7 @@
               adamVoiceConfig = {
                 ...adamVoiceConfig,
                 ...parsed.adamVoiceConfig,
-                apiKey: String(parsed.adamVoiceConfig.apiKey || adamVoiceConfig.apiKey || "").trim(),
-                voiceId: String(parsed.adamVoiceConfig.voiceId || adamVoiceConfig.voiceId || "").trim()
+                voiceId: String(parsed.adamVoiceConfig.voiceId || DEFAULT_ADAM_VOICE_ID).trim()
               };
             }
             if (Array.isArray(parsed.threads) && parsed.threads.length) {
@@ -2065,6 +2053,13 @@
             }
             if (userSettings.theme === "light" || userSettings.theme === "dark") {
               state.theme = userSettings.theme;
+            }
+            if (userSettings.adamVoiceConfig && typeof userSettings.adamVoiceConfig === "object") {
+              adamVoiceConfig = {
+                ...adamVoiceConfig,
+                ...userSettings.adamVoiceConfig,
+                voiceId: String(userSettings.adamVoiceConfig.voiceId || adamVoiceConfig.voiceId || DEFAULT_ADAM_VOICE_ID).trim()
+              };
             }
           }
         } catch (_e) {}
@@ -2097,6 +2092,7 @@
         }
 
         document.documentElement.setAttribute("data-theme", state.theme);
+        el.groqModelSelect.value = state.groqModel;
         refreshAdamBadge();
         await persistLocalEncrypted();
       }
@@ -2178,13 +2174,68 @@
         hero.innerHTML = `
           <div class="hero-top">
             <div class="hero-title">GOMO Ai Workspace &amp; Gomo Live</div>
-            <span class="status-badge">ADAM TURBO V2.5 • AES-GCM VAULT</span>
+            <span class="status-badge">GROQ + ADAM TURBO V2.5</span>
           </div>
           <div class="hero-desc">
-            Hands-free Gomo Live voice conversation with automatic workspace handoff for heavy code/image tasks and real-time safety policy protection.
+            Hands-free Gomo Live voice conversation with automatic workspace handoff for heavy code/image tasks, Firebase sync, and safety policy protection.
           </div>
         `;
         return hero;
+      }
+
+      function renderRichSegments(rawText, bubbleEl) {
+        const parts = String(rawText || "").split(/(```[\w-]*\n[\s\S]*?```)/g);
+        const allCodeBlocks = [];
+
+        parts.forEach((part) => {
+          if (!part) return;
+          const match = part.match(/^```([\w-]*)\n([\s\S]*?)```$/);
+          if (match) {
+            const lang = (match[1] || "code").trim();
+            const codeContent = match[2].trimEnd();
+            allCodeBlocks.push(codeContent);
+
+            const wrap = document.createElement("div");
+            wrap.className = "code-block-wrap";
+
+            const bar = document.createElement("div");
+            bar.className = "code-block-bar";
+            const langSpan = document.createElement("span");
+            langSpan.textContent = lang;
+
+            const copyCodeBtn = document.createElement("button");
+            copyCodeBtn.type = "button";
+            copyCodeBtn.className = "msg-mini-btn";
+            copyCodeBtn.innerHTML = `${SVG_ICONS.copySm}<span>Copy</span>`;
+            copyCodeBtn.addEventListener("click", async () => {
+              try { await navigator.clipboard.writeText(codeContent); } catch (_e) {}
+              copyCodeBtn.innerHTML = `${SVG_ICONS.checkSm}<span>Copied</span>`;
+              setTimeout(() => {
+                copyCodeBtn.innerHTML = `${SVG_ICONS.copySm}<span>Copy</span>`;
+              }, 1500);
+            });
+
+            bar.appendChild(langSpan);
+            bar.appendChild(copyCodeBtn);
+
+            const pre = document.createElement("pre");
+            pre.className = "msg-code";
+            pre.textContent = codeContent;
+
+            wrap.appendChild(bar);
+            wrap.appendChild(pre);
+            bubbleEl.appendChild(wrap);
+          } else {
+            const trimmed = part.trim();
+            if (!trimmed) return;
+            const p = document.createElement("div");
+            p.textContent = trimmed;
+            bubbleEl.appendChild(p);
+            renderMarkdownTable(trimmed, bubbleEl);
+          }
+        });
+
+        return allCodeBlocks;
       }
 
       function renderMessages() {
@@ -2214,22 +2265,7 @@
           }
 
           const raw = String(m.text || "");
-          const codeMatch = raw.match(/```(?:\w+)?\n([\s\S]*?)```/);
-          const bodyText = raw.replace(/```(?:\w+)?\n([\s\S]*?)```/g, "").trim();
-
-          if (bodyText) {
-            const p = document.createElement("div");
-            p.textContent = bodyText;
-            bubble.appendChild(p);
-            renderMarkdownTable(bodyText, bubble);
-          }
-
-          if (codeMatch && codeMatch[1]) {
-            const pre = document.createElement("pre");
-            pre.className = "msg-code";
-            pre.textContent = codeMatch[1].trim();
-            bubble.appendChild(pre);
-          }
+          const allCodeBlocks = renderRichSegments(raw, bubble);
 
           const meta = document.createElement("div");
           meta.className = "msg-meta";
@@ -2251,13 +2287,13 @@
             const copyBtn = document.createElement("button");
             copyBtn.type = "button";
             copyBtn.className = "msg-mini-btn";
-            copyBtn.innerHTML = `${SVG_ICONS.copySm}<span>Copy</span>`;
+            copyBtn.innerHTML = `${SVG_ICONS.copySm}<span>Copy All</span>`;
             copyBtn.addEventListener("click", async () => {
-              const payloadToCopy = codeMatch ? codeMatch[1].trim() : raw;
+              const payloadToCopy = allCodeBlocks.length ? allCodeBlocks.join("\n\n") : raw;
               try { await navigator.clipboard.writeText(payloadToCopy); } catch (_e) {}
               copyBtn.innerHTML = `${SVG_ICONS.checkSm}<span>Copied</span>`;
               setTimeout(() => {
-                copyBtn.innerHTML = `${SVG_ICONS.copySm}<span>Copy</span>`;
+                copyBtn.innerHTML = `${SVG_ICONS.copySm}<span>Copy All</span>`;
               }, 1500);
             });
             meta.appendChild(copyBtn);
@@ -2287,20 +2323,9 @@
           return safetyDirectives + "You are GOMO Ai Workspace in Robotics & Electronics mode. Explain circuits, motors, sensors, power rails, and control logic clearly and accurately.";
         }
         if (persona === "builder") {
-          return safetyDirectives + "You are GOMO Ai Workspace in Full-Stack & Cloud Builder mode. Deliver clean, practical HTML, CSS, JavaScript, ElevenLabs, and Firebase RTDB solutions.";
+          return safetyDirectives + "You are GOMO Ai Workspace in Full-Stack & Cloud Builder mode. Deliver clean, practical HTML, CSS, JavaScript, Groq, ElevenLabs, and Firebase RTDB solutions.";
         }
         return safetyDirectives + "You are GOMO Ai Workspace, a clear, capable conversational AI assistant. Use structured formatting, markdown tables, or code blocks when helpful.";
-      }
-
-      function extractPuterText(res) {
-        if (!res) return "";
-        if (typeof res === "string") return res;
-        if (typeof res.text === "string") return res.text;
-        if (res.message && typeof res.message.content === "string") return res.message.content;
-        if (Array.isArray(res.message?.content)) {
-          return res.message.content.map((item) => (typeof item === "string" ? item : (item?.text || ""))).join("");
-        }
-        return "";
       }
 
       function evaluateSafeArithmetic(expr) {
@@ -2324,28 +2349,41 @@
           }))
         ];
 
-        if (window.puter && window.puter.ai && typeof window.puter.ai.chat === "function" && navigator.onLine) {
-          try {
-            const stream = await window.puter.ai.chat(messages, { model: "gpt-5-nano", stream: true });
-            let full = "";
-            for await (const part of stream) {
-              const delta = part?.text || part?.delta || (typeof part === "string" ? part : "");
-              if (delta) {
-                full += delta;
-                onPartial(full);
-              }
-            }
-            if (full.trim()) return full.trim();
-          } catch (_e) {}
+        const model = lightweightLive
+          ? "llama-3.1-8b-instant"
+          : (state.groqModel || "llama-3.3-70b-versatile");
 
+        if (navigator.onLine) {
           try {
-            const resp = await window.puter.ai.chat(messages, { model: "gpt-5-nano" });
-            const txt = extractPuterText(resp).trim();
-            if (txt) {
-              onPartial(txt);
-              return txt;
+            const resp = await fetch("/api/groq", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "chat",
+                model,
+                messages,
+                temperature: lightweightLive ? 0.6 : 0.7
+              })
+            });
+
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) {
+              const errMsg = data?.error?.message || data?.error || `Groq HTTP ${resp.status}`;
+              const formattedErr = `Groq API error: ${errMsg}. Verify GROQ_API_KEY and /api/groq in Cloudflare.`;
+              onPartial(formattedErr);
+              return formattedErr;
             }
-          } catch (_e) {}
+
+            const reply = data?.choices?.[0]?.message?.content?.trim();
+            if (reply) {
+              onPartial(reply);
+              return reply;
+            }
+          } catch (err) {
+            const errMsg = `Groq network error: ${err?.message || "Unable to reach /api/groq"}`;
+            onPartial(errMsg);
+            return errMsg;
+          }
         }
 
         const calcVal = evaluateSafeArithmetic(promptText);
@@ -2355,7 +2393,7 @@
           return ans;
         }
 
-        const fallback = `GOMO Ai Workspace received: "${promptText}". Connect to Puter AI for full cloud responses.`;
+        const fallback = `Offline mode: "${promptText}" saved to your thread. Reconnect to reach Groq.`;
         onPartial(fallback);
         return fallback;
       }
@@ -2460,20 +2498,24 @@
           appendLiveCaption("You", text, false);
         }
 
-        const answer = await askGomoModel(
-          thread,
-          text,
-          (partial) => {
-            aiMsg.text = partial;
-            if (!fromLive) renderMessages();
-          },
-          fromLive
-        );
+        let answer = "";
+        try {
+          answer = await askGomoModel(
+            thread,
+            text,
+            (partial) => {
+              aiMsg.text = partial;
+              if (!fromLive) renderMessages();
+            },
+            fromLive
+          );
+        } finally {
+          state.isBusy = false;
+          syncSendButton();
+        }
 
         aiMsg.text = answer;
         thread.updatedAt = Date.now();
-        state.isBusy = false;
-        syncSendButton();
         await persistLocalEncrypted();
         renderAll();
         await persistThreadRemote(thread);
@@ -2525,13 +2567,11 @@
           const transcript = String(latest?.[0]?.transcript || "").trim();
           if (!transcript) return;
 
-          // Ignore speaker echo of the AI's own last sentence
           const normalized = transcript.toLowerCase();
           if (state.lastSpokenSnippet && state.lastSpokenSnippet.includes(normalized) && normalized.length > 8) {
             return;
           }
 
-          // Instant barge-in interruption if the user speaks while AI is talking
           if (state.isAISpeaking && transcript.length >= 3) {
             const now = performance.now();
             if (now - state.lastBargeInAt > 400) {
@@ -2558,7 +2598,6 @@
         };
 
         rec.onend = () => {
-          // Automatically keep mic alive in the background while Live Mode is open & unheld
           if (state.liveOpen && !state.liveHeld && !state.liveEnded && state.liveMicShouldRun) {
             setTimeout(() => {
               if (state.liveOpen && !state.liveHeld && !state.liveEnded && state.liveMicShouldRun) {
@@ -2935,6 +2974,11 @@
         await persistThreadRemote(t);
       });
 
+      el.groqModelSelect.addEventListener("change", async () => {
+        state.groqModel = el.groqModelSelect.value || "llama-3.3-70b-versatile";
+        await persistLocalEncrypted();
+      });
+
       document.getElementById("toggleThemeBtn").addEventListener("click", async () => {
         state.theme = state.theme === "dark" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", state.theme);
@@ -2975,8 +3019,7 @@
 
       // ElevenLabs Voice Modal
       document.getElementById("openVoiceModalBtn").addEventListener("click", () => {
-        el.adamApiKeyInput.value = adamVoiceConfig.apiKey || "";
-        el.adamVoiceIdInput.value = adamVoiceConfig.voiceId || "";
+        el.adamVoiceIdInput.value = adamVoiceConfig.voiceId || DEFAULT_ADAM_VOICE_ID;
         el.adamModelSelect.value = adamVoiceConfig.modelId || "eleven_turbo_v2_5";
         el.adamStabilityInput.value = adamVoiceConfig.stability ?? 0.5;
         el.adamSimilarityInput.value = adamVoiceConfig.similarityBoost ?? 0.75;
@@ -2994,18 +3037,16 @@
       });
 
       document.getElementById("testAdamVoiceBtn").addEventListener("click", async () => {
-        adamVoiceConfig.apiKey = el.adamApiKeyInput.value.trim();
-        adamVoiceConfig.voiceId = el.adamVoiceIdInput.value.trim();
+        adamVoiceConfig.voiceId = el.adamVoiceIdInput.value.trim() || DEFAULT_ADAM_VOICE_ID;
         adamVoiceConfig.modelId = el.adamModelSelect.value || "eleven_turbo_v2_5";
         adamVoiceConfig.stability = parseFloat(el.adamStabilityInput.value);
         adamVoiceConfig.similarityBoost = parseFloat(el.adamSimilarityInput.value);
         refreshAdamBadge();
-        await speakWithAdamVoice("GOMO Ai Workspace ElevenLabs Turbo voice is ready.");
+        await speakWithAdamVoice("GOMO Ai Workspace Groq and ElevenLabs Turbo voice are ready.");
       });
 
       document.getElementById("saveAdamVoiceBtn").addEventListener("click", async () => {
-        adamVoiceConfig.apiKey = el.adamApiKeyInput.value.trim();
-        adamVoiceConfig.voiceId = el.adamVoiceIdInput.value.trim();
+        adamVoiceConfig.voiceId = el.adamVoiceIdInput.value.trim() || DEFAULT_ADAM_VOICE_ID;
         adamVoiceConfig.modelId = el.adamModelSelect.value || "eleven_turbo_v2_5";
         adamVoiceConfig.stability = parseFloat(el.adamStabilityInput.value);
         adamVoiceConfig.similarityBoost = parseFloat(el.adamSimilarityInput.value);
