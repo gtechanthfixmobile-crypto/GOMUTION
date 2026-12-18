@@ -37,15 +37,16 @@
     :root {
       --bg: #070a10;
       --surface: #0d121d;
-      --surface-elev: #141c2b;
-      --line: #1f293d;
-      --line-bright: #334363;
+      --surface-elev: #131b29;
+      --line: #1e283b;
+      --line-bright: #32425e;
       --fg: #f8fafc;
       --muted: #8b9bb4;
       --accent: #10b981;
       --cyan: #06b6d4;
       --amber: #f59e0b;
       --danger: #ef4444;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -63,7 +64,6 @@
       overflow-x: hidden;
     }
 
-    /* Top Header */
     .topbar {
       position: sticky;
       top: 0;
@@ -112,6 +112,20 @@
       border-radius: 999px;
     }
 
+    .net-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .net-pill.offline {
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.14);
+    }
+
     .top-actions {
       display: flex;
       align-items: center;
@@ -132,11 +146,12 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.18s var(--ease), transform 0.18s var(--ease);
     }
 
     .flat-btn:hover {
       border-color: var(--line-bright);
+      transform: translateY(-1px);
     }
 
     .flat-btn.primary {
@@ -153,7 +168,6 @@
       font-weight: 800;
     }
 
-    /* Main Container */
     .studio-wrap {
       max-width: 980px;
       margin: 0 auto;
@@ -163,7 +177,6 @@
       gap: 16px;
     }
 
-    /* Hidden Until 75% Storage Quota Alert Banner */
     .quota-alert {
       display: none;
       background: rgba(245, 158, 11, 0.12);
@@ -185,7 +198,6 @@
       border-color: rgba(239, 68, 68, 0.5);
     }
 
-    /* Studio Mode Tabs */
     .mode-tabs {
       display: flex;
       align-items: center;
@@ -205,6 +217,7 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      transition: all 0.18s var(--ease);
     }
 
     .mode-tab.active {
@@ -214,7 +227,6 @@
       font-weight: 800;
     }
 
-    /* Card Panels */
     .panel {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -234,7 +246,6 @@
       margin-bottom: 14px;
     }
 
-    /* Form Grid & Inputs */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -249,6 +260,10 @@
 
     .form-row {
       margin-bottom: 12px;
+    }
+
+    .form-row.collapsed-source {
+      display: none;
     }
 
     .form-row label {
@@ -282,6 +297,21 @@
       border-color: var(--accent);
     }
 
+    .smart-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 12px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
     .check-row {
       display: flex;
       align-items: center;
@@ -299,7 +329,6 @@
       cursor: pointer;
     }
 
-    /* Optional Certificate Documentation Accordion */
     .cert-toggle-box {
       background: var(--surface-elev);
       border: 1px solid var(--line-bright);
@@ -327,7 +356,6 @@
       margin-bottom: 10px;
     }
 
-    /* External Creator Toolkit Strip */
     .toolkit-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -348,7 +376,6 @@
       border-color: var(--cyan);
     }
 
-    /* Certificate Preview Canvas & Card */
     .cert-preview-wrap {
       margin-top: 12px;
       border: 1px solid var(--line-bright);
@@ -363,7 +390,6 @@
       display: block;
     }
 
-    /* My Projects & Status List */
     .project-item {
       background: var(--bg);
       border: 1px solid var(--line);
@@ -399,7 +425,6 @@
       color: var(--cyan);
     }
 
-    /* Storage Upgrade & Virtual Account Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -432,7 +457,6 @@
       margin: 12px 0;
     }
 
-    /* Non-Intrusive Bottom Toast */
     .toast-msg {
       position: fixed;
       left: 50%;
@@ -460,13 +484,13 @@
 <body>
   <div id="toastMsg" class="toast-msg">Saved</div>
 
-  <!-- Top Header -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-slot">
         <img src="./167.png" alt="GOMUTION" onerror="this.style.display='none'" />
         <span class="brand-wordmark">GOMUTION</span>
         <span class="studio-tag">STUDIO</span>
+        <span id="studioNetStatus" class="net-pill">Live</span>
       </div>
 
       <div class="top-actions">
@@ -478,7 +502,6 @@
   </header>
 
   <main class="studio-wrap">
-    <!-- Storage Warning (Remains hidden until usage reaches 75% of 800 MB) -->
     <section id="quotaAlertBanner" class="quota-alert" role="status">
       <div>
         <strong id="quotaAlertTitle" style="font-size:0.86rem;">Storage Space Running Low</strong>
@@ -487,19 +510,17 @@
       <button type="button" class="flat-btn primary" id="bannerUpgradeBtn">Get +1 GB (₦550/mo)</button>
     </section>
 
-    <!-- Studio Navigation Tabs -->
     <div class="mode-tabs">
       <button type="button" class="mode-tab active" data-tab="create">Create &amp; Publish</button>
       <button type="button" class="mode-tab" data-tab="builds">My Published Builds</button>
       <button type="button" class="mode-tab" data-tab="tools">Creator Tools</button>
     </div>
 
-    <!-- TAB 1: Create & Publish Project (With Optional Official Certificate Documentation) -->
     <section id="tabCreate" class="panel">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
         <div>
           <h1 class="panel-title">Publish a New Project</h1>
-          <p class="panel-sub">Share your video, short clip, or project files directly to the feed. Auto-saved as you type.</p>
+          <p class="panel-sub">Enter a file or YouTube link and the form adapts automatically. Auto-saved as you type.</p>
         </div>
         <button type="button" class="flat-btn" id="clearDraftBtn">Clear Draft</button>
       </div>
@@ -523,17 +544,17 @@
 
         <div class="form-row">
           <label for="buildTitle">Project Title</label>
-          <input id="buildTitle" type="text" placeholder="e.g., Dual-Motor Solar Rover Build" required />
+          <input id="buildTitle" type="text" placeholder="e.g., Dual-Motor PVC Rover Build" required />
         </div>
 
         <div class="form-grid">
-          <div class="form-row">
+          <div class="form-row" id="fileInputRow">
             <label for="buildFile">Upload Video or File</label>
             <input id="buildFile" type="file" />
             <div id="buildFileNote" style="font-size:0.75rem; color:var(--muted); margin-top:4px;"></div>
           </div>
 
-          <div class="form-row">
+          <div class="form-row" id="ytInputRow">
             <label for="buildYtUrl">Or Paste YouTube Link</label>
             <div style="display:flex; gap:6px;">
               <input id="buildYtUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." />
@@ -541,6 +562,11 @@
             </div>
             <div id="buildYtNote" style="font-size:0.75rem; color:var(--muted); margin-top:4px;"></div>
           </div>
+        </div>
+
+        <div id="sourceModeBar" class="smart-bar" style="display:none;">
+          <span id="sourceModeText">Media source locked</span>
+          <button type="button" class="flat-btn" id="resetSourceBtn">Switch / Clear Source</button>
         </div>
 
         <div class="form-row">
@@ -553,14 +579,18 @@
           <textarea id="buildSummary" rows="3" placeholder="Explain how you built it, wiring notes, or key results..." required></textarea>
         </div>
 
-        <!-- Optional Official Project Documentation & Certificate Pattern -->
+        <div class="smart-bar">
+          <span>Smart Coordinator: auto-detects category &amp; parts from your title and notes.</span>
+          <button type="button" class="flat-btn" id="smartArrangeBtn">Smart Auto-Fill</button>
+        </div>
+
         <div class="cert-toggle-box">
           <label class="check-label" style="font-weight:750;">
             <input type="checkbox" id="enableOfficialDoc" />
             Request Official Project Certificate &amp; Approval Signature (Optional — for Inventions &amp; Technical Projects)
           </label>
           <div style="font-size:0.76rem; color:var(--muted); margin-top:3px;">
-            Fill in the full build record below to generate an official project certificate image and submit it for review and signature approval.
+            Fill in the build record below to generate an official project certificate image and submit it for review and signature approval.
           </div>
 
           <div id="certDocFields" class="cert-fields">
@@ -722,14 +752,16 @@
       </form>
     </section>
 
-    <!-- TAB 2: My Published Builds & Certificate Approvals -->
     <section id="tabBuilds" class="panel" style="display:none;">
-      <h2 class="panel-title">My Projects &amp; Certificates</h2>
-      <p class="panel-sub">Track your published builds, certificate approval status, and official signatures.</p>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div>
+          <h2 class="panel-title">My Projects &amp; Certificates</h2>
+          <p class="panel-sub" id="storageUsageSummary">Track your published builds, certificate approval status, and official signatures.</p>
+        </div>
+      </div>
       <div id="myBuildsList"></div>
     </section>
 
-    <!-- TAB 3: External Creator Tools Bridge -->
     <section id="tabTools" class="panel" style="display:none;">
       <h2 class="panel-title">Helpful Creator Tools</h2>
       <p class="panel-sub">Need to edit a video, draw a circuit diagram, or prepare files before publishing? Open a tool below, finish your edit, and return here to publish.</p>
@@ -748,7 +780,7 @@
         </div>
 
         <div class="tool-card">
-          <strong style="font-size:0.86rem;">Cirkit / Wokwi Circuit Simulator</strong>
+          <strong style="font-size:0.86rem;">Wokwi Circuit Simulator</strong>
           <span style="font-size:0.76rem; color:var(--muted);">Draw wiring diagrams and test microcontroller builds.</span>
           <a href="https://wokwi.com" target="_blank" rel="noopener noreferrer" class="flat-btn" style="margin-top:4px; width:fit-content;">Open Tool &nearr;</a>
         </div>
@@ -762,7 +794,6 @@
     </section>
   </main>
 
-  <!-- Storage Upgrade & Session-Bound Virtual Account Modal -->
   <div id="upgradeModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -784,11 +815,14 @@
 
       <div class="acct-box">
         <div style="font-size:0.72rem; color:var(--cyan); font-weight:750;">ONE-TIME TRANSFER ACCOUNT FOR THIS REQUEST</div>
-        <div id="virtualAcctNumber" style="font-size:1.22rem; font-weight:850; letter-spacing:0.06em; margin:4px 0;">Generating...</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin:4px 0;">
+          <div id="virtualAcctNumber" style="font-size:1.22rem; font-weight:850; letter-spacing:0.06em;">Generating...</div>
+          <button type="button" class="flat-btn" id="copyAcctBtn">Copy</button>
+        </div>
         <div id="virtualAcctBank" style="font-size:0.78rem; color:#cbd5e1;">GOMUTION Pay Virtual Account</div>
         <div id="virtualAcctAmount" style="font-size:0.8rem; font-weight:750; color:var(--accent); margin-top:4px;">Amount to Pay: ₦550</div>
-        <div style="font-size:0.71rem; color:var(--muted); margin-top:4px;">
-          This account number is generated uniquely for your current payment request and expires after transfer.
+        <div id="virtualAcctExpiry" style="font-size:0.71rem; color:var(--muted); margin-top:4px;">
+          Generated uniquely for this payment request.
         </div>
       </div>
 
@@ -828,6 +862,17 @@
         el._t = setTimeout(() => el.classList.remove("show"), 2600);
       }
 
+      const netPill = document.getElementById("studioNetStatus");
+      function updateNetStatus() {
+        if (navigator.onLine) {
+          netPill.textContent = "Live";
+          netPill.classList.remove("offline");
+        } else {
+          netPill.textContent = "Queued";
+          netPill.classList.add("offline");
+        }
+      }
+
       async function rtdbCall(path, method = "GET", body = null) {
         const cleanPath = String(path || "").replace(/^\/+/, "");
         if (C && typeof C.rtdb === "function") {
@@ -844,7 +889,6 @@
         return await res.json();
       }
 
-      /* Resolve User Session */
       const user = {
         storageKey: "",
         email: "",
@@ -886,9 +930,36 @@
         }
       })();
 
-      /* =========================================================================
-         1. IndexedDB Draft Autosave (Supports Large Project Guides without 5MB Limit)
-         ========================================================================= */
+      function queueStudioOp(op) {
+        try {
+          const key = "gm_studio_q_" + user.storageKey;
+          const list = JSON.parse(window.localStorage.getItem(key) || "[]");
+          list.push(op);
+          window.localStorage.setItem(key, JSON.stringify(list));
+        } catch (_e) {}
+      }
+
+      async function flushStudioQueue() {
+        if (!navigator.onLine) return;
+        const key = "gm_studio_q_" + user.storageKey;
+        let list = [];
+        try { list = JSON.parse(window.localStorage.getItem(key) || "[]"); } catch (_e) {}
+        if (!list.length) return;
+        window.localStorage.removeItem(key);
+        for (const op of list) {
+          try {
+            await rtdbCall(op.path, op.method, op.payload);
+          } catch (_e) {
+            queueStudioOp(op);
+          }
+        }
+      }
+
+      window.addEventListener("online", () => { updateNetStatus(); flushStudioQueue(); });
+      window.addEventListener("offline", updateNetStatus);
+      updateNetStatus();
+
+      /* IndexedDB Draft Autosave */
       const DB_NAME = "gomution_studio_drafts";
       const STORE_NAME = "drafts";
 
@@ -936,7 +1007,7 @@
       }
 
       const DRAFT_FIELD_IDS = [
-        "buildType", "buildCategory", "buildTitle", "buildParts", "buildSummary",
+        "buildType", "buildCategory", "buildTitle", "buildYtUrl", "buildParts", "buildSummary",
         "docMaterialCount", "docDateBegin", "docDifficulty", "docBomCost",
         "docMainMaterials", "docTools", "docSafety", "docGoal", "docPrevious",
         "dmfBeforeNote", "dmfWhileNote", "dmfAfterNote", "docLimitations",
@@ -960,7 +1031,7 @@
             if (el) payload.fields[id] = el.value;
           });
           saveDraftToIdb(payload);
-        }, 700);
+        }, 650);
       }
 
       async function restoreSavedDraft() {
@@ -975,23 +1046,126 @@
         document.getElementById("docProjExists").checked = Boolean(saved.docProjExists);
         document.getElementById("docIsInvention").checked = Boolean(saved.docIsInvention);
         document.getElementById("certDocFields").classList.toggle("open", Boolean(saved.enableOfficialDoc));
+        if (saved.fields.buildYtUrl && saved.fields.buildYtUrl.trim()) {
+          syncSourceCoordinator("yt");
+        }
       }
 
       document.getElementById("studioPublishForm").addEventListener("input", scheduleDraftSave);
       document.getElementById("studioPublishForm").addEventListener("change", scheduleDraftSave);
+
+      /* Smart Input Coordinator: Hides conflicting source once chosen */
+      let uploadedFilePack = null;
+      let fetchedYtPack = null;
+      let activeSourceMode = "none"; // "none" | "file" | "yt"
+
+      const fileRowEl = document.getElementById("fileInputRow");
+      const ytRowEl = document.getElementById("ytInputRow");
+      const sourceBarEl = document.getElementById("sourceModeBar");
+      const sourceTextEl = document.getElementById("sourceModeText");
+
+      function syncSourceCoordinator(mode) {
+        activeSourceMode = mode;
+        if (mode === "file") {
+          fileRowEl.classList.remove("collapsed-source");
+          ytRowEl.classList.add("collapsed-source");
+          document.getElementById("buildYtUrl").value = "";
+          fetchedYtPack = null;
+          document.getElementById("buildYtNote").textContent = "";
+          sourceBarEl.style.display = "flex";
+          sourceTextEl.textContent = "File upload active — YouTube link field hidden automatically.";
+        } else if (mode === "yt") {
+          ytRowEl.classList.remove("collapsed-source");
+          fileRowEl.classList.add("collapsed-source");
+          document.getElementById("buildFile").value = "";
+          uploadedFilePack = null;
+          document.getElementById("buildFileNote").textContent = "";
+          sourceBarEl.style.display = "flex";
+          sourceTextEl.textContent = "YouTube link active — file upload field hidden automatically.";
+        } else {
+          fileRowEl.classList.remove("collapsed-source");
+          ytRowEl.classList.remove("collapsed-source");
+          sourceBarEl.style.display = "none";
+          sourceTextEl.textContent = "";
+        }
+      }
+
+      document.getElementById("resetSourceBtn").addEventListener("click", () => {
+        document.getElementById("buildFile").value = "";
+        document.getElementById("buildYtUrl").value = "";
+        document.getElementById("buildFileNote").textContent = "";
+        document.getElementById("buildYtNote").textContent = "";
+        uploadedFilePack = null;
+        fetchedYtPack = null;
+        syncSourceCoordinator("none");
+        scheduleDraftSave();
+      });
+
+      document.getElementById("buildYtUrl").addEventListener("input", (e) => {
+        const val = e.target.value.trim();
+        if (val && activeSourceMode !== "yt") {
+          syncSourceCoordinator("yt");
+        } else if (!val && activeSourceMode === "yt" && !fetchedYtPack) {
+          syncSourceCoordinator("none");
+        }
+      });
+
+      /* Smart Auto-Fill Logic (Category & BOM Extraction) */
+      function runSmartAutoFill(notify = true) {
+        const title = document.getElementById("buildTitle").value.trim();
+        const summary = document.getElementById("buildSummary").value.trim();
+        const combined = `${title} ${summary}`.toLowerCase();
+        if (!combined.trim()) return;
+
+        const catInput = document.getElementById("buildCategory");
+        if (!catInput.value.trim()) {
+          if (/\b(motor|wheel|rover|car|robot|chassis|servo|pvc|gear|axle)\b/.test(combined)) {
+            catInput.value = "Robotics";
+          } else if (/\b(transistor|mosfet|bjt|capacitor|resistor|diode|inductor|pcb|circuit|amp|amplifier|multimeter|solder|battery)\b/.test(combined)) {
+            catInput.value = "Circuits";
+          } else if (/\b(html|css|javascript|js|python|php|api|firebase|code|web|app|canvas)\b/.test(combined)) {
+            catInput.value = "Software";
+          } else {
+            catInput.value = "Engineering";
+          }
+        }
+
+        const partsInput = document.getElementById("buildParts");
+        if (!partsInput.value.trim()) {
+          const catalog = [
+            "ESP32", "Arduino", "DC Motor", "Servo Motor", "L298N Driver",
+            "MOSFET", "BJT Transistor", "Resistor", "Capacitor", "Diode",
+            "Inductor", "Li-ion Battery", "Multimeter", "Soldering Iron",
+            "PVC Pipe", "Breadboard", "JavaScript", "Python"
+          ];
+          const matched = catalog.filter((item) => combined.includes(item.toLowerCase()));
+          if (matched.length) {
+            partsInput.value = matched.join(", ");
+          }
+        }
+
+        if (notify) showToast("Smart Auto-Fill updated category & parts");
+        scheduleDraftSave();
+      }
+
+      document.getElementById("smartArrangeBtn").addEventListener("click", () => runSmartAutoFill(true));
+      document.getElementById("buildTitle").addEventListener("blur", () => runSmartAutoFill(false));
 
       document.getElementById("clearDraftBtn").addEventListener("click", async () => {
         document.getElementById("studioPublishForm").reset();
         document.getElementById("certDocFields").classList.remove("open");
         document.getElementById("certPreviewBox").style.display = "none";
         document.getElementById("downloadCertBtn").style.display = "none";
+        document.getElementById("buildFileNote").textContent = "";
+        document.getElementById("buildYtNote").textContent = "";
+        uploadedFilePack = null;
+        fetchedYtPack = null;
+        syncSourceCoordinator("none");
         await saveDraftToIdb({});
         showToast("Draft cleared");
       });
 
-      /* =========================================================================
-         2. User-Centered Storage Quota Tracker (Hidden until >= 75% of 800 MB)
-         ========================================================================= */
+      /* Quota Tracker (Hidden until >= 75% of 800 MB) */
       let myVideos = [];
       let myRepos = [];
       let myCerts = [];
@@ -1012,6 +1186,11 @@
         const usedMb = calculateUsedMb();
         const pct = (usedMb / totalLimitMb) * 100;
 
+        const usageSummaryEl = document.getElementById("storageUsageSummary");
+        if (usageSummaryEl) {
+          usageSummaryEl.textContent = `Used ${usedMb} MB of ${totalLimitMb} MB (${Math.min(100, Math.round(pct))}%).`;
+        }
+
         const banner = document.getElementById("quotaAlertBanner");
         if (pct < 75) {
           banner.classList.remove("show");
@@ -1026,9 +1205,7 @@
           `You have used ${usedMb} MB of your ${totalLimitMb} MB space (${Math.min(100, Math.round(pct))}%). Add +1 GB to keep publishing.`;
       }
 
-      /* =========================================================================
-         3. Client-Side Image Scaling & Video Frame Extraction
-         ========================================================================= */
+      /* Media Helpers with Explicit Ready Promise */
       function compressImageFile(file, maxWidth = 960, quality = 0.78) {
         return new Promise((resolve) => {
           const reader = new FileReader();
@@ -1079,44 +1256,61 @@
         });
       }
 
-      let uploadedFilePack = null;
-      let fetchedYtPack = null;
-
-      document.getElementById("buildFile").addEventListener("change", async (e) => {
+      document.getElementById("buildFile").addEventListener("change", (e) => {
         const f = e.target.files && e.target.files[0];
         if (!f) return;
+        syncSourceCoordinator("file");
+
         const ext = f.name.includes(".") ? f.name.split(".").pop().toUpperCase() : "FILE";
         document.getElementById("buildFileNote").textContent = `Selected: ${f.name} (${ext})`;
         if (!document.getElementById("buildTitle").value) {
           document.getElementById("buildTitle").value = f.name.replace(/\.[^/.]+$/, "");
         }
 
-        if (f.type.startsWith("image/")) {
-          const compressed = await compressImageFile(f);
-          uploadedFilePack = { name: f.name, ext, mime: f.type, poster: compressed, data: compressed, vertical: false };
-          return;
-        }
-
-        const info = await inspectVideo(f);
-        if (f.type.startsWith("video/")) {
-          document.getElementById("buildType").value = info.vertical ? "short" : "video";
-        } else {
-          document.getElementById("buildType").value = "code";
-        }
-
-        const rd = new FileReader();
-        rd.onload = () => {
-          uploadedFilePack = {
-            name: f.name,
-            ext,
-            mime: f.type || "application/octet-stream",
-            vertical: info.vertical,
-            poster: info.poster,
-            data: typeof rd.result === "string" ? rd.result : ""
-          };
+        const pack = {
+          name: f.name,
+          ext,
+          mime: f.type || "application/octet-stream",
+          vertical: false,
+          poster: "",
+          data: "",
+          ready: null
         };
-        if (f.type.startsWith("text/") || /\.(js|html|css|py|ino|c|cpp|md|txt|json)$/i.test(f.name)) rd.readAsText(f);
-        else rd.readAsDataURL(f);
+
+        pack.ready = (async () => {
+          if (f.type.startsWith("image/")) {
+            const compressed = await compressImageFile(f);
+            pack.poster = compressed;
+            pack.data = compressed;
+            return pack;
+          }
+
+          const info = await inspectVideo(f);
+          pack.vertical = info.vertical;
+          pack.poster = info.poster;
+          if (f.type.startsWith("video/")) {
+            document.getElementById("buildType").value = info.vertical ? "short" : "video";
+          } else {
+            document.getElementById("buildType").value = "code";
+          }
+
+          await new Promise((resolve) => {
+            const rd = new FileReader();
+            rd.onload = () => {
+              pack.data = typeof rd.result === "string" ? rd.result : "";
+              resolve();
+            };
+            rd.onerror = () => resolve();
+            if (f.type.startsWith("text/") || /\.(js|html|css|py|ino|c|cpp|md|txt|json)$/i.test(f.name)) {
+              rd.readAsText(f);
+            } else {
+              rd.readAsDataURL(f);
+            }
+          });
+          return pack;
+        })();
+
+        uploadedFilePack = pack;
       });
 
       document.getElementById("fetchYtBtn").addEventListener("click", async () => {
@@ -1125,6 +1319,8 @@
         const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
         const noteEl = document.getElementById("buildYtNote");
         if (!m) { noteEl.textContent = "Please enter a valid YouTube link."; return; }
+        syncSourceCoordinator("yt");
+
         let title = isSh ? "YouTube Short" : "YouTube Video";
         try {
           const r = await fetch("https://www.youtube.com/oembed?url=" + encodeURIComponent(url) + "&format=json");
@@ -1133,15 +1329,14 @@
             if (j && j.title) title = j.title;
           }
         } catch (_e) {}
+
         fetchedYtPack = { id: m[1], isShort: isSh, poster: "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg" };
         if (isSh) document.getElementById("buildType").value = "short";
         document.getElementById("buildTitle").value = title;
         noteEl.textContent = "Fetched: " + title;
       });
 
-      /* =========================================================================
-         4. Official Certificate Image Stamp Generator (Preview + Developer Sign-Off)
-         ========================================================================= */
+      /* Official Certificate Canvas Generator with Word Wrapping */
       document.getElementById("enableOfficialDoc").addEventListener("change", (e) => {
         document.getElementById("certDocFields").classList.toggle("open", e.target.checked);
         scheduleDraftSave();
@@ -1152,13 +1347,37 @@
         return `GM-CERT-${new Date().getFullYear()}-${rand}`;
       }
 
+      function drawWrappedText(ctx, text, x, startY, maxWidth, lineHeight, maxLines = 2) {
+        const words = String(text || "").split(/\s+/).filter(Boolean);
+        let line = "";
+        let y = startY;
+        let lineCount = 0;
+
+        for (let i = 0; i < words.length; i++) {
+          const testLine = line ? `${line} ${words[i]}` : words[i];
+          if (ctx.measureText(testLine).width > maxWidth && line) {
+            ctx.fillText(line, x, y);
+            line = words[i];
+            y += lineHeight;
+            lineCount++;
+            if (lineCount >= maxLines) break;
+          } else {
+            line = testLine;
+          }
+        }
+        if (line && lineCount < maxLines) {
+          ctx.fillText(line, x, y);
+          y += lineHeight;
+        }
+        return y;
+      }
+
       function renderCertificateCanvas(certObj) {
         const canvas = document.getElementById("certCanvas");
         const ctx = canvas.getContext("2d");
         const w = canvas.width;
         const h = canvas.height;
 
-        /* Deep Navy & Emerald Border */
         ctx.fillStyle = "#060911";
         ctx.fillRect(0, 0, w, h);
 
@@ -1170,7 +1389,6 @@
         ctx.lineWidth = 1.5;
         ctx.strokeRect(28, 28, w - 56, h - 56);
 
-        /* Header */
         ctx.fillStyle = "#10b981";
         ctx.font = "bold 15px system-ui, sans-serif";
         ctx.fillText("GOMUTION OFFICIAL PROJECT RECORD", 48, 64);
@@ -1179,10 +1397,9 @@
         ctx.font = "13px monospace";
         ctx.fillText(`Record ID: ${certObj.certId}`, w - 280, 64);
 
-        /* Project Title */
         ctx.fillStyle = "#f8fafc";
-        ctx.font = "bold 26px system-ui, sans-serif";
-        ctx.fillText((certObj.globalName || certObj.title || "Untitled Project").slice(0, 44), 48, 110);
+        ctx.font = "bold 25px system-ui, sans-serif";
+        drawWrappedText(ctx, certObj.globalName || certObj.title || "Untitled Project", 48, 106, w - 96, 30, 1);
 
         ctx.fillStyle = "#06b6d4";
         ctx.font = "bold 14px system-ui, sans-serif";
@@ -1192,22 +1409,20 @@
           138
         );
 
-        /* Details Block */
         ctx.fillStyle = "#cbd5e1";
         ctx.font = "14px system-ui, sans-serif";
-        const rows = [
-          `Creator(s): ${certObj.creatorNames || user.fullName || user.email}`,
-          `Brand Name: ${certObj.brandName || "GOMUTION Creator"}`,
-          `Category: ${certObj.category || "Engineering"}   |   Materials Cost: ₦${certObj.bomCost || "N/A"}`,
-          `Goal: ${(certObj.goal || certObj.summary || "").slice(0, 74)}`,
-          `Safety Gear: ${(certObj.safety || "Standard workshop precautions").slice(0, 68)}`,
-          `Mistakes & Fixes Logged: Before, While & After Stages Documented`
+        let cursorY = 176;
+        const lines = [
+          `Creator(s): ${certObj.creatorNames || user.fullName || user.email}  |  Brand: ${certObj.brandName || "GOMUTION Creator"}`,
+          `Category: ${certObj.category || "Engineering"}  |  Materials Cost: ₦${certObj.bomCost || "N/A"}  |  Items: ${certObj.materialCount || "N/A"}`,
+          `Goal: ${certObj.goal || certObj.summary || ""}`,
+          `Safety & Fixes: ${certObj.safety || "Standard workshop safety"} — ${certObj.dmfAfter || certObj.limitations || "Stages logged"}`
         ];
-        rows.forEach((line, i) => {
-          ctx.fillText(line, 48, 182 + i * 30);
+        lines.forEach((line) => {
+          cursorY = drawWrappedText(ctx, line, 48, cursorY, w - 96, 24, 2);
+          cursorY += 4;
         });
 
-        /* Official Authorization Stamp Box */
         ctx.fillStyle = "#0d1422";
         ctx.fillRect(48, 385, w - 96, 122);
         ctx.strokeStyle = certObj.approvedSignature ? "#06b6d4" : "#334155";
@@ -1219,12 +1434,11 @@
         ctx.fillText("CREATOR SIGN-OFF", 68, 415);
         ctx.fillStyle = "#f8fafc";
         ctx.font = "italic 18px Georgia, serif";
-        ctx.fillText(certObj.creatorSign || user.fullName || user.email, 68, 446);
+        ctx.fillText((certObj.creatorSign || user.fullName || user.email).slice(0, 34), 68, 446);
         ctx.fillStyle = "#64748b";
         ctx.font = "12px system-ui, sans-serif";
         ctx.fillText(`Date: ${certObj.conclusionDate || new Date().toISOString().slice(0, 10)}`, 68, 476);
 
-        /* Developer Portal Approval Signature Slot */
         ctx.fillStyle = "#94a3b8";
         ctx.font = "bold 12px system-ui, sans-serif";
         ctx.fillText("OFFICIAL APPROVAL SIGNATURE", 470, 415);
@@ -1239,10 +1453,10 @@
         } else {
           ctx.fillStyle = "#f59e0b";
           ctx.font = "bold 14px system-ui, sans-serif";
-          ctx.fillText("STATUS: SET ON PREVIEW (AWAITING SIGNATURE)", 470, 448);
+          ctx.fillText("STATUS: AWAITING APPROVAL SIGNATURE", 470, 448);
           ctx.fillStyle = "#64748b";
           ctx.font = "12px system-ui, sans-serif";
-          ctx.fillText("Will be stamped upon approval", 470, 478);
+          ctx.fillText("Stamped once reviewed & signed", 470, 478);
         }
 
         return canvas.toDataURL("image/png");
@@ -1299,16 +1513,20 @@
         a.click();
       });
 
-      /* =========================================================================
-         5. Publish Project + Optional Certificate Record to Firebase RTDB
-         ========================================================================= */
+      /* Publish with File-Read Await + Offline Queue Fallback */
       document.getElementById("studioPublishForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const btn = document.getElementById("publishSubmitBtn");
         btn.disabled = true;
-        btn.textContent = "Publishing...";
+        btn.textContent = "Preparing & Publishing...";
 
         try {
+          if (uploadedFilePack && uploadedFilePack.ready) {
+            await uploadedFilePack.ready;
+          }
+
+          runSmartAutoFill(false);
+
           const mode = document.getElementById("buildType").value;
           const title = document.getElementById("buildTitle").value.trim();
           const category = document.getElementById("buildCategory").value.trim();
@@ -1317,11 +1535,9 @@
           const hasOfficialDoc = document.getElementById("enableOfficialDoc").checked;
 
           let certRecord = null;
-          let certImageDataUrl = "";
           if (hasOfficialDoc) {
             certRecord = gatherCertificateFormObject();
-            certImageDataUrl = renderCertificateCanvas(certRecord);
-            certRecord.certificateImage = certImageDataUrl;
+            certRecord.certificateImage = renderCertificateCanvas(certRecord);
           }
 
           const asMedia = mode === "video" || mode === "short" || Boolean(fetchedYtPack) || (uploadedFilePack && uploadedFilePack.mime.startsWith("video/"));
@@ -1349,7 +1565,9 @@
               likes: 0,
               createdAt: Date.now()
             };
-            await rtdbCall("gomution/streamVideos/" + buildId, "PUT", item);
+            const path = "gomution/streamVideos/" + buildId;
+            if (navigator.onLine) await rtdbCall(path, "PUT", item);
+            else queueStudioOp({ path, method: "PUT", payload: item });
             myVideos.unshift(item);
           } else {
             const item = {
@@ -1370,7 +1588,9 @@
               content: uploadedFilePack && uploadedFilePack.data && !uploadedFilePack.data.startsWith("data:") ? uploadedFilePack.data : summary,
               createdAt: Date.now()
             };
-            await rtdbCall("gomution/streamRepos/" + buildId, "PUT", item);
+            const path = "gomution/streamRepos/" + buildId;
+            if (navigator.onLine) await rtdbCall(path, "PUT", item);
+            else queueStudioOp({ path, method: "PUT", payload: item });
             myRepos.unshift(item);
           }
 
@@ -1379,7 +1599,9 @@
             certRecord.ownerKey = user.storageKey;
             certRecord.creatorEmail = user.email;
             certRecord.createdAt = Date.now();
-            await rtdbCall(`gomution/projectCertificates/${certRecord.certId}`, "PUT", certRecord);
+            const certPath = `gomution/projectCertificates/${certRecord.certId}`;
+            if (navigator.onLine) await rtdbCall(certPath, "PUT", certRecord);
+            else queueStudioOp({ path: certPath, method: "PUT", payload: certRecord });
             myCerts.unshift(certRecord);
           }
 
@@ -1389,56 +1611,82 @@
           document.getElementById("certDocFields").classList.remove("open");
           document.getElementById("buildFileNote").textContent = "";
           document.getElementById("buildYtNote").textContent = "";
+          syncSourceCoordinator("none");
           await saveDraftToIdb({});
 
           evaluateUserStorageBanner();
           renderMyBuildsList();
-          showToast(hasOfficialDoc ? "Published & submitted for approval signature!" : "Published to feed!");
+          showToast(navigator.onLine ? "Published to feed!" : "Saved & queued to sync online");
         } catch (_err) {
-          showToast("Could not publish right now. Check connection.");
+          showToast("Could not publish right now. Try again.");
         } finally {
           btn.disabled = false;
           btn.textContent = "Publish to Feed";
         }
       });
 
-      /* =========================================================================
-         6. Storage Upgrade & Session-Bound One-Time Virtual Account Generator
-         ========================================================================= */
-      function generateSessionVirtualAccount() {
+      /* Session-Bound One-Time Virtual Account Generator */
+      let activePaymentSessionId = "";
+      let activePaymentExpiresAt = 0;
+
+      function generateSessionVirtualAccount(forceNewSession = false) {
+        if (forceNewSession || !activePaymentSessionId) {
+          activePaymentSessionId = `${user.storageKey}_${Date.now()}_${Math.floor(Math.random() * 900000 + 100000)}`;
+          activePaymentExpiresAt = Date.now() + (30 * 60 * 1000);
+        }
+
         const cycle = document.getElementById("planCycleSelect").value;
         const amount = cycle === "annual" ? 5050 : 550;
-        const seed = `${user.storageKey}_${Date.now()}_${Math.floor(Math.random() * 900000 + 100000)}`;
+
         let digits = "";
-        for (let i = 0; i < seed.length; i++) {
-          digits += String(seed.charCodeAt(i) % 10);
+        for (let i = 0; i < activePaymentSessionId.length; i++) {
+          digits += String(activePaymentSessionId.charCodeAt(i) % 10);
         }
         const acctNum = ("90" + digits.replace(/\D/g, "")).slice(0, 10);
 
         document.getElementById("virtualAcctNumber").textContent = acctNum;
         document.getElementById("virtualAcctAmount").textContent = `Amount to Pay: ₦${amount.toLocaleString()} (Includes ₦50 processing fee)`;
+        document.getElementById("virtualAcctExpiry").textContent =
+          `Session Ref: ${activePaymentSessionId.slice(-8).toUpperCase()} • Valid for 30 mins`;
 
-        rtdbCall(`gomution/storageRequests/${user.storageKey}_${Date.now()}`, "PUT", {
+        const payload = {
+          requestId: activePaymentSessionId,
           userKey: user.storageKey,
           email: user.email,
           plan: cycle,
           amountNaira: amount,
           virtualAccount: acctNum,
           status: "awaiting_transfer",
-          createdAt: Date.now()
-        }).catch(() => {});
+          expiresAt: activePaymentExpiresAt,
+          updatedAt: Date.now()
+        };
+
+        const reqPath = `gomution/storageRequests/${activePaymentSessionId}`;
+        if (navigator.onLine) {
+          rtdbCall(reqPath, "PUT", payload).catch(() => {});
+        } else {
+          queueStudioOp({ path: reqPath, method: "PUT", payload });
+        }
       }
 
       function openUpgradeModal() {
-        generateSessionVirtualAccount();
+        generateSessionVirtualAccount(true);
         document.getElementById("upgradeModal").classList.add("open");
       }
 
       document.getElementById("openUpgradeBtn").addEventListener("click", openUpgradeModal);
       document.getElementById("bannerUpgradeBtn").addEventListener("click", openUpgradeModal);
-      document.getElementById("planCycleSelect").addEventListener("change", generateSessionVirtualAccount);
+      document.getElementById("planCycleSelect").addEventListener("change", () => generateSessionVirtualAccount(false));
       document.getElementById("closeUpgradeModalBtn").addEventListener("click", () => {
         document.getElementById("upgradeModal").classList.remove("open");
+      });
+
+      document.getElementById("copyAcctBtn").addEventListener("click", async () => {
+        const acct = document.getElementById("virtualAcctNumber").textContent.trim();
+        if (acct && navigator.clipboard) {
+          await navigator.clipboard.writeText(acct);
+          showToast("Account number copied");
+        }
       });
 
       document.getElementById("confirmTransferBtn").addEventListener("click", () => {
@@ -1446,9 +1694,7 @@
         showToast("Transfer submitted! Your +1 GB space activates once confirmed.");
       });
 
-      /* =========================================================================
-         7. Tabs & My Builds / Certificates Renderer
-         ========================================================================= */
+      /* Tabs & My Builds Renderer */
       document.querySelectorAll(".mode-tab").forEach((tab) => {
         tab.addEventListener("click", () => {
           document.querySelectorAll(".mode-tab").forEach((t) => t.classList.remove("active"));
@@ -1492,8 +1738,8 @@
         }).join("");
       }
 
-      /* Initial Load */
       async function initStudio() {
+        await flushStudioQueue();
         await restoreSavedDraft();
         try {
           const [prof, vNode, rNode, cNode] = await Promise.all([
