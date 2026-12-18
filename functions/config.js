@@ -1,69 +1,235 @@
-export async function onRequestGet(context) {
-  const rawValue = context.env.FIREBASE_Config;
+const JSON_HEADERS = {
+  "Content-Type": "application/json; charset=utf-8",
+  "Cache-Control": "no-store",
+};
 
-  if (!rawValue || typeof rawValue !== "string") {
-    return new Response(
-      JSON.stringify({
-        ok: false,
-        error: "FIREBASE_Config environment variable is not set.",
-      }),
-      {
-        status: 500,
-        headers: {
-          "Content-Type": "application/json; charset=utf-8",
-          "Cache-Control": "no-store",
-        },
-      }
-    );
-  }
+function parseLooseConfig(rawValue) {
+  let cleaned = String(rawValue || "").trim();
 
-  let cleaned = rawValue.trim();
-
-  // If stored with a JS declaration like `const firebaseConfig = { ... };`, extract `{ ... }`
+  // Extract `{ ... }` if wrapped in a JS declaration like `const cfg = { ... };`
   const firstBrace = cleaned.indexOf("{");
   const lastBrace = cleaned.lastIndexOf("}");
   if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
     cleaned = cleaned.slice(firstBrace, lastBrace + 1);
   }
 
-  // Convert unquoted JS-style keys like `apiKey: "..."` into valid JSON `"apiKey": "..."` if needed
+  // Quote unquoted object keys like `apiKey: "..."` -> `"apiKey": "..."`
   const jsonNormalized = cleaned.replace(
     /([{,]\s*)([A-Za-z0-9_$]+)\s*:/g,
     '$1"$2":'
   );
 
+  return JSON.parse(jsonNormalized);
+}
+
+function getElevenLabsConfig(env) {
+  const raw = env.GOMUTION_ElevenLab_Vioce_Config;
+  if (!raw || typeof raw !== "string") return null;
+  try {
+    const parsed = parseLooseConfig(raw);
+    return {
+      apiKey: String(parsed.evenlab_apikey || parsed.apiKey || "").trim(),
+      voiceId: String(parsed.Adam_vioce_id || parsed.voiceId || "QAmlwgbPtjxpk7u98Qs9").trim(),
+    };
+  } catch (_err) {
+    // Fallback if stored as just the raw sk_... API key string
+    const trimmed = raw.trim();
+    if (trimmed.startsWith("sk_")) {
+      return {
+        apiKey: trimmed,
+        voiceId: "QAmlwgbPtjxpk7u98Qs9",
+      };
+    }
+    return null;
+  }
+}
+
+export async function onRequestGet(context) {
+  const rawFirebase = context.env.FIREBASE_Config || context.env.FIREBASE_CONFIG;
+  const hasGroqKey = Boolean(
+    typeof context.env.GROQ_API_KEY === "string" && context.env.GROQ_API_KEY.trim()
+  );
+  const elevenCfg = getElevenLabsConfig(context.env);
+  const hasElevenKey = Boolean(elevenCfg && elevenCfg.apiKey);
+
+  if (!rawFirebase || typeof rawFirebase !== "string") {
+    return new Response(
+      JSON.stringify({
+        ok: false,
+        error: "FIREBASE_Config environment variable is not set.",
+        groqConfigured: hasGroqKey,
+        elevenLabsConfigured: hasElevenKey,
+      }),
+      { status: 500, headers: JSON_HEADERS }
+    );
+  }
+
   let parsedConfig = null;
   try {
-    parsedConfig = JSON.parse(jsonNormalized);
+    parsedConfig = parseLooseConfig(rawFirebase);
   } catch (err) {
     return new Response(
       JSON.stringify({
         ok: false,
         error: "Could not parse FIREBASE_Config into JSON.",
         details: err.message,
+        groqConfigured: hasGroqKey,
+        elevenLabsConfigured: hasElevenKey,
       }),
-      {
-        status: 400,
-        headers: {
-          "Content-Type": "application/json; charset=utf-8",
-          "Cache-Control": "no-store",
-        },
-      }
+      { status: 400, headers: JSON_HEADERS }
     );
   }
 
   return new Response(
     JSON.stringify({
       ok: true,
-      rawText: rawValue,
       firebaseConfig: parsedConfig,
+      groqConfigured: hasGroqKey,
+      elevenLabsConfigured: hasElevenKey,
     }),
-    {
-      status: 200,
-      headers: {
-        "Content-Type": "application/json; charset=utf-8",
-        "Cache-Control": "no-store",
-      },
-    }
+    { status: 200, headers: JSON_HEADERS }
   );
+}
+
+export async function onRequestPost(context) {
+  let payload = {};
+  try {
+    payload = await context.request.json();
+  } catch (_err) {
+    return new Response(
+      JSON.stringify({ ok: false, error: "Invalid JSON request body." }),
+      { status: 400, headers: JSON_HEADERS }
+    );
+  }
+
+  const action = payload.action || (Array.isArray(payload.messages) ? "chat" : "tts");
+
+  // --- 1. ElevenLabs Adam Voice (TTS) ---
+  if (action === "tts") {
+    const elevenCfg = getElevenLabsConfig(context.env);
+    if (!elevenCfg || !elevenCfg.apiKey) {
+      return new Response(
+        JSON.stringify({
+          ok: false,
+          error: "GOMUTION_ElevenLab_Vioce_Config is missing or invalid in Cloudflare.",
+        }),
+        { status: 500, headers: JSON_HEADERS }
+      );
+    }
+
+    const text = String(payload.text || "").trim().slice(0, 500);
+    if (!text) {
+      return new Response(
+        JSON.stringify({ ok: false, error: "text is required for TTS." }),
+        { status: 400, headers: JSON_HEADERS }
+      );
+    }
+
+    const voiceId = String(payload.voiceId || elevenCfg.voiceId).trim();
+    const modelId = String(payload.modelId || "eleven_turbo_v2_5").trim();
+    const stability = Number.isFinite(Number(payload.stability)) ? Number(payload.stability) : 0.5;
+    const similarityBoost = Number.isFinite(Number(payload.similarityBoost))
+      ? Number(payload.similarityBoost)
+      : 0.75;
+
+    try {
+      const ttsRes = await fetch(
+        `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "xi-api-key": elevenCfg.apiKey,
+          },
+          body: JSON.stringify({
+            text,
+            model_id: modelId,
+            voice_settings: {
+              stability,
+              similarity_boost: similarityBoost,
+            },
+          }),
+        }
+      );
+
+      if (!ttsRes.ok) {
+        const errText = await ttsRes.text().catch(() => "");
+        return new Response(
+          JSON.stringify({ ok: false, error: errText || `ElevenLabs HTTP ${ttsRes.status}` }),
+          { status: ttsRes.status, headers: JSON_HEADERS }
+        );
+      }
+
+      return new Response(ttsRes.body, {
+        status: 200,
+        headers: {
+          "Content-Type": "audio/mpeg",
+          "Cache-Control": "no-store",
+        },
+      });
+    } catch (err) {
+      return new Response(
+        JSON.stringify({ ok: false, error: "ElevenLabs request failed.", details: err.message }),
+        { status: 502, headers: JSON_HEADERS }
+      );
+    }
+  }
+
+  // --- 2. Groq AI Chat ---
+  const groqApiKey =
+    typeof context.env.GROQ_API_KEY === "string" ? context.env.GROQ_API_KEY.trim() : "";
+
+  if (!groqApiKey) {
+    return new Response(
+      JSON.stringify({
+        ok: false,
+        error: "GROQ_API_KEY environment variable is not set in Cloudflare.",
+      }),
+      { status: 500, headers: JSON_HEADERS }
+    );
+  }
+
+  const messages = Array.isArray(payload.messages) ? payload.messages : [];
+  if (!messages.length) {
+    return new Response(
+      JSON.stringify({ ok: false, error: "messages array is required." }),
+      { status: 400, headers: JSON_HEADERS }
+    );
+  }
+
+  const model =
+    typeof payload.model === "string" && payload.model.trim()
+      ? payload.model.trim()
+      : "llama-3.3-70b-versatile";
+  const temperature =
+    typeof payload.temperature === "number" && Number.isFinite(payload.temperature)
+      ? payload.temperature
+      : 0.7;
+
+  try {
+    const groqRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${groqApiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        messages,
+        temperature,
+        max_tokens: 2048,
+      }),
+    });
+
+    const groqData = await groqRes.json().catch(() => ({}));
+    return new Response(JSON.stringify(groqData), {
+      status: groqRes.status,
+      headers: JSON_HEADERS,
+    });
+  } catch (err) {
+    return new Response(
+      JSON.stringify({ ok: false, error: "Failed to reach Groq API.", details: err.message }),
+      { status: 502, headers: JSON_HEADERS }
+    );
+  }
 }
