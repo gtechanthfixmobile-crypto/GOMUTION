@@ -45,6 +45,7 @@
       --accent: #10b981;
       --accent-alt: #06b6d4;
       --danger: #ef4444;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -62,6 +63,28 @@
       overflow-x: hidden;
     }
 
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes drawerReveal {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
     /* Sticky Topbar */
     .topbar {
       position: sticky;
@@ -75,7 +98,7 @@
     .topbar-inner {
       max-width: 920px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 11px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -109,6 +132,7 @@
       padding: 2px 7px;
       border-radius: 999px;
       background: rgba(16, 185, 129, 0.12);
+      transition: background 0.2s var(--ease-smooth), color 0.2s var(--ease-smooth);
     }
 
     .net-state.offline {
@@ -118,8 +142,8 @@
 
     .search-shell {
       flex: 1;
-      min-width: 200px;
-      max-width: 380px;
+      min-width: 190px;
+      max-width: 390px;
       position: relative;
       display: flex;
       align-items: center;
@@ -134,11 +158,12 @@
       padding: 7px 34px 7px 14px;
       font-size: 0.86rem;
       outline: none;
-      transition: border-color 0.16s ease;
+      transition: border-color 0.2s var(--ease-smooth), box-shadow 0.2s var(--ease-smooth);
     }
 
     .search-input:focus {
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
     }
 
     .search-clear {
@@ -147,7 +172,7 @@
       background: transparent;
       border: none;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       cursor: pointer;
       display: none;
     }
@@ -159,7 +184,7 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .flat-btn {
@@ -175,11 +200,16 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.18s var(--ease-smooth), border-color 0.18s var(--ease-smooth), background 0.18s var(--ease-smooth);
     }
 
     .flat-btn:hover {
       border-color: var(--line-bright);
+      transform: translateY(-1px);
+    }
+
+    .flat-btn:active {
+      transform: scale(0.98);
     }
 
     .flat-btn.primary {
@@ -189,10 +219,13 @@
       font-weight: 800;
     }
 
-    .flat-btn.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: rgba(16, 185, 129, 0.1);
+    .hamburger-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
     }
 
     /* Recent Intent Search Strip */
@@ -231,13 +264,15 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      transition: border-color 0.18s var(--ease-smooth), transform 0.18s var(--ease-smooth);
     }
 
     .intent-chip:hover {
       border-color: var(--accent-alt);
+      transform: translateY(-1px);
     }
 
-    /* Category Filter Pills */
+    /* Dynamic Category Filter Strip */
     .filter-bar {
       max-width: 920px;
       margin: 0 auto;
@@ -256,6 +291,8 @@
       gap: 7px;
       overflow-x: auto;
       scrollbar-width: none;
+      flex: 1;
+      min-width: 0;
     }
 
     .pill-scroll::-webkit-scrollbar {
@@ -272,7 +309,12 @@
       font-weight: 650;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.15s ease;
+      transition: all 0.2s var(--ease-smooth);
+    }
+
+    .cat-pill:hover {
+      color: var(--fg);
+      border-color: var(--line-bright);
     }
 
     .cat-pill.active {
@@ -282,23 +324,11 @@
       font-weight: 800;
     }
 
-    .pro-upgrade-pill {
-      font-size: 0.76rem;
-      font-weight: 750;
-      color: var(--accent-alt);
-      text-decoration: none;
-      border: 1px solid rgba(6, 182, 212, 0.35);
-      background: rgba(6, 182, 212, 0.08);
-      padding: 5px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    /* Main Vertical Scannable Feed (Inspired by YouTube / Clean Card Stream) */
+    /* Main Vertical Scannable Feed */
     .feed-container {
       max-width: 920px;
       margin: 0 auto;
-      padding: 14px 16px 88px;
+      padding: 14px 16px 90px;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -322,7 +352,7 @@
       color: var(--muted);
     }
 
-    /* Horizontal Scannable Build Row Card (Matches Screenshot Reference) */
+    /* Horizontal Scannable Build Row Card */
     .feed-row-card {
       display: grid;
       grid-template-columns: 240px 1fr;
@@ -330,6 +360,13 @@
       padding-bottom: 16px;
       border-bottom: 1px solid var(--line);
       align-items: start;
+      animation: cardEnter 0.32s var(--ease-smooth) both;
+      transition: border-color 0.2s var(--ease-smooth);
+    }
+
+    .feed-row-card.is-focused-media .thumb-box {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.16);
     }
 
     @media (max-width: 640px) {
@@ -348,6 +385,12 @@
       border-radius: 10px;
       overflow: hidden;
       cursor: pointer;
+      transition: border-color 0.22s var(--ease-smooth), transform 0.22s var(--ease-smooth), box-shadow 0.22s var(--ease-smooth);
+    }
+
+    .thumb-box:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-bright);
     }
 
     .thumb-box.is-short {
@@ -404,6 +447,7 @@
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      transition: color 0.18s var(--ease-smooth);
     }
 
     .row-title:hover {
@@ -445,6 +489,7 @@
       font-size: 0.79rem;
       font-weight: 650;
       color: var(--muted);
+      transition: color 0.18s var(--ease-smooth);
     }
 
     .builder-link-row:hover .builder-name-text {
@@ -490,6 +535,12 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      transition: transform 0.16s var(--ease-smooth), border-color 0.16s var(--ease-smooth), background 0.16s var(--ease-smooth);
+    }
+
+    .mini-pill-btn:hover {
+      border-color: var(--line-bright);
+      transform: translateY(-1px);
     }
 
     .mini-pill-btn.liked {
@@ -498,13 +549,14 @@
       background: rgba(239, 68, 68, 0.12);
     }
 
-    .mini-pill-btn.following {
+    .mini-pill-btn.following,
+    .mini-pill-btn.saved {
       border-color: var(--accent);
       color: var(--accent);
       background: rgba(16, 185, 129, 0.12);
     }
 
-    /* Bottom Mobile Navigation Bar (Inspired by Reference Screenshot) */
+    /* Bottom Mobile Navigation Bar */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -533,6 +585,7 @@
       cursor: pointer;
       text-decoration: none;
       padding: 2px 10px;
+      transition: color 0.18s var(--ease-smooth), transform 0.18s var(--ease-smooth);
     }
 
     .nav-tab.active {
@@ -557,9 +610,68 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: transform 0.18s var(--ease-smooth), border-color 0.18s var(--ease-smooth);
     }
 
-    /* Full Drawers (Builder Profile, Watch, Shorts Swipe, Upload) */
+    .nav-plus-btn:hover {
+      transform: scale(1.05);
+      border-color: var(--accent);
+    }
+
+    /* Slide-over Three-Line Menu Drawer */
+    .menu-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(3, 6, 11, 0.68);
+      backdrop-filter: blur(4px);
+    }
+
+    .menu-backdrop.open {
+      display: block;
+    }
+
+    .menu-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      background: var(--surface);
+      border-left: 1px solid var(--line);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      animation: drawerReveal 0.22s var(--ease-smooth) both;
+    }
+
+    .menu-link-item {
+      width: 100%;
+      background: var(--surface-elev);
+      border: 1px solid var(--line);
+      color: var(--fg);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 650;
+      text-decoration: none;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.18s var(--ease-smooth), transform 0.18s var(--ease-smooth);
+    }
+
+    .menu-link-item:hover {
+      border-color: var(--accent);
+      transform: translateX(-2px);
+    }
+
+    /* Full Drawers */
     .full-drawer {
       display: none;
       position: fixed;
@@ -572,6 +684,7 @@
 
     .full-drawer.open {
       display: block;
+      animation: drawerReveal 0.24s var(--ease-smooth) both;
     }
 
     .drawer-inner {
@@ -813,9 +926,7 @@
       </div>
 
       <div class="top-actions">
-        <a href="./gomoai.html?from=feed-normal.html" class="flat-btn">Gomo AI</a>
-        <a href="./chat.html?from=feed-normal.html" class="flat-btn">Chat</a>
-        <a href="./feed-pro.html" class="pro-upgrade-pill" title="Open Premium Studio Feed">Pro Feed &rarr;</a>
+        <button type="button" class="flat-btn hamburger-btn" id="openMenuBtn" aria-label="Open menu">&#9776;</button>
       </div>
     </div>
   </header>
@@ -826,16 +937,9 @@
     <div id="intentChipsWrap" style="display:flex; gap:6px; align-items:center;"></div>
   </section>
 
-  <!-- Real-Time Category Filter Pills -->
+  <!-- Dynamic Category Filter Strip -->
   <section class="filter-bar" aria-label="Category filters">
-    <div class="pill-scroll" id="categoryPills">
-      <button type="button" class="cat-pill active" data-cat="all">All Builds</button>
-      <button type="button" class="cat-pill" data-cat="robotics">Robotics</button>
-      <button type="button" class="cat-pill" data-cat="circuits">Circuits</button>
-      <button type="button" class="cat-pill" data-cat="software">Software</button>
-      <button type="button" class="cat-pill" data-cat="shorts">Shorts</button>
-      <button type="button" class="cat-pill" data-cat="following">Following</button>
-    </div>
+    <div class="pill-scroll" id="categoryPills"></div>
     <span class="feed-sub" id="feedCountLabel">0 builds</span>
   </section>
 
@@ -849,6 +953,45 @@
     <div id="feedList" style="display:flex; flex-direction:column; gap:16px;"></div>
     <div id="feedEmpty" class="empty-note" style="display:none;">No matching builds found. Try another search or upload your first project.</div>
   </main>
+
+  <!-- Three-Line (≡) Slide-Over Menu -->
+  <aside id="menuBackdrop" class="menu-backdrop" aria-hidden="true">
+    <div class="menu-panel" role="dialog" aria-label="Navigation and feed options">
+      <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:10px; border-bottom:1px solid var(--line);">
+        <strong style="font-size:0.92rem;">GOMUTION Menu</strong>
+        <button type="button" class="flat-btn" id="closeMenuBtn">&times;</button>
+      </div>
+
+      <a href="./gomoai.html?from=feed-normal.html" class="menu-link-item">
+        <span>Gomo AI Assistant</span>
+        <span>&rarr;</span>
+      </a>
+      <a href="./chat.html?from=feed-normal.html" class="menu-link-item">
+        <span>Direct Messages</span>
+        <span>&rarr;</span>
+      </a>
+      <a href="./feed-pro.html" class="menu-link-item">
+        <span>Pro Studio Feed</span>
+        <span>&rarr;</span>
+      </a>
+      <button type="button" class="menu-link-item" id="menuSavedBtn">
+        <span>Saved / Bookmarked Builds</span>
+        <span id="menuSavedCount">0</span>
+      </button>
+      <button type="button" class="menu-link-item" id="menuAutoplayBtn">
+        <span>Scroll Autoplay (Looking At)</span>
+        <span id="menuAutoplayState">ON</span>
+      </button>
+      <button type="button" class="menu-link-item" id="menuDataSaverBtn">
+        <span>Data Saver (Thumbnails Only)</span>
+        <span id="menuDataSaverState">OFF</span>
+      </button>
+      <button type="button" class="menu-link-item" id="menuClearHistoryBtn">
+        <span>Clear Search History</span>
+        <span>&#128465;</span>
+      </button>
+    </div>
+  </aside>
 
   <!-- Bottom Navigation Bar -->
   <nav class="bottom-nav" aria-label="Primary navigation">
@@ -910,6 +1053,7 @@
       <div class="drawer-head">
         <button type="button" class="flat-btn" id="closeWatchBtn">&larr; Back</button>
         <div class="top-actions">
+          <button type="button" class="flat-btn" id="watchEditBtn" style="display:none;">Edit Build</button>
           <button type="button" class="flat-btn" id="watchBuilderBtn">View Builder</button>
           <button type="button" class="flat-btn" id="watchFollowBtn">Follow</button>
           <button type="button" class="flat-btn" id="watchChatBtn">Chat</button>
@@ -930,6 +1074,40 @@
           <button type="submit" class="flat-btn primary">Ask AI</button>
         </form>
       </div>
+    </div>
+  </section>
+
+  <!-- Edit Existing Build Drawer -->
+  <section id="editBuildDrawer" class="full-drawer" role="dialog" aria-modal="true">
+    <div class="drawer-inner" style="max-width:580px;">
+      <div class="drawer-head">
+        <h2 style="font-size:1.02rem; font-weight:800;">Edit Build Details</h2>
+        <button type="button" class="flat-btn" id="closeEditBuildBtn">&larr; Cancel</button>
+      </div>
+
+      <form id="editBuildForm">
+        <div class="form-row">
+          <label for="editTitle">Title</label>
+          <input id="editTitle" type="text" required />
+        </div>
+
+        <div class="form-row">
+          <label for="editCategory">Category</label>
+          <input id="editCategory" type="text" required />
+        </div>
+
+        <div class="form-row">
+          <label for="editParts">Parts Used (comma-separated)</label>
+          <input id="editParts" type="text" />
+        </div>
+
+        <div class="form-row">
+          <label for="editSummary">Build Notes</label>
+          <textarea id="editSummary" rows="4" required></textarea>
+        </div>
+
+        <button type="submit" class="flat-btn primary" style="width:100%; justify-content:center;">Save Changes</button>
+      </form>
     </div>
   </section>
 
@@ -1050,6 +1228,26 @@
         return Math.floor(diff / 31536000) + "y ago";
       }
 
+      function formatDateLabel(ts) {
+        const num = Number(ts);
+        if (!Number.isFinite(num) || num <= 0) return "";
+        try {
+          return new Date(num).toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+          });
+        } catch (_e) {
+          return "";
+        }
+      }
+
+      function formatDateAndAge(ts) {
+        const dateStr = formatDateLabel(ts);
+        const relStr = timeAgo(ts);
+        return dateStr ? `${dateStr} • ${relStr}` : relStr;
+      }
+
       function initialsOf(name) {
         const parts = String(name || "GM").trim().split(/\s+/);
         return parts.length > 1
@@ -1057,7 +1255,18 @@
           : parts[0].slice(0, 2).toUpperCase();
       }
 
-      /* RTDB Helper with Exponential Backoff */
+      function resolveCreatorName(item, builderProf) {
+        const profName = builderProf && (builderProf.fullName || builderProf.displayName || builderProf.name);
+        if (profName) return String(profName).trim();
+        const rawCreator = String((item && (item.creator || item.author)) || "").trim();
+        if (rawCreator && !rawCreator.includes("@")) return rawCreator;
+        const handle = builderProf && (builderProf.uniqueHandle || builderProf.handle);
+        if (handle) return `@${String(handle).replace(/^@+/, "")}`;
+        if (rawCreator.includes("@")) return rawCreator.split("@")[0];
+        return "GOMUTION Builder";
+      }
+
+      /* RTDB Helper */
       async function rtdbCall(path, method = "GET", body = null) {
         const cleanPath = String(path || "").replace(/^\/+/, "");
         if (C && typeof C.rtdb === "function") {
@@ -1120,17 +1329,22 @@
         }
       })();
 
-      /* Persistent State & Offline Queue */
+      /* Persistent State & Preferences */
       let videos = [];
       let repos = [];
       let usersDirectory = {};
       let activeCategory = "all";
       let currentWatch = null;
+      let currentEditingItem = null;
       let currentBuilderKey = null;
       let currentBuilderTab = "all";
 
+      let autoplayLookingAt = window.localStorage.getItem("gm_autoplay_" + user.storageKey) !== "0";
+      let dataSaverEnabled = window.localStorage.getItem("gm_datasaver_" + user.storageKey) === "1";
+
       const likesSet = new Set(JSON.parse(window.localStorage.getItem("gm_likes_" + user.storageKey) || "[]"));
       const followSet = new Set(JSON.parse(window.localStorage.getItem("gm_follow_" + user.storageKey) || "[]"));
+      const savedSet = new Set(JSON.parse(window.localStorage.getItem("gm_saved_" + user.storageKey) || "[]"));
       let searchHistoryList = JSON.parse(window.localStorage.getItem("gm_search_hist_" + user.storageKey) || "[]");
       let watchHistoryList = JSON.parse(window.localStorage.getItem("gm_hist_" + user.storageKey) || "[]");
 
@@ -1169,8 +1383,123 @@
         }
       }
 
+      function isOwnedByCurrentUser(item) {
+        if (!item) return false;
+        if (item.ownerKey && item.ownerKey === user.storageKey) return true;
+        if (item.creatorEmail && user.email && item.creatorEmail.toLowerCase() === user.email.toLowerCase()) return true;
+        return false;
+      }
+
       /* =========================================================================
-         ENGINE 1: Search Query Persistence & Adaptive Intent Graph (RTDB Synced)
+         DYNAMIC CATEGORY PILLS ENGINE
+         ========================================================================= */
+      function buildDynamicCategories(items) {
+        const pillWrap = document.getElementById("categoryPills");
+        const seen = new Map();
+
+        items.forEach((item) => {
+          const rawCat = String(item.category || "").trim();
+          if (!rawCat) return;
+          const key = rawCat.toLowerCase();
+          if (!seen.has(key)) {
+            seen.set(key, rawCat);
+          }
+        });
+
+        const pills = [
+          { key: "all", label: "All" },
+          ...Array.from(seen.entries()).slice(0, 8).map(([key, label]) => ({ key, label }))
+        ];
+
+        if (items.some((x) => isShort(x))) {
+          pills.push({ key: "shorts", label: "Shorts" });
+        }
+        if (savedSet.size > 0) {
+          pills.push({ key: "saved", label: "Saved" });
+        }
+        pills.push({ key: "following", label: "Following" });
+
+        if (!pills.some((p) => p.key === activeCategory)) {
+          activeCategory = "all";
+        }
+
+        pillWrap.innerHTML = pills.map((p) => `
+          <button type="button" class="cat-pill ${p.key === activeCategory ? "active" : ""}" data-cat="${esc(p.key)}">
+            ${esc(p.label)}
+          </button>
+        `).join("");
+
+        pillWrap.querySelectorAll("[data-cat]").forEach((pill) => {
+          pill.addEventListener("click", () => {
+            activeCategory = pill.getAttribute("data-cat") || "all";
+            buildDynamicCategories([...videos, ...repos]);
+            renderFeed();
+          });
+        });
+      }
+
+      /* =========================================================================
+         THREE-LINE (≡) MENU DRAWER LOGIC
+         ========================================================================= */
+      const menuBackdrop = document.getElementById("menuBackdrop");
+
+      function syncMenuLabels() {
+        document.getElementById("menuSavedCount").textContent = String(savedSet.size);
+        document.getElementById("menuAutoplayState").textContent = autoplayLookingAt ? "ON" : "OFF";
+        document.getElementById("menuDataSaverState").textContent = dataSaverEnabled ? "ON" : "OFF";
+      }
+
+      function openMenu() {
+        syncMenuLabels();
+        menuBackdrop.classList.add("open");
+        menuBackdrop.setAttribute("aria-hidden", "false");
+      }
+
+      function closeMenu() {
+        menuBackdrop.classList.remove("open");
+        menuBackdrop.setAttribute("aria-hidden", "true");
+      }
+
+      document.getElementById("openMenuBtn").addEventListener("click", openMenu);
+      document.getElementById("closeMenuBtn").addEventListener("click", closeMenu);
+      menuBackdrop.addEventListener("click", (e) => {
+        if (e.target === menuBackdrop) closeMenu();
+      });
+
+      document.getElementById("menuSavedBtn").addEventListener("click", () => {
+        activeCategory = "saved";
+        buildDynamicCategories([...videos, ...repos]);
+        renderFeed();
+        closeMenu();
+      });
+
+      document.getElementById("menuAutoplayBtn").addEventListener("click", () => {
+        autoplayLookingAt = !autoplayLookingAt;
+        window.localStorage.setItem("gm_autoplay_" + user.storageKey, autoplayLookingAt ? "1" : "0");
+        syncMenuLabels();
+        renderFeed();
+      });
+
+      document.getElementById("menuDataSaverBtn").addEventListener("click", () => {
+        dataSaverEnabled = !dataSaverEnabled;
+        window.localStorage.setItem("gm_datasaver_" + user.storageKey, dataSaverEnabled ? "1" : "0");
+        syncMenuLabels();
+        renderFeed();
+      });
+
+      document.getElementById("menuClearHistoryBtn").addEventListener("click", async () => {
+        searchHistoryList = [];
+        window.localStorage.removeItem("gm_search_hist_" + user.storageKey);
+        if (navigator.onLine) {
+          rtdbCall(`gomution/userSearchHistory/${user.storageKey}`, "DELETE").catch(() => {});
+        }
+        renderIntentStrip();
+        renderFeed();
+        closeMenu();
+      });
+
+      /* =========================================================================
+         SEARCH INTENT GRAPH + INTELLIGENT RANKER
          ========================================================================= */
       let searchSaveTimer = null;
 
@@ -1261,14 +1590,12 @@
           }
         });
 
-        const cid = build.ownerKey || build.creatorEmail || "";
+        const cid = build.ownerKey || build.creatorEmail || build.creator || "";
         if (cid && followSet.has(cid)) score += 12;
+        if (savedSet.has(build.id)) score += 8;
         return score;
       }
 
-      /* =========================================================================
-         ENGINE 3: Autonomous AI One-Sentence Build Summary Generator
-         ========================================================================= */
       function buildAutonomousDigest(item) {
         const rawSummary = String(item.summary || "").trim();
         const parts = Array.isArray(item.components)
@@ -1291,7 +1618,7 @@
       }
 
       /* =========================================================================
-         Load User Profile, Saved RTDB Search History, Videos & Repos
+         LOAD DATA FROM FIREBASE RTDB
          ========================================================================= */
       async function loadAllData() {
         await flushQueue();
@@ -1305,7 +1632,7 @@
           ]);
 
           if (prof && typeof prof === "object") {
-            user.fullName = prof.fullName || `${prof.firstName || ""} ${prof.lastName || ""}`.trim() || user.email;
+            user.fullName = prof.fullName || `${prof.firstName || ""} ${prof.lastName || ""}`.trim() || user.fullName || user.email;
             user.handle = prof.uniqueHandle || prof.handle || user.handle;
             user.avatarUrl = prof.avatarUrl || prof.photoURL || "";
           }
@@ -1334,7 +1661,7 @@
                 id: k,
                 kind: "code",
                 title: rNode[k].filename || rNode[k].title || "Untitled File",
-                creator: rNode[k].author || rNode[k].creator || "Builder",
+                creator: rNode[k].author || rNode[k].creator || "GOMUTION Builder",
                 ...rNode[k]
               })).filter((x) => x && x.title)
             : [];
@@ -1342,9 +1669,10 @@
 
         const tagEl = document.getElementById("userIdentityTag");
         if (tagEl) {
-          tagEl.textContent = user.handle ? `@${user.handle}` : (user.fullName || user.email);
+          tagEl.textContent = user.fullName || (user.handle ? `@${user.handle}` : user.email);
         }
 
+        buildDynamicCategories([...videos, ...repos]);
         renderIntentStrip();
         renderFeed();
       }
@@ -1362,7 +1690,60 @@
       }
 
       /* =========================================================================
-         ENGINE 2 & 4: Real-Time Category Filtering + Quick-React Feed Renderer
+         SCROLL-FOCUSED VIDEO PLAYBACK OBSERVER ("LOOKING AT" ENGINE)
+         ========================================================================= */
+      let feedMediaObserver = null;
+
+      function setupScrollLookingPlayback() {
+        if (feedMediaObserver) {
+          feedMediaObserver.disconnect();
+          feedMediaObserver = null;
+        }
+
+        const cards = Array.from(document.querySelectorAll("#feedList .feed-row-card"));
+        if (!cards.length || !("IntersectionObserver" in window)) return;
+
+        const ratioMap = new Map();
+
+        feedMediaObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            ratioMap.set(entry.target, entry.isIntersecting ? entry.intersectionRatio : 0);
+          });
+
+          let bestCard = null;
+          let bestRatio = 0;
+
+          cards.forEach((card) => {
+            const r = ratioMap.get(card) || 0;
+            if (r > bestRatio) {
+              bestRatio = r;
+              bestCard = card;
+            }
+          });
+
+          cards.forEach((card) => {
+            const vid = card.querySelector("video.feed-inline-video");
+            const isLookingTarget = Boolean(autoplayLookingAt && !dataSaverEnabled && bestCard === card && bestRatio >= 0.55);
+            card.classList.toggle("is-focused-media", isLookingTarget);
+
+            if (vid) {
+              if (isLookingTarget) {
+                vid.muted = true;
+                vid.play().catch(() => {});
+              } else {
+                vid.pause();
+              }
+            }
+          });
+        }, {
+          threshold: [0, 0.25, 0.55, 0.75, 1]
+        });
+
+        cards.forEach((card) => feedMediaObserver.observe(card));
+      }
+
+      /* =========================================================================
+         FEED RENDERER
          ========================================================================= */
       function renderFeed() {
         const listEl = document.getElementById("feedList");
@@ -1382,8 +1763,9 @@
           const summaryStr = String(item.summary || "").toLowerCase();
 
           if (activeCategory === "shorts" && !isShort(item)) return false;
+          if (activeCategory === "saved" && !savedSet.has(item.id)) return false;
           if (activeCategory === "following" && !followSet.has(cid)) return false;
-          if (activeCategory !== "all" && activeCategory !== "shorts" && activeCategory !== "following") {
+          if (activeCategory !== "all" && activeCategory !== "shorts" && activeCategory !== "saved" && activeCategory !== "following") {
             if (!catStr.includes(activeCategory) && !titleStr.includes(activeCategory)) return false;
           }
 
@@ -1417,15 +1799,19 @@
         }
         emptyEl.style.display = "none";
 
-        listEl.innerHTML = filtered.map((item) => {
+        listEl.innerHTML = filtered.map((item, idx) => {
           const cid = item.ownerKey || item.creatorEmail || item.creator || "";
           const builderProf = usersDirectory[cid] || {};
-          const builderName = builderProf.fullName || item.creator || "Builder";
+          const builderName = resolveCreatorName(item, builderProf);
           const builderAvatar = safeMedia(builderProf.avatarUrl || builderProf.photoURL || "", "");
           const liked = likesSet.has(item.id);
           const likesCount = Number(item.likes || 0) + (liked ? 1 : 0);
           const following = followSet.has(cid);
+          const saved = savedSet.has(item.id);
+          const canEdit = isOwnedByCurrentUser(item);
           const th = thumbOf(item);
+          const vUrl = safeMedia(item.videoUrl, "");
+          const renderInlineVideo = Boolean(vUrl && !item.youtubeId && !dataSaverEnabled);
           const formatLabel = item.kind === "code"
             ? (item.fileFormat || "CODE")
             : (isShort(item) ? "SHORT" : (item.youtubeId ? "VIDEO" : (item.fileFormat || "BUILD")));
@@ -1433,10 +1819,13 @@
           const digest = buildAutonomousDigest(item);
 
           return `
-            <article class="feed-row-card" data-item-id="${esc(item.id)}">
+            <article class="feed-row-card" style="animation-delay:${Math.min(idx * 35, 240)}ms;" data-item-id="${esc(item.id)}">
               <div class="thumb-box ${isShort(item) ? "is-short" : ""}" data-open-item="${esc(item.id)}">
                 ${item._intentScore >= 12 ? `<span class="match-badge">For You</span>` : ""}
-                <img src="${esc(th)}" alt="${esc(item.title)}" loading="lazy" />
+                ${renderInlineVideo
+                  ? `<video class="feed-inline-video" src="${esc(vUrl)}" poster="${esc(th)}" muted loop playsinline preload="metadata"></video>`
+                  : `<img src="${esc(th)}" alt="${esc(item.title)}" loading="lazy" />`
+                }
                 <span class="thumb-badge">${esc(formatLabel)}</span>
               </div>
 
@@ -1451,7 +1840,7 @@
                 </div>
 
                 <div class="row-stats">
-                  ${viewsCount.toLocaleString()} views &bull; ${timeAgo(item.createdAt)} &bull; ${esc(item.category || "Build")}
+                  ${viewsCount.toLocaleString()} views &bull; ${esc(formatDateAndAge(item.createdAt))} &bull; ${esc(item.category || "Build")}
                 </div>
 
                 <div class="ai-digest-line">${esc(digest)}</div>
@@ -1463,9 +1852,13 @@
                   <button type="button" class="mini-pill-btn ${following ? "following" : ""}" data-follow-cid="${esc(cid)}">
                     ${following ? "Following" : "Follow"}
                   </button>
+                  <button type="button" class="mini-pill-btn ${saved ? "saved" : ""}" data-save-id="${esc(item.id)}">
+                    ${saved ? "Saved" : "Save"}
+                  </button>
                   <button type="button" class="mini-pill-btn" data-open-builder="${esc(cid)}" data-builder-name="${esc(builderName)}">
                     Build Tree
                   </button>
+                  ${canEdit ? `<button type="button" class="mini-pill-btn" data-edit-item="${esc(item.id)}">Edit</button>` : ""}
                   <button type="button" class="mini-pill-btn" data-ask-ai="${esc(item.id)}">
                     Ask AI
                   </button>
@@ -1476,6 +1869,7 @@
         }).join("");
 
         wireFeedEvents(listEl);
+        setupScrollLookingPlayback();
       }
 
       function wireFeedEvents(root) {
@@ -1527,6 +1921,28 @@
           });
         });
 
+        root.querySelectorAll("[data-save-id]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute("data-save-id");
+            if (savedSet.has(id)) savedSet.delete(id);
+            else savedSet.add(id);
+            window.localStorage.setItem("gm_saved_" + user.storageKey, JSON.stringify(Array.from(savedSet)));
+            syncMenuLabels();
+            buildDynamicCategories([...videos, ...repos]);
+            renderFeed();
+          });
+        });
+
+        root.querySelectorAll("[data-edit-item]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute("data-edit-item");
+            const item = videos.find((x) => x.id === id) || repos.find((x) => x.id === id);
+            if (item) openEditBuild(item);
+          });
+        });
+
         root.querySelectorAll("[data-ask-ai]").forEach((btn) => {
           btn.addEventListener("click", (e) => {
             e.stopPropagation();
@@ -1537,17 +1953,7 @@
         });
       }
 
-      /* Category Pills Wiring */
-      document.querySelectorAll("#categoryPills [data-cat]").forEach((pill) => {
-        pill.addEventListener("click", () => {
-          document.querySelectorAll("#categoryPills [data-cat]").forEach((p) => p.classList.remove("active"));
-          pill.classList.add("active");
-          activeCategory = pill.getAttribute("data-cat") || "all";
-          renderFeed();
-        });
-      });
-
-      /* Search Input Wiring (Live Filter + Debounced RTDB Persistence) */
+      /* Search Input Wiring */
       const searchInputEl = document.getElementById("searchInput");
       const searchClearEl = document.getElementById("searchClearBtn");
 
@@ -1576,19 +1982,86 @@
       });
 
       /* =========================================================================
-         ENGINE 5: Builder Account & Complete Build Tree History Router
+         EDIT EXISTING BUILD DRAWER LOGIC
+         ========================================================================= */
+      function openEditBuild(item) {
+        currentEditingItem = item;
+        document.getElementById("editTitle").value = item.title || "";
+        document.getElementById("editCategory").value = item.category || "";
+        const partsArr = Array.isArray(item.components)
+          ? item.components
+          : (typeof item.components === "string" ? item.components.split(",").map((s) => s.trim()).filter(Boolean) : []);
+        document.getElementById("editParts").value = partsArr.join(", ");
+        document.getElementById("editSummary").value = item.summary || "";
+        document.getElementById("editBuildDrawer").classList.add("open");
+      }
+
+      function closeEditBuildDrawer() {
+        currentEditingItem = null;
+        document.getElementById("editBuildDrawer").classList.remove("open");
+      }
+
+      document.getElementById("closeEditBuildBtn").addEventListener("click", closeEditBuildDrawer);
+
+      document.getElementById("editBuildForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!currentEditingItem) return;
+
+        const updatedTitle = document.getElementById("editTitle").value.trim();
+        const updatedCategory = document.getElementById("editCategory").value.trim();
+        const updatedParts = document.getElementById("editParts").value
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const updatedSummary = document.getElementById("editSummary").value.trim();
+
+        setBusy(true, "Saving changes...");
+        try {
+          const patchData = {
+            title: updatedTitle,
+            category: updatedCategory,
+            components: updatedParts,
+            summary: updatedSummary,
+            updatedAt: Date.now()
+          };
+
+          const isRepo = currentEditingItem.kind === "code";
+          const dbPath = isRepo
+            ? `gomution/streamRepos/${currentEditingItem.id}`
+            : `gomution/streamVideos/${currentEditingItem.id}`;
+
+          if (navigator.onLine) {
+            await rtdbCall(dbPath, "PATCH", patchData);
+          } else {
+            queueOp({ path: dbPath, method: "PATCH", payload: patchData });
+          }
+
+          Object.assign(currentEditingItem, patchData);
+          if (currentWatch && currentWatch.id === currentEditingItem.id) {
+            openWatch(currentEditingItem);
+          }
+          closeEditBuildDrawer();
+          buildDynamicCategories([...videos, ...repos]);
+          renderFeed();
+        } finally {
+          setBusy(false);
+        }
+      });
+
+      /* =========================================================================
+         BUILDER ACCOUNT & BUILD TREE DRAWER
          ========================================================================= */
       function openBuilderProfile(builderKey, fallbackName) {
         currentBuilderKey = String(builderKey || "").trim();
         currentBuilderTab = "all";
 
         const prof = usersDirectory[currentBuilderKey] || {};
-        const name = prof.fullName || fallbackName || "GOMUTION Builder";
+        const name = resolveCreatorName({ creator: fallbackName }, prof);
         const handle = prof.uniqueHandle || prof.handle || name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
         const avUrl = safeMedia(prof.avatarUrl || prof.photoURL || "", "");
 
         document.getElementById("bProfileName").textContent = name;
-        document.getElementById("bProfileHandle").textContent = `@${handle}`;
+        document.getElementById("bProfileHandle").textContent = `@${handle.replace(/^@+/, "")}`;
 
         const avEl = document.getElementById("bProfileAvatar");
         if (avUrl) {
@@ -1664,7 +2137,7 @@
               <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
                 <div>
                   <strong style="font-size:0.92rem;">${esc(node.title)}</strong>
-                  <div class="feed-sub">${isCode ? "Shared File / Code" : (isShort(node) ? "Short Clip" : "Video Build")} &bull; ${esc(node.category || "Project")} &bull; ${timeAgo(node.createdAt)}</div>
+                  <div class="feed-sub">${isCode ? "Shared File / Code" : (isShort(node) ? "Short Clip" : "Video Build")} &bull; ${esc(node.category || "Project")} &bull; ${esc(formatDateAndAge(node.createdAt))}</div>
                 </div>
                 ${!isCode
                   ? `<button type="button" class="mini-pill-btn" data-tree-watch="${esc(node.id)}">Open Build</button>`
@@ -1708,14 +2181,14 @@
       });
 
       /* =========================================================================
-         Watch Drawer & AI Handoff
+         WATCH DRAWER & AI HANDOFF
          ========================================================================= */
       function recordWatchHistory(v) {
         watchHistoryList = [
           {
             id: v.id,
             title: v.title,
-            creator: v.creator || "Builder",
+            creator: v.creator || "GOMUTION Builder",
             category: v.category || "Build",
             poster: thumbOf(v),
             watchedAt: Date.now()
@@ -1728,7 +2201,9 @@
       }
 
       function sendToAi(item, q) {
-        const promptText = `Build: ${item.title} by ${item.creator || "Builder"} — ${q}`;
+        const cid = item.ownerKey || item.creatorEmail || item.creator || "";
+        const creatorLabel = resolveCreatorName(item, usersDirectory[cid] || {});
+        const promptText = `Build: ${item.title} by ${creatorLabel} — ${q}`;
         try {
           window.localStorage.setItem("gomution_ai_handoff_prompt", JSON.stringify({
             prompt: promptText,
@@ -1754,6 +2229,9 @@
         currentWatch = v;
         recordWatchHistory(v);
 
+        const cid = v.ownerKey || v.creatorEmail || v.creator || "";
+        const creatorLabel = resolveCreatorName(v, usersDirectory[cid] || {});
+
         const mount = document.getElementById("watchMount");
         const vUrl = safeMedia(v.videoUrl, "");
         const th = thumbOf(v);
@@ -1767,7 +2245,7 @@
         }
 
         document.getElementById("watchTitle").textContent = v.title;
-        document.getElementById("watchMeta").textContent = `${v.creator || "Builder"} • ${v.category || "Build"} • ${timeAgo(v.createdAt)}`;
+        document.getElementById("watchMeta").textContent = `${creatorLabel} • ${v.category || "Build"} • ${formatDateAndAge(v.createdAt)}`;
         document.getElementById("watchDesc").textContent = v.summary || "";
 
         const parts = Array.isArray(v.components)
@@ -1775,10 +2253,17 @@
           : (typeof v.components === "string" ? v.components.split(",").map((s) => s.trim()).filter(Boolean) : []);
         document.getElementById("watchBom").innerHTML = parts.map((p) => `<li><label><input type="checkbox" /> ${esc(p)}</label></li>`).join("");
 
-        const cid = v.ownerKey || v.creatorEmail || v.creator || "";
+        const editBtn = document.getElementById("watchEditBtn");
+        if (isOwnedByCurrentUser(v)) {
+          editBtn.style.display = "inline-flex";
+          editBtn.onclick = () => openEditBuild(v);
+        } else {
+          editBtn.style.display = "none";
+        }
+
         document.getElementById("watchBuilderBtn").onclick = () => {
           closeWatchDrawer();
-          openBuilderProfile(cid, v.creator);
+          openBuilderProfile(cid, creatorLabel);
         };
 
         const fBtn = document.getElementById("watchFollowBtn");
@@ -1793,7 +2278,7 @@
         };
 
         document.getElementById("watchChatBtn").onclick = () => {
-          window.location.href = `./chat.html?to=${encodeURIComponent(v.creatorEmail || cid)}&name=${encodeURIComponent(v.creator || "Builder")}`;
+          window.location.href = `./chat.html?to=${encodeURIComponent(v.creatorEmail || cid)}&name=${encodeURIComponent(creatorLabel)}`;
         };
 
         document.getElementById("watchDrawer").classList.add("open");
@@ -1808,7 +2293,7 @@
       });
 
       /* =========================================================================
-         Shorts Vertical Swipe Drawer
+         SHORTS VERTICAL SWIPE DRAWER
          ========================================================================= */
       function closeShortsDrawer() {
         document.getElementById("shortsDrawer").querySelectorAll("video").forEach((v) => v.pause());
@@ -1824,6 +2309,7 @@
         feed.innerHTML = pool.map((v) => {
           const liked = likesSet.has(v.id);
           const cid = v.ownerKey || v.creatorEmail || v.creator || "";
+          const creatorLabel = resolveCreatorName(v, usersDirectory[cid] || {});
           const following = followSet.has(cid);
           const vUrl = safeMedia(v.videoUrl, "");
           const th = thumbOf(v);
@@ -1838,12 +2324,12 @@
                 <div class="snap-rail">
                   <button type="button" class="flat-btn" data-slike="${esc(v.id)}">&#9829; ${Number(v.likes || 0) + (liked ? 1 : 0)}</button>
                   <button type="button" class="flat-btn" data-sfol="${esc(cid)}">${following ? "Following" : "Follow"}</button>
-                  <button type="button" class="flat-btn" data-sbuild="${esc(cid)}" data-sname="${esc(v.creator || "Builder")}">Profile</button>
+                  <button type="button" class="flat-btn" data-sbuild="${esc(cid)}" data-sname="${esc(creatorLabel)}">Profile</button>
                   <button type="button" class="flat-btn" data-sai="${esc(v.id)}">AI</button>
                 </div>
                 <div class="snap-caption">
                   <div style="font-size:0.88rem; font-weight:800;">${esc(v.title)}</div>
-                  <div class="feed-sub">${esc(v.creator || "Builder")} &bull; ${esc(v.category || "Short")}</div>
+                  <div class="feed-sub">${esc(creatorLabel)} &bull; ${esc(v.category || "Short")} &bull; ${esc(formatDateLabel(v.createdAt) || "Short")}</div>
                 </div>
               </div>
             </div>
@@ -1918,13 +2404,11 @@
       });
 
       /* =========================================================================
-         Bottom Navigation Bar Actions
+         BOTTOM NAVIGATION BAR ACTIONS
          ========================================================================= */
       document.getElementById("navHomeBtn").addEventListener("click", () => {
         activeCategory = "all";
-        document.querySelectorAll("#categoryPills [data-cat]").forEach((p) => {
-          p.classList.toggle("active", p.getAttribute("data-cat") === "all");
-        });
+        buildDynamicCategories([...videos, ...repos]);
         window.scrollTo({ top: 0, behavior: "smooth" });
         renderFeed();
       });
@@ -1934,9 +2418,7 @@
 
       document.getElementById("navFollowingBtn").addEventListener("click", () => {
         activeCategory = "following";
-        document.querySelectorAll("#categoryPills [data-cat]").forEach((p) => {
-          p.classList.toggle("active", p.getAttribute("data-cat") === "following");
-        });
+        buildDynamicCategories([...videos, ...repos]);
         renderFeed();
       });
 
@@ -1945,7 +2427,7 @@
       });
 
       /* =========================================================================
-         Quick Upload / Publish Drawer
+         QUICK UPLOAD / PUBLISH DRAWER
          ========================================================================= */
       let filePack = null;
       let ytPack = null;
@@ -2048,6 +2530,7 @@
         const category = document.getElementById("pubCategory").value.trim();
         const parts = document.getElementById("pubParts").value.split(",").map((s) => s.trim()).filter(Boolean);
         const summary = document.getElementById("pubSummary").value.trim();
+        const authorLabel = user.fullName || (user.handle ? `@${user.handle}` : user.email.split("@")[0]);
 
         setBusy(true, "Publishing...");
         try {
@@ -2060,7 +2543,7 @@
               kind: "video",
               ownerKey: user.storageKey,
               creatorEmail: user.email,
-              creator: user.fullName || user.email,
+              creator: authorLabel,
               title,
               category,
               components: parts,
@@ -2083,8 +2566,8 @@
               kind: "code",
               ownerKey: user.storageKey,
               creatorEmail: user.email,
-              author: user.fullName || user.email,
-              creator: user.fullName || user.email,
+              author: authorLabel,
+              creator: authorLabel,
               filename: filePack ? filePack.name : (title.toLowerCase().replace(/\s+/g, "_") + ".txt"),
               title: filePack ? filePack.name : title,
               category,
@@ -2105,6 +2588,7 @@
           document.getElementById("pubFileInfo").textContent = "";
           document.getElementById("pubYtStatus").textContent = "";
           closePublishDrawer();
+          buildDynamicCategories([...videos, ...repos]);
           renderFeed();
         } finally {
           setBusy(false);
@@ -2113,7 +2597,9 @@
 
       document.addEventListener("keydown", (e) => {
         if (e.key !== "Escape") return;
-        if (document.getElementById("publishDrawer").classList.contains("open")) closePublishDrawer();
+        if (menuBackdrop.classList.contains("open")) closeMenu();
+        else if (document.getElementById("editBuildDrawer").classList.contains("open")) closeEditBuildDrawer();
+        else if (document.getElementById("publishDrawer").classList.contains("open")) closePublishDrawer();
         else if (document.getElementById("shortsDrawer").classList.contains("open")) closeShortsDrawer();
         else if (document.getElementById("watchDrawer").classList.contains("open")) closeWatchDrawer();
         else if (document.getElementById("builderDrawer").classList.contains("open")) {
