@@ -1219,6 +1219,7 @@
       let pendingResetCode = "";
       let pendingResetEmail = "";
       let pendingResetExpiresAt = 0;
+      let cachedFirebaseConfig = null;
 
       const broadcastCh = ("BroadcastChannel" in window) ? new BroadcastChannel(SYNC_CHANNEL_NAME) : null;
 
@@ -2274,8 +2275,36 @@
 
       /* ---------- Social Login (Google & Facebook via Firebase Auth) ---------- */
       function getFirebaseConfigObject() {
-        if (C && C.firebaseConfig && C.firebaseConfig.apiKey) return C.firebaseConfig;
-        if (window.GOMUTION_FIREBASE_CONFIG && window.GOMUTION_FIREBASE_CONFIG.apiKey) return window.GOMUTION_FIREBASE_CONFIG;
+        if (cachedFirebaseConfig && cachedFirebaseConfig.apiKey) return cachedFirebaseConfig;
+        if (C && C.firebaseConfig && C.firebaseConfig.apiKey) {
+          cachedFirebaseConfig = C.firebaseConfig;
+          return cachedFirebaseConfig;
+        }
+        if (window.GOMUTION_FIREBASE_CONFIG && window.GOMUTION_FIREBASE_CONFIG.apiKey) {
+          cachedFirebaseConfig = window.GOMUTION_FIREBASE_CONFIG;
+          return cachedFirebaseConfig;
+        }
+        return null;
+      }
+
+      async function ensureFirebaseConfig() {
+        const existing = getFirebaseConfigObject();
+        if (existing) return existing;
+
+        const endpoints = ["/config", "/api/config"];
+        for (const url of endpoints) {
+          try {
+            const res = await fetch(url, { method: "GET", cache: "no-store" });
+            if (!res.ok) continue;
+            const data = await res.json();
+            const cfg = data && (data.firebaseConfig || data.config);
+            if (cfg && cfg.apiKey) {
+              cachedFirebaseConfig = cfg;
+              window.GOMUTION_FIREBASE_CONFIG = cfg;
+              return cachedFirebaseConfig;
+            }
+          } catch (_e) {}
+        }
         return null;
       }
 
@@ -2287,18 +2316,19 @@
           return;
         }
 
-        const fbConfig = getFirebaseConfigObject();
-        if (!window.firebase || !fbConfig) {
-          showTopMessage(`${providerName} sign-in requires your Firebase web config in core.js.`, true);
-          return;
-        }
-
         const activeLabel = providerName === "Facebook" ? el.facebookAuthLabel : el.googleAuthLabel;
         el.googleAuthBtn.disabled = true;
         el.facebookAuthBtn.disabled = true;
         setSafeText(activeLabel, "Connecting...");
 
         try {
+          const fbConfig = await ensureFirebaseConfig();
+          if (!window.firebase || !fbConfig) {
+            throw new Error(
+              `${providerName} sign-in could not load Firebase config from /config. Check FIREBASE_CONFIG in Cloudflare env vars.`
+            );
+          }
+
           if (!firebase.apps || firebase.apps.length === 0) {
             firebase.initializeApp(fbConfig);
           }
@@ -2623,8 +2653,10 @@
             }
 
             const storageKey = existingAccount.id || safeKeyFromEmail(cleanEmail);
+            const hasTypedPass = el.pass.value.length > 0;
+            let usedBiometric = false;
 
-            if (biometricTriggered) {
+            if (biometricTriggered && !hasTypedPass) {
               const linkedBio = await resolveLinkedBiometric(cleanEmail, existingAccount);
               if (!linkedBio || !linkedBio.credentialId) {
                 showTopMessage("Biometric not linked yet. Enter your passcode below.", true);
@@ -2635,7 +2667,12 @@
               if (!existingAccount.biometricCredentialId) {
                 await persistBiometricLink(cleanEmail, storageKey, linkedBio.credentialId, linkedBio.bioHash);
               }
+              usedBiometric = true;
             } else {
+              if (!hasTypedPass) {
+                setFieldError("groupPass", "errPass", "Enter your passcode or enable biometric.");
+                return;
+              }
               const salt = existingAccount.passSalt || "";
               const saltedHash = await hashSaltedPasscode(cleanEmail, salt, el.pass.value);
               const legacyHash = !salt && typeof C.sha256Hex === "function"
@@ -2660,7 +2697,7 @@
               storageKey,
               sessionToken,
               biometricTriggered,
-              biometricTriggered ? "biometric" : "password",
+              usedBiometric ? "biometric" : "password",
               existingAccount,
               false
             );
@@ -2721,7 +2758,7 @@
           pendingResetEmail = targetEmail;
           pendingResetExpiresAt = expiresAt;
 
-          const fbConfig = getFirebaseConfigObject();
+          const fbConfig = await ensureFirebaseConfig();
           if (window.firebase && fbConfig) {
             if (!firebase.apps || firebase.apps.length === 0) firebase.initializeApp(fbConfig);
             await firebase.auth().sendPasswordResetEmail(targetEmail).catch(() => {});
