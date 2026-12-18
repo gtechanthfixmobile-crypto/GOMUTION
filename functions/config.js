@@ -3,8 +3,15 @@ const JSON_HEADERS = {
   "Cache-Control": "no-store",
 };
 
+const BLANK_HEADERS = {
+  "Cache-Control": "no-store",
+};
+
 function parseLooseConfig(rawValue) {
   let cleaned = String(rawValue || "").trim();
+  if (!cleaned) {
+    throw new Error("Empty configuration string.");
+  }
 
   // Extract `{ ... }` if wrapped in a JS declaration like `const cfg = { ... };`
   const firstBrace = cleaned.indexOf("{");
@@ -19,20 +26,33 @@ function parseLooseConfig(rawValue) {
     '$1"$2":'
   );
 
-  return JSON.parse(jsonNormalized);
+  const parsed = JSON.parse(jsonNormalized);
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("Configuration must be a JSON object.");
+  }
+  return parsed;
 }
 
 function getElevenLabsConfig(env) {
-  const raw = env.GOMUTION_ElevenLab_Vioce_Config;
+  const raw =
+    env.GOMUTION_ElevenLab_Vioce_Config ||
+    env.GOMUTION_ELEVENLAB_VOICE_CONFIG ||
+    env.ELEVENLABS_API_KEY;
+
   if (!raw || typeof raw !== "string") return null;
+
   try {
     const parsed = parseLooseConfig(raw);
-    return {
-      apiKey: String(parsed.evenlab_apikey || parsed.apiKey || "").trim(),
-      voiceId: String(parsed.Adam_vioce_id || parsed.voiceId || "QAmlwgbPtjxpk7u98Qs9").trim(),
-    };
+    const apiKey = String(
+      parsed.evenlab_apikey || parsed.elevenlab_apikey || parsed.apiKey || parsed.api_key || ""
+    ).trim();
+    const voiceId = String(
+      parsed.Adam_vioce_id || parsed.adam_voice_id || parsed.voiceId || parsed.voice_id || "QAmlwgbPtjxpk7u98Qs9"
+    ).trim();
+
+    if (!apiKey) return null;
+    return { apiKey, voiceId };
   } catch (_err) {
-    // Fallback if stored as just the raw sk_... API key string
     const trimmed = raw.trim();
     if (trimmed.startsWith("sk_")) {
       return {
@@ -44,7 +64,31 @@ function getElevenLabsConfig(env) {
   }
 }
 
+function isAuthorizedInternalConfigRequest(request) {
+  const reqHeader = request.headers.get("X-Gomution-Auth-Request");
+  if (reqHeader !== "gomution-auth-v1") {
+    return false;
+  }
+
+  const origin = request.headers.get("Origin") || "";
+  const referer = request.headers.get("Referer") || "";
+  const reqUrl = new URL(request.url);
+  const expectedOrigin = reqUrl.origin;
+
+  const originMatches = !origin || origin === expectedOrigin;
+  const refererMatches = !referer || referer.startsWith(expectedOrigin);
+  return originMatches && refererMatches;
+}
+
 export async function onRequestGet(context) {
+  // If someone visits /config directly in a browser without the app header, return blank
+  if (!isAuthorizedInternalConfigRequest(context.request)) {
+    return new Response(null, {
+      status: 204,
+      headers: BLANK_HEADERS,
+    });
+  }
+
   const rawFirebase = context.env.FIREBASE_Config || context.env.FIREBASE_CONFIG;
   const hasGroqKey = Boolean(
     typeof context.env.GROQ_API_KEY === "string" && context.env.GROQ_API_KEY.trim()
@@ -73,6 +117,19 @@ export async function onRequestGet(context) {
         ok: false,
         error: "Could not parse FIREBASE_Config into JSON.",
         details: err.message,
+        groqConfigured: hasGroqKey,
+        elevenLabsConfigured: hasElevenKey,
+      }),
+      { status: 400, headers: JSON_HEADERS }
+    );
+  }
+
+  // Guard against accidentally storing ElevenLabs fields inside FIREBASE_Config
+  if (parsedConfig.evenlab_apikey && !parsedConfig.projectId && !parsedConfig.authDomain) {
+    return new Response(
+      JSON.stringify({
+        ok: false,
+        error: "FIREBASE_Config contains ElevenLabs keys instead of Firebase web config.",
         groqConfigured: hasGroqKey,
         elevenLabsConfigured: hasElevenKey,
       }),
