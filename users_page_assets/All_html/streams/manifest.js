@@ -1,16 +1,16 @@
 /**
  * GOMUTION — manifest.js
- * Cycling User Connection (TDM subscription rotation), offline disconnect guard,
- * per-user namespace isolation (6.6 MB cap), and IndexedDB delta replay.
+ * Dynamic /config loader + Cycling User Connection (TDM rotation),
+ * offline disconnect guard, per-user space cap (6.6 MB), and IndexedDB replay.
  */
 
 const DEFAULT_CONFIG = Object.freeze({
-  databaseURL: "https://YOUR-PROJECT-ID.firebaseio.com",
-  userKey: "gomution_user_precious_ifeanyichukwu_godfrey",
-  quotaLimitBytes: Math.floor(6.6 * 1024 * 1024), // 6.6 MB real/local info cap
-  maxConcurrentSockets: 80, // Safe headroom under 100 RTDB free-tier cap
-  slotDurationMs: 12000, // Time-division slot per active user cohort
-  cohortCount: 3, // e.g., 3 cohorts -> ~300 users rotated in windows
+  configEndpoint: "/config",
+  authHeaderValue: "gomution-auth-v1",
+  userKey: "gomution_active_user",
+  quotaLimitBytes: Math.floor(6.6 * 1024 * 1024),
+  slotDurationMs: 12000,
+  cohortCount: 3,
   dbName: "gomution_manifest_db",
   queueStore: "delta_queue",
   paths: Object.freeze({
@@ -21,12 +21,30 @@ const DEFAULT_CONFIG = Object.freeze({
   })
 });
 
+function resolveDatabaseUrl(firebaseConfig = {}) {
+  if (typeof firebaseConfig.databaseURL === "string" && firebaseConfig.databaseURL.trim()) {
+    return firebaseConfig.databaseURL.trim().replace(/\/+$/, "");
+  }
+  if (typeof firebaseConfig.projectId === "string" && firebaseConfig.projectId.trim()) {
+    return `https://${firebaseConfig.projectId.trim()}-default-rtdb.firebaseio.com`;
+  }
+  return "";
+}
+
 export class GomutionManifestController {
   constructor(options = {}) {
     this.cfg = {
       ...DEFAULT_CONFIG,
       ...options,
       paths: { ...DEFAULT_CONFIG.paths, ...(options.paths || {}) }
+    };
+
+    this.firebaseConfig = null;
+    this.databaseURL = "";
+    this.capabilities = {
+      provider: "groq",
+      groqConfigured: false,
+      elevenLabsConfigured: false
     };
 
     this.state = {
@@ -61,11 +79,50 @@ export class GomutionManifestController {
       online: this.state.online,
       activeSocket: this.state.activeSocket,
       activePath: this.state.activePath,
-      cohortIndex: this.state.cohortIndex
+      cohortIndex: this.state.cohortIndex,
+      hasFirebaseConfig: Boolean(this.firebaseConfig),
+      capabilities: { ...this.capabilities }
     };
   }
 
-  // Deterministic cohort assignment (0 .. cohortCount - 1)
+  setUserKey(userKey) {
+    if (typeof userKey === "string" && userKey.trim()) {
+      this.cfg.userKey = userKey.trim();
+      this._emit("user_key_updated", { userKey: this.cfg.userKey });
+    }
+  }
+
+  async loadRemoteConfig(signal = null) {
+    const res = await fetch(this.cfg.configEndpoint, {
+      method: "GET",
+      cache: "no-store",
+      signal,
+      headers: {
+        "X-Gomution-Auth-Request": this.cfg.authHeaderValue
+      }
+    });
+
+    if (res.status === 204) {
+      throw new Error("Config endpoint rejected request header.");
+    }
+
+    const data = await res.json();
+    if (!res.ok || !data?.ok || !data?.firebaseConfig) {
+      throw new Error(data?.error || `Config fetch failed (${res.status}).`);
+    }
+
+    this.firebaseConfig = data.firebaseConfig;
+    this.databaseURL = resolveDatabaseUrl(data.firebaseConfig);
+    this.capabilities = {
+      provider: data.provider || "groq",
+      groqConfigured: Boolean(data.groqConfigured),
+      elevenLabsConfigured: Boolean(data.elevenLabsConfigured)
+    };
+
+    this._emit("config_loaded", { capabilities: { ...this.capabilities } });
+    return this.firebaseConfig;
+  }
+
   getUserCohort(userKey = this.cfg.userKey) {
     let hash = 0;
     for (let i = 0; i < userKey.length; i++) {
@@ -74,7 +131,6 @@ export class GomutionManifestController {
     return hash % this.cfg.cohortCount;
   }
 
-  // User-space storage quota guard (6.6 MB budget)
   readUserSpace() {
     try {
       const raw = localStorage.getItem(this.cfg.userKey);
@@ -105,7 +161,6 @@ export class GomutionManifestController {
     }
   }
 
-  // IndexedDB offline delta queue
   _openDB() {
     return new Promise((resolve, reject) => {
       const req = indexedDB.open(this.cfg.dbName, 1);
@@ -136,11 +191,10 @@ export class GomutionManifestController {
       tx.oncomplete = resolve;
       tx.onerror = () => reject(tx.error);
     });
-    this._emit("delta_queued", entry);
+    this._emit("delta_queued", { id: entry.id, path: entry.path, action: entry.action });
     return entry.id;
   }
 
-  // Disconnect live stream immediately on offline / hidden tab
   disconnectStream(reason = "offline") {
     if (this.state.socketAbort) {
       this.state.socketAbort.abort();
@@ -151,7 +205,19 @@ export class GomutionManifestController {
     this._emit("stream_disconnected", { reason });
   }
 
-  // Time-division multiplexed SSE/REST cycle for a single stream path
+  async _fetchRestSnapshot(path, signal = null) {
+    if (!this.databaseURL) {
+      await this.loadRemoteConfig(signal);
+    }
+    if (!this.databaseURL) {
+      throw new Error("Database URL unavailable from config.");
+    }
+    const url = `${this.databaseURL}/${path}.json`;
+    const res = await fetch(url, { signal, cache: "no-store" });
+    if (!res.ok) throw new Error(`RTDB HTTP ${res.status}`);
+    return res.json();
+  }
+
   async _pullCycle(path) {
     if (!this.state.online || document.hidden) {
       this.disconnectStream(document.hidden ? "hidden" : "offline");
@@ -161,7 +227,6 @@ export class GomutionManifestController {
     const userCohort = this.getUserCohort();
     const isMySlot = this.state.cohortIndex === userCohort;
 
-    // Non-active cohorts stay off live sockets and use lightweight cached/REST reads
     if (!isMySlot) {
       this.disconnectStream("cohort_idle");
       return this._fetchRestSnapshot(path);
@@ -193,14 +258,6 @@ export class GomutionManifestController {
     }
   }
 
-  async _fetchRestSnapshot(path, signal = null) {
-    const url = `${this.cfg.databaseURL}/${path}.json`;
-    const res = await fetch(url, { signal, cache: "no-store" });
-    if (!res.ok) throw new Error(`RTDB HTTP ${res.status}`);
-    return res.json();
-  }
-
-  // Replay queued deltas when back online
   async replayQueue(pushFn) {
     if (!this.state.online || typeof pushFn !== "function") return 0;
     const db = await this._openDB();
@@ -211,8 +268,9 @@ export class GomutionManifestController {
       req.onerror = () => reject(req.error);
     });
 
+    const scoped = entries.filter((e) => e.userKey === this.cfg.userKey);
     let sent = 0;
-    for (const entry of entries) {
+    for (const entry of scoped) {
       if (!this.state.online) break;
       try {
         await pushFn(entry);
@@ -223,12 +281,20 @@ export class GomutionManifestController {
         break;
       }
     }
-    this._emit("queue_replayed", { sent, remaining: entries.length - sent });
+    this._emit("queue_replayed", { sent, remaining: scoped.length - sent });
     return sent;
   }
 
-  startCycling(path = this.cfg.paths.videos, pushFn = null) {
+  async startCycling(path = this.cfg.paths.videos, pushFn = null) {
     this.stopCycling();
+    if (!this.firebaseConfig && this.state.online) {
+      try {
+        await this.loadRemoteConfig();
+      } catch (err) {
+        this._emit("config_error", { error: err.message });
+      }
+    }
+
     const tick = async () => {
       if (this.state.online && pushFn) {
         await this.replayQueue(pushFn);
