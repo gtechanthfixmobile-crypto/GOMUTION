@@ -80,8 +80,17 @@ function isAuthorizedInternalConfigRequest(request) {
   return originMatches && refererMatches;
 }
 
+function getActiveAiProvider(env, payload = {}) {
+  // Active for now: Groq. Reserved hook for future Genius HGMA rollout.
+  const requested = String(payload.provider || "").trim().toLowerCase();
+  if (requested === "genius_hgma" && env.GENIUS_HGMA_API_KEY) {
+    return "genius_hgma";
+  }
+  return "groq";
+}
+
 export async function onRequestGet(context) {
-  // If someone visits /config directly in a browser without the app header, return blank
+  // Block direct browser visits without the internal app header
   if (!isAuthorizedInternalConfigRequest(context.request)) {
     return new Response(null, {
       status: 204,
@@ -101,6 +110,7 @@ export async function onRequestGet(context) {
       JSON.stringify({
         ok: false,
         error: "FIREBASE_Config environment variable is not set.",
+        provider: "groq",
         groqConfigured: hasGroqKey,
         elevenLabsConfigured: hasElevenKey,
       }),
@@ -117,6 +127,7 @@ export async function onRequestGet(context) {
         ok: false,
         error: "Could not parse FIREBASE_Config into JSON.",
         details: err.message,
+        provider: "groq",
         groqConfigured: hasGroqKey,
         elevenLabsConfigured: hasElevenKey,
       }),
@@ -124,12 +135,12 @@ export async function onRequestGet(context) {
     );
   }
 
-  // Guard against accidentally storing ElevenLabs fields inside FIREBASE_Config
   if (parsedConfig.evenlab_apikey && !parsedConfig.projectId && !parsedConfig.authDomain) {
     return new Response(
       JSON.stringify({
         ok: false,
         error: "FIREBASE_Config contains ElevenLabs keys instead of Firebase web config.",
+        provider: "groq",
         groqConfigured: hasGroqKey,
         elevenLabsConfigured: hasElevenKey,
       }),
@@ -137,9 +148,11 @@ export async function onRequestGet(context) {
     );
   }
 
+  // Only return public Firebase client config + capability flags (never raw secret keys)
   return new Response(
     JSON.stringify({
       ok: true,
+      provider: "groq",
       firebaseConfig: parsedConfig,
       groqConfigured: hasGroqKey,
       elevenLabsConfigured: hasElevenKey,
@@ -161,7 +174,7 @@ export async function onRequestPost(context) {
 
   const action = payload.action || (Array.isArray(payload.messages) ? "chat" : "tts");
 
-  // --- 1. ElevenLabs Adam Voice (TTS) ---
+  // --- 1. ElevenLabs TTS (server-side only) ---
   if (action === "tts") {
     const elevenCfg = getElevenLabsConfig(context.env);
     if (!elevenCfg || !elevenCfg.apiKey) {
@@ -232,7 +245,15 @@ export async function onRequestPost(context) {
     }
   }
 
-  // --- 2. Groq AI Chat ---
+  // --- 2. AI Chat (Groq active; Genius HGMA deferred) ---
+  const provider = getActiveAiProvider(context.env, payload);
+  if (provider !== "groq") {
+    return new Response(
+      JSON.stringify({ ok: false, error: "Genius HGMA routing is not enabled in this release." }),
+      { status: 503, headers: JSON_HEADERS }
+    );
+  }
+
   const groqApiKey =
     typeof context.env.GROQ_API_KEY === "string" ? context.env.GROQ_API_KEY.trim() : "";
 
