@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>GOMUTION — Feed Normal</title>
   <link rel="stylesheet" href="../All_css/global.css" onerror="this.remove()" />
-  <!-- Live Icons from CDN (Lucide) -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <style>
     :root {
@@ -41,13 +40,12 @@
       min-height: 100dvh;
     }
 
-    /* Unified Top Navigation Bar (Bottom bar removed) */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
       backdrop-filter: blur(14px);
-      background: rgba(11, 14, 20, 0.9);
+      background: rgba(11, 14, 20, 0.92);
       border-bottom: 1px solid var(--border);
       padding: 10px 14px;
       display: grid;
@@ -81,34 +79,36 @@
       box-shadow: 0 0 12px var(--accent);
     }
 
-    .primary-nav {
+    .primary-nav, .quick-actions {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .nav-pill {
+    .nav-pill, .top-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       text-decoration: none;
+      cursor: pointer;
       transition: color 180ms var(--ease), border-color 180ms var(--ease), background 180ms var(--ease);
     }
 
-    .nav-pill.active, .nav-pill:hover {
+    .nav-pill.active, .nav-pill:hover, .top-chip:hover, .top-chip.active {
       color: var(--ink);
-      border-color: rgba(56, 189, 248, 0.45);
+      border-color: rgba(56, 189, 248, 0.5);
       background: var(--surface-2);
     }
 
-    .nav-pill svg { width: 15px; height: 15px; }
+    .nav-pill svg, .top-chip svg { width: 14px; height: 14px; }
 
     .tabs-row {
       display: flex;
@@ -156,6 +156,32 @@
       transition: transform 240ms var(--ease), width 240ms var(--ease);
     }
 
+    .header-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 140ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .icon-btn svg { width: 14px; height: 14px; }
+    .icon-btn.active { border-color: rgba(56, 189, 248, 0.6); color: var(--accent); }
+    .icon-btn:active { transform: scale(0.96); }
+
     /* Animated 3-dot Menu Trigger (Rotates into X) */
     .dots-btn {
       position: relative;
@@ -194,25 +220,15 @@
       transition: transform 260ms var(--ease), width 260ms var(--ease), height 260ms var(--ease), opacity 180ms var(--ease);
     }
 
-    .dots-btn[aria-expanded="true"] .dots-icon {
-      transform: rotate(90deg);
-    }
-
+    .dots-btn[aria-expanded="true"] .dots-icon { transform: rotate(90deg); }
     .dots-btn[aria-expanded="true"] .dots-icon span:nth-child(1) {
-      width: 16px;
-      height: 2px;
-      transform: translateY(5px) rotate(45deg);
+      width: 16px; height: 2px; transform: translateY(5px) rotate(45deg);
     }
-
     .dots-btn[aria-expanded="true"] .dots-icon span:nth-child(2) {
-      opacity: 0;
-      transform: scale(0);
+      opacity: 0; transform: scale(0);
     }
-
     .dots-btn[aria-expanded="true"] .dots-icon span:nth-child(3) {
-      width: 16px;
-      height: 2px;
-      transform: translateY(-5px) rotate(-45deg);
+      width: 16px; height: 2px; transform: translateY(-5px) rotate(-45deg);
     }
 
     .search-wrap {
@@ -258,7 +274,6 @@
       transform: translateX(0);
     }
 
-    /* Status Strip */
     .status-strip {
       max-width: 780px;
       margin: 12px auto 0;
@@ -285,12 +300,11 @@
     .pill.warn { border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
     .pill.offline { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
 
-    /* Three-Dot Action Menu (5 Core Controls) */
-    .action-menu {
+    .action-menu, .user-menu {
       position: fixed;
-      top: 108px;
+      top: 126px;
       right: 14px;
-      width: min(320px, calc(100vw - 28px));
+      width: min(330px, calc(100vw - 28px));
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -301,9 +315,10 @@
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
     }
 
-    .action-menu.open { display: grid; }
+    .user-menu { right: 64px; }
+    .action-menu.open, .user-menu.open { display: grid; }
 
-    .menu-action, .menu-select-row {
+    .menu-action, .menu-link, .menu-select-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -313,7 +328,8 @@
       color: var(--ink);
       background: var(--surface-2);
       border: 0;
-      font-size: 0.85rem;
+      text-decoration: none;
+      font-size: 0.84rem;
       cursor: pointer;
     }
 
@@ -328,10 +344,9 @@
       font-size: 0.8rem;
     }
 
-    /* Feed & Skeletons */
     .feed {
       max-width: 780px;
-      margin: 12px auto 80px;
+      margin: 12px auto 96px;
       padding: 0 14px;
       display: grid;
       gap: 14px;
@@ -358,7 +373,6 @@
       padding: 14px;
       display: grid;
       gap: 10px;
-      transition: border-color 180ms var(--ease);
     }
 
     .card-head {
@@ -373,7 +387,6 @@
     .card-title { margin: 0; font-size: 1.02rem; }
     .card-body { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
 
-    /* Custom Video Player Holder (Native Controls Stripped) */
     .player-shell {
       position: relative;
       width: 100%;
@@ -403,17 +416,8 @@
       transition: opacity 260ms var(--ease), transform 260ms var(--ease);
     }
 
-    .heart-burst.show {
-      opacity: 1;
-      transform: scale(1.15);
-    }
-
-    .heart-burst svg {
-      width: 64px;
-      height: 64px;
-      color: #f43f5e;
-      filter: drop-shadow(0 8px 20px rgba(244, 63, 94, 0.55));
-    }
+    .heart-burst.show { opacity: 1; transform: scale(1.15); }
+    .heart-burst svg { width: 64px; height: 64px; color: #f43f5e; }
 
     .player-controls {
       position: absolute;
@@ -424,8 +428,6 @@
       background: linear-gradient(transparent, rgba(0, 0, 0, 0.86));
       display: grid;
       gap: 8px;
-      opacity: 1;
-      transition: opacity 200ms var(--ease);
     }
 
     .player-row {
@@ -451,45 +453,10 @@
     }
 
     .ctrl-btn svg { width: 14px; height: 14px; }
+    .ctrl-slider { width: 72px; accent-color: var(--accent); cursor: pointer; }
+    .seek-bar { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
-    .ctrl-slider {
-      width: 72px;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .seek-bar {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--ink);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 140ms var(--ease), border-color 160ms var(--ease);
-    }
-
-    .icon-btn svg { width: 14px; height: 14px; }
-    .icon-btn.active { border-color: rgba(56, 189, 248, 0.6); color: var(--accent); }
-    .icon-btn:active { transform: scale(0.96); }
-
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .comment-form { display: flex; gap: 8px; }
 
     .comment-input {
@@ -503,7 +470,6 @@
     }
 
     .comments-list { display: grid; gap: 6px; font-size: 0.82rem; color: var(--muted); }
-
     .comment-item {
       display: flex;
       justify-content: space-between;
@@ -513,23 +479,41 @@
       background: var(--surface-2);
     }
 
-    .telemetry-modal {
+    .gomo-bubble {
       position: fixed;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: min(440px, calc(100vw - 28px));
+      right: 16px;
+      bottom: 18px;
+      z-index: 55;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.35);
+    }
+
+    .gomo-drawer, .telemetry-modal {
+      position: fixed;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
-      z-index: 80;
+      padding: 12px;
       display: none;
-      gap: 10px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      gap: 8px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
     }
 
-    .telemetry-modal.open { display: grid; }
+    .gomo-drawer { right: 16px; bottom: 72px; width: min(360px, calc(100vw - 32px)); z-index: 65; }
+    .telemetry-modal { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(440px, calc(100vw - 28px)); z-index: 80; }
+    .gomo-drawer.open, .telemetry-modal.open { display: grid; }
+    .gomo-log { max-height: 180px; overflow: auto; display: grid; gap: 6px; font-size: 0.83rem; }
+
     .telemetry-pre {
       margin: 0;
       padding: 10px;
@@ -550,18 +534,20 @@
         <span>GOMUTION</span>
       </a>
 
-      <!-- Only Primary Nav: Home, Shorts, You (Profile) -->
+      <!-- Only Primary Nav: Home, Shorts, You -->
       <nav class="primary-nav" aria-label="Primary navigation">
-        <a class="nav-pill active" href="./feed-normal.html">
-          <i data-lucide="home"></i><span>Home</span>
-        </a>
-        <a class="nav-pill" href="./short-stream.html">
-          <i data-lucide="clapperboard"></i><span>Shorts</span>
-        </a>
-        <a class="nav-pill" href="./profile-webpage.html">
-          <i data-lucide="user"></i><span>You</span>
-        </a>
+        <a class="nav-pill active" href="./feed-normal.html"><i data-lucide="home"></i><span>Home</span></a>
+        <a class="nav-pill" href="./short-stream.html"><i data-lucide="clapperboard"></i><span>Shorts</span></a>
+        <a class="nav-pill" href="./profile-webpage.html"><i data-lucide="user"></i><span>You</span></a>
       </nav>
+
+      <!-- Top-aligned quick actions (Follow, Like, DM, Add) -->
+      <div class="quick-actions" aria-label="Quick actions">
+        <button class="top-chip" id="topFollowBtn" type="button"><i data-lucide="user-plus"></i><span>Follow</span></button>
+        <button class="top-chip" id="topLikeBtn" type="button"><i data-lucide="heart"></i><span>Like</span></button>
+        <a class="top-chip" href="../chat.html"><i data-lucide="message-circle"></i><span>DM</span></a>
+        <a class="top-chip" href="./studio.html"><i data-lucide="plus"></i><span>Add</span></a>
+      </div>
     </div>
 
     <div class="tabs-row">
@@ -572,9 +558,12 @@
         <button class="tab-btn" role="tab" data-tab="photo" aria-selected="false">Photo</button>
       </nav>
 
-      <button class="dots-btn" id="dotsMenuBtn" type="button" aria-expanded="false" aria-controls="actionMenu" aria-label="Stream options">
-        <span class="dots-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-      </button>
+      <div class="header-controls">
+        <button class="icon-btn" id="menuToggleBtn" type="button" aria-expanded="false" aria-controls="userMenu">Menu</button>
+        <button class="dots-btn" id="dotsMenuBtn" type="button" aria-expanded="false" aria-controls="actionMenu" aria-label="Stream options">
+          <span class="dots-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
     </div>
 
     <div class="search-wrap" id="searchWrap">
@@ -585,15 +574,32 @@
 
   <section class="status-strip" aria-live="polite">
     <span class="pill" id="netPill">Online</span>
-    <span class="pill" id="syncPill">Sync: Idle</span>
+    <span class="pill" id="syncPill">Sync: Cache</span>
     <span class="pill" id="qualityPill">Quality: Auto</span>
     <span class="pill" id="queuePill">Queue: 0</span>
+    <span class="pill" id="telemetryPill">Stream: Idle</span>
   </section>
+
+  <!-- Restored User Menu -->
+  <aside class="user-menu" id="userMenu" aria-label="Account menu">
+    <div style="font-size:0.82rem;color:var(--muted);padding:2px 4px;">
+      Signed in: <strong id="userHandle">@gomo</strong>
+    </div>
+    <button class="menu-action" id="toggleRoleBtn" type="button">
+      <span>Toggle Status</span>
+      <span id="roleBadgeText">Student</span>
+    </button>
+    <a class="menu-link" href="../chat.html">Messages</a>
+    <a class="menu-link" href="../../gomoai.html">Ask AI (gomo.ai)</a>
+    <a class="menu-link" href="./studio.html">Studio &amp; Uploads</a>
+    <a class="menu-link" href="./settings.html">Stream Settings</a>
+    <a class="menu-link" href="../auth.html">Switch Account</a>
+  </aside>
 
   <!-- 5-Control Animated Three-Dot Menu -->
   <aside class="action-menu" id="actionMenu" aria-label="Feed controls">
     <div class="menu-select-row">
-      <span><i data-lucide="sliders" style="width:14px;height:14px;vertical-align:middle;margin-right:6px;"></i>Quality Switcher</span>
+      <span>Quality Switcher</span>
       <select class="menu-select" id="qualitySelect">
         <option value="auto">Auto</option>
         <option value="1080p">1080p HD</option>
@@ -624,6 +630,22 @@
     <div class="skeleton-card" aria-hidden="true"></div>
   </main>
 
+  <button class="gomo-bubble" id="gomoBubbleBtn" type="button" aria-expanded="false" aria-controls="gomoDrawer">
+    <i data-lucide="sparkles" style="width:15px;height:15px;"></i><span>Gomo AI</span>
+  </button>
+
+  <section class="gomo-drawer" id="gomoDrawer" aria-label="Gomo AI Assistant">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>Gomo AI Bridge</strong>
+      <button class="icon-btn" id="gomoAbortBtn" type="button">Cancel</button>
+    </div>
+    <div class="gomo-log" id="gomoLog"></div>
+    <form class="comment-form" id="gomoForm">
+      <input class="comment-input" id="gomoPrompt" type="text" placeholder="Ask about feed, circuits, or RTDB..." />
+      <button class="icon-btn" type="submit">Send</button>
+    </form>
+  </section>
+
   <section class="telemetry-modal" id="telemetryModal" aria-label="Stream Telemetry">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <strong>Live Stream Telemetry</strong>
@@ -642,7 +664,7 @@
     import { streamState } from "./streamState.js";
 
     const USER_KEY = authState.getActiveUserKey?.() || "gomution_active_user";
-    const CACHE_KEY = `${USER_KEY}_feed_cache_v2`;
+    const CACHE_KEY = `${USER_KEY}_feed_cache_v3`;
     const DEFAULT_ITEMS = [
       {
         id: "vid-1",
@@ -656,6 +678,18 @@
         views: 0,
         likes: 0,
         comments: []
+      },
+      {
+        id: "img-2",
+        type: "photo",
+        tab: "photo",
+        author: "Go Motion",
+        title: "Cut PVC Chassis — Dual DC Motor Mount",
+        body: "Lightweight steering linkage prototype before telemetry wiring.",
+        media: "../../uploaded_asset/pvc-chassis.jpg",
+        views: 0,
+        likes: 0,
+        comments: []
       }
     ];
 
@@ -663,7 +697,9 @@
       tab: (location.hash || "#explore").replace("#", "") || "explore",
       query: "",
       quality: "auto",
+      role: authState.getActiveRole?.() || "Student",
       savedOnly: false,
+      followingActive: false,
       savedIds: new Set(),
       mutedCreators: new Set(),
       lastCommentAt: 0,
@@ -673,6 +709,11 @@
     const els = {
       tabs: [...document.querySelectorAll(".tab-btn")],
       indicator: document.getElementById("tabIndicator"),
+      menuToggle: document.getElementById("menuToggleBtn"),
+      userMenu: document.getElementById("userMenu"),
+      userHandle: document.getElementById("userHandle"),
+      toggleRole: document.getElementById("toggleRoleBtn"),
+      roleBadgeText: document.getElementById("roleBadgeText"),
       dotsBtn: document.getElementById("dotsMenuBtn"),
       actionMenu: document.getElementById("actionMenu"),
       qualitySelect: document.getElementById("qualitySelect"),
@@ -680,13 +721,29 @@
       netPill: document.getElementById("netPill"),
       syncPill: document.getElementById("syncPill"),
       queuePill: document.getElementById("queuePill"),
+      telemetryPill: document.getElementById("telemetryPill"),
       searchWrap: document.getElementById("searchWrap"),
       searchInput: document.getElementById("searchInput"),
       searchSubmit: document.getElementById("searchSubmitBtn"),
       feed: document.getElementById("feedContainer"),
+      gomoBubble: document.getElementById("gomoBubbleBtn"),
+      gomoDrawer: document.getElementById("gomoDrawer"),
+      gomoForm: document.getElementById("gomoForm"),
+      gomoPrompt: document.getElementById("gomoPrompt"),
+      gomoLog: document.getElementById("gomoLog"),
+      gomoAbort: document.getElementById("gomoAbortBtn"),
       telemetryModal: document.getElementById("telemetryModal"),
       telemetryPre: document.getElementById("telemetryPre")
     };
+
+    let aiBridgeModule = null;
+    async function getAiBridge() {
+      if (!aiBridgeModule) {
+        const mod = await import("./aiBridge.js");
+        aiBridgeModule = mod.aiBridge;
+      }
+      return aiBridgeModule;
+    }
 
     const escapeHtml = (s) =>
       String(s ?? "")
@@ -699,6 +756,11 @@
     const formatTime = (ts) =>
       ts ? new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "just now";
 
+    function shouldSaveData() {
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      return Boolean(conn && (conn.saveData || /2g/.test(conn.effectiveType || "")));
+    }
+
     function loadCacheSync() {
       try {
         const raw = localStorage.getItem(CACHE_KEY);
@@ -708,6 +770,7 @@
           state.savedIds = new Set(parsed.savedIds || []);
           state.mutedCreators = new Set(parsed.mutedCreators || []);
           state.quality = parsed.quality || "auto";
+          state.role = parsed.role || state.role;
           return;
         }
       } catch (_) {}
@@ -722,10 +785,16 @@
             items: state.items,
             savedIds: [...state.savedIds],
             mutedCreators: [...state.mutedCreators],
-            quality: state.quality
+            quality: state.quality,
+            role: state.role
           })
         );
       } catch (_) {}
+    }
+
+    function syncTelemetry() {
+      const snap = streamState.getSnapshot?.() || {};
+      els.telemetryPill.textContent = `Stream: ${snap.activeId ? `Playing ${snap.activeId}` : "Idle"}`;
     }
 
     function positionIndicator() {
@@ -743,7 +812,7 @@
       renderFeed();
     }
 
-    // Debounced IntersectionObserver (prevents CPU thrash while scrolling)
+    // Debounced IntersectionObserver + Auto-pause offscreen
     let observeTimer = null;
     const mediaObserver = new IntersectionObserver(
       (entries) => {
@@ -753,16 +822,28 @@
             const card = entry.target;
             const video = card.querySelector("video");
             if (!video) continue;
-            if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
-              streamPlayer.play(card.dataset.id, video);
+            const id = card.dataset.id;
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.6 && !shouldSaveData()) {
+              streamPlayer.play(id, video);
+              streamState.setActive?.(id);
+              syncPlayIcon(card, true);
+              syncTelemetry();
             } else {
-              streamPlayer.pause(card.dataset.id, video);
+              streamPlayer.pause(id, video);
+              syncPlayIcon(card, false);
             }
           }
         }, 120);
       },
       { threshold: [0.2, 0.6] }
     );
+
+    function syncPlayIcon(card, playing) {
+      const btn = card?.querySelector('[data-pctrl="toggle"] i');
+      if (!btn) return;
+      btn.setAttribute("data-lucide", playing ? "pause" : "play");
+      if (window.lucide?.createIcons) window.lucide.createIcons();
+    }
 
     function renderFeed() {
       const q = state.query.trim().toLowerCase();
@@ -786,6 +867,7 @@
         return;
       }
 
+      const saveData = shouldSaveData();
       for (const item of visible) {
         const card = document.createElement("article");
         card.className = "card";
@@ -793,7 +875,7 @@
 
         const isSaved = state.savedIds.has(item.id);
         const mediaHtml = item.media
-          ? item.type === "video"
+          ? item.type === "video" && !saveData
             ? `
               <div class="player-shell" data-player-id="${escapeHtml(item.id)}">
                 <video src="${escapeHtml(item.media)}" poster="${escapeHtml(item.poster || "")}" playsinline preload="metadata"></video>
@@ -850,6 +932,16 @@
           </form>
         `;
 
+        const video = card.querySelector("video");
+        if (video) {
+          video.addEventListener("timeupdate", () => {
+            const seek = card.querySelector(".seek-bar");
+            if (seek && video.duration) {
+              seek.value = String((video.currentTime / video.duration) * 100);
+            }
+          });
+        }
+
         els.feed.appendChild(card);
         mediaObserver.observe(card);
         cacheManager.preloadMedia?.(item.media);
@@ -858,18 +950,24 @@
       if (window.lucide?.createIcons) window.lucide.createIcons();
     }
 
-    // Custom Video Player Controls + Double-Tap to Like
+    // Custom Player + Double-Tap to Like
     let lastTapAt = 0;
     els.feed.addEventListener("click", async (e) => {
       const shell = e.target.closest(".player-shell");
       const pctrl = e.target.closest("[data-pctrl]");
       if (shell && pctrl) {
         const video = shell.querySelector("video");
+        const card = shell.closest(".card");
         if (!video) return;
         const type = pctrl.dataset.pctrl;
         if (type === "toggle") {
-          if (video.paused) streamPlayer.play(shell.dataset.playerId, video);
-          else streamPlayer.pause(shell.dataset.playerId, video);
+          if (video.paused) {
+            streamPlayer.play(shell.dataset.playerId, video);
+            syncPlayIcon(card, true);
+          } else {
+            streamPlayer.pause(shell.dataset.playerId, video);
+            syncPlayIcon(card, false);
+          }
         } else if (type === "mute") {
           video.muted = !video.muted;
         } else if (type === "fullscreen") {
@@ -936,7 +1034,9 @@
       item.likes = Number(item.likes || 0) + 1;
       saveCacheSync();
       renderFeed();
-      await services.enqueueDelta?.({ type: "like", id, userKey: USER_KEY, at: Date.now() });
+      if (USER_KEY) {
+        await services.enqueueDelta?.({ type: "like", id, userKey: USER_KEY, at: Date.now() });
+      }
       const count = await services.getQueueCount?.();
       els.queuePill.textContent = `Queue: ${Number(count || 0)}`;
     }
@@ -960,15 +1060,46 @@
       input.value = "";
       saveCacheSync();
       renderFeed();
-      await services.enqueueDelta?.({ type: "comment", id, text, userKey: USER_KEY, at: now });
+      if (USER_KEY) {
+        await services.enqueueDelta?.({ type: "comment", id, text, userKey: USER_KEY, at: now });
+      }
       const count = await services.getQueueCount?.();
       els.queuePill.textContent = `Queue: ${Number(count || 0)}`;
     });
 
-    // Animated 3-Dot Menu & 5 Controls
+    // Top Quick Actions
+    const topFollowBtn = document.getElementById("topFollowBtn");
+    topFollowBtn.addEventListener("click", () => {
+      state.followingActive = !state.followingActive;
+      topFollowBtn.classList.toggle("active", state.followingActive);
+      topFollowBtn.querySelector("span").textContent = state.followingActive ? "Following" : "Follow";
+    });
+
+    document.getElementById("topLikeBtn").addEventListener("click", async () => {
+      const activeId = streamState.getSnapshot?.().activeId || state.items[0]?.id;
+      if (activeId) await handleLike(activeId);
+    });
+
+    // Menus
+    els.menuToggle.addEventListener("click", () => {
+      els.actionMenu.classList.remove("open");
+      els.dotsBtn.setAttribute("aria-expanded", "false");
+      const open = els.userMenu.classList.toggle("open");
+      els.menuToggle.setAttribute("aria-expanded", String(open));
+    });
+
     els.dotsBtn.addEventListener("click", () => {
+      els.userMenu.classList.remove("open");
+      els.menuToggle.setAttribute("aria-expanded", "false");
       const open = els.actionMenu.classList.toggle("open");
       els.dotsBtn.setAttribute("aria-expanded", String(open));
+    });
+
+    els.toggleRole.addEventListener("click", () => {
+      state.role = state.role === "Student" ? "Professional" : "Student";
+      authState.setActiveRole?.(state.role);
+      els.roleBadgeText.textContent = state.role;
+      saveCacheSync();
     });
 
     els.qualitySelect.addEventListener("change", () => {
@@ -986,7 +1117,7 @@
 
     document.getElementById("reportActiveBtn").addEventListener("click", async () => {
       const activeId = streamState.getSnapshot?.().activeId || state.items[0]?.id;
-      if (activeId) {
+      if (activeId && USER_KEY) {
         await services.enqueueDelta?.({ type: "report", id: activeId, userKey: USER_KEY, at: Date.now() });
       }
       els.syncPill.textContent = `Flagged: ${activeId || "item"}`;
@@ -1021,6 +1152,45 @@
       els.telemetryModal.classList.remove("open");
     });
 
+    // Gomo AI Drawer (Lazy-loaded bridge)
+    els.gomoBubble.addEventListener("click", () => {
+      const open = els.gomoDrawer.classList.toggle("open");
+      els.gomoBubble.setAttribute("aria-expanded", String(open));
+    });
+
+    els.gomoAbort.addEventListener("click", async () => {
+      const bridge = await getAiBridge();
+      bridge.abort?.();
+    });
+
+    els.gomoForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const prompt = els.gomoPrompt.value.trim();
+      if (!prompt) return;
+      els.gomoPrompt.value = "";
+
+      const userLine = document.createElement("div");
+      userLine.className = "comment-item";
+      userLine.innerHTML = `<span><strong>You:</strong> ${escapeHtml(prompt)}</span>`;
+      els.gomoLog.appendChild(userLine);
+
+      const replyLine = document.createElement("div");
+      replyLine.className = "comment-item";
+      replyLine.textContent = "Gomo: routing query...";
+      els.gomoLog.appendChild(replyLine);
+
+      try {
+        const bridge = await getAiBridge();
+        const reply = await bridge.query(prompt, { userKey: USER_KEY, tab: state.tab });
+        replyLine.innerHTML = `<span><strong>Gomo:</strong> ${escapeHtml(reply || "Received.")}</span>`;
+      } catch (err) {
+        replyLine.innerHTML =
+          err?.name === "AbortError"
+            ? "<span><strong>Gomo:</strong> Request cancelled.</span>"
+            : "<span><strong>Gomo:</strong> Offline/webhook fallback — cached locally.</span>";
+      }
+    });
+
     // Search
     let searchTimer = null;
     els.searchInput.addEventListener("input", () => {
@@ -1038,24 +1208,49 @@
       renderFeed();
     });
 
-    // 1. INSTANT SYNCHRONOUS FIRST PAINT (Zero await blocking)
+    // 1. INSTANT SYNCHRONOUS FIRST PAINT
     loadCacheSync();
     els.qualitySelect.value = state.quality;
     els.qualityPill.textContent = `Quality: ${state.quality.toUpperCase()}`;
+    els.roleBadgeText.textContent = state.role;
+    els.userHandle.textContent = authState.getHandle?.() || "@gomo";
     setTab(state.tab);
 
-    // 2. BACKGROUND HYDRATION & SYNC (Off critical render path)
+    // 2. BACKGROUND HYDRATION, SW & RTDB SYNC
     const runBackgroundSync = async () => {
       els.netPill.textContent = navigator.onLine ? "Online" : "Offline";
       els.netPill.classList.toggle("offline", !navigator.onLine);
+      syncTelemetry();
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
       try {
+        if (typeof services.subscribeFeedMetrics === "function") {
+          services.subscribeFeedMetrics((liveMetrics = {}) => {
+            let changed = false;
+            for (const item of state.items) {
+              const m = liveMetrics[item.id];
+              if (!m) continue;
+              if (typeof m.likes === "number" && m.likes !== item.likes) { item.likes = m.likes; changed = true; }
+              if (typeof m.views === "number" && m.views !== item.views) { item.views = m.views; changed = true; }
+            }
+            if (changed) {
+              saveCacheSync();
+              renderFeed();
+            }
+          });
+        }
+
         if (navigator.onLine) {
           els.syncPill.textContent = "Sync: Active";
           await manifest.flushOfflineQueue?.();
           els.syncPill.textContent = "Sync: Live";
         } else {
-          els.syncPill.textContent = "Sync: Offline Cache";
+          els.syncPill.textContent = "Sync: Offline Read-Only";
         }
+
         const count = await services.getQueueCount?.();
         els.queuePill.textContent = `Queue: ${Number(count || 0)}`;
       } catch (_) {
