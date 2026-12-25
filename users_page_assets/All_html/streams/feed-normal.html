@@ -18,8 +18,8 @@
       --warn: #f59e0b;
       --danger: #ef4444;
       --border: rgba(255, 255, 255, 0.09);
-      --radius: 14px;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius: 16px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -38,35 +38,37 @@
       background: var(--bg);
       color: var(--ink);
       min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
     }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(14px);
-      background: rgba(11, 14, 20, 0.92);
+      backdrop-filter: blur(16px);
+      background: rgba(11, 14, 20, 0.95);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 12px 16px;
       display: grid;
-      gap: 10px;
+      gap: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
     }
 
     .topbar-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      font-size: 1.05rem;
       color: var(--ink);
       text-decoration: none;
     }
@@ -76,13 +78,13 @@
       height: 10px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+      box-shadow: 0 0 14px var(--accent);
     }
 
     .primary-nav, .quick-actions {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -90,31 +92,32 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 11px;
-      border-radius: 999px;
+      padding: 7px 14px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      transition: color 180ms var(--ease), border-color 180ms var(--ease), background 180ms var(--ease);
+      transition: all 150ms var(--ease);
     }
 
     .nav-pill.active, .nav-pill:hover, .top-chip:hover, .top-chip.active {
       color: var(--ink);
-      border-color: rgba(56, 189, 248, 0.5);
+      border-color: rgba(56, 189, 248, 0.55);
       background: var(--surface-2);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
     }
 
-    .nav-pill svg, .top-chip svg { width: 14px; height: 14px; }
+    .nav-pill svg, .top-chip svg { width: 15px; height: 15px; }
 
     .tabs-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .tabs {
@@ -123,7 +126,7 @@
       align-items: center;
       gap: 4px;
       background: var(--surface);
-      padding: 4px;
+      padding: 6px;
       border-radius: 999px;
       border: 1px solid var(--border);
     }
@@ -134,7 +137,7 @@
       border: 0;
       background: transparent;
       color: var(--muted);
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
@@ -146,9 +149,9 @@
 
     .tab-indicator {
       position: absolute;
-      top: 4px;
-      bottom: 4px;
-      left: 4px;
+      top: 6px;
+      bottom: 6px;
+      left: 6px;
       width: 0;
       border-radius: 999px;
       background: var(--surface-2);
@@ -159,77 +162,28 @@
     .header-controls {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .icon-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--ink);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 0.8rem;
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 140ms var(--ease), border-color 160ms var(--ease);
+      transition: all 150ms var(--ease);
     }
 
-    .icon-btn svg { width: 14px; height: 14px; }
+    .icon-btn svg { width: 15px; height: 15px; }
     .icon-btn.active { border-color: rgba(56, 189, 248, 0.6); color: var(--accent); }
     .icon-btn:active { transform: scale(0.96); }
-
-    /* Animated 3-dot Menu Trigger (Rotates into X) */
-    .dots-btn {
-      position: relative;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      cursor: pointer;
-      display: inline-grid;
-      place-items: center;
-      transition: border-color 180ms var(--ease), background 180ms var(--ease);
-    }
-
-    .dots-btn:hover { background: var(--surface-2); }
-
-    .dots-icon {
-      position: relative;
-      width: 18px;
-      height: 18px;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      transition: transform 280ms var(--ease);
-    }
-
-    .dots-icon span {
-      display: block;
-      width: 4px;
-      height: 4px;
-      border-radius: 999px;
-      background: var(--ink);
-      transition: transform 260ms var(--ease), width 260ms var(--ease), height 260ms var(--ease), opacity 180ms var(--ease);
-    }
-
-    .dots-btn[aria-expanded="true"] .dots-icon { transform: rotate(90deg); }
-    .dots-btn[aria-expanded="true"] .dots-icon span:nth-child(1) {
-      width: 16px; height: 2px; transform: translateY(5px) rotate(45deg);
-    }
-    .dots-btn[aria-expanded="true"] .dots-icon span:nth-child(2) {
-      opacity: 0; transform: scale(0);
-    }
-    .dots-btn[aria-expanded="true"] .dots-icon span:nth-child(3) {
-      width: 16px; height: 2px; transform: translateY(-5px) rotate(-45deg);
-    }
 
     .search-wrap {
       position: relative;
@@ -244,9 +198,10 @@
       background: var(--surface);
       color: var(--ink);
       border-radius: 12px;
-      padding: 9px 74px 9px 12px;
+      padding: 10px 74px 10px 14px;
       font-size: 0.9rem;
       outline: none;
+      transition: border-color 150ms var(--ease);
     }
 
     .search-input:focus { border-color: var(--accent); }
@@ -259,7 +214,7 @@
       color: #061018;
       font-weight: 700;
       font-size: 0.78rem;
-      padding: 5px 9px;
+      padding: 5px 10px;
       border-radius: 8px;
       cursor: pointer;
       opacity: 0;
@@ -275,23 +230,23 @@
     }
 
     .status-strip {
-      max-width: 780px;
-      margin: 12px auto 0;
-      padding: 0 14px;
+      max-width: 820px;
+      margin: 16px auto 0;
+      padding: 0 16px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
+      gap: 8px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -300,60 +255,61 @@
     .pill.warn { border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
     .pill.offline { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
 
-    .action-menu, .user-menu {
+    .user-menu, .action-menu {
       position: fixed;
-      top: 126px;
-      right: 14px;
-      width: min(330px, calc(100vw - 28px));
+      top: 135px;
+      right: 16px;
+      width: min(340px, calc(100vw - 32px));
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px;
+      padding: 14px;
       z-index: 60;
       display: none;
-      gap: 8px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      gap: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
 
-    .user-menu { right: 64px; }
+    .user-menu { right: 16px; }
+    .action-menu { right: 130px; }
     .action-menu.open, .user-menu.open { display: grid; }
 
     .menu-action, .menu-link, .menu-select-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      padding: 9px 10px;
-      border-radius: 10px;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
       color: var(--ink);
       background: var(--surface-2);
       border: 0;
       text-decoration: none;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       cursor: pointer;
     }
 
-    .menu-action svg { width: 15px; height: 15px; color: var(--accent); }
+    .menu-action svg { width: 16px; height: 16px; color: var(--accent); }
 
     .menu-select {
       background: var(--bg);
       color: var(--ink);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 4px 6px;
-      font-size: 0.8rem;
+      padding: 6px 10px;
+      font-size: 0.82rem;
     }
 
     .feed {
       max-width: 780px;
-      margin: 12px auto 96px;
-      padding: 0 14px;
+      margin: 16px auto 96px;
+      padding: 0 16px;
       display: grid;
-      gap: 14px;
+      gap: 16px;
     }
 
     .skeleton-card {
-      height: 220px;
+      height: 240px;
       border-radius: var(--radius);
       background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
       background-size: 200% 100%;
@@ -370,27 +326,27 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 18px;
       display: grid;
-      gap: 10px;
+      gap: 12px;
     }
 
     .card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
+      gap: 10px;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
-    .card-title { margin: 0; font-size: 1.02rem; }
-    .card-body { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+    .card-title { margin: 0; font-size: 1.1rem; line-height: 1.3; font-weight: 700; }
+    .card-body { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
 
     .player-shell {
       position: relative;
       width: 100%;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       background: #05070a;
       border: 1px solid var(--border);
@@ -400,9 +356,9 @@
     .player-shell video, .player-shell img {
       display: block;
       width: 100%;
-      max-height: 380px;
+      max-height: 400px;
       object-fit: cover;
-      transition: filter 120ms linear;
+      transition: filter 150ms linear;
     }
 
     .heart-burst {
@@ -412,29 +368,29 @@
       place-items: center;
       pointer-events: none;
       opacity: 0;
-      transform: scale(0.6);
-      transition: opacity 260ms var(--ease), transform 260ms var(--ease);
+      transform: scale(0.5);
+      transition: opacity 250ms var(--ease), transform 250ms var(--ease);
     }
 
     .heart-burst.show { opacity: 1; transform: scale(1.15); }
-    .heart-burst svg { width: 64px; height: 64px; color: #f43f5e; }
+    .heart-burst svg { width: 72px; height: 72px; color: #f43f5e; }
 
     .player-controls {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      padding: 10px;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.86));
+      padding: 12px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
       display: grid;
-      gap: 8px;
+      gap: 10px;
     }
 
     .player-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -442,60 +398,60 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 6px;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(15, 20, 30, 0.72);
+      background: rgba(15, 20, 30, 0.8);
       color: #fff;
-      border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 0.76rem;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
       cursor: pointer;
     }
 
     .ctrl-btn svg { width: 14px; height: 14px; }
-    .ctrl-slider { width: 72px; accent-color: var(--accent); cursor: pointer; }
-    .seek-bar { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .ctrl-slider { width: 80px; accent-color: var(--accent); cursor: pointer; }
+    .seek-bar { width: 100%; accent-color: var(--accent); cursor: pointer; height: 4px; }
 
-    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .comment-form { display: flex; gap: 8px; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .comment-form { display: flex; gap: 10px; }
 
     .comment-input {
       flex: 1;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--ink);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.84rem;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      outline: none;
     }
 
-    .comments-list { display: grid; gap: 6px; font-size: 0.82rem; color: var(--muted); }
+    .comments-list { display: grid; gap: 8px; font-size: 0.85rem; color: var(--muted); }
     .comment-item {
       display: flex;
       justify-content: space-between;
-      gap: 8px;
-      padding: 6px 9px;
-      border-radius: 8px;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
       background: var(--surface-2);
     }
 
     .gomo-bubble {
       position: fixed;
-      right: 16px;
-      bottom: 18px;
+      right: 20px;
+      bottom: 24px;
       z-index: 55;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      gap: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.5);
       background: linear-gradient(135deg, #0ea5e9, #0284c7);
       color: #fff;
       font-weight: 700;
-      font-size: 0.84rem;
-      padding: 10px 14px;
+      font-size: 0.9rem;
+      padding: 12px 18px;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.35);
     }
 
     .gomo-drawer, .telemetry-modal {
@@ -503,26 +459,26 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px;
+      padding: 16px;
       display: none;
-      gap: 8px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
+      gap: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
 
-    .gomo-drawer { right: 16px; bottom: 72px; width: min(360px, calc(100vw - 32px)); z-index: 65; }
-    .telemetry-modal { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(440px, calc(100vw - 28px)); z-index: 80; }
+    .gomo-drawer { right: 20px; bottom: 84px; width: min(380px, calc(100vw - 40px)); z-index: 65; }
+    .telemetry-modal { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(480px, calc(100vw - 40px)); z-index: 80; }
     .gomo-drawer.open, .telemetry-modal.open { display: grid; }
-    .gomo-log { max-height: 180px; overflow: auto; display: grid; gap: 6px; font-size: 0.83rem; }
+    .gomo-log { max-height: 220px; overflow: auto; display: grid; gap: 8px; font-size: 0.85rem; }
 
     .telemetry-pre {
       margin: 0;
-      padding: 10px;
-      border-radius: 10px;
+      padding: 12px;
+      border-radius: 12px;
       background: #080b10;
       color: #a5f3fc;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       overflow: auto;
-      max-height: 220px;
+      max-height: 260px;
     }
   </style>
 </head>
@@ -534,14 +490,12 @@
         <span>GOMUTION</span>
       </a>
 
-      <!-- Only Primary Nav: Home, Shorts, You -->
       <nav class="primary-nav" aria-label="Primary navigation">
         <a class="nav-pill active" href="./feed-normal.html"><i data-lucide="home"></i><span>Home</span></a>
         <a class="nav-pill" href="./short-stream.html"><i data-lucide="clapperboard"></i><span>Shorts</span></a>
         <a class="nav-pill" href="./profile-webpage.html"><i data-lucide="user"></i><span>You</span></a>
       </nav>
 
-      <!-- Top-aligned quick actions (Follow, Like, DM, Add) -->
       <div class="quick-actions" aria-label="Quick actions">
         <button class="top-chip" id="topFollowBtn" type="button"><i data-lucide="user-plus"></i><span>Follow</span></button>
         <button class="top-chip" id="topLikeBtn" type="button"><i data-lucide="heart"></i><span>Like</span></button>
@@ -559,10 +513,8 @@
       </nav>
 
       <div class="header-controls">
-        <button class="icon-btn" id="menuToggleBtn" type="button" aria-expanded="false" aria-controls="userMenu">Menu</button>
-        <button class="dots-btn" id="dotsMenuBtn" type="button" aria-expanded="false" aria-controls="actionMenu" aria-label="Stream options">
-          <span class="dots-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-        </button>
+        <button class="icon-btn" id="menuToggleBtn" type="button" aria-expanded="false" aria-controls="userMenu"><i data-lucide="settings"></i><span>Account</span></button>
+        <button class="icon-btn" id="actionToggleBtn" type="button" aria-expanded="false" aria-controls="actionMenu"><i data-lucide="sliders-horizontal"></i><span>Controls</span></button>
       </div>
     </div>
 
@@ -580,23 +532,21 @@
     <span class="pill" id="telemetryPill">Stream: Idle</span>
   </section>
 
-  <!-- Restored User Menu -->
   <aside class="user-menu" id="userMenu" aria-label="Account menu">
-    <div style="font-size:0.82rem;color:var(--muted);padding:2px 4px;">
+    <div style="font-size:0.85rem;color:var(--muted);padding:2px 6px;">
       Signed in: <strong id="userHandle">@gomo</strong>
     </div>
     <button class="menu-action" id="toggleRoleBtn" type="button">
       <span>Toggle Status</span>
       <span id="roleBadgeText">Student</span>
     </button>
-    <a class="menu-link" href="../chat.html">Messages</a>
-    <a class="menu-link" href="../../gomoai.html">Ask AI (gomo.ai)</a>
-    <a class="menu-link" href="./studio.html">Studio &amp; Uploads</a>
-    <a class="menu-link" href="./settings.html">Stream Settings</a>
-    <a class="menu-link" href="../auth.html">Switch Account</a>
+    <a class="menu-link" href="../chat.html"><i data-lucide="message-square"></i>Messages</a>
+    <a class="menu-link" href="../../gomoai.html"><i data-lucide="sparkles"></i>Ask AI (gomo.ai)</a>
+    <a class="menu-link" href="./studio.html"><i data-lucide="layout-grid"></i>Studio &amp; Uploads</a>
+    <a class="menu-link" href="./settings.html"><i data-lucide="settings"></i>Stream Settings</a>
+    <a class="menu-link" href="../auth.html"><i data-lucide="user-switch"></i>Switch Account</a>
   </aside>
 
-  <!-- 5-Control Animated Three-Dot Menu -->
   <aside class="action-menu" id="actionMenu" aria-label="Feed controls">
     <div class="menu-select-row">
       <span>Quality Switcher</span>
@@ -631,25 +581,25 @@
   </main>
 
   <button class="gomo-bubble" id="gomoBubbleBtn" type="button" aria-expanded="false" aria-controls="gomoDrawer">
-    <i data-lucide="sparkles" style="width:15px;height:15px;"></i><span>Gomo AI</span>
+    <i data-lucide="sparkles" style="width:16px;height:16px;"></i><span>Gomo AI</span>
   </button>
 
   <section class="gomo-drawer" id="gomoDrawer" aria-label="Gomo AI Assistant">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <strong>Gomo AI Bridge</strong>
-      <button class="icon-btn" id="gomoAbortBtn" type="button">Cancel</button>
+      <button class="icon-btn" id="gomoAbortBtn" type="button"><i data-lucide="x"></i>Cancel</button>
     </div>
     <div class="gomo-log" id="gomoLog"></div>
     <form class="comment-form" id="gomoForm">
       <input class="comment-input" id="gomoPrompt" type="text" placeholder="Ask about feed, circuits, or RTDB..." />
-      <button class="icon-btn" type="submit">Send</button>
+      <button class="icon-btn" type="submit"><i data-lucide="send"></i>Send</button>
     </form>
   </section>
 
   <section class="telemetry-modal" id="telemetryModal" aria-label="Stream Telemetry">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <strong>Live Stream Telemetry</strong>
-      <button class="icon-btn" id="closeTelemetryBtn" type="button">Close</button>
+      <button class="icon-btn" id="closeTelemetryBtn" type="button"><i data-lucide="x"></i>Close</button>
     </div>
     <pre class="telemetry-pre" id="telemetryPre">{}</pre>
   </section>
@@ -664,7 +614,7 @@
     import { streamState } from "./streamState.js";
 
     const USER_KEY = authState.getActiveUserKey?.() || "gomution_active_user";
-    const CACHE_KEY = `${USER_KEY}_feed_cache_v3`;
+    const CACHE_KEY = `${USER_KEY}_feed_cache_v4`;
     const DEFAULT_ITEMS = [
       {
         id: "vid-1",
@@ -714,7 +664,7 @@
       userHandle: document.getElementById("userHandle"),
       toggleRole: document.getElementById("toggleRoleBtn"),
       roleBadgeText: document.getElementById("roleBadgeText"),
-      dotsBtn: document.getElementById("dotsMenuBtn"),
+      actionToggle: document.getElementById("actionToggleBtn"),
       actionMenu: document.getElementById("actionMenu"),
       qualitySelect: document.getElementById("qualitySelect"),
       qualityPill: document.getElementById("qualityPill"),
@@ -812,7 +762,6 @@
       renderFeed();
     }
 
-    // Debounced IntersectionObserver + Auto-pause offscreen
     let observeTimer = null;
     const mediaObserver = new IntersectionObserver(
       (entries) => {
@@ -950,7 +899,6 @@
       if (window.lucide?.createIcons) window.lucide.createIcons();
     }
 
-    // Custom Player + Double-Tap to Like
     let lastTapAt = 0;
     els.feed.addEventListener("click", async (e) => {
       const shell = e.target.closest(".player-shell");
@@ -1067,7 +1015,6 @@
       els.queuePill.textContent = `Queue: ${Number(count || 0)}`;
     });
 
-    // Top Quick Actions
     const topFollowBtn = document.getElementById("topFollowBtn");
     topFollowBtn.addEventListener("click", () => {
       state.followingActive = !state.followingActive;
@@ -1080,19 +1027,18 @@
       if (activeId) await handleLike(activeId);
     });
 
-    // Menus
     els.menuToggle.addEventListener("click", () => {
       els.actionMenu.classList.remove("open");
-      els.dotsBtn.setAttribute("aria-expanded", "false");
+      els.actionToggle.setAttribute("aria-expanded", "false");
       const open = els.userMenu.classList.toggle("open");
       els.menuToggle.setAttribute("aria-expanded", String(open));
     });
 
-    els.dotsBtn.addEventListener("click", () => {
+    els.actionToggle.addEventListener("click", () => {
       els.userMenu.classList.remove("open");
       els.menuToggle.setAttribute("aria-expanded", "false");
       const open = els.actionMenu.classList.toggle("open");
-      els.dotsBtn.setAttribute("aria-expanded", String(open));
+      els.actionToggle.setAttribute("aria-expanded", String(open));
     });
 
     els.toggleRole.addEventListener("click", () => {
@@ -1112,7 +1058,7 @@
       state.savedOnly = !state.savedOnly;
       renderFeed();
       els.actionMenu.classList.remove("open");
-      els.dotsBtn.setAttribute("aria-expanded", "false");
+      els.actionToggle.setAttribute("aria-expanded", "false");
     });
 
     document.getElementById("reportActiveBtn").addEventListener("click", async () => {
@@ -1122,7 +1068,7 @@
       }
       els.syncPill.textContent = `Flagged: ${activeId || "item"}`;
       els.actionMenu.classList.remove("open");
-      els.dotsBtn.setAttribute("aria-expanded", "false");
+      els.actionToggle.setAttribute("aria-expanded", "false");
     });
 
     document.getElementById("muteCreatorBtn").addEventListener("click", () => {
@@ -1134,7 +1080,7 @@
         renderFeed();
       }
       els.actionMenu.classList.remove("open");
-      els.dotsBtn.setAttribute("aria-expanded", "false");
+      els.actionToggle.setAttribute("aria-expanded", "false");
     });
 
     document.getElementById("debugTelemetryBtn").addEventListener("click", () => {
@@ -1145,14 +1091,13 @@
       );
       els.telemetryModal.classList.add("open");
       els.actionMenu.classList.remove("open");
-      els.dotsBtn.setAttribute("aria-expanded", "false");
+      els.actionToggle.setAttribute("aria-expanded", "false");
     });
 
     document.getElementById("closeTelemetryBtn").addEventListener("click", () => {
       els.telemetryModal.classList.remove("open");
     });
 
-    // Gomo AI Drawer (Lazy-loaded bridge)
     els.gomoBubble.addEventListener("click", () => {
       const open = els.gomoDrawer.classList.toggle("open");
       els.gomoBubble.setAttribute("aria-expanded", String(open));
@@ -1186,12 +1131,11 @@
       } catch (err) {
         replyLine.innerHTML =
           err?.name === "AbortError"
-            ? "<span><strong>Gomo:</strong> Request cancelled.</span>"
-            : "<span><strong>Gomo:</strong> Offline/webhook fallback — cached locally.</span>";
+            ? `<span><strong>Gomo:</strong> Request cancelled.</span>`
+            : `<span><strong>Gomo:</strong> Offline/webhook fallback — cached locally.</span>`;
       }
     });
 
-    // Search
     let searchTimer = null;
     els.searchInput.addEventListener("input", () => {
       const val = els.searchInput.value;
@@ -1208,7 +1152,7 @@
       renderFeed();
     });
 
-    // 1. INSTANT SYNCHRONOUS FIRST PAINT
+    // 1. Instant synchronous first paint
     loadCacheSync();
     els.qualitySelect.value = state.quality;
     els.qualityPill.textContent = `Quality: ${state.quality.toUpperCase()}`;
@@ -1216,7 +1160,7 @@
     els.userHandle.textContent = authState.getHandle?.() || "@gomo";
     setTab(state.tab);
 
-    // 2. BACKGROUND HYDRATION, SW & RTDB SYNC
+    // 2. Background hydration, SW & RTDB sync
     const runBackgroundSync = async () => {
       els.netPill.textContent = navigator.onLine ? "Online" : "Offline";
       els.netPill.classList.toggle("offline", !navigator.onLine);
