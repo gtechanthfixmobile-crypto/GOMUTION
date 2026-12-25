@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>GOMUTION — Feed Normal</title>
-  <!-- Repo-aligned stylesheet with safe inline fallback -->
-  <link rel="stylesheet" href="./global.css" onerror="this.remove()" />
+  <link rel="stylesheet" href="../All_css/global.css" onerror="this.remove()" />
   <style>
     :root {
       --bg: #0c0f14;
@@ -40,7 +39,6 @@
       min-height: 100dvh;
     }
 
-    /* Top Bar Navigation (no bottom nav bar) */
     .topbar {
       position: sticky;
       top: 0;
@@ -130,6 +128,11 @@
       transition: transform 140ms var(--ease), background 160ms var(--ease);
     }
 
+    .icon-btn.active {
+      border-color: rgba(56, 189, 248, 0.55);
+      color: var(--accent);
+    }
+
     .icon-btn:active { transform: scale(0.96); }
 
     .search-wrap {
@@ -145,7 +148,7 @@
       background: var(--surface);
       color: var(--ink);
       border-radius: 12px;
-      padding: 9px 38px 9px 12px;
+      padding: 9px 74px 9px 12px;
       font-size: 0.9rem;
       outline: none;
     }
@@ -175,7 +178,6 @@
       transform: translateX(0);
     }
 
-    /* Status & Quota Strip */
     .status-strip {
       max-width: 780px;
       margin: 12px auto 0;
@@ -202,12 +204,11 @@
     .pill.warn { border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
     .pill.offline { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
 
-    /* User Menu Drawer */
-    .user-menu {
+    .user-menu, .utility-panel {
       position: fixed;
       top: 96px;
       right: 14px;
-      width: min(320px, calc(100vw - 28px));
+      width: min(340px, calc(100vw - 28px));
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -217,7 +218,16 @@
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
 
-    .user-menu.open { display: grid; gap: 8px; }
+    .utility-panel {
+      right: auto;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 132px;
+      width: min(520px, calc(100vw - 28px));
+      z-index: 62;
+    }
+
+    .user-menu.open, .utility-panel.open { display: grid; gap: 8px; }
 
     .menu-link, .menu-action {
       display: flex;
@@ -233,7 +243,6 @@
       cursor: pointer;
     }
 
-    /* Feed Container */
     .feed {
       max-width: 780px;
       margin: 12px auto 96px;
@@ -287,6 +296,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
     }
 
     .comment-form {
@@ -317,7 +327,6 @@
       background: var(--surface-2);
     }
 
-    /* Gomo AI Floating Bubble */
     .gomo-bubble {
       position: fixed;
       right: 16px;
@@ -368,7 +377,7 @@
 <body>
   <header class="topbar" role="banner">
     <div class="topbar-row">
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../../index.html">
         <span class="brand-dot" aria-hidden="true"></span>
         <span>GOMUTION</span>
       </a>
@@ -402,24 +411,36 @@
     <span class="pill" id="quotaPill">User Space: 0 / 6.60 MB</span>
     <span class="pill" id="rolePill">Mode: Student</span>
     <span class="pill" id="queuePill">Queue: 0</span>
+    <span class="pill" id="telemetryPill">Stream: Idle</span>
   </section>
 
   <aside class="user-menu" id="userMenu" aria-label="User menu">
     <div style="font-size:0.82rem;color:var(--muted);padding:2px 4px;">
-      Signed in: <strong>Precious Ifeanyichukwu Godfrey</strong> (@gomo)
+      Signed in: <strong id="userHandle">@gomo</strong>
     </div>
     <button class="menu-action" id="toggleRoleBtn" type="button">
       <span>Toggle Status</span>
       <span id="roleBadgeText">Student</span>
     </button>
-    <a class="menu-link" href="./chat.html">Messages</a>
-    <a class="menu-link" href="../gomoai.html">Ask AI (gomo.ai)</a>
+    <a class="menu-link" href="../chat.html">Messages</a>
+    <a class="menu-link" href="../../gomoai.html">Ask AI (gomo.ai)</a>
     <button class="menu-action" id="viewSavedBtn" type="button">Saved Items</button>
     <button class="menu-action" id="viewHistoryBtn" type="button">Search History</button>
-    <a class="menu-link" href="./developer.html">Videos &amp; Projects</a>
-    <a class="menu-link" href="./settings.html">Settings &amp; Profile</a>
-    <a class="menu-link" href="./auth.html">Switch Account</a>
+    <a class="menu-link" href="./studio.html">Studio &amp; Uploads</a>
+    <a class="menu-link" href="./settings.html">Stream Settings</a>
+    <a class="menu-link" href="../auth.html">Switch Account</a>
   </aside>
+
+  <section class="utility-panel" id="utilityPanel" aria-live="polite">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong id="utilityTitle">Activity</strong>
+      <div style="display:flex;gap:6px;">
+        <button class="icon-btn" id="utilityClearBtn" type="button">Clear</button>
+        <button class="icon-btn" id="utilityCloseBtn" type="button">Close</button>
+      </div>
+    </div>
+    <div id="utilityBody" class="comments-list"></div>
+  </section>
 
   <main class="feed" id="feedContainer" aria-live="polite"></main>
 
@@ -429,7 +450,7 @@
 
   <section class="gomo-drawer" id="gomoDrawer" aria-label="Gomo AI Assistant">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong>Gomo AI Webhook</strong>
+      <strong>Gomo AI Bridge</strong>
       <button class="icon-btn" id="gomoAbortBtn" type="button">Cancel</button>
     </div>
     <div class="gomo-log" id="gomoLog"></div>
@@ -439,463 +460,461 @@
     </form>
   </section>
 
-  <!-- Optional repo engine hook -->
-  <script src="./project-engine.js" defer></script>
+  <script src="../project-engine.js" defer></script>
 
-  <script>
-    (() => {
-      const USER_KEY = "gomution_user_precious_ifeanyichukwu_godfrey";
-      const QUOTA_LIMIT_BYTES = Math.floor(6.6 * 1024 * 1024); // 6.6 MB per-user cap
-      const DB_NAME = "gomution_feed_normal_db";
-      const DB_STORE = "offline_queue";
+  <script type="module">
+    import { buildValidatedStoreEnvelope, SCHEMA_PATHS } from "./schema.js";
+    import { manifest } from "./manifest.js";
+    import { cacheManager } from "./cacheManager.js";
+    import { services } from "./services.js";
+    import { searchIndex } from "./search.js";
+    import { authState } from "./auth.js";
+    import { streamPlayer } from "./streamPlayer.js";
+    import { aiBridge } from "./aiBridge.js";
+    import { streamState } from "./streamState.js";
 
-      const state = {
-        tab: (location.hash || "#explore").replace("#", "") || "explore",
-        query: "",
-        role: "Student",
-        savedIds: new Set(),
-        history: [],
-        activeVideo: null,
-        queueCount: 0,
-        lastCommentAt: 0,
-        gomoController: null,
-        items: [
-          {
-            id: "vid-1",
-            type: "video",
-            tab: "explore",
-            author: "Scientist Godfrey",
-            title: "Nomad's Class-AB Rig — Bias & Thermal Check",
-            body: "Testing single-stage to two-stage biasing with multimeter verification.",
-            media: "../uploaded_asset/class-ab-preview.mp4",
-            poster: "../uploaded_asset/class-ab-poster.jpg",
-            likes: 24,
-            comments: [{ id: "c-init-1", author: "Lab", text: "Clean quiescent current trace." }]
-          },
-          {
-            id: "img-2",
-            type: "photo",
-            tab: "photo",
-            author: "Go Motion",
-            title: "Cut PVC Chassis — Dual DC Motor Mount",
-            body: "Lightweight steering linkage prototype before telemetry wiring.",
-            media: "../uploaded_asset/pvc-chassis.jpg",
-            likes: 18,
-            comments: []
-          },
-          {
-            id: "proj-3",
-            type: "following",
-            tab: "following",
-            author: "G-Tech AnthoFlock",
-            title: "Offline Delta Replay Spec for streamRepos",
-            body: "Idempotent mutation keys keep likes and comments intact across reconnects.",
-            media: null,
-            likes: 31,
-            comments: []
-          }
-        ]
-      };
+    const QUOTA_LIMIT_BYTES = Math.floor(6.6 * 1024 * 1024);
+    const USER_KEY = authState.getActiveUserKey?.() || "gomution_user_precious_ifeanyichukwu_godfrey";
 
-      const els = {
-        tabs: [...document.querySelectorAll(".tab-btn")],
-        indicator: document.getElementById("tabIndicator"),
-        searchWrap: document.getElementById("searchWrap"),
-        searchInput: document.getElementById("searchInput"),
-        searchSubmit: document.getElementById("searchSubmitBtn"),
-        menuToggle: document.getElementById("menuToggleBtn"),
-        userMenu: document.getElementById("userMenu"),
-        toggleRole: document.getElementById("toggleRoleBtn"),
-        roleBadgeText: document.getElementById("roleBadgeText"),
-        rolePill: document.getElementById("rolePill"),
-        netPill: document.getElementById("netPill"),
-        quotaPill: document.getElementById("quotaPill"),
-        queuePill: document.getElementById("queuePill"),
-        feed: document.getElementById("feedContainer"),
-        gomoBubble: document.getElementById("gomoBubbleBtn"),
-        gomoDrawer: document.getElementById("gomoDrawer"),
-        gomoForm: document.getElementById("gomoForm"),
-        gomoPrompt: document.getElementById("gomoPrompt"),
-        gomoLog: document.getElementById("gomoLog"),
-        gomoAbort: document.getElementById("gomoAbortBtn")
-      };
-
-      // 4. User-Space Data Isolation & 6.6 MB Quota Guard
-      function readUserSpace() {
-        try {
-          const raw = localStorage.getItem(USER_KEY);
-          if (!raw) return;
-          const parsed = JSON.parse(raw);
-          if (parsed.role) state.role = parsed.role;
-          if (Array.isArray(parsed.savedIds)) state.savedIds = new Set(parsed.savedIds);
-          if (Array.isArray(parsed.history)) state.history = parsed.history.slice(0, 25);
-        } catch (_) {}
-      }
-
-      function writeUserSpace(payload) {
-        const serialized = JSON.stringify(payload);
-        const bytes = new Blob([serialized]).size;
-        updateQuotaPill(bytes);
-        if (bytes > QUOTA_LIMIT_BYTES) {
-          els.quotaPill.classList.add("warn");
-          els.quotaPill.textContent = "Quota Alert: > 6.60 MB";
-          return false;
-        }
-        try {
-          localStorage.setItem(USER_KEY, serialized);
-          return true;
-        } catch (_) {
-          els.quotaPill.classList.add("warn");
-          return false;
-        }
-      }
-
-      function updateQuotaPill(userBytes = 0) {
-        const mb = (userBytes / (1024 * 1024)).toFixed(2);
-        els.quotaPill.textContent = `User Space: ${mb} / 6.60 MB`;
-        els.quotaPill.classList.toggle("warn", userBytes > QUOTA_LIMIT_BYTES * 0.85);
-      }
-
-      function persistUserState() {
-        writeUserSpace({
-          role: state.role,
-          savedIds: [...state.savedIds],
-          history: state.history
-        });
-      }
-
-      // 5. IndexedDB Offline Delta Queue
-      function openQueueDB() {
-        return new Promise((resolve, reject) => {
-          const req = indexedDB.open(DB_NAME, 1);
-          req.onupgradeneeded = () => {
-            const db = req.result;
-            if (!db.objectStoreNames.contains(DB_STORE)) {
-              db.createObjectStore(DB_STORE, { keyPath: "key" });
-            }
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
-        });
-      }
-
-      async function enqueueDelta(delta) {
-        const db = await openQueueDB();
-        const tx = db.transaction(DB_STORE, "readwrite");
-        tx.objectStore(DB_STORE).put({
-          key: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-          userKey: USER_KEY,
-          delta
-        });
-        await refreshQueueCount();
-      }
-
-      async function refreshQueueCount() {
-        try {
-          const db = await openQueueDB();
-          const tx = db.transaction(DB_STORE, "readonly");
-          const req = tx.objectStore(DB_STORE).count();
-          req.onsuccess = () => {
-            state.queueCount = req.result;
-            els.queuePill.textContent = `Queue: ${state.queueCount}`;
-          };
-        } catch (_) {}
-      }
-
-      async function replayQueue() {
-        if (!navigator.onLine) return;
-        try {
-          const db = await openQueueDB();
-          const tx = db.transaction(DB_STORE, "readwrite");
-          const store = tx.objectStore(DB_STORE);
-          const allReq = store.getAll();
-          allReq.onsuccess = () => {
-            for (const entry of allReq.result || []) {
-              // Hook for Firebase RTDB / webhook replay
-              store.delete(entry.key);
-            }
-            refreshQueueCount();
-          };
-        } catch (_) {}
-      }
-
-      // 1. Top-Bar Tab & Indicator Coordinator
-      function positionIndicator() {
-        const active = els.tabs.find((b) => b.dataset.tab === state.tab) || els.tabs[2];
-        if (!active || !els.indicator) return;
-        els.indicator.style.width = `${active.offsetWidth}px`;
-        els.indicator.style.transform = `translateX(${active.offsetLeft - 4}px)`;
-      }
-
-      function setTab(nextTab) {
-        state.tab = nextTab;
-        history.replaceState(null, "", `#${nextTab}`);
-        els.tabs.forEach((btn) => {
-          btn.setAttribute("aria-selected", String(btn.dataset.tab === nextTab));
-        });
-        positionIndicator();
-        renderFeed();
-      }
-
-      // 9. Adaptive Media & Compression Hook
-      function shouldSaveData() {
-        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-        return Boolean(conn && (conn.saveData || /2g/.test(conn.effectiveType || "")));
-      }
-
-      // 3. Single-Active IntersectionObserver Feed Engine
-      const mediaObserver = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            const card = entry.target;
-            if (entry.isIntersecting) {
-              card.classList.add("is-visible");
-            }
-            const video = card.querySelector("video");
-            if (!video) continue;
-
-            if (entry.isIntersecting && entry.intersectionRatio >= 0.6 && !shouldSaveData()) {
-              if (state.activeVideo && state.activeVideo !== video) {
-                state.activeVideo.pause();
-              }
-              state.activeVideo = video;
-              video.play().catch(() => {});
-            } else if (!entry.isIntersecting || entry.intersectionRatio < 0.35) {
-              video.pause();
-            }
-          }
+    const state = {
+      tab: (location.hash || "#explore").replace("#", "") || "explore",
+      query: "",
+      savedOnly: false,
+      role: authState.getActiveRole?.() || "Student",
+      savedIds: new Set(),
+      history: [],
+      lastCommentAt: 0,
+      utilityMode: null,
+      items: [
+        {
+          id: "vid-1",
+          type: "video",
+          tab: "explore",
+          author: "Scientist Godfrey",
+          title: "Nomad's Class-AB Rig — Bias & Thermal Check",
+          body: "Testing single-stage to two-stage biasing with multimeter verification.",
+          media: "../../uploaded_asset/class-ab-preview.mp4",
+          poster: "../../uploaded_asset/class-ab-poster.jpg",
+          likes: 24,
+          comments: [{ id: "c-init-1", author: "Lab", text: "Clean quiescent current trace." }]
         },
-        { threshold: [0.15, 0.35, 0.6] }
-      );
-
-      // Render Feed
-      function renderFeed() {
-        const q = state.query.trim().toLowerCase();
-        const filtered = state.items.filter((item) => {
-          const matchesTab = state.tab === "explore" || item.tab === state.tab;
-          const matchesQuery =
-            !q ||
-            item.title.toLowerCase().includes(q) ||
-            item.body.toLowerCase().includes(q) ||
-            item.author.toLowerCase().includes(q);
-          return matchesTab && matchesQuery;
-        });
-
-        mediaObserver.disconnect();
-        els.feed.innerHTML = "";
-
-        if (!filtered.length) {
-          els.feed.innerHTML = `<div class="card is-visible"><p class="card-body">No matching items in <strong>${state.tab}</strong>.</p></div>`;
-          return;
+        {
+          id: "img-2",
+          type: "photo",
+          tab: "photo",
+          author: "Go Motion",
+          title: "Cut PVC Chassis — Dual DC Motor Mount",
+          body: "Lightweight steering linkage prototype before telemetry wiring.",
+          media: "../../uploaded_asset/pvc-chassis.jpg",
+          likes: 18,
+          comments: []
+        },
+        {
+          id: "proj-3",
+          type: "following",
+          tab: "following",
+          author: "G-Tech AnthoFlock",
+          title: "Offline Delta Replay Spec for streamRepos",
+          body: "Idempotent mutation keys keep likes and comments intact across reconnects.",
+          media: null,
+          likes: 31,
+          comments: []
         }
+      ]
+    };
 
-        const saveData = shouldSaveData();
-        for (const item of filtered) {
-          const card = document.createElement("article");
-          card.className = "card";
-          card.dataset.id = item.id;
+    const els = {
+      tabs: [...document.querySelectorAll(".tab-btn")],
+      indicator: document.getElementById("tabIndicator"),
+      searchWrap: document.getElementById("searchWrap"),
+      searchInput: document.getElementById("searchInput"),
+      searchSubmit: document.getElementById("searchSubmitBtn"),
+      menuToggle: document.getElementById("menuToggleBtn"),
+      userMenu: document.getElementById("userMenu"),
+      userHandle: document.getElementById("userHandle"),
+      toggleRole: document.getElementById("toggleRoleBtn"),
+      roleBadgeText: document.getElementById("roleBadgeText"),
+      rolePill: document.getElementById("rolePill"),
+      netPill: document.getElementById("netPill"),
+      quotaPill: document.getElementById("quotaPill"),
+      queuePill: document.getElementById("queuePill"),
+      telemetryPill: document.getElementById("telemetryPill"),
+      utilityPanel: document.getElementById("utilityPanel"),
+      utilityTitle: document.getElementById("utilityTitle"),
+      utilityBody: document.getElementById("utilityBody"),
+      utilityClear: document.getElementById("utilityClearBtn"),
+      utilityClose: document.getElementById("utilityCloseBtn"),
+      feed: document.getElementById("feedContainer"),
+      gomoBubble: document.getElementById("gomoBubbleBtn"),
+      gomoDrawer: document.getElementById("gomoDrawer"),
+      gomoForm: document.getElementById("gomoForm"),
+      gomoPrompt: document.getElementById("gomoPrompt"),
+      gomoLog: document.getElementById("gomoLog"),
+      gomoAbort: document.getElementById("gomoAbortBtn")
+    };
 
-          const mediaHtml = item.media
-            ? item.type === "video" && !saveData
-              ? `<div class="media-box"><video src="${item.media}" poster="${item.poster || ""}" muted playsinline loop preload="metadata"></video></div>`
-              : `<div class="media-box"><img src="${item.poster || item.media}" alt="${item.title}" loading="lazy" /></div>`
-            : "";
+    const escapeHtml = (str) =>
+      String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
 
-          const savedLabel = state.savedIds.has(item.id) ? "Saved" : "Save";
-          const commentsHtml = item.comments
-            .map((c) => `<div class="comment-item"><strong>${c.author}:</strong> ${c.text}</div>`)
-            .join("");
+    function shouldSaveData() {
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      return Boolean(conn && (conn.saveData || /2g/.test(conn.effectiveType || "")));
+    }
 
-          card.innerHTML = `
-            <div class="card-head">
-              <span><strong>${item.author}</strong> · ${item.tab}</span>
-              <span>${item.likes} likes</span>
-            </div>
-            <h2 class="card-title">${item.title}</h2>
-            <p class="card-body">${item.body}</p>
-            ${mediaHtml}
-            <div class="card-actions">
-              <button class="icon-btn" data-action="like" data-id="${item.id}" type="button">Like</button>
-              <button class="icon-btn" data-action="save" data-id="${item.id}" type="button">${savedLabel}</button>
-            </div>
-            <div class="comments-list" data-comments-for="${item.id}">${commentsHtml}</div>
-            <form class="comment-form" data-comment-form="${item.id}">
-              <input class="comment-input" type="text" placeholder="Add a comment..." required />
-              <button class="icon-btn" type="submit">Post</button>
-            </form>
-          `;
+    function updateQuotaPill(bytes = 0) {
+      const mb = (bytes / (1024 * 1024)).toFixed(2);
+      els.quotaPill.textContent = `User Space: ${mb} / 6.60 MB`;
+      els.quotaPill.classList.toggle("warn", bytes > QUOTA_LIMIT_BYTES * 0.85);
+    }
 
-          els.feed.appendChild(card);
-          mediaObserver.observe(card);
-        }
+    function readUserSpace() {
+      try {
+        const raw = localStorage.getItem(USER_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        const payload = parsed?.envelope?.payload ?? parsed;
+        if (payload.role) state.role = payload.role;
+        if (Array.isArray(payload.savedIds)) state.savedIds = new Set(payload.savedIds);
+        if (Array.isArray(payload.history)) state.history = payload.history.slice(0, 25);
+        updateQuotaPill(new Blob([raw]).size);
+      } catch (_) {}
+    }
+
+    function persistUserState() {
+      const payload = {
+        role: state.role,
+        savedIds: [...state.savedIds],
+        history: state.history
+      };
+      const built = buildValidatedStoreEnvelope?.({
+        path: SCHEMA_PATHS?.userState || "users/state",
+        payload,
+        userKey: USER_KEY,
+        quotaLimitBytes: QUOTA_LIMIT_BYTES
+      });
+      const serialized = JSON.stringify(built?.envelope ?? payload);
+      const bytes = built?.bytes ?? new Blob([serialized]).size;
+      updateQuotaPill(bytes);
+      if (bytes > QUOTA_LIMIT_BYTES) {
+        els.quotaPill.textContent = "Quota Alert: > 6.60 MB";
+        els.quotaPill.classList.add("warn");
+        return;
       }
+      try {
+        localStorage.setItem(USER_KEY, serialized);
+      } catch (_) {
+        els.quotaPill.classList.add("warn");
+      }
+    }
 
-      // 2. Progressive Search & Debounced History
-      let searchTimer = null;
-      els.searchInput.addEventListener("input", () => {
-        const val = els.searchInput.value;
-        els.searchWrap.classList.toggle("has-query", val.trim().length > 0);
-        clearTimeout(searchTimer);
-        searchTimer = setTimeout(() => {
-          state.query = val;
-          renderFeed();
-        }, 180);
+    async function refreshQueueCount() {
+      const count = await services.getQueueCount?.();
+      els.queuePill.textContent = `Queue: ${Number(count || 0)}`;
+    }
+
+    function syncTelemetry() {
+      const snap = streamState.getSnapshot?.() || {};
+      const label = snap.activeId ? `Playing ${snap.activeId}` : "Idle";
+      els.telemetryPill.textContent = `Stream: ${label}`;
+    }
+
+    function positionIndicator() {
+      const active = els.tabs.find((b) => b.dataset.tab === state.tab) || els.tabs[2];
+      if (!active || !els.indicator) return;
+      els.indicator.style.width = `${active.offsetWidth}px`;
+      els.indicator.style.transform = `translateX(${active.offsetLeft - 4}px)`;
+    }
+
+    function setTab(nextTab) {
+      state.tab = nextTab;
+      history.replaceState(null, "", `#${nextTab}`);
+      els.tabs.forEach((btn) => btn.setAttribute("aria-selected", String(btn.dataset.tab === nextTab)));
+      positionIndicator();
+      renderFeed();
+    }
+
+    const mediaObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const card = entry.target;
+          if (entry.isIntersecting) card.classList.add("is-visible");
+          const video = card.querySelector("video");
+          if (!video) continue;
+
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.6 && !shouldSaveData()) {
+            streamPlayer.play(card.dataset.id, video);
+            streamState.setActive?.(card.dataset.id);
+            syncTelemetry();
+          } else if (!entry.isIntersecting || entry.intersectionRatio < 0.35) {
+            streamPlayer.pause(card.dataset.id, video);
+          }
+        }
+      },
+      { threshold: [0.15, 0.35, 0.6] }
+    );
+
+    searchIndex.reindex?.(state.items);
+
+    function renderFeed() {
+      const q = state.query.trim().toLowerCase();
+      const filtered = state.items.filter((item) => {
+        const matchesTab = state.tab === "explore" || item.tab === state.tab;
+        const matchesSaved = !state.savedOnly || state.savedIds.has(item.id);
+        const matchesQuery = searchIndex.match
+          ? searchIndex.match(item, q)
+          : !q || `${item.title} ${item.body} ${item.author}`.toLowerCase().includes(q);
+        return matchesTab && matchesSaved && matchesQuery;
       });
 
-      function commitSearch() {
-        const q = els.searchInput.value.trim();
-        state.query = q;
-        if (q) {
-          state.history = [q, ...state.history.filter((x) => x !== q)].slice(0, 25);
-          persistUserState();
-        }
+      mediaObserver.disconnect();
+      els.feed.innerHTML = "";
+
+      if (!filtered.length) {
+        els.feed.innerHTML = `<div class="card is-visible"><p class="card-body">No matching items in <strong>${escapeHtml(state.tab)}</strong>.</p></div>`;
+        return;
+      }
+
+      const saveData = shouldSaveData();
+      for (const item of filtered) {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.id = item.id;
+
+        const mediaHtml = item.media
+          ? item.type === "video" && !saveData
+            ? `<div class="media-box"><video src="${escapeHtml(item.media)}" poster="${escapeHtml(item.poster || "")}" muted playsinline loop preload="metadata"></video></div>`
+            : `<div class="media-box"><img src="${escapeHtml(item.poster || item.media)}" alt="${escapeHtml(item.title)}" loading="lazy" /></div>`
+          : "";
+
+        const savedLabel = state.savedIds.has(item.id) ? "Saved" : "Save";
+        const commentsHtml = item.comments
+          .map((c) => `<div class="comment-item"><strong>${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}</div>`)
+          .join("");
+
+        card.innerHTML = `
+          <div class="card-head">
+            <span><strong>${escapeHtml(item.author)}</strong> · ${escapeHtml(item.tab)}</span>
+            <span>${Number(item.likes || 0)} likes</span>
+          </div>
+          <h2 class="card-title">${escapeHtml(item.title)}</h2>
+          <p class="card-body">${escapeHtml(item.body)}</p>
+          ${mediaHtml}
+          <div class="card-actions">
+            <button class="icon-btn" data-action="like" data-id="${escapeHtml(item.id)}" type="button">Like</button>
+            <button class="icon-btn ${state.savedIds.has(item.id) ? "active" : ""}" data-action="save" data-id="${escapeHtml(item.id)}" type="button">${savedLabel}</button>
+            <button class="icon-btn" data-action="share" data-id="${escapeHtml(item.id)}" type="button">Copy Link</button>
+          </div>
+          <div class="comments-list">${commentsHtml}</div>
+          <form class="comment-form" data-comment-form="${escapeHtml(item.id)}">
+            <input class="comment-input" type="text" placeholder="Add a comment..." maxlength="280" required />
+            <button class="icon-btn" type="submit">Post</button>
+          </form>
+        `;
+
+        els.feed.appendChild(card);
+        mediaObserver.observe(card);
+        cacheManager.preloadMedia?.(item.media);
+      }
+    }
+
+    function openUtilityPanel(mode) {
+      state.utilityMode = mode;
+      els.utilityPanel.classList.add("open");
+      if (mode === "saved") {
+        els.utilityTitle.textContent = `Saved Items (${state.savedIds.size})`;
+        els.utilityBody.innerHTML = state.savedIds.size
+          ? [...state.savedIds].map((id) => `<div class="comment-item">${escapeHtml(id)}</div>`).join("")
+          : `<div class="comment-item">No saved items yet.</div>`;
+      } else {
+        els.utilityTitle.textContent = `Search History (${state.history.length})`;
+        els.utilityBody.innerHTML = state.history.length
+          ? state.history.map((q) => `<div class="comment-item">${escapeHtml(q)}</div>`).join("")
+          : `<div class="comment-item">No search history yet.</div>`;
+      }
+    }
+
+    document.getElementById("viewSavedBtn").addEventListener("click", () => openUtilityPanel("saved"));
+    document.getElementById("viewHistoryBtn").addEventListener("click", () => openUtilityPanel("history"));
+    els.utilityClose.addEventListener("click", () => els.utilityPanel.classList.remove("open"));
+    els.utilityClear.addEventListener("click", () => {
+      if (state.utilityMode === "saved") state.savedIds.clear();
+      else state.history = [];
+      persistUserState();
+      openUtilityPanel(state.utilityMode);
+      renderFeed();
+    });
+
+    let searchTimer = null;
+    els.searchInput.addEventListener("input", () => {
+      const val = els.searchInput.value;
+      els.searchWrap.classList.toggle("has-query", val.trim().length > 0);
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.query = val;
         renderFeed();
-      }
+      }, 180);
+    });
 
-      els.searchSubmit.addEventListener("click", commitSearch);
-      els.searchInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          commitSearch();
-        }
-      });
-
-      // 8. Instant Comment Guard + Offline Queue
-      els.feed.addEventListener("click", async (e) => {
-        const btn = e.target.closest("button[data-action]");
-        if (!btn) return;
-        const id = btn.dataset.id;
-        const item = state.items.find((x) => x.id === id);
-        if (!item) return;
-
-        if (btn.dataset.action === "like") {
-          item.likes += 1;
-          await enqueueDelta({ type: "like", id, userKey: USER_KEY });
-          renderFeed();
-        } else if (btn.dataset.action === "save") {
-          if (state.savedIds.has(id)) state.savedIds.delete(id);
-          else state.savedIds.add(id);
-          persistUserState();
-          renderFeed();
-        }
-      });
-
-      els.feed.addEventListener("submit", async (e) => {
-        const form = e.target.closest("form[data-comment-form]");
-        if (!form) return;
-        e.preventDefault();
-        const now = Date.now();
-        if (now - state.lastCommentAt < 1200) return; // duplicate/spam guard
-        state.lastCommentAt = now;
-
-        const input = form.querySelector("input");
-        const text = input.value.trim();
-        if (!text) return;
-
-        const id = form.dataset.commentForm;
-        const item = state.items.find((x) => x.id === id);
-        if (!item) return;
-
-        item.comments.push({ id: `c-${now}`, author: state.role, text });
-        input.value = "";
-        await enqueueDelta({ type: "comment", id, text, userKey: USER_KEY });
-        renderFeed();
-      });
-
-      // 7. User Menu & Student/Professional Toggle
-      els.menuToggle.addEventListener("click", () => {
-        const open = els.userMenu.classList.toggle("open");
-        els.menuToggle.setAttribute("aria-expanded", String(open));
-      });
-
-      function syncRoleUI() {
-        els.roleBadgeText.textContent = state.role;
-        els.rolePill.textContent = `Mode: ${state.role}`;
-      }
-
-      els.toggleRole.addEventListener("click", () => {
-        state.role = state.role === "Student" ? "Professional" : "Student";
-        syncRoleUI();
+    function commitSearch() {
+      const q = els.searchInput.value.trim();
+      state.query = q;
+      if (q) {
+        state.history = [q, ...state.history.filter((x) => x !== q)].slice(0, 25);
         persistUserState();
-      });
-
-      document.getElementById("viewHistoryBtn").addEventListener("click", () => {
-        alert(state.history.length ? `Recent searches:\n- ${state.history.join("\n- ")}` : "No search history yet.");
-      });
-
-      document.getElementById("viewSavedBtn").addEventListener("click", () => {
-        alert(state.savedIds.size ? `Saved IDs: ${[...state.savedIds].join(", ")}` : "No saved items yet.");
-      });
-
-      // 6. Gomo AI Floating Bubble & AbortController Webhook
-      els.gomoBubble.addEventListener("click", () => {
-        const open = els.gomoDrawer.classList.toggle("open");
-        els.gomoBubble.setAttribute("aria-expanded", String(open));
-      });
-
-      els.gomoAbort.addEventListener("click", () => {
-        if (state.gomoController) state.gomoController.abort();
-      });
-
-      els.gomoForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const prompt = els.gomoPrompt.value.trim();
-        if (!prompt) return;
-        els.gomoPrompt.value = "";
-
-        const userLine = document.createElement("div");
-        userLine.className = "comment-item";
-        userLine.innerHTML = `<strong>You:</strong> ${prompt}`;
-        els.gomoLog.appendChild(userLine);
-
-        if (state.gomoController) state.gomoController.abort();
-        state.gomoController = new AbortController();
-
-        const replyLine = document.createElement("div");
-        replyLine.className = "comment-item";
-        replyLine.textContent = "Gomo: routing query...";
-        els.gomoLog.appendChild(replyLine);
-
-        try {
-          // Replace endpoint with your deployed ai.webhook worker when ready
-          const res = await fetch("/functions/gomo-webhook", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ userKey: USER_KEY, tab: state.tab, prompt }),
-            signal: state.gomoController.signal
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          replyLine.innerHTML = `<strong>Gomo:</strong> ${data.reply || "Received."}`;
-        } catch (err) {
-          replyLine.innerHTML =
-            err.name === "AbortError"
-              ? "<strong>Gomo:</strong> Request cancelled."
-              : "<strong>Gomo:</strong> Offline/webhook fallback — query saved to user space.";
-        }
-      });
-
-      // Network listeners
-      function syncNetworkPill() {
-        const online = navigator.onLine;
-        els.netPill.textContent = online ? "Online" : "Offline";
-        els.netPill.classList.toggle("offline", !online);
-        if (online) replayQueue();
       }
+      renderFeed();
+    }
 
-      window.addEventListener("online", syncNetworkPill);
-      window.addEventListener("offline", syncNetworkPill);
-      window.addEventListener("resize", positionIndicator);
-      els.tabs.forEach((btn) => btn.addEventListener("click", () => setTab(btn.dataset.tab)));
+    els.searchSubmit.addEventListener("click", commitSearch);
+    els.searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        commitSearch();
+      }
+    });
 
-      // Init
-      readUserSpace();
+    els.feed.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const item = state.items.find((x) => x.id === id);
+      if (!item) return;
+
+      if (btn.dataset.action === "like") {
+        item.likes += 1;
+        await services.enqueueDelta?.({ type: "like", id, userKey: USER_KEY });
+        await refreshQueueCount();
+        renderFeed();
+      } else if (btn.dataset.action === "save") {
+        if (state.savedIds.has(id)) state.savedIds.delete(id);
+        else state.savedIds.add(id);
+        persistUserState();
+        renderFeed();
+      } else if (btn.dataset.action === "share") {
+        const shareUrl = `${location.origin}${location.pathname}#${state.tab}`;
+        navigator.clipboard?.writeText(shareUrl).catch(() => {});
+        btn.textContent = "Copied";
+        setTimeout(() => (btn.textContent = "Copy Link"), 1200);
+      }
+    });
+
+    els.feed.addEventListener("submit", async (e) => {
+      const form = e.target.closest("form[data-comment-form]");
+      if (!form) return;
+      e.preventDefault();
+      const now = Date.now();
+      if (now - state.lastCommentAt < 1200) return;
+      state.lastCommentAt = now;
+
+      const input = form.querySelector("input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const id = form.dataset.commentForm;
+      const item = state.items.find((x) => x.id === id);
+      if (!item) return;
+
+      item.comments.push({ id: `c-${now}`, author: state.role, text });
+      input.value = "";
+      await services.enqueueDelta?.({ type: "comment", id, text, userKey: USER_KEY });
+      await refreshQueueCount();
+      renderFeed();
+    });
+
+    els.menuToggle.addEventListener("click", () => {
+      const open = els.userMenu.classList.toggle("open");
+      els.menuToggle.setAttribute("aria-expanded", String(open));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!els.userMenu.contains(e.target) && !els.menuToggle.contains(e.target)) {
+        els.userMenu.classList.remove("open");
+        els.menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        els.userMenu.classList.remove("open");
+        els.utilityPanel.classList.remove("open");
+        els.gomoDrawer.classList.remove("open");
+      }
+    });
+
+    function syncRoleUI() {
+      els.roleBadgeText.textContent = state.role;
+      els.rolePill.textContent = `Mode: ${state.role}`;
+      els.userHandle.textContent = authState.getHandle?.() || "@gomo";
+    }
+
+    els.toggleRole.addEventListener("click", () => {
+      state.role = state.role === "Student" ? "Professional" : "Student";
+      authState.setActiveRole?.(state.role);
       syncRoleUI();
       persistUserState();
-      refreshQueueCount();
-      syncNetworkPill();
-      setTab(state.tab);
-    })();
+    });
+
+    els.gomoBubble.addEventListener("click", () => {
+      const open = els.gomoDrawer.classList.toggle("open");
+      els.gomoBubble.setAttribute("aria-expanded", String(open));
+    });
+
+    els.gomoAbort.addEventListener("click", () => aiBridge.abort?.());
+
+    els.gomoForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const prompt = els.gomoPrompt.value.trim();
+      if (!prompt) return;
+      els.gomoPrompt.value = "";
+
+      const userLine = document.createElement("div");
+      userLine.className = "comment-item";
+      userLine.innerHTML = `<strong>You:</strong> ${escapeHtml(prompt)}`;
+      els.gomoLog.appendChild(userLine);
+
+      const replyLine = document.createElement("div");
+      replyLine.className = "comment-item";
+      replyLine.textContent = "Gomo: routing query...";
+      els.gomoLog.appendChild(replyLine);
+
+      try {
+        const reply = await aiBridge.query(prompt, { userKey: USER_KEY, tab: state.tab });
+        replyLine.innerHTML = `<strong>Gomo:</strong> ${escapeHtml(reply || "Received.")}`;
+      } catch (err) {
+        replyLine.innerHTML =
+          err?.name === "AbortError"
+            ? "<strong>Gomo:</strong> Request cancelled."
+            : "<strong>Gomo:</strong> Offline/webhook fallback — query saved to user space.";
+      }
+    });
+
+    async function syncNetworkPill() {
+      const online = navigator.onLine;
+      els.netPill.textContent = online ? "Online" : "Offline";
+      els.netPill.classList.toggle("offline", !online);
+      if (online) {
+        await manifest.flushOfflineQueue?.();
+        await refreshQueueCount();
+      }
+    }
+
+    window.addEventListener("online", syncNetworkPill);
+    window.addEventListener("offline", syncNetworkPill);
+    window.addEventListener("resize", positionIndicator);
+    els.tabs.forEach((btn) => btn.addEventListener("click", () => setTab(btn.dataset.tab)));
+
+    readUserSpace();
+    syncRoleUI();
+    persistUserState();
+    await refreshQueueCount();
+    syncTelemetry();
+    await syncNetworkPill();
+    setTab(state.tab);
   </script>
 </body>
 </html>
