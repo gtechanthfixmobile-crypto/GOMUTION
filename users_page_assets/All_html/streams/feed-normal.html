@@ -41,6 +41,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Unified Top Navigation Bar (No export icon, clean layout) */
     .topbar {
       position: sticky;
       top: 0;
@@ -287,6 +288,11 @@
       text-decoration: none;
       font-size: 0.85rem;
       cursor: pointer;
+      transition: background 150ms var(--ease);
+    }
+
+    .menu-action:hover, .menu-link:hover, .menu-select-row:hover {
+      background: rgba(255, 255, 255, 0.05);
     }
 
     .menu-action svg { width: 16px; height: 16px; color: var(--accent); }
@@ -329,6 +335,12 @@
       padding: 18px;
       display: grid;
       gap: 12px;
+      transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.3);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     }
 
     .card-head {
@@ -373,7 +385,7 @@
     }
 
     .heart-burst.show { opacity: 1; transform: scale(1.15); }
-    .heart-burst svg { width: 72px; height: 72px; color: #f43f5e; }
+    .heart-burst svg { width: 72px; height: 72px; color: #f43f5e; filter: drop-shadow(0 4px 12px rgba(244, 63, 94, 0.5)); }
 
     .player-controls {
       position: absolute;
@@ -413,6 +425,27 @@
     .seek-bar { width: 100%; accent-color: var(--accent); cursor: pointer; height: 4px; }
 
     .card-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 150ms var(--ease);
+    }
+
+    .icon-btn svg { width: 16px; height: 16px; }
+    .icon-btn.active { border-color: rgba(56, 189, 248, 0.6); color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+    .icon-btn:hover { border-color: rgba(56, 189, 248, 0.4); }
+    .icon-btn:active { transform: scale(0.96); }
+
     .comment-form { display: flex; gap: 10px; }
 
     .comment-input {
@@ -424,7 +457,10 @@
       padding: 10px 14px;
       font-size: 0.9rem;
       outline: none;
+      transition: border-color 150ms var(--ease);
     }
+
+    .comment-input:focus { border-color: var(--accent); }
 
     .comments-list { display: grid; gap: 8px; font-size: 0.85rem; color: var(--muted); }
     .comment-item {
@@ -434,6 +470,7 @@
       padding: 8px 12px;
       border-radius: 10px;
       background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.03);
     }
 
     .gomo-bubble {
@@ -452,7 +489,11 @@
       padding: 12px 18px;
       border-radius: 999px;
       cursor: pointer;
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.4);
+      transition: transform 150ms var(--ease);
     }
+
+    .gomo-bubble:hover { transform: translateY(-2px); }
 
     .gomo-drawer, .telemetry-modal {
       position: fixed;
@@ -490,12 +531,14 @@
         <span>GOMUTION</span>
       </a>
 
+      <!-- Primary Nav: Home, Shorts, You -->
       <nav class="primary-nav" aria-label="Primary navigation">
         <a class="nav-pill active" href="./feed-normal.html"><i data-lucide="home"></i><span>Home</span></a>
         <a class="nav-pill" href="./short-stream.html"><i data-lucide="clapperboard"></i><span>Shorts</span></a>
         <a class="nav-pill" href="./profile-webpage.html"><i data-lucide="user"></i><span>You</span></a>
       </nav>
 
+      <!-- Clean Quick Actions -->
       <div class="quick-actions" aria-label="Quick actions">
         <button class="top-chip" id="topFollowBtn" type="button"><i data-lucide="user-plus"></i><span>Follow</span></button>
         <button class="top-chip" id="topLikeBtn" type="button"><i data-lucide="heart"></i><span>Like</span></button>
@@ -512,6 +555,7 @@
         <button class="tab-btn" role="tab" data-tab="photo" aria-selected="false">Photo</button>
       </nav>
 
+      <!-- Header Controls: Account Menu & Action Options -->
       <div class="header-controls">
         <button class="icon-btn" id="menuToggleBtn" type="button" aria-expanded="false" aria-controls="userMenu"><i data-lucide="settings"></i><span>Account</span></button>
         <button class="icon-btn" id="actionToggleBtn" type="button" aria-expanded="false" aria-controls="actionMenu"><i data-lucide="sliders-horizontal"></i><span>Controls</span></button>
@@ -532,6 +576,7 @@
     <span class="pill" id="telemetryPill">Stream: Idle</span>
   </section>
 
+  <!-- Restored User Menu -->
   <aside class="user-menu" id="userMenu" aria-label="Account menu">
     <div style="font-size:0.85rem;color:var(--muted);padding:2px 6px;">
       Signed in: <strong id="userHandle">@gomo</strong>
@@ -547,6 +592,7 @@
     <a class="menu-link" href="../auth.html"><i data-lucide="user-switch"></i>Switch Account</a>
   </aside>
 
+  <!-- Control Menu (Replacing the 3-dot export format entirely) -->
   <aside class="action-menu" id="actionMenu" aria-label="Feed controls">
     <div class="menu-select-row">
       <span>Quality Switcher</span>
@@ -762,6 +808,7 @@
       renderFeed();
     }
 
+    // Debounced IntersectionObserver + Auto-pause offscreen
     let observeTimer = null;
     const mediaObserver = new IntersectionObserver(
       (entries) => {
@@ -899,6 +946,7 @@
       if (window.lucide?.createIcons) window.lucide.createIcons();
     }
 
+    // Custom Player + Double-Tap to Like
     let lastTapAt = 0;
     els.feed.addEventListener("click", async (e) => {
       const shell = e.target.closest(".player-shell");
@@ -1015,6 +1063,7 @@
       els.queuePill.textContent = `Queue: ${Number(count || 0)}`;
     });
 
+    // Top Quick Actions
     const topFollowBtn = document.getElementById("topFollowBtn");
     topFollowBtn.addEventListener("click", () => {
       state.followingActive = !state.followingActive;
@@ -1027,6 +1076,7 @@
       if (activeId) await handleLike(activeId);
     });
 
+    // Menus
     els.menuToggle.addEventListener("click", () => {
       els.actionMenu.classList.remove("open");
       els.actionToggle.setAttribute("aria-expanded", "false");
@@ -1098,6 +1148,7 @@
       els.telemetryModal.classList.remove("open");
     });
 
+    // Gomo AI Drawer (Lazy-loaded bridge)
     els.gomoBubble.addEventListener("click", () => {
       const open = els.gomoDrawer.classList.toggle("open");
       els.gomoBubble.setAttribute("aria-expanded", String(open));
@@ -1136,6 +1187,7 @@
       }
     });
 
+    // Search
     let searchTimer = null;
     els.searchInput.addEventListener("input", () => {
       const val = els.searchInput.value;
@@ -1152,7 +1204,7 @@
       renderFeed();
     });
 
-    // 1. Instant synchronous first paint
+    // 1. INSTANT SYNCHRONOUS FIRST PAINT
     loadCacheSync();
     els.qualitySelect.value = state.quality;
     els.qualityPill.textContent = `Quality: ${state.quality.toUpperCase()}`;
@@ -1160,7 +1212,7 @@
     els.userHandle.textContent = authState.getHandle?.() || "@gomo";
     setTab(state.tab);
 
-    // 2. Background hydration, SW & RTDB sync
+    // 2. BACKGROUND HYDRATION, SW & RTDB SYNC
     const runBackgroundSync = async () => {
       els.netPill.textContent = navigator.onLine ? "Online" : "Offline";
       els.netPill.classList.toggle("offline", !navigator.onLine);
