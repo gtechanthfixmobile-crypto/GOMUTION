@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>GOMUTION — Feed Normal</title>
   <link rel="stylesheet" href="../All_css/global.css" onerror="this.remove()" />
+  <link rel="preload" href="./services.js" as="script" crossorigin="anonymous" />
+  <link rel="preload" href="./streamState.js" as="script" crossorigin="anonymous" />
+  <link rel="preload" href="./streamPlayer.js" as="script" crossorigin="anonymous" />
+  <link rel="preload" href="./cacheManager.js" as="script" crossorigin="anonymous" />
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <style>
     :root {
@@ -48,7 +52,7 @@
       backdrop-filter: blur(16px);
       background: rgba(11, 14, 20, 0.95);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 14px 16px;
       display: grid;
       gap: 12px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
@@ -58,33 +62,54 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      font-size: 1.05rem;
-      color: var(--ink);
+      gap: 8px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      font-size: 1.15rem;
       text-decoration: none;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
+    .brand-text {
+      background: linear-gradient(135deg, #ef4444 20%, #050505 55%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 14px var(--accent);
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .status-dot.green {
+      background: var(--accent-2);
+      box-shadow: 0 0 8px var(--accent-2);
+    }
+
+    .status-dot.yellow {
+      background: var(--warn);
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+    }
+
+    .status-dot.red {
+      background: var(--danger);
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
     }
 
     .primary-nav, .quick-actions {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -92,12 +117,12 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 14px;
+      padding: 7px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -111,13 +136,13 @@
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
     }
 
-    .nav-pill svg, .top-chip svg { width: 15px; height: 15px; }
+    .nav-pill svg, .top-chip svg { width: 14px; height: 14px; }
 
     .tabs-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -130,7 +155,11 @@
       padding: 6px;
       border-radius: 999px;
       border: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
     }
+
+    .tabs::-webkit-scrollbar { display: none; }
 
     .tab-btn {
       position: relative;
@@ -140,12 +169,13 @@
       color: var(--muted);
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
       transition: color 180ms var(--ease);
     }
 
@@ -189,17 +219,16 @@
       color: var(--ink);
       border-radius: 12px;
       padding: 7px 12px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
       transition: all 150ms var(--ease);
     }
 
-    .icon-btn svg { width: 15px; height: 15px; }
+    .icon-btn svg { width: 14px; height: 14px; }
     .icon-btn.active { border-color: rgba(56, 189, 248, 0.6); color: var(--accent); background: rgba(56, 189, 248, 0.08); }
     .icon-btn:hover { border-color: rgba(56, 189, 248, 0.4); }
-    .icon-btn:active { transform: scale(0.96); }
 
     .search-wrap {
       position: relative;
@@ -229,7 +258,7 @@
       background: var(--accent);
       color: #061018;
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       padding: 5px 10px;
       border-radius: 8px;
       cursor: pointer;
@@ -246,15 +275,14 @@
     }
 
     .status-strip {
-      max-width: 820px;
+      max-width: 840px;
       margin: 16px auto 0;
       padding: 0 16px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
-      justify-content: space-between;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
@@ -262,7 +290,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -272,20 +300,20 @@
 
     .user-menu, .action-menu {
       position: fixed;
-      top: 135px;
+      top: 144px;
       right: 16px;
-      width: min(340px, calc(100vw - 32px));
+      width: min(320px, calc(100vw - 32px));
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px;
       z-index: 60;
       display: none;
-      gap: 10px;
+      gap: 8px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
 
-    .action-menu { right: 130px; }
+    .action-menu { right: 86px; }
     .action-menu.open, .user-menu.open { display: grid; }
 
     .menu-action, .menu-link, .menu-select-row {
@@ -308,7 +336,7 @@
       background: rgba(255, 255, 255, 0.05);
     }
 
-    .menu-action svg { width: 16px; height: 16px; color: var(--accent); }
+    .menu-action svg { width: 15px; height: 15px; color: var(--accent); }
 
     .menu-select {
       background: var(--bg);
@@ -316,12 +344,12 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 6px 10px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .feed {
-      max-width: 780px;
-      margin: 16px auto 96px;
+      max-width: 840px;
+      margin: 16px auto 60px;
       padding: 0 16px;
       display: grid;
       gap: 16px;
@@ -420,16 +448,38 @@
       right: 0;
       bottom: 0;
       padding: 12px;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.92));
       display: grid;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    .seek-track {
+      position: relative;
+      width: 100%;
+      height: 18px;
+      display: flex;
+      align-items: center;
+    }
+
+    .pin-marker {
+      position: absolute;
+      top: 1px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warn);
+      border: 1px solid #05070a;
+      transform: translateX(-50%);
+      cursor: pointer;
+      z-index: 2;
+      padding: 0;
     }
 
     .player-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -437,19 +487,38 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(15, 20, 30, 0.8);
+      background: rgba(15, 20, 30, 0.85);
       color: #fff;
       border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 0.78rem;
+      padding: 6px 9px;
+      font-size: 0.76rem;
       cursor: pointer;
     }
 
     .ctrl-btn svg { width: 14px; height: 14px; }
-    .ctrl-slider { width: 80px; accent-color: var(--accent); cursor: pointer; }
-    .seek-bar { width: 100%; accent-color: var(--accent); cursor: pointer; height: 4px; }
+    .ctrl-slider { width: 66px; accent-color: var(--accent); cursor: pointer; }
+    .seek-bar { width: 100%; accent-color: var(--accent); cursor: pointer; height: 4px; position: relative; z-index: 1; }
+
+    .pins-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pin-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.1);
+      color: #fde68a;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
 
     .card-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
@@ -479,6 +548,37 @@
       background: var(--surface-2);
       border: 1px solid rgba(255, 255, 255, 0.03);
     }
+
+    .end-prompt {
+      padding: 32px;
+      border: 2px dashed rgba(56, 189, 248, 0.25);
+      border-radius: var(--radius);
+      gap: 14px;
+      justify-items: center;
+      text-align: center;
+      background: rgba(19, 24, 35, 0.6);
+      display: none;
+    }
+
+    .end-prompt.active { display: grid; }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--accent);
+      color: #061018;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 150ms var(--ease);
+    }
+
+    .btn-action:hover { transform: scale(1.02); }
 
     .gomo-bubble {
       position: fixed;
@@ -533,9 +633,9 @@
 <body>
   <header class="topbar" role="banner">
     <div class="topbar-row">
-      <a class="brand" href="../../index.html">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>GOMUTION</span>
+      <a class="brand" href="../../index.html" aria-label="GOMUTION Home">
+        <span class="status-dot green" id="brandStatusDot" title="System Active"></span>
+        <span class="brand-text">GOMUTION</span>
       </a>
 
       <nav class="primary-nav" aria-label="Primary navigation">
@@ -564,7 +664,7 @@
       </nav>
 
       <div class="header-controls">
-        <button class="icon-btn" id="menuToggleBtn" type="button" aria-expanded="false" aria-controls="userMenu"><i data-lucide="settings"></i><span>Account</span></button>
+        <button class="icon-btn" id="menuToggleBtn" type="button" aria-expanded="false" aria-controls="userMenu"><i data-lucide="user"></i><span>Account</span></button>
         <button class="icon-btn" id="actionToggleBtn" type="button" aria-expanded="false" aria-controls="actionMenu"><i data-lucide="sliders-horizontal"></i><span>Controls</span></button>
       </div>
     </div>
@@ -576,8 +676,8 @@
   </header>
 
   <section class="status-strip" aria-live="polite">
-    <span class="pill" id="netPill">Online</span>
-    <span class="pill" id="syncPill">Sync: Cache</span>
+    <span class="pill" id="netPill"><span class="status-dot green" id="netDot"></span><span id="netText">Online</span></span>
+    <span class="pill" id="syncPill"><span class="status-dot yellow" id="syncDot"></span><span id="syncText">Cache</span></span>
     <span class="pill" id="qualityPill">Quality: Auto</span>
     <span class="pill" id="queuePill">Queue: 0</span>
     <span class="pill" id="telemetryPill">Stream: Idle</span>
@@ -602,7 +702,7 @@
     <div class="menu-select-row">
       <span>Quality Switcher</span>
       <select class="menu-select" id="qualitySelect">
-        <option value="auto">Auto</option>
+        <option value="auto">Auto (Adaptive)</option>
         <option value="1080p">1080p HD</option>
         <option value="720p">720p</option>
         <option value="360p">360p (Saver)</option>
@@ -613,7 +713,7 @@
       <i data-lucide="refresh-cw"></i>
     </button>
     <button class="menu-action" id="toggleSavedFilterBtn" type="button">
-      <span>Save to Collection View</span>
+      <span>Saved Collection View</span>
       <i data-lucide="bookmark"></i>
     </button>
     <button class="menu-action" id="reportActiveBtn" type="button">
@@ -634,6 +734,17 @@
     <div class="skeleton-card" aria-hidden="true"></div>
     <div class="skeleton-card" aria-hidden="true"></div>
   </main>
+
+  <section class="feed" id="endFeedContainer">
+    <div class="end-prompt" id="endPrompt">
+      <i data-lucide="sparkles" style="width:32px;height:32px;color:var(--accent);"></i>
+      <div>
+        <h3 style="margin:0;font-size:1.1rem;color:var(--ink);">You've reached the end of the platform videos.</h3>
+        <p style="margin:4px 0 0;font-size:0.85rem;color:var(--muted);">Add your own build or stream to keep GOMUTION moving.</p>
+      </div>
+      <a class="btn-action" href="./studio.html"><i data-lucide="plus"></i><span>Add New Stream</span></a>
+    </div>
+  </section>
 
   <button class="gomo-bubble" id="gomoBubbleBtn" type="button" aria-expanded="false" aria-controls="gomoDrawer">
     <i data-lucide="sparkles" style="width:16px;height:16px;"></i><span>Gomo AI</span>
@@ -669,7 +780,12 @@
     import { streamState } from "./streamState.js";
 
     const USER_KEY = authState.getActiveUserKey?.() || "gomution_active_user";
-    const CACHE_KEY = `${USER_KEY}_feed_cache_v4`;
+    const CACHE_KEY = `${USER_KEY}_feed_cache_v5`;
+    const WATCH_VAULT_KEY = `${USER_KEY}_watch_vault_v1`;
+
+    // Instant background warm-up triggered immediately on module parse
+    services.prewarm?.();
+
     const DEFAULT_ITEMS = [
       {
         id: "vid-1",
@@ -713,6 +829,8 @@
       mutedCreators: new Set(),
       followedCreators: new Set(),
       viewedIds: new Set(),
+      circuitPins: {}, // { [itemId]: [{ id, time, pct, note }] }
+      watchPositions: {}, // { [itemId]: seconds }
       lastCommentAt: 0,
       items: []
     };
@@ -721,6 +839,7 @@
       tabs: [...document.querySelectorAll(".tab-btn")],
       subBadge: document.getElementById("subBadge"),
       indicator: document.getElementById("tabIndicator"),
+      brandStatusDot: document.getElementById("brandStatusDot"),
       menuToggle: document.getElementById("menuToggleBtn"),
       userMenu: document.getElementById("userMenu"),
       userHandle: document.getElementById("userHandle"),
@@ -731,13 +850,19 @@
       qualitySelect: document.getElementById("qualitySelect"),
       qualityPill: document.getElementById("qualityPill"),
       netPill: document.getElementById("netPill"),
-      syncPill: document.getElementById("syncPill"),
+      netDot: document.getElementById("netDot"),
+      netText: document.getElementById("netText"),
+      syncDot: document.getElementById("syncDot"),
+      syncText: document.getElementById("syncText"),
       queuePill: document.getElementById("queuePill"),
       telemetryPill: document.getElementById("telemetryPill"),
       searchWrap: document.getElementById("searchWrap"),
       searchInput: document.getElementById("searchInput"),
       searchSubmit: document.getElementById("searchSubmitBtn"),
       feed: document.getElementById("feedContainer"),
+      endPrompt: document.getElementById("endPrompt"),
+      topFollowBtn: document.getElementById("topFollowBtn"),
+      topLikeBtn: document.getElementById("topLikeBtn"),
       gomoBubble: document.getElementById("gomoBubbleBtn"),
       gomoDrawer: document.getElementById("gomoDrawer"),
       gomoForm: document.getElementById("gomoForm"),
@@ -768,7 +893,106 @@
     const formatTime = (ts) =>
       ts ? new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "just now";
 
+    const formatSeconds = (sec) => {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      const m = Math.floor(s / 60);
+      return `${m}:${String(s % 60).padStart(2, "0")}`;
+    };
+
     const normAuthor = (name) => String(name || "").trim().toLowerCase();
+
+    function setDotColor(dotEl, color) {
+      if (!dotEl) return;
+      dotEl.className = `status-dot ${color}`;
+    }
+
+    function setSyncStatus(label, dotColor = "yellow") {
+      if (els.syncText) els.syncText.textContent = label;
+      setDotColor(els.syncDot, dotColor);
+    }
+
+    // Feature 1: Instant Pre-Cache Pipeline for top trending streams
+    function preCacheTopStreams(items = []) {
+      const topVideos = items.filter((v) => v?.type === "video" && v?.media).slice(0, 3);
+      for (const v of topVideos) {
+        cacheManager.preloadMedia?.(v.media);
+      }
+    }
+
+    // Feature 2: Adaptive Bitrate Switching without dropping playback position
+    function evaluateAdaptiveBitrate() {
+      if (state.quality !== "auto") return;
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      let target = "720p";
+      if (conn) {
+        const eff = String(conn.effectiveType || "");
+        const dl = Number(conn.downlink || 0);
+        if (conn.saveData || /2g|slow-2g/.test(eff) || (dl > 0 && dl < 1)) target = "360p";
+        else if (eff === "4g" && dl >= 5) target = "1080p";
+      }
+      streamState.setBitrate?.(QUALITY_BITRATES[target] ?? null);
+      if (els.qualityPill) els.qualityPill.textContent = `Quality: Auto (${target})`;
+    }
+
+    // Feature 4: Zero-Poster Extraction via offscreen <canvas>
+    function attachZeroPosterCapture(video, itemId) {
+      if (!video || video.getAttribute("poster")) return;
+      const capture = () => {
+        try {
+          if (!video.videoWidth || !video.videoHeight) return;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.min(640, video.videoWidth);
+          canvas.height = Math.round((canvas.width / video.videoWidth) * video.videoHeight);
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.65);
+          video.setAttribute("poster", dataUrl);
+          const item = state.items.find((x) => x.id === itemId);
+          if (item && !item.poster) {
+            item.poster = dataUrl;
+            saveCacheSync();
+          }
+        } catch (_) {
+          // Cross-origin streams without CORS skip canvas export silently
+        }
+      };
+      video.addEventListener("loadeddata", capture, { once: true });
+    }
+
+    // Feature 5: Watch State Vault Sync (persists playback position + role across reloads)
+    function saveWatchVault() {
+      try {
+        localStorage.setItem(
+          WATCH_VAULT_KEY,
+          JSON.stringify({
+            role: state.role,
+            quality: state.quality,
+            playbackSpeed: state.playbackSpeed,
+            watchPositions: state.watchPositions,
+            circuitPins: state.circuitPins,
+            updatedAt: Date.now()
+          })
+        );
+      } catch (_) {}
+    }
+
+    function loadWatchVault() {
+      try {
+        const raw = localStorage.getItem(WATCH_VAULT_KEY);
+        if (!raw) return;
+        const vault = JSON.parse(raw);
+        if (vault.role) state.role = vault.role;
+        if (vault.quality) state.quality = vault.quality;
+        if (vault.playbackSpeed) state.playbackSpeed = Number(vault.playbackSpeed) || 1;
+        if (vault.watchPositions && typeof vault.watchPositions === "object") {
+          state.watchPositions = vault.watchPositions;
+        }
+        if (vault.circuitPins && typeof vault.circuitPins === "object") {
+          state.circuitPins = vault.circuitPins;
+        }
+      } catch (_) {}
+    }
 
     function shouldSaveData() {
       if (state.quality === "360p") return false;
@@ -777,6 +1001,7 @@
     }
 
     function loadCacheSync() {
+      loadWatchVault();
       try {
         const raw = localStorage.getItem(CACHE_KEY);
         if (raw) {
@@ -785,9 +1010,6 @@
           state.savedIds = new Set(parsed.savedIds || []);
           state.mutedCreators = new Set((parsed.mutedCreators || []).map(normAuthor));
           state.followedCreators = new Set((parsed.followedCreators || []).map(normAuthor));
-          state.quality = parsed.quality || "auto";
-          state.playbackSpeed = Number(parsed.playbackSpeed) || 1;
-          state.role = parsed.role || state.role;
           streamState.setItems?.(state.items);
           streamState.setFollowedCreators?.([...state.followedCreators]);
           return;
@@ -805,13 +1027,11 @@
             items: state.items,
             savedIds: [...state.savedIds],
             mutedCreators: [...state.mutedCreators],
-            followedCreators: [...state.followedCreators],
-            quality: state.quality,
-            playbackSpeed: state.playbackSpeed,
-            role: state.role
+            followedCreators: [...state.followedCreators]
           })
         );
       } catch (_) {}
+      saveWatchVault();
     }
 
     function mergeCatalogItems(fullItems = [], liveMetrics = {}) {
@@ -840,6 +1060,7 @@
           ...(local || {}),
           ...remote,
           id,
+          poster: remote.poster || local?.poster || "",
           views: typeof m?.views === "number" ? m.views : Number(remote.views ?? local?.views ?? 0),
           likes: typeof m?.likes === "number" ? m.likes : Number(remote.likes ?? local?.likes ?? 0),
           comments: Array.isArray(remote.comments) && remote.comments.length ? remote.comments : (local?.comments || [])
@@ -849,6 +1070,7 @@
       state.items = merged;
       streamState.setItems?.(state.items);
       saveCacheSync();
+      preCacheTopStreams(state.items);
       updateSubscriptionBadge();
       renderFeed();
     }
@@ -868,8 +1090,8 @@
     function syncTopFollowButton() {
       const active = getActiveItem();
       const following = active ? state.followedCreators.has(normAuthor(active.author)) : false;
-      topFollowBtn.classList.toggle("active", following);
-      const span = topFollowBtn.querySelector("span");
+      els.topFollowBtn.classList.toggle("active", following);
+      const span = els.topFollowBtn.querySelector("span");
       if (span) span.textContent = following ? "Following" : "Follow";
     }
 
@@ -899,7 +1121,13 @@
       renderFeed();
     }
 
-    // Debounced IntersectionObserver + Auto-pause offscreen + Deduplicated view counting
+    const checkScrollEnd = () => {
+      const isBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+      els.endPrompt.classList.toggle("active", isBottom);
+    };
+
+    window.addEventListener("scroll", checkScrollEnd, { passive: true });
+
     let observeTimer = null;
     const viewTimers = new Map();
 
@@ -990,6 +1218,7 @@
             ? "No subscription updates yet. Tap Follow on any creator to get free new video updates here."
             : `No matching items in <strong>${escapeHtml(state.tab)}</strong>.`;
         els.feed.innerHTML = `<div class="card"><p class="card-body">${msg}</p></div>`;
+        els.endPrompt.classList.remove("active");
         return;
       }
 
@@ -1002,15 +1231,35 @@
         const isSaved = state.savedIds.has(item.id);
         const isFollowing = state.followedCreators.has(normAuthor(item.author));
         const updateTag = item.isUnreadUpdate ? `<span class="update-pill">New Update</span>` : "";
+        const pins = Array.isArray(state.circuitPins[item.id]) ? state.circuitPins[item.id] : [];
+
+        const pinMarkersHtml = pins
+          .map(
+            (p) =>
+              `<button class="pin-marker" type="button" data-pin-seek="${Number(p.time || 0)}" style="left:${Math.min(98, Math.max(2, Number(p.pct || 0)))}%" title="${escapeHtml(p.note)} (${formatSeconds(p.time)})"></button>`
+          )
+          .join("");
+
+        const pinChipsHtml = pins.length
+          ? `<div class="pins-row">${pins
+              .map(
+                (p) =>
+                  `<button class="pin-chip" type="button" data-pin-seek="${Number(p.time || 0)}"><i data-lucide="map-pin" style="width:12px;height:12px;"></i>${formatSeconds(p.time)} · ${escapeHtml(p.note)}</button>`
+              )
+              .join("")}</div>`
+          : "";
 
         const mediaHtml = item.media
           ? item.type === "video" && !saveData
             ? `
               <div class="player-shell" data-player-id="${escapeHtml(item.id)}">
-                <video src="${escapeHtml(item.media)}" poster="${escapeHtml(item.poster || "")}" playsinline preload="metadata"></video>
+                <video src="${escapeHtml(item.media)}" ${item.poster ? `poster="${escapeHtml(item.poster)}"` : ""} playsinline preload="metadata"></video>
                 <div class="heart-burst" aria-hidden="true"><i data-lucide="heart"></i></div>
                 <div class="player-controls">
-                  <input class="seek-bar" type="range" min="0" max="100" value="0" aria-label="Seek video" />
+                  <div class="seek-track">
+                    ${pinMarkersHtml}
+                    <input class="seek-bar" type="range" min="0" max="100" value="0" aria-label="Seek video" />
+                  </div>
                   <div class="player-row">
                     <div style="display:flex;align-items:center;gap:6px;">
                       <button class="ctrl-btn" data-pctrl="toggle" type="button" aria-label="Play or pause"><i data-lucide="play"></i></button>
@@ -1019,6 +1268,7 @@
                       <input class="ctrl-slider" data-pctrl="brightness" type="range" min="0.5" max="1.6" step="0.05" value="1" title="Brightness" />
                     </div>
                     <div style="display:flex;align-items:center;gap:6px;">
+                      <button class="ctrl-btn" data-pctrl="pin" type="button" title="Drop time-stamped circuit pin"><i data-lucide="map-pin"></i><span>Pin</span></button>
                       <select class="ctrl-btn" data-pctrl="speed" aria-label="Playback speed">
                         <option value="0.75" ${state.playbackSpeed === 0.75 ? "selected" : ""}>0.75x</option>
                         <option value="1" ${state.playbackSpeed === 1 ? "selected" : ""}>1x</option>
@@ -1049,6 +1299,7 @@
           <h2 class="card-title">${escapeHtml(item.title)}</h2>
           <p class="card-body">${escapeHtml(item.body)}</p>
           ${mediaHtml}
+          ${pinChipsHtml}
           <div class="card-actions">
             <button class="icon-btn" data-action="like" data-id="${escapeHtml(item.id)}" type="button"><i data-lucide="heart"></i><span>${Number(item.likes || 0)}</span></button>
             <button class="icon-btn ${isFollowing ? "active" : ""}" data-action="follow" data-creator="${escapeHtml(item.author)}" type="button"><i data-lucide="bell"></i><span>${isFollowing ? "Subscribed" : "Follow"}</span></button>
@@ -1064,20 +1315,33 @@
 
         const video = card.querySelector("video");
         if (video) {
+          attachZeroPosterCapture(video, item.id);
+          const savedTime = Number(state.watchPositions[item.id] || 0);
+          if (savedTime > 1) {
+            video.addEventListener("loadedmetadata", () => {
+              if (video.duration && savedTime < video.duration - 2) {
+                video.currentTime = savedTime;
+              }
+            }, { once: true });
+          }
+
           video.addEventListener("timeupdate", () => {
             const seek = card.querySelector(".seek-bar");
             if (seek && video.duration) {
               seek.value = String((video.currentTime / video.duration) * 100);
             }
+            state.watchPositions[item.id] = video.currentTime;
           });
+
+          video.addEventListener("pause", () => saveWatchVault());
         }
 
         els.feed.appendChild(card);
         mediaObserver.observe(card);
-        cacheManager.preloadMedia?.(item.media);
       }
 
       if (window.lucide?.createIcons) window.lucide.createIcons();
+      setTimeout(checkScrollEnd, 100);
     }
 
     async function toggleFollowCreator(creator) {
@@ -1097,6 +1361,18 @@
 
     let lastTapAt = 0;
     els.feed.addEventListener("click", async (e) => {
+      const pinSeekBtn = e.target.closest("[data-pin-seek]");
+      if (pinSeekBtn) {
+        const card = pinSeekBtn.closest(".card");
+        const video = card?.querySelector("video");
+        if (video) {
+          video.currentTime = Number(pinSeekBtn.dataset.pinSeek) || 0;
+          video.play?.().catch(() => {});
+          syncPlayIcon(card, true);
+        }
+        return;
+      }
+
       const shell = e.target.closest(".player-shell");
       const pctrl = e.target.closest("[data-pctrl]");
       if (shell && pctrl) {
@@ -1118,6 +1394,18 @@
           video.muted = !video.muted;
         } else if (type === "fullscreen") {
           shell.requestFullscreen?.().catch(() => {});
+        } else if (type === "pin") {
+          const itemId = shell.dataset.playerId;
+          const time = Number(video.currentTime || 0);
+          const pct = video.duration ? (time / video.duration) * 100 : 0;
+          const note = prompt(`Circuit pin note at ${formatSeconds(time)}:`, "Checkpoint");
+          if (note && note.trim()) {
+            const list = Array.isArray(state.circuitPins[itemId]) ? state.circuitPins[itemId] : [];
+            list.push({ id: `pin-${Date.now()}`, time, pct, note: note.trim().slice(0, 60) });
+            state.circuitPins[itemId] = list;
+            saveCacheSync();
+            renderFeed();
+          }
         }
         syncTelemetry();
         return;
@@ -1223,13 +1511,12 @@
       els.queuePill.textContent = `Queue: ${Number(count || 0)}`;
     });
 
-    const topFollowBtn = document.getElementById("topFollowBtn");
-    topFollowBtn.addEventListener("click", async () => {
+    els.topFollowBtn.addEventListener("click", async () => {
       const active = getActiveItem();
       if (active?.author) await toggleFollowCreator(active.author);
     });
 
-    document.getElementById("topLikeBtn").addEventListener("click", async () => {
+    els.topLikeBtn.addEventListener("click", async () => {
       const active = getActiveItem();
       if (active?.id) await handleLike(active.id);
     });
@@ -1257,20 +1544,24 @@
 
     els.qualitySelect.addEventListener("change", () => {
       state.quality = els.qualitySelect.value;
-      els.qualityPill.textContent = `Quality: ${state.quality.toUpperCase()}`;
-      streamState.setBitrate?.(QUALITY_BITRATES[state.quality] ?? null);
+      if (state.quality === "auto") {
+        evaluateAdaptiveBitrate();
+      } else {
+        els.qualityPill.textContent = `Quality: ${state.quality.toUpperCase()}`;
+        streamState.setBitrate?.(QUALITY_BITRATES[state.quality] ?? null);
+      }
       saveCacheSync();
       renderFeed();
     });
 
     document.getElementById("refreshCatalogBtn").addEventListener("click", async () => {
-      els.syncPill.textContent = "Sync: Fetching...";
+      setSyncStatus("Fetching...", "yellow");
       const items = await services.fetchAllVideos?.({ preferCache: false }).catch(() => null);
       if (Array.isArray(items) && items.length) {
         mergeCatalogItems(items);
-        els.syncPill.textContent = `Sync: Live (${items.length})`;
+        setSyncStatus(`${items.length} synced`, "green");
       } else {
-        els.syncPill.textContent = "Sync: Cache Only";
+        setSyncStatus("Cache Only", "red");
       }
       els.actionMenu.classList.remove("open");
       els.actionToggle.setAttribute("aria-expanded", "false");
@@ -1288,7 +1579,7 @@
       if (active?.id && USER_KEY) {
         await services.enqueueDelta?.({ type: "report", id: active.id, userKey: USER_KEY, at: Date.now() }).catch(() => {});
       }
-      els.syncPill.textContent = `Flagged: ${active?.id || "item"}`;
+      setSyncStatus(`Flagged ${active?.id || "item"}`, "yellow");
       els.actionMenu.classList.remove("open");
       els.actionToggle.setAttribute("aria-expanded", "false");
     });
@@ -1311,6 +1602,7 @@
           quality: state.quality,
           playbackSpeed: state.playbackSpeed,
           followedCreators: [...state.followedCreators],
+          pinCount: Object.values(state.circuitPins).reduce((a, b) => a + b.length, 0),
           online: navigator.onLine,
           items: state.items.length
         },
@@ -1383,17 +1675,21 @@
     // 1. INSTANT SYNCHRONOUS FIRST PAINT
     loadCacheSync();
     els.qualitySelect.value = state.quality;
-    els.qualityPill.textContent = `Quality: ${state.quality.toUpperCase()}`;
+    evaluateAdaptiveBitrate();
     els.roleBadgeText.textContent = state.role;
     els.userHandle.textContent = authState.getHandle?.() || "@gomo";
     updateSubscriptionBadge();
     setTab(state.tab);
 
-    // 2. BACKGROUND HYDRATION, SW & FULL RTDB SYNC
+    // 2. IMMEDIATE PARALLEL BACKGROUND ENGINE BOOT
     const runBackgroundSync = async () => {
-      els.netPill.textContent = navigator.onLine ? "Online" : "Offline";
-      els.netPill.classList.toggle("offline", !navigator.onLine);
+      const online = navigator.onLine;
+      els.netText.textContent = online ? "Online" : "Offline";
+      els.netPill.classList.toggle("offline", !online);
+      setDotColor(els.netDot, online ? "green" : "red");
+      setDotColor(els.brandStatusDot, online ? "green" : "red");
       syncTelemetry();
+      evaluateAdaptiveBitrate();
 
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -1408,38 +1704,40 @@
           if (state.tab === "following") renderFeed();
         });
 
-        if (typeof services.subscribeFeedMetrics === "function") {
-          services.subscribeFeedMetrics((liveMetrics = {}, fullItems = []) => {
-            mergeCatalogItems(fullItems, liveMetrics);
-          });
-        }
+        services.subscribeFeedMetrics?.((liveMetrics = {}, fullItems = []) => {
+          mergeCatalogItems(fullItems, liveMetrics);
+        });
 
-        if (navigator.onLine) {
-          els.syncPill.textContent = "Sync: Active";
-          const allVideos = await services.fetchAllVideos?.({ preferCache: true }).catch(() => null);
+        if (online) {
+          setSyncStatus("Syncing", "yellow");
+          const [allVideos] = await Promise.all([
+            services.fetchAllVideos?.({ preferCache: true }).catch(() => null),
+            manifest.flushOfflineQueue?.().catch(() => null)
+          ]);
           if (Array.isArray(allVideos) && allVideos.length) {
             mergeCatalogItems(allVideos);
           }
-          await manifest.flushOfflineQueue?.();
-          els.syncPill.textContent = `Sync: Live (${state.items.length})`;
+          setSyncStatus(`${state.items.length} ready`, "green");
         } else {
-          els.syncPill.textContent = "Sync: Offline Read-Only";
+          setSyncStatus("Offline Cache", "red");
         }
 
         const count = await services.getQueueCount?.();
         els.queuePill.textContent = `Queue: ${Number(count || 0)}`;
       } catch (_) {
-        els.syncPill.textContent = "Sync: Cache Only";
+        setSyncStatus("Cache Only", "red");
       }
     };
 
     window.addEventListener("online", runBackgroundSync);
     window.addEventListener("offline", runBackgroundSync);
     window.addEventListener("resize", positionIndicator);
+    window.addEventListener("beforeunload", saveWatchVault);
+    navigator.connection?.addEventListener?.("change", evaluateAdaptiveBitrate);
     els.tabs.forEach((btn) => btn.addEventListener("click", () => setTab(btn.dataset.tab)));
 
-    if ("requestIdleCallback" in window) requestIdleCallback(runBackgroundSync, { timeout: 400 });
-    else setTimeout(runBackgroundSync, 0);
+    // Boot immediately in microtask so data fetching starts without waiting for idle
+    queueMicrotask(runBackgroundSync);
   </script>
 </body>
 </html>
