@@ -5,16 +5,18 @@ import { encryptJsonAesGcm, decryptJsonAesGcm, buildRtdbPath, SCHEMA_PATHS } fro
 const DB_NAME = "gomution_streams_services_db";
 const STORE_QUEUE = "encrypted_delta_queue";
 const STORE_CATALOG = "videos_catalog_cache";
+const STORE_FOLLOWS = "followed_creators_cache";
 
 let dbPromise = null;
 const metricListeners = new Set();
+const followListeners = new Set();
 let rtdbUnsubscribe = null;
 
 function openDb() {
   if (dbPromise) return dbPromise;
   dbPromise = new Promise((resolve) => {
     try {
-      const req = indexedDB.open(DB_NAME, 2);
+      const req = indexedDB.open(DB_NAME, 3);
       req.onupgradeneeded = () => {
         const db = req.result;
         if (!db.objectStoreNames.contains(STORE_QUEUE)) {
@@ -22,6 +24,9 @@ function openDb() {
         }
         if (!db.objectStoreNames.contains(STORE_CATALOG)) {
           db.createObjectStore(STORE_CATALOG, { keyPath: "id" });
+        }
+        if (!db.objectStoreNames.contains(STORE_FOLLOWS)) {
+          db.createObjectStore(STORE_FOLLOWS, { keyPath: "creator" });
         }
       };
       req.onblocked = () => resolve(null);
@@ -37,7 +42,10 @@ function openDb() {
 function getRtdbConfig() {
   const cfg = globalThis.__GOMUTION_RTDB__ || globalThis.GOMUTION_CONFIG?.rtdb || null;
   if (cfg?.databaseURL) return cfg;
-  const metaUrl = document.querySelector?.('meta[name="gomution-rtdb-url"]')?.content?.trim();
+  const metaUrl =
+    typeof document !== "undefined"
+      ? document.querySelector?.('meta[name="gomution-rtdb-url"]')?.content?.trim()
+      : "";
   return metaUrl ? { databaseURL: metaUrl.replace(/\/+$/, "") } : null;
 }
 
@@ -48,7 +56,7 @@ function normalizeVideosPayload(payload) {
     : Object.entries(payload);
 
   return entries
-    .filter(([key, val]) => key !== "deltas" && val && typeof val === "object")
+    .filter(([key, val]) => key !== "deltas" && key !== "subscriptions" && val && typeof val === "object")
     .map(([id, v]) => ({
       id: String(v.id || id),
       type: v.type || (v.media || v.videoUrl ? "video" : "photo"),
@@ -79,7 +87,7 @@ async function readCachedCatalog() {
 
 async function writeCachedCatalog(items) {
   const db = await openDb();
-  if (!db || !db.objectStoreNames.contains(STORE_CATALOG) || !Array.isArray(items)) return;
+  if (!db || !db.objectStoreNames.contains(STORE_CATALOG) || !Array.isArray(items)) return false;
   return new Promise((resolve) => {
     const tx = db.transaction(STORE_CATALOG, "readwrite");
     const store = tx.objectStore(STORE_CATALOG);
@@ -101,19 +109,30 @@ async function fetchVideosRest() {
   return res.json();
 }
 
+function emitMetrics(items) {
+  const metricsMap = Object.fromEntries(
+    items.map((v) => [v.id, { views: v.views, likes: v.likes }])
+  );
+  for (const cb of metricListeners) {
+    try {
+      cb(metricsMap, items);
+    } catch (_) {}
+  }
+}
+
 export const services = {
   /**
-   * Non-blocking startup warm-up: opens IndexedDB and refreshes catalog in background.
+   * Non-blocking startup warm-up: opens IndexedDB and pre-fetches all videos.
    */
   prewarm() {
     const task = () => {
       openDb().catch(() => {});
       if (navigator.onLine) {
-        this.fetchAllVideos({ preferCache: false }).catch(() => {});
+        this.fetchAllVideos({ preferCache: true }).catch(() => {});
       }
     };
     if (typeof requestIdleCallback === "function") {
-      requestIdleCallback(task, { timeout: 300 });
+      requestIdleCallback(task, { timeout: 250 });
     } else {
       setTimeout(task, 0);
     }
@@ -121,7 +140,7 @@ export const services = {
 
   /**
    * Fetches ALL stored videos from RTDB (with IndexedDB cache fallback),
-   * never restricting results to the current user's own uploads.
+   * never restricting to the signed-in user's own uploads.
    */
   async fetchAllVideos({ preferCache = true } = {}) {
     const cached = preferCache ? await readCachedCatalog() : [];
@@ -130,21 +149,18 @@ export const services = {
       if (raw) {
         const items = normalizeVideosPayload(raw);
         await writeCachedCatalog(items);
-        const metricsMap = Object.fromEntries(
-          items.map((v) => [v.id, { views: v.views, likes: v.likes }])
-        );
-        for (const cb of metricListeners) cb(metricsMap, items);
+        emitMetrics(items);
         return items;
       }
     } catch (_) {
-      // Fall through to cached catalog
+      // Fall back to cached catalog
     }
+    if (cached.length) emitMetrics(cached);
     return cached.length ? cached : await readCachedCatalog();
   },
 
   /**
-   * Subscribes to live RTDB video metrics (and full catalog updates if SDK adapter is attached).
-   * Matches the hook expected by feed-normal.html.
+   * Live stream updates hook expected by feed-normal.html.
    */
   subscribeFeedMetrics(callback) {
     if (typeof callback !== "function") return () => {};
@@ -155,14 +171,10 @@ export const services = {
       rtdbUnsubscribe = cfg.subscribe(buildRtdbPath(SCHEMA_PATHS.videos), (raw) => {
         const items = normalizeVideosPayload(raw);
         writeCachedCatalog(items).catch(() => {});
-        const metricsMap = Object.fromEntries(
-          items.map((v) => [v.id, { views: v.views, likes: v.likes }])
-        );
-        for (const cb of metricListeners) cb(metricsMap, items);
+        emitMetrics(items);
       });
     }
 
-    // Seed once from REST/cache on first subscriber
     this.fetchAllVideos({ preferCache: true }).catch(() => {});
 
     return () => {
@@ -172,6 +184,63 @@ export const services = {
         rtdbUnsubscribe = null;
       }
     };
+  },
+
+  /**
+   * Free creator follow/update subscription (no payment or billing).
+   */
+  async setCreatorFollow(creator, following = true) {
+    const name = String(creator || "").trim();
+    if (!name) return false;
+    const db = await openDb();
+    if (!db || !db.objectStoreNames.contains(STORE_FOLLOWS)) return false;
+
+    const ok = await new Promise((resolve) => {
+      const tx = db.transaction(STORE_FOLLOWS, "readwrite");
+      const store = tx.objectStore(STORE_FOLLOWS);
+      if (following) {
+        store.put({ creator: name, updatedAt: Date.now() });
+      } else {
+        store.delete(name);
+      }
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    });
+
+    const list = await this.getFollowedCreators();
+    for (const cb of followListeners) {
+      try {
+        cb(list);
+      } catch (_) {}
+    }
+
+    const userKey = authState.getActiveUserKey?.() || "gomution_active_user";
+    await this.enqueueDelta({
+      type: following ? "follow" : "unfollow",
+      creator: name,
+      userKey,
+      at: Date.now()
+    }).catch(() => {});
+
+    return ok;
+  },
+
+  async getFollowedCreators() {
+    const db = await openDb();
+    if (!db || !db.objectStoreNames.contains(STORE_FOLLOWS)) return [];
+    return new Promise((resolve) => {
+      const tx = db.transaction(STORE_FOLLOWS, "readonly");
+      const req = tx.objectStore(STORE_FOLLOWS).getAll();
+      req.onsuccess = () => resolve((req.result || []).map((r) => r.creator));
+      req.onerror = () => resolve([]);
+    });
+  },
+
+  subscribeFollowedCreators(callback) {
+    if (typeof callback !== "function") return () => {};
+    followListeners.add(callback);
+    this.getFollowedCreators().then(callback).catch(() => {});
+    return () => followListeners.delete(callback);
   },
 
   async enqueueDelta(delta) {
