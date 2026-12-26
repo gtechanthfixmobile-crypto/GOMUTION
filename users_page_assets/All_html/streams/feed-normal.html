@@ -24,6 +24,14 @@
       --border: rgba(255, 255, 255, 0.09);
       --radius: 16px;
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+      /* Strict Z-Index Layer Hierarchy */
+      --z-base: 1;
+      --z-topbar: 50;
+      --z-bubble: 55;
+      --z-menu: 65;
+      --z-drawer: 70;
+      --z-modal: 85;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -43,19 +51,21 @@
       color: var(--ink);
       min-height: 100dvh;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
+    /* Sticky Topbar Layer */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: var(--z-topbar);
       backdrop-filter: blur(16px);
-      background: rgba(11, 14, 20, 0.95);
+      background: rgba(11, 14, 20, 0.96);
       border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+      padding: 12px 16px;
       display: grid;
-      gap: 12px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      gap: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
     }
 
     .topbar-row {
@@ -74,10 +84,11 @@
       letter-spacing: 0.06em;
       font-size: 1.15rem;
       text-decoration: none;
+      flex-shrink: 0;
     }
 
     .brand-text {
-      background: linear-gradient(135deg, #ef4444 20%, #050505 55%, #38bdf8 100%);
+      background: linear-gradient(135deg, #ef4444 18%, #050505 54%, #38bdf8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -98,12 +109,12 @@
 
     .status-dot.yellow {
       background: var(--warn);
-      box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.65);
     }
 
     .status-dot.red {
       background: var(--danger);
-      box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.65);
     }
 
     .primary-nav, .quick-actions {
@@ -113,30 +124,94 @@
       flex-wrap: wrap;
     }
 
-    .nav-pill, .top-chip {
+    .nav-pill, .top-chip, .icon-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 12px;
-      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 0.78rem;
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      transition: all 150ms var(--ease);
+      white-space: nowrap;
+      transition: border-color 150ms var(--ease), color 150ms var(--ease), background 150ms var(--ease), transform 120ms var(--ease);
     }
 
-    .nav-pill.active, .nav-pill:hover, .top-chip:hover, .top-chip.active {
+    .icon-btn {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .nav-pill svg, .top-chip svg, .icon-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .nav-pill.active, .nav-pill:hover, .top-chip:hover, .top-chip.active, .icon-btn:hover, .icon-btn.active {
       color: var(--ink);
       border-color: rgba(56, 189, 248, 0.55);
       background: var(--surface-2);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.14);
     }
 
-    .nav-pill svg, .top-chip svg { width: 14px; height: 14px; }
+    .icon-btn.active, .top-chip.active {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.09);
+    }
+
+    .nav-pill:active, .top-chip:active, .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Search & Consolidated Tabs Row */
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 76px 10px 14px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 150ms var(--ease);
+    }
+
+    .search-input:focus { border-color: var(--accent); }
+
+    .search-submit {
+      position: absolute;
+      right: 6px;
+      border: 0;
+      background: var(--accent);
+      color: #061018;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(4px);
+      transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+    }
+
+    .search-wrap.has-query .search-submit {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
 
     .tabs-row {
       display: flex;
@@ -152,11 +227,12 @@
       align-items: center;
       gap: 4px;
       background: var(--surface);
-      padding: 6px;
+      padding: 5px;
       border-radius: 999px;
       border: 1px solid var(--border);
       overflow-x: auto;
       scrollbar-width: none;
+      max-width: 100%;
     }
 
     .tabs::-webkit-scrollbar { display: none; }
@@ -194,9 +270,9 @@
 
     .tab-indicator {
       position: absolute;
-      top: 6px;
-      bottom: 6px;
-      left: 6px;
+      top: 5px;
+      bottom: 5px;
+      left: 5px;
       width: 0;
       border-radius: 999px;
       background: var(--surface-2);
@@ -205,116 +281,29 @@
     }
 
     .header-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--ink);
-      border-radius: 12px;
-      padding: 7px 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 150ms var(--ease);
-    }
-
-    .icon-btn svg { width: 14px; height: 14px; }
-    .icon-btn.active { border-color: rgba(56, 189, 248, 0.6); color: var(--accent); background: rgba(56, 189, 248, 0.08); }
-    .icon-btn:hover { border-color: rgba(56, 189, 248, 0.4); }
-
-    .search-wrap {
       position: relative;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .search-input {
-      flex: 1;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 12px;
-      padding: 10px 74px 10px 14px;
-      font-size: 0.9rem;
-      outline: none;
-      transition: border-color 150ms var(--ease);
-    }
-
-    .search-input:focus { border-color: var(--accent); }
-
-    .search-submit {
-      position: absolute;
-      right: 6px;
-      border: 0;
-      background: var(--accent);
-      color: #061018;
-      font-weight: 700;
-      font-size: 0.75rem;
-      padding: 5px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateX(4px);
-      transition: opacity 160ms var(--ease), transform 160ms var(--ease);
-    }
-
-    .search-wrap.has-query .search-submit {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateX(0);
-    }
-
-    .status-strip {
-      max-width: 840px;
-      margin: 16px auto 0;
-      padding: 0 16px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
     }
 
-    .pill.offline { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
-
+    /* Overlay Menus Layer (Anchored safely, zero clipping) */
     .user-menu, .action-menu {
       position: fixed;
-      top: 144px;
+      top: calc(var(--topbar-h, 152px) + 8px);
       right: 16px;
       width: min(320px, calc(100vw - 32px));
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px;
-      z-index: 60;
+      z-index: var(--z-menu);
       display: none;
       gap: 8px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
-    .action-menu { right: 86px; }
-    .action-menu.open, .user-menu.open { display: grid; }
+    .user-menu.open, .action-menu.open { display: grid; }
 
     .menu-action, .menu-link, .menu-select-row {
       display: flex;
@@ -333,10 +322,10 @@
     }
 
     .menu-action:hover, .menu-link:hover, .menu-select-row:hover {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
     }
 
-    .menu-action svg { width: 15px; height: 15px; color: var(--accent); }
+    .menu-action svg, .menu-link svg { width: 15px; height: 15px; color: var(--accent); }
 
     .menu-select {
       background: var(--bg);
@@ -347,12 +336,40 @@
       font-size: 0.8rem;
     }
 
+    /* Status Strip */
+    .status-strip {
+      max-width: 840px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .pill.offline { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+
+    /* Main Feed Container */
     .feed {
       max-width: 840px;
-      margin: 16px auto 60px;
+      margin: 16px auto 56px;
       padding: 0 16px;
       display: grid;
       gap: 16px;
+      position: relative;
+      z-index: var(--z-base);
     }
 
     .skeleton-card {
@@ -410,6 +427,7 @@
     .card-title { margin: 0; font-size: 1.1rem; line-height: 1.3; font-weight: 700; }
     .card-body { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
 
+    /* Media Player Layer */
     .player-shell {
       position: relative;
       width: 100%;
@@ -423,7 +441,7 @@
     .player-shell video, .player-shell img {
       display: block;
       width: 100%;
-      max-height: 400px;
+      max-height: 420px;
       object-fit: cover;
       transition: filter 150ms linear;
     }
@@ -475,6 +493,15 @@
       padding: 0;
     }
 
+    .seek-bar {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
     .player-row {
       display: flex;
       align-items: center;
@@ -498,8 +525,7 @@
     }
 
     .ctrl-btn svg { width: 14px; height: 14px; }
-    .ctrl-slider { width: 66px; accent-color: var(--accent); cursor: pointer; }
-    .seek-bar { width: 100%; accent-color: var(--accent); cursor: pointer; height: 4px; position: relative; z-index: 1; }
+    .ctrl-slider { width: 64px; accent-color: var(--accent); cursor: pointer; }
 
     .pins-row {
       display: flex;
@@ -520,9 +546,9 @@
       cursor: pointer;
     }
 
-    .card-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    .comment-form { display: flex; gap: 10px; }
+    .comment-form { display: flex; gap: 8px; }
 
     .comment-input {
       flex: 1;
@@ -549,14 +575,15 @@
       border: 1px solid rgba(255, 255, 255, 0.03);
     }
 
+    /* Scroll-End Platform Boundary Trigger */
     .end-prompt {
-      padding: 32px;
-      border: 2px dashed rgba(56, 189, 248, 0.25);
+      padding: 32px 20px;
+      border: 2px dashed rgba(56, 189, 248, 0.28);
       border-radius: var(--radius);
       gap: 14px;
       justify-items: center;
       text-align: center;
-      background: rgba(19, 24, 35, 0.6);
+      background: rgba(19, 24, 35, 0.65);
       display: none;
     }
 
@@ -580,20 +607,21 @@
 
     .btn-action:hover { transform: scale(1.02); }
 
+    /* Floating Gomo AI Bubble & Drawer Layers */
     .gomo-bubble {
       position: fixed;
       right: 20px;
       bottom: 24px;
-      z-index: 55;
+      z-index: var(--z-bubble);
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       border: 1px solid rgba(56, 189, 248, 0.5);
       background: linear-gradient(135deg, #0ea5e9, #0284c7);
       color: #fff;
       font-weight: 700;
-      font-size: 0.9rem;
-      padding: 12px 18px;
+      font-size: 0.88rem;
+      padding: 11px 16px;
       border-radius: 999px;
       cursor: pointer;
       box-shadow: 0 12px 30px rgba(2, 132, 199, 0.4);
@@ -610,11 +638,24 @@
       padding: 16px;
       display: none;
       gap: 10px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
     }
 
-    .gomo-drawer { right: 20px; bottom: 84px; width: min(380px, calc(100vw - 40px)); z-index: 65; }
-    .telemetry-modal { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(480px, calc(100vw - 40px)); z-index: 80; }
+    .gomo-drawer {
+      right: 20px;
+      bottom: 80px;
+      width: min(380px, calc(100vw - 40px));
+      z-index: var(--z-drawer);
+    }
+
+    .telemetry-modal {
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(480px, calc(100vw - 32px));
+      z-index: var(--z-modal);
+    }
+
     .gomo-drawer.open, .telemetry-modal.open { display: grid; }
     .gomo-log { max-height: 220px; overflow: auto; display: grid; gap: 8px; font-size: 0.85rem; }
 
@@ -628,10 +669,17 @@
       overflow: auto;
       max-height: 260px;
     }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 10px 12px; gap: 8px; }
+      .nav-pill, .top-chip, .icon-btn { padding: 6px 10px; font-size: 0.76rem; }
+      .card { padding: 14px; }
+      .user-menu, .action-menu { right: 12px; width: calc(100vw - 24px); }
+    }
   </style>
 </head>
 <body>
-  <header class="topbar" role="banner">
+  <header class="topbar" id="topbar" role="banner">
     <div class="topbar-row">
       <a class="brand" href="../../index.html" aria-label="GOMUTION Home">
         <span class="status-dot green" id="brandStatusDot" title="System Active"></span>
@@ -652,6 +700,11 @@
       </div>
     </div>
 
+    <div class="search-wrap" id="searchWrap">
+      <input id="searchInput" class="search-input" type="search" placeholder="Search builds, circuits, streams..." autocomplete="off" />
+      <button class="search-submit" id="searchSubmitBtn" type="button">Search</button>
+    </div>
+
     <div class="tabs-row">
       <nav class="tabs" role="tablist" aria-label="Feed sections">
         <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
@@ -667,11 +720,6 @@
         <button class="icon-btn" id="menuToggleBtn" type="button" aria-expanded="false" aria-controls="userMenu"><i data-lucide="user"></i><span>Account</span></button>
         <button class="icon-btn" id="actionToggleBtn" type="button" aria-expanded="false" aria-controls="actionMenu"><i data-lucide="sliders-horizontal"></i><span>Controls</span></button>
       </div>
-    </div>
-
-    <div class="search-wrap" id="searchWrap">
-      <input id="searchInput" class="search-input" type="search" placeholder="Search builds, circuits, streams..." autocomplete="off" />
-      <button class="search-submit" id="searchSubmitBtn" type="button">Search</button>
     </div>
   </header>
 
@@ -691,11 +739,11 @@
       <span>Toggle Status</span>
       <span id="roleBadgeText">Student</span>
     </button>
-    <a class="menu-link" href="../chat.html"><i data-lucide="message-square"></i>Messages</a>
-    <a class="menu-link" href="../../gomoai.html"><i data-lucide="sparkles"></i>Ask AI (gomo.ai)</a>
-    <a class="menu-link" href="./studio.html"><i data-lucide="layout-grid"></i>Studio &amp; Uploads</a>
-    <a class="menu-link" href="./settings.html"><i data-lucide="settings"></i>Stream Settings</a>
-    <a class="menu-link" href="../auth.html"><i data-lucide="user-switch"></i>Switch Account</a>
+    <a class="menu-link" href="../chat.html"><i data-lucide="message-square"></i><span>Messages</span></a>
+    <a class="menu-link" href="../../gomoai.html"><i data-lucide="sparkles"></i><span>Ask AI (gomo.ai)</span></a>
+    <a class="menu-link" href="./studio.html"><i data-lucide="layout-grid"></i><span>Studio &amp; Uploads</span></a>
+    <a class="menu-link" href="./settings.html"><i data-lucide="settings"></i><span>Stream Settings</span></a>
+    <a class="menu-link" href="../auth.html"><i data-lucide="user-switch"></i><span>Switch Account</span></a>
   </aside>
 
   <aside class="action-menu" id="actionMenu" aria-label="Feed controls">
@@ -753,19 +801,19 @@
   <section class="gomo-drawer" id="gomoDrawer" aria-label="Gomo AI Assistant">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <strong>Gomo AI Bridge</strong>
-      <button class="icon-btn" id="gomoAbortBtn" type="button"><i data-lucide="x"></i>Cancel</button>
+      <button class="icon-btn" id="gomoAbortBtn" type="button"><i data-lucide="x"></i><span>Cancel</span></button>
     </div>
     <div class="gomo-log" id="gomoLog"></div>
     <form class="comment-form" id="gomoForm">
       <input class="comment-input" id="gomoPrompt" type="text" placeholder="Ask about feed, circuits, or RTDB..." />
-      <button class="icon-btn" type="submit"><i data-lucide="send"></i>Send</button>
+      <button class="icon-btn" type="submit"><i data-lucide="send"></i><span>Send</span></button>
     </form>
   </section>
 
   <section class="telemetry-modal" id="telemetryModal" aria-label="Stream Telemetry">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <strong>Live Stream Telemetry</strong>
-      <button class="icon-btn" id="closeTelemetryBtn" type="button"><i data-lucide="x"></i>Close</button>
+      <button class="icon-btn" id="closeTelemetryBtn" type="button"><i data-lucide="x"></i><span>Close</span></button>
     </div>
     <pre class="telemetry-pre" id="telemetryPre">{}</pre>
   </section>
@@ -780,10 +828,10 @@
     import { streamState } from "./streamState.js";
 
     const USER_KEY = authState.getActiveUserKey?.() || "gomution_active_user";
-    const CACHE_KEY = `${USER_KEY}_feed_cache_v5`;
-    const WATCH_VAULT_KEY = `${USER_KEY}_watch_vault_v1`;
+    const CACHE_KEY = `${USER_KEY}_feed_cache_v6`;
+    const WATCH_VAULT_KEY = `${USER_KEY}_watch_vault_v2`;
 
-    // Instant background warm-up triggered immediately on module parse
+    // Instant background warm-up on module parse (zero 60s delay)
     services.prewarm?.();
 
     const DEFAULT_ITEMS = [
@@ -829,13 +877,14 @@
       mutedCreators: new Set(),
       followedCreators: new Set(),
       viewedIds: new Set(),
-      circuitPins: {}, // { [itemId]: [{ id, time, pct, note }] }
-      watchPositions: {}, // { [itemId]: seconds }
+      circuitPins: {},
+      watchPositions: {},
       lastCommentAt: 0,
       items: []
     };
 
     const els = {
+      topbar: document.getElementById("topbar"),
       tabs: [...document.querySelectorAll(".tab-btn")],
       subBadge: document.getElementById("subBadge"),
       indicator: document.getElementById("tabIndicator"),
@@ -873,6 +922,11 @@
       telemetryPre: document.getElementById("telemetryPre")
     };
 
+    function syncTopbarHeight() {
+      if (!els.topbar) return;
+      document.documentElement.style.setProperty("--topbar-h", `${els.topbar.offsetHeight}px`);
+    }
+
     let aiBridgeModule = null;
     async function getAiBridge() {
       if (!aiBridgeModule) {
@@ -895,15 +949,13 @@
 
     const formatSeconds = (sec) => {
       const s = Math.max(0, Math.floor(Number(sec) || 0));
-      const m = Math.floor(s / 60);
-      return `${m}:${String(s % 60).padStart(2, "0")}`;
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
     };
 
     const normAuthor = (name) => String(name || "").trim().toLowerCase();
 
     function setDotColor(dotEl, color) {
-      if (!dotEl) return;
-      dotEl.className = `status-dot ${color}`;
+      if (dotEl) dotEl.className = `status-dot ${color}`;
     }
 
     function setSyncStatus(label, dotColor = "yellow") {
@@ -911,7 +963,7 @@
       setDotColor(els.syncDot, dotColor);
     }
 
-    // Feature 1: Instant Pre-Cache Pipeline for top trending streams
+    // 1. Instant Pre-Cache Pipeline
     function preCacheTopStreams(items = []) {
       const topVideos = items.filter((v) => v?.type === "video" && v?.media).slice(0, 3);
       for (const v of topVideos) {
@@ -919,7 +971,7 @@
       }
     }
 
-    // Feature 2: Adaptive Bitrate Switching without dropping playback position
+    // 2. Adaptive Bitrate Switching
     function evaluateAdaptiveBitrate() {
       if (state.quality !== "auto") return;
       const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -934,7 +986,7 @@
       if (els.qualityPill) els.qualityPill.textContent = `Quality: Auto (${target})`;
     }
 
-    // Feature 4: Zero-Poster Extraction via offscreen <canvas>
+    // 4. Zero-Poster Extraction via offscreen <canvas>
     function attachZeroPosterCapture(video, itemId) {
       if (!video || video.getAttribute("poster")) return;
       const capture = () => {
@@ -953,14 +1005,12 @@
             item.poster = dataUrl;
             saveCacheSync();
           }
-        } catch (_) {
-          // Cross-origin streams without CORS skip canvas export silently
-        }
+        } catch (_) {}
       };
       video.addEventListener("loadeddata", capture, { once: true });
     }
 
-    // Feature 5: Watch State Vault Sync (persists playback position + role across reloads)
+    // 5. Watch State Sync Vault
     function saveWatchVault() {
       try {
         localStorage.setItem(
@@ -1052,7 +1102,7 @@
       }
 
       const existingById = new Map(state.items.map((x) => [String(x.id), x]));
-      const merged = fullItems.map((remote) => {
+      state.items = fullItems.map((remote) => {
         const id = String(remote.id);
         const local = existingById.get(id);
         const m = liveMetrics[id];
@@ -1067,7 +1117,6 @@
         };
       });
 
-      state.items = merged;
       streamState.setItems?.(state.items);
       saveCacheSync();
       preCacheTopStreams(state.items);
@@ -1105,7 +1154,7 @@
       const active = els.tabs.find((b) => b.dataset.tab === state.tab) || els.tabs[0];
       if (!active || !els.indicator) return;
       els.indicator.style.width = `${active.offsetWidth}px`;
-      els.indicator.style.transform = `translateX(${active.offsetLeft - 4}px)`;
+      els.indicator.style.transform = `translateX(${active.offsetLeft - 5}px)`;
     }
 
     function setTab(nextTab) {
@@ -1521,18 +1570,31 @@
       if (active?.id) await handleLike(active.id);
     });
 
-    els.menuToggle.addEventListener("click", () => {
+    function closeMenus() {
+      els.userMenu.classList.remove("open");
       els.actionMenu.classList.remove("open");
+      els.menuToggle.setAttribute("aria-expanded", "false");
       els.actionToggle.setAttribute("aria-expanded", "false");
-      const open = els.userMenu.classList.toggle("open");
-      els.menuToggle.setAttribute("aria-expanded", String(open));
+    }
+
+    els.menuToggle.addEventListener("click", () => {
+      const wasOpen = els.userMenu.classList.contains("open");
+      closeMenus();
+      if (!wasOpen) {
+        syncTopbarHeight();
+        els.userMenu.classList.add("open");
+        els.menuToggle.setAttribute("aria-expanded", "true");
+      }
     });
 
     els.actionToggle.addEventListener("click", () => {
-      els.userMenu.classList.remove("open");
-      els.menuToggle.setAttribute("aria-expanded", "false");
-      const open = els.actionMenu.classList.toggle("open");
-      els.actionToggle.setAttribute("aria-expanded", String(open));
+      const wasOpen = els.actionMenu.classList.contains("open");
+      closeMenus();
+      if (!wasOpen) {
+        syncTopbarHeight();
+        els.actionMenu.classList.add("open");
+        els.actionToggle.setAttribute("aria-expanded", "true");
+      }
     });
 
     els.toggleRole.addEventListener("click", () => {
@@ -1563,15 +1625,13 @@
       } else {
         setSyncStatus("Cache Only", "red");
       }
-      els.actionMenu.classList.remove("open");
-      els.actionToggle.setAttribute("aria-expanded", "false");
+      closeMenus();
     });
 
     document.getElementById("toggleSavedFilterBtn").addEventListener("click", () => {
       state.savedOnly = !state.savedOnly;
       renderFeed();
-      els.actionMenu.classList.remove("open");
-      els.actionToggle.setAttribute("aria-expanded", "false");
+      closeMenus();
     });
 
     document.getElementById("reportActiveBtn").addEventListener("click", async () => {
@@ -1580,8 +1640,7 @@
         await services.enqueueDelta?.({ type: "report", id: active.id, userKey: USER_KEY, at: Date.now() }).catch(() => {});
       }
       setSyncStatus(`Flagged ${active?.id || "item"}`, "yellow");
-      els.actionMenu.classList.remove("open");
-      els.actionToggle.setAttribute("aria-expanded", "false");
+      closeMenus();
     });
 
     document.getElementById("muteCreatorBtn").addEventListener("click", () => {
@@ -1591,8 +1650,7 @@
         saveCacheSync();
         renderFeed();
       }
-      els.actionMenu.classList.remove("open");
-      els.actionToggle.setAttribute("aria-expanded", "false");
+      closeMenus();
     });
 
     document.getElementById("debugTelemetryBtn").addEventListener("click", () => {
@@ -1610,8 +1668,7 @@
         2
       );
       els.telemetryModal.classList.add("open");
-      els.actionMenu.classList.remove("open");
-      els.actionToggle.setAttribute("aria-expanded", "false");
+      closeMenus();
     });
 
     document.getElementById("closeTelemetryBtn").addEventListener("click", () => {
@@ -1672,8 +1729,21 @@
       renderFeed();
     });
 
+    // Close menus when clicking outside
+    document.addEventListener("click", (e) => {
+      if (
+        !e.target.closest("#userMenu") &&
+        !e.target.closest("#actionMenu") &&
+        !e.target.closest("#menuToggleBtn") &&
+        !e.target.closest("#actionToggleBtn")
+      ) {
+        closeMenus();
+      }
+    });
+
     // 1. INSTANT SYNCHRONOUS FIRST PAINT
     loadCacheSync();
+    syncTopbarHeight();
     els.qualitySelect.value = state.quality;
     evaluateAdaptiveBitrate();
     els.roleBadgeText.textContent = state.role;
@@ -1731,12 +1801,14 @@
 
     window.addEventListener("online", runBackgroundSync);
     window.addEventListener("offline", runBackgroundSync);
-    window.addEventListener("resize", positionIndicator);
+    window.addEventListener("resize", () => {
+      syncTopbarHeight();
+      positionIndicator();
+    });
     window.addEventListener("beforeunload", saveWatchVault);
     navigator.connection?.addEventListener?.("change", evaluateAdaptiveBitrate);
     els.tabs.forEach((btn) => btn.addEventListener("click", () => setTab(btn.dataset.tab)));
 
-    // Boot immediately in microtask so data fetching starts without waiting for idle
     queueMicrotask(runBackgroundSync);
   </script>
 </body>
