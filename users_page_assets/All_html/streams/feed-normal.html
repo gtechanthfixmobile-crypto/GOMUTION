@@ -41,7 +41,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Unified Top Navigation Bar (No export icon, clean layout) */
     .topbar {
       position: sticky;
       top: 0;
@@ -119,6 +118,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .tabs {
@@ -143,10 +143,24 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: color 180ms var(--ease);
     }
 
     .tab-btn[aria-selected="true"] { color: var(--ink); }
+
+    .tab-badge {
+      background: var(--accent);
+      color: #061018;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .tab-badge[hidden] { display: none; }
 
     .tab-indicator {
       position: absolute;
@@ -183,7 +197,8 @@
     }
 
     .icon-btn svg { width: 15px; height: 15px; }
-    .icon-btn.active { border-color: rgba(56, 189, 248, 0.6); color: var(--accent); }
+    .icon-btn.active { border-color: rgba(56, 189, 248, 0.6); color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+    .icon-btn:hover { border-color: rgba(56, 189, 248, 0.4); }
     .icon-btn:active { transform: scale(0.96); }
 
     .search-wrap {
@@ -253,7 +268,6 @@
       border: 1px solid var(--border);
     }
 
-    .pill.warn { border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
     .pill.offline { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
 
     .user-menu, .action-menu {
@@ -271,7 +285,6 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
 
-    .user-menu { right: 16px; }
     .action-menu { right: 130px; }
     .action-menu.open, .user-menu.open { display: grid; }
 
@@ -350,6 +363,20 @@
       gap: 10px;
       font-size: 0.84rem;
       color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .update-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      margin-left: 6px;
     }
 
     .card-title { margin: 0; font-size: 1.1rem; line-height: 1.3; font-weight: 700; }
@@ -425,26 +452,6 @@
     .seek-bar { width: 100%; accent-color: var(--accent); cursor: pointer; height: 4px; }
 
     .card-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    
-    .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--ink);
-      border-radius: 12px;
-      padding: 8px 14px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 150ms var(--ease);
-    }
-
-    .icon-btn svg { width: 16px; height: 16px; }
-    .icon-btn.active { border-color: rgba(56, 189, 248, 0.6); color: var(--accent); background: rgba(56, 189, 248, 0.08); }
-    .icon-btn:hover { border-color: rgba(56, 189, 248, 0.4); }
-    .icon-btn:active { transform: scale(0.96); }
 
     .comment-form { display: flex; gap: 10px; }
 
@@ -531,14 +538,12 @@
         <span>GOMUTION</span>
       </a>
 
-      <!-- Primary Nav: Home, Shorts, You -->
       <nav class="primary-nav" aria-label="Primary navigation">
         <a class="nav-pill active" href="./feed-normal.html"><i data-lucide="home"></i><span>Home</span></a>
         <a class="nav-pill" href="./short-stream.html"><i data-lucide="clapperboard"></i><span>Shorts</span></a>
         <a class="nav-pill" href="./profile-webpage.html"><i data-lucide="user"></i><span>You</span></a>
       </nav>
 
-      <!-- Clean Quick Actions -->
       <div class="quick-actions" aria-label="Quick actions">
         <button class="top-chip" id="topFollowBtn" type="button"><i data-lucide="user-plus"></i><span>Follow</span></button>
         <button class="top-chip" id="topLikeBtn" type="button"><i data-lucide="heart"></i><span>Like</span></button>
@@ -551,11 +556,13 @@
       <nav class="tabs" role="tablist" aria-label="Feed sections">
         <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
         <button class="tab-btn" role="tab" data-tab="explore" aria-selected="true">For You</button>
-        <button class="tab-btn" role="tab" data-tab="following" aria-selected="false">Following</button>
+        <button class="tab-btn" role="tab" data-tab="following" aria-selected="false">
+          <span>Subscriptions</span>
+          <span class="tab-badge" id="subBadge" hidden>0</span>
+        </button>
         <button class="tab-btn" role="tab" data-tab="photo" aria-selected="false">Photo</button>
       </nav>
 
-      <!-- Header Controls: Account Menu & Action Options -->
       <div class="header-controls">
         <button class="icon-btn" id="menuToggleBtn" type="button" aria-expanded="false" aria-controls="userMenu"><i data-lucide="settings"></i><span>Account</span></button>
         <button class="icon-btn" id="actionToggleBtn" type="button" aria-expanded="false" aria-controls="actionMenu"><i data-lucide="sliders-horizontal"></i><span>Controls</span></button>
@@ -576,7 +583,6 @@
     <span class="pill" id="telemetryPill">Stream: Idle</span>
   </section>
 
-  <!-- Restored User Menu -->
   <aside class="user-menu" id="userMenu" aria-label="Account menu">
     <div style="font-size:0.85rem;color:var(--muted);padding:2px 6px;">
       Signed in: <strong id="userHandle">@gomo</strong>
@@ -592,7 +598,6 @@
     <a class="menu-link" href="../auth.html"><i data-lucide="user-switch"></i>Switch Account</a>
   </aside>
 
-  <!-- Control Menu (Replacing the 3-dot export format entirely) -->
   <aside class="action-menu" id="actionMenu" aria-label="Feed controls">
     <div class="menu-select-row">
       <span>Quality Switcher</span>
@@ -603,6 +608,10 @@
         <option value="360p">360p (Saver)</option>
       </select>
     </div>
+    <button class="menu-action" id="refreshCatalogBtn" type="button">
+      <span>Sync All RTDB Videos</span>
+      <i data-lucide="refresh-cw"></i>
+    </button>
     <button class="menu-action" id="toggleSavedFilterBtn" type="button">
       <span>Save to Collection View</span>
       <i data-lucide="bookmark"></i>
@@ -673,7 +682,8 @@
         poster: "../../uploaded_asset/class-ab-poster.jpg",
         views: 0,
         likes: 0,
-        comments: []
+        comments: [],
+        createdAt: 1
       },
       {
         id: "img-2",
@@ -685,25 +695,31 @@
         media: "../../uploaded_asset/pvc-chassis.jpg",
         views: 0,
         likes: 0,
-        comments: []
+        comments: [],
+        createdAt: 0
       }
     ];
+
+    const QUALITY_BITRATES = { auto: null, "1080p": 4500, "720p": 2200, "360p": 800 };
 
     const state = {
       tab: (location.hash || "#explore").replace("#", "") || "explore",
       query: "",
       quality: "auto",
+      playbackSpeed: 1,
       role: authState.getActiveRole?.() || "Student",
       savedOnly: false,
-      followingActive: false,
       savedIds: new Set(),
       mutedCreators: new Set(),
+      followedCreators: new Set(),
+      viewedIds: new Set(),
       lastCommentAt: 0,
       items: []
     };
 
     const els = {
       tabs: [...document.querySelectorAll(".tab-btn")],
+      subBadge: document.getElementById("subBadge"),
       indicator: document.getElementById("tabIndicator"),
       menuToggle: document.getElementById("menuToggleBtn"),
       userMenu: document.getElementById("userMenu"),
@@ -752,7 +768,10 @@
     const formatTime = (ts) =>
       ts ? new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "just now";
 
+    const normAuthor = (name) => String(name || "").trim().toLowerCase();
+
     function shouldSaveData() {
+      if (state.quality === "360p") return false;
       const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
       return Boolean(conn && (conn.saveData || /2g/.test(conn.effectiveType || "")));
     }
@@ -764,13 +783,18 @@
           const parsed = JSON.parse(raw);
           state.items = Array.isArray(parsed.items) && parsed.items.length ? parsed.items : DEFAULT_ITEMS;
           state.savedIds = new Set(parsed.savedIds || []);
-          state.mutedCreators = new Set(parsed.mutedCreators || []);
+          state.mutedCreators = new Set((parsed.mutedCreators || []).map(normAuthor));
+          state.followedCreators = new Set((parsed.followedCreators || []).map(normAuthor));
           state.quality = parsed.quality || "auto";
+          state.playbackSpeed = Number(parsed.playbackSpeed) || 1;
           state.role = parsed.role || state.role;
+          streamState.setItems?.(state.items);
+          streamState.setFollowedCreators?.([...state.followedCreators]);
           return;
         }
       } catch (_) {}
       state.items = DEFAULT_ITEMS;
+      streamState.setItems?.(state.items);
     }
 
     function saveCacheSync() {
@@ -781,16 +805,78 @@
             items: state.items,
             savedIds: [...state.savedIds],
             mutedCreators: [...state.mutedCreators],
+            followedCreators: [...state.followedCreators],
             quality: state.quality,
+            playbackSpeed: state.playbackSpeed,
             role: state.role
           })
         );
       } catch (_) {}
     }
 
+    function mergeCatalogItems(fullItems = [], liveMetrics = {}) {
+      if (!Array.isArray(fullItems) || !fullItems.length) {
+        let changed = false;
+        for (const item of state.items) {
+          const m = liveMetrics[item.id];
+          if (!m) continue;
+          if (typeof m.likes === "number" && m.likes !== item.likes) { item.likes = m.likes; changed = true; }
+          if (typeof m.views === "number" && m.views !== item.views) { item.views = m.views; changed = true; }
+        }
+        if (changed) {
+          streamState.setItems?.(state.items);
+          saveCacheSync();
+          renderFeed();
+        }
+        return;
+      }
+
+      const existingById = new Map(state.items.map((x) => [String(x.id), x]));
+      const merged = fullItems.map((remote) => {
+        const id = String(remote.id);
+        const local = existingById.get(id);
+        const m = liveMetrics[id];
+        return {
+          ...(local || {}),
+          ...remote,
+          id,
+          views: typeof m?.views === "number" ? m.views : Number(remote.views ?? local?.views ?? 0),
+          likes: typeof m?.likes === "number" ? m.likes : Number(remote.likes ?? local?.likes ?? 0),
+          comments: Array.isArray(remote.comments) && remote.comments.length ? remote.comments : (local?.comments || [])
+        };
+      });
+
+      state.items = merged;
+      streamState.setItems?.(state.items);
+      saveCacheSync();
+      updateSubscriptionBadge();
+      renderFeed();
+    }
+
+    function updateSubscriptionBadge() {
+      const count = streamState.getSubscriptionUpdateCount?.() || 0;
+      if (!els.subBadge) return;
+      els.subBadge.textContent = String(count);
+      els.subBadge.hidden = count <= 0;
+    }
+
+    function getActiveItem() {
+      const snap = streamState.getSnapshot?.() || {};
+      return state.items.find((x) => x.id === snap.activeId) || state.items[0] || null;
+    }
+
+    function syncTopFollowButton() {
+      const active = getActiveItem();
+      const following = active ? state.followedCreators.has(normAuthor(active.author)) : false;
+      topFollowBtn.classList.toggle("active", following);
+      const span = topFollowBtn.querySelector("span");
+      if (span) span.textContent = following ? "Following" : "Follow";
+    }
+
     function syncTelemetry() {
       const snap = streamState.getSnapshot?.() || {};
-      els.telemetryPill.textContent = `Stream: ${snap.activeId ? `Playing ${snap.activeId}` : "Idle"}`;
+      els.telemetryPill.textContent = `Stream: ${snap.activeId ? `${snap.status || "Playing"} ${snap.activeId}` : "Idle"}`;
+      syncTopFollowButton();
     }
 
     function positionIndicator() {
@@ -801,15 +887,22 @@
     }
 
     function setTab(nextTab) {
-      state.tab = nextTab;
-      history.replaceState(null, "", `#${nextTab}`);
-      els.tabs.forEach((btn) => btn.setAttribute("aria-selected", String(btn.dataset.tab === nextTab)));
+      const valid = ["explore", "following", "photo"].includes(nextTab) ? nextTab : "explore";
+      state.tab = valid;
+      history.replaceState(null, "", `#${valid}`);
+      els.tabs.forEach((btn) => btn.setAttribute("aria-selected", String(btn.dataset.tab === valid)));
+      if (valid === "following") {
+        streamState.markSubscriptionsSeen?.();
+        updateSubscriptionBadge();
+      }
       positionIndicator();
       renderFeed();
     }
 
-    // Debounced IntersectionObserver + Auto-pause offscreen
+    // Debounced IntersectionObserver + Auto-pause offscreen + Deduplicated view counting
     let observeTimer = null;
+    const viewTimers = new Map();
+
     const mediaObserver = new IntersectionObserver(
       (entries) => {
         clearTimeout(observeTimer);
@@ -817,14 +910,39 @@
           for (const entry of entries) {
             const card = entry.target;
             const video = card.querySelector("video");
-            if (!video) continue;
             const id = card.dataset.id;
+            if (!video || !id) continue;
+
             if (entry.isIntersecting && entry.intersectionRatio >= 0.6 && !shouldSaveData()) {
+              video.playbackRate = state.playbackSpeed;
               streamPlayer.play(id, video);
-              streamState.setActive?.(id);
+              streamState.setActive?.(id, "playing");
               syncPlayIcon(card, true);
               syncTelemetry();
+
+              if (!state.viewedIds.has(id) && !viewTimers.has(id)) {
+                const timer = setTimeout(async () => {
+                  viewTimers.delete(id);
+                  if (state.viewedIds.has(id)) return;
+                  state.viewedIds.add(id);
+                  const target = state.items.find((x) => x.id === id);
+                  if (target) {
+                    target.views = Number(target.views || 0) + 1;
+                    saveCacheSync();
+                    const headRight = card.querySelector(".card-head span:last-child");
+                    if (headRight) headRight.textContent = `${target.views} views · ${target.likes} likes`;
+                    if (USER_KEY) {
+                      await services.enqueueDelta?.({ type: "view", id, userKey: USER_KEY, at: Date.now() }).catch(() => {});
+                    }
+                  }
+                }, 3000);
+                viewTimers.set(id, timer);
+              }
             } else {
+              if (viewTimers.has(id)) {
+                clearTimeout(viewTimers.get(id));
+                viewTimers.delete(id);
+              }
               streamPlayer.pause(id, video);
               syncPlayIcon(card, false);
             }
@@ -845,10 +963,18 @@
       const q = state.query.trim().toLowerCase();
       searchIndex.reindex?.(state.items);
 
-      const visible = state.items.filter((item) => {
-        if (state.mutedCreators.has(item.author)) return false;
+      const sourceList =
+        state.tab === "following"
+          ? streamState.getSubscriptionFeedItems?.() || []
+          : state.items;
+
+      const visible = sourceList.filter((item) => {
+        if (state.mutedCreators.has(normAuthor(item.author))) return false;
         if (state.savedOnly && !state.savedIds.has(item.id)) return false;
-        const tabOk = state.tab === "explore" || item.tab === state.tab;
+        const tabOk =
+          state.tab === "explore" ||
+          state.tab === "following" ||
+          (state.tab === "photo" && (item.type === "photo" || item.tab === "photo"));
         const queryOk = searchIndex.match
           ? searchIndex.match(item, q)
           : !q || `${item.title} ${item.body} ${item.author}`.toLowerCase().includes(q);
@@ -859,7 +985,11 @@
       els.feed.innerHTML = "";
 
       if (!visible.length) {
-        els.feed.innerHTML = `<div class="card"><p class="card-body">No matching items in <strong>${escapeHtml(state.tab)}</strong>.</p></div>`;
+        const msg =
+          state.tab === "following"
+            ? "No subscription updates yet. Tap Follow on any creator to get free new video updates here."
+            : `No matching items in <strong>${escapeHtml(state.tab)}</strong>.`;
+        els.feed.innerHTML = `<div class="card"><p class="card-body">${msg}</p></div>`;
         return;
       }
 
@@ -870,6 +1000,9 @@
         card.dataset.id = item.id;
 
         const isSaved = state.savedIds.has(item.id);
+        const isFollowing = state.followedCreators.has(normAuthor(item.author));
+        const updateTag = item.isUnreadUpdate ? `<span class="update-pill">New Update</span>` : "";
+
         const mediaHtml = item.media
           ? item.type === "video" && !saveData
             ? `
@@ -887,11 +1020,11 @@
                     </div>
                     <div style="display:flex;align-items:center;gap:6px;">
                       <select class="ctrl-btn" data-pctrl="speed" aria-label="Playback speed">
-                        <option value="0.75">0.75x</option>
-                        <option value="1" selected>1x</option>
-                        <option value="1.25">1.25x</option>
-                        <option value="1.5">1.5x</option>
-                        <option value="2">2x</option>
+                        <option value="0.75" ${state.playbackSpeed === 0.75 ? "selected" : ""}>0.75x</option>
+                        <option value="1" ${state.playbackSpeed === 1 ? "selected" : ""}>1x</option>
+                        <option value="1.25" ${state.playbackSpeed === 1.25 ? "selected" : ""}>1.25x</option>
+                        <option value="1.5" ${state.playbackSpeed === 1.5 ? "selected" : ""}>1.5x</option>
+                        <option value="2" ${state.playbackSpeed === 2 ? "selected" : ""}>2x</option>
                       </select>
                       <button class="ctrl-btn" data-pctrl="fullscreen" type="button" aria-label="Fullscreen"><i data-lucide="maximize"></i></button>
                     </div>
@@ -910,7 +1043,7 @@
 
         card.innerHTML = `
           <div class="card-head">
-            <span><strong>${escapeHtml(item.author)}</strong> · ${escapeHtml(item.tab)}</span>
+            <span><strong>${escapeHtml(item.author)}</strong> · ${escapeHtml(item.tab)}${updateTag}</span>
             <span>${Number(item.views || 0)} views · ${Number(item.likes || 0)} likes</span>
           </div>
           <h2 class="card-title">${escapeHtml(item.title)}</h2>
@@ -918,6 +1051,7 @@
           ${mediaHtml}
           <div class="card-actions">
             <button class="icon-btn" data-action="like" data-id="${escapeHtml(item.id)}" type="button"><i data-lucide="heart"></i><span>${Number(item.likes || 0)}</span></button>
+            <button class="icon-btn ${isFollowing ? "active" : ""}" data-action="follow" data-creator="${escapeHtml(item.author)}" type="button"><i data-lucide="bell"></i><span>${isFollowing ? "Subscribed" : "Follow"}</span></button>
             <button class="icon-btn ${isSaved ? "active" : ""}" data-action="save" data-id="${escapeHtml(item.id)}" type="button"><i data-lucide="bookmark"></i><span>${isSaved ? "Saved" : "Save"}</span></button>
             <button class="icon-btn" data-action="share" data-id="${escapeHtml(item.id)}" type="button"><i data-lucide="share-2"></i><span>Copy</span></button>
           </div>
@@ -946,7 +1080,21 @@
       if (window.lucide?.createIcons) window.lucide.createIcons();
     }
 
-    // Custom Player + Double-Tap to Like
+    async function toggleFollowCreator(creator) {
+      const key = normAuthor(creator);
+      if (!key) return;
+      const nextFollowing = !state.followedCreators.has(key);
+      if (nextFollowing) state.followedCreators.add(key);
+      else state.followedCreators.delete(key);
+
+      streamState.setFollowedCreators?.([...state.followedCreators]);
+      await services.setCreatorFollow?.(creator, nextFollowing).catch(() => {});
+      saveCacheSync();
+      updateSubscriptionBadge();
+      syncTopFollowButton();
+      renderFeed();
+    }
+
     let lastTapAt = 0;
     els.feed.addEventListener("click", async (e) => {
       const shell = e.target.closest(".player-shell");
@@ -959,9 +1107,11 @@
         if (type === "toggle") {
           if (video.paused) {
             streamPlayer.play(shell.dataset.playerId, video);
+            streamState.setActive?.(shell.dataset.playerId, "playing");
             syncPlayIcon(card, true);
           } else {
             streamPlayer.pause(shell.dataset.playerId, video);
+            streamState.setStatus?.("paused");
             syncPlayIcon(card, false);
           }
         } else if (type === "mute") {
@@ -969,6 +1119,7 @@
         } else if (type === "fullscreen") {
           shell.requestFullscreen?.().catch(() => {});
         }
+        syncTelemetry();
         return;
       }
 
@@ -989,17 +1140,22 @@
 
       const btn = e.target.closest("button[data-action]");
       if (!btn) return;
-      const id = btn.dataset.id;
-      if (btn.dataset.action === "like") await handleLike(id);
-      else if (btn.dataset.action === "save") {
+      const action = btn.dataset.action;
+      if (action === "like") await handleLike(btn.dataset.id);
+      else if (action === "follow") await toggleFollowCreator(btn.dataset.creator);
+      else if (action === "save") {
+        const id = btn.dataset.id;
         if (state.savedIds.has(id)) state.savedIds.delete(id);
         else state.savedIds.add(id);
         saveCacheSync();
         renderFeed();
-      } else if (btn.dataset.action === "share") {
+      } else if (action === "share") {
         navigator.clipboard?.writeText(`${location.origin}${location.pathname}#${state.tab}`).catch(() => {});
-        btn.querySelector("span").textContent = "Copied";
-        setTimeout(() => (btn.querySelector("span").textContent = "Copy"), 1100);
+        const span = btn.querySelector("span");
+        if (span) {
+          span.textContent = "Copied";
+          setTimeout(() => (span.textContent = "Copy"), 1100);
+        }
       }
     });
 
@@ -1021,17 +1177,20 @@
       const shell = e.target.closest(".player-shell");
       if (!shell || e.target.dataset.pctrl !== "speed") return;
       const video = shell.querySelector("video");
-      if (video) video.playbackRate = Number(e.target.value);
+      state.playbackSpeed = Number(e.target.value) || 1;
+      if (video) video.playbackRate = state.playbackSpeed;
+      saveCacheSync();
     });
 
     async function handleLike(id) {
       const item = state.items.find((x) => x.id === id);
       if (!item) return;
       item.likes = Number(item.likes || 0) + 1;
+      streamState.setItems?.(state.items);
       saveCacheSync();
       renderFeed();
       if (USER_KEY) {
-        await services.enqueueDelta?.({ type: "like", id, userKey: USER_KEY, at: Date.now() });
+        await services.enqueueDelta?.({ type: "like", id, userKey: USER_KEY, at: Date.now() }).catch(() => {});
       }
       const count = await services.getQueueCount?.();
       els.queuePill.textContent = `Queue: ${Number(count || 0)}`;
@@ -1054,29 +1213,27 @@
 
       item.comments.push({ id: `c-${now}`, author: authState.getHandle?.() || "@gomo", text, createdAt: now });
       input.value = "";
+      streamState.setItems?.(state.items);
       saveCacheSync();
       renderFeed();
       if (USER_KEY) {
-        await services.enqueueDelta?.({ type: "comment", id, text, userKey: USER_KEY, at: now });
+        await services.enqueueDelta?.({ type: "comment", id, text, userKey: USER_KEY, at: now }).catch(() => {});
       }
       const count = await services.getQueueCount?.();
       els.queuePill.textContent = `Queue: ${Number(count || 0)}`;
     });
 
-    // Top Quick Actions
     const topFollowBtn = document.getElementById("topFollowBtn");
-    topFollowBtn.addEventListener("click", () => {
-      state.followingActive = !state.followingActive;
-      topFollowBtn.classList.toggle("active", state.followingActive);
-      topFollowBtn.querySelector("span").textContent = state.followingActive ? "Following" : "Follow";
+    topFollowBtn.addEventListener("click", async () => {
+      const active = getActiveItem();
+      if (active?.author) await toggleFollowCreator(active.author);
     });
 
     document.getElementById("topLikeBtn").addEventListener("click", async () => {
-      const activeId = streamState.getSnapshot?.().activeId || state.items[0]?.id;
-      if (activeId) await handleLike(activeId);
+      const active = getActiveItem();
+      if (active?.id) await handleLike(active.id);
     });
 
-    // Menus
     els.menuToggle.addEventListener("click", () => {
       els.actionMenu.classList.remove("open");
       els.actionToggle.setAttribute("aria-expanded", "false");
@@ -1101,7 +1258,22 @@
     els.qualitySelect.addEventListener("change", () => {
       state.quality = els.qualitySelect.value;
       els.qualityPill.textContent = `Quality: ${state.quality.toUpperCase()}`;
+      streamState.setBitrate?.(QUALITY_BITRATES[state.quality] ?? null);
       saveCacheSync();
+      renderFeed();
+    });
+
+    document.getElementById("refreshCatalogBtn").addEventListener("click", async () => {
+      els.syncPill.textContent = "Sync: Fetching...";
+      const items = await services.fetchAllVideos?.({ preferCache: false }).catch(() => null);
+      if (Array.isArray(items) && items.length) {
+        mergeCatalogItems(items);
+        els.syncPill.textContent = `Sync: Live (${items.length})`;
+      } else {
+        els.syncPill.textContent = "Sync: Cache Only";
+      }
+      els.actionMenu.classList.remove("open");
+      els.actionToggle.setAttribute("aria-expanded", "false");
     });
 
     document.getElementById("toggleSavedFilterBtn").addEventListener("click", () => {
@@ -1112,20 +1284,19 @@
     });
 
     document.getElementById("reportActiveBtn").addEventListener("click", async () => {
-      const activeId = streamState.getSnapshot?.().activeId || state.items[0]?.id;
-      if (activeId && USER_KEY) {
-        await services.enqueueDelta?.({ type: "report", id: activeId, userKey: USER_KEY, at: Date.now() });
+      const active = getActiveItem();
+      if (active?.id && USER_KEY) {
+        await services.enqueueDelta?.({ type: "report", id: active.id, userKey: USER_KEY, at: Date.now() }).catch(() => {});
       }
-      els.syncPill.textContent = `Flagged: ${activeId || "item"}`;
+      els.syncPill.textContent = `Flagged: ${active?.id || "item"}`;
       els.actionMenu.classList.remove("open");
       els.actionToggle.setAttribute("aria-expanded", "false");
     });
 
     document.getElementById("muteCreatorBtn").addEventListener("click", () => {
-      const activeId = streamState.getSnapshot?.().activeId || state.items[0]?.id;
-      const target = state.items.find((x) => x.id === activeId);
-      if (target) {
-        state.mutedCreators.add(target.author);
+      const active = getActiveItem();
+      if (active?.author) {
+        state.mutedCreators.add(normAuthor(active.author));
         saveCacheSync();
         renderFeed();
       }
@@ -1135,7 +1306,14 @@
 
     document.getElementById("debugTelemetryBtn").addEventListener("click", () => {
       els.telemetryPre.textContent = JSON.stringify(
-        { stream: streamState.getSnapshot?.(), quality: state.quality, online: navigator.onLine, items: state.items.length },
+        {
+          stream: streamState.getSnapshot?.(),
+          quality: state.quality,
+          playbackSpeed: state.playbackSpeed,
+          followedCreators: [...state.followedCreators],
+          online: navigator.onLine,
+          items: state.items.length
+        },
         null,
         2
       );
@@ -1148,7 +1326,6 @@
       els.telemetryModal.classList.remove("open");
     });
 
-    // Gomo AI Drawer (Lazy-loaded bridge)
     els.gomoBubble.addEventListener("click", () => {
       const open = els.gomoDrawer.classList.toggle("open");
       els.gomoBubble.setAttribute("aria-expanded", String(open));
@@ -1187,7 +1364,6 @@
       }
     });
 
-    // Search
     let searchTimer = null;
     els.searchInput.addEventListener("input", () => {
       const val = els.searchInput.value;
@@ -1210,9 +1386,10 @@
     els.qualityPill.textContent = `Quality: ${state.quality.toUpperCase()}`;
     els.roleBadgeText.textContent = state.role;
     els.userHandle.textContent = authState.getHandle?.() || "@gomo";
+    updateSubscriptionBadge();
     setTab(state.tab);
 
-    // 2. BACKGROUND HYDRATION, SW & RTDB SYNC
+    // 2. BACKGROUND HYDRATION, SW & FULL RTDB SYNC
     const runBackgroundSync = async () => {
       els.netPill.textContent = navigator.onLine ? "Online" : "Offline";
       els.netPill.classList.toggle("offline", !navigator.onLine);
@@ -1223,26 +1400,28 @@
       }
 
       try {
+        services.subscribeFollowedCreators?.((creators) => {
+          state.followedCreators = new Set((creators || []).map(normAuthor));
+          streamState.setFollowedCreators?.([...state.followedCreators]);
+          updateSubscriptionBadge();
+          syncTopFollowButton();
+          if (state.tab === "following") renderFeed();
+        });
+
         if (typeof services.subscribeFeedMetrics === "function") {
-          services.subscribeFeedMetrics((liveMetrics = {}) => {
-            let changed = false;
-            for (const item of state.items) {
-              const m = liveMetrics[item.id];
-              if (!m) continue;
-              if (typeof m.likes === "number" && m.likes !== item.likes) { item.likes = m.likes; changed = true; }
-              if (typeof m.views === "number" && m.views !== item.views) { item.views = m.views; changed = true; }
-            }
-            if (changed) {
-              saveCacheSync();
-              renderFeed();
-            }
+          services.subscribeFeedMetrics((liveMetrics = {}, fullItems = []) => {
+            mergeCatalogItems(fullItems, liveMetrics);
           });
         }
 
         if (navigator.onLine) {
           els.syncPill.textContent = "Sync: Active";
+          const allVideos = await services.fetchAllVideos?.({ preferCache: true }).catch(() => null);
+          if (Array.isArray(allVideos) && allVideos.length) {
+            mergeCatalogItems(allVideos);
+          }
           await manifest.flushOfflineQueue?.();
-          els.syncPill.textContent = "Sync: Live";
+          els.syncPill.textContent = `Sync: Live (${state.items.length})`;
         } else {
           els.syncPill.textContent = "Sync: Offline Read-Only";
         }
